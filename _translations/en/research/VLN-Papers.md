@@ -1247,6 +1247,7 @@ flowchart LR
 With **monocular RGB only**, without depth, panoramic views, or odometry priors, DualVLN reports leading R2R and RxR results at the time of publication:
 
 **R2R Val-Unseen: monocular RGB**:
+
 | Model | Success rate SR ↑ | Success weighted by path length SPL ↑ | Navigation error NE ↓ | Oracle success OS ↑ |
 |:---|:---:|:---:|:---:|:---:|
 | NaVid (2024) | 37.4% | 35.9% | – | – |
@@ -1256,6 +1257,7 @@ With **monocular RGB only**, without depth, panoramic views, or odometry priors,
 | *Improvement* | ***+7.4%*** | ***+6.6%*** | ***-0.93m*** | ***+6.5%*** |
 
 **RxR Val-Unseen: fine-grained multilingual instructions**:
+
 | Model | Success rate SR ↑ | Success weighted by path length SPL ↑ | Navigation error NE ↓ | Normalized dynamic time warping nDTW ↑ |
 |:---|:---:|:---:|:---:|:---:|
 | NaVILA (previous SOTA) | 49.3% | 44.0% | 6.77m | 58.8% |

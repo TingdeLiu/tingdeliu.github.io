@@ -73,7 +73,7 @@
     "paper:dualvln / ② Stage 2：扩散策略的参数高效微调（PEFT）": "aefd52b7473a5c87c1e4dce123ca69f88d0e828bc8dc440e2a3ca7ceda4d3dfa",
     "paper:dualvln / ③ 为什么必须解耦训练？（方法学核心思考）": "48a31894d6fc6d7a3dfe0af0795d8d76ac73dfb723950c17fb12cab0c8027211",
     "paper:dualvln / 4. 核心实验结果与分析": "662ebdfbe43c8031f4b53fa38fda9b6477e72d0e658880786864fe6de4db6492",
-    "paper:dualvln / ① 经典单目视觉仿真基准（VLN-CE）": "8a68cce369be9be78ce59cd6678e795bb0385bef892b8aadabfe7a2e8160dc35",
+    "paper:dualvln / ① 经典单目视觉仿真基准（VLN-CE）": "965b3bef351eadb7eeb88eb972260ab8ab69e09d8f3f68a535fa1b8fa63e21f9",
     "paper:dualvln / ② 真实物理仿真评测（VLN-PE）": "d67e44e9a5ae386fe8b4177114bf9d0cf416b34c41e02e1d312a5860d7024e50",
     "paper:dualvln / ③ 动态行人交互新基准：Social-VLN": "99296b8e70ca709d2d7a2399d98fa404be0a4b26953fcf7d129d71c63c7f5b3d",
     "paper:dualvln / ④ 真实世界跨形态机器人部署": "9ce40aa9ab3625ac27d37d6bed58465953101c13725b3fd0cbdf7d2df4579e73",
