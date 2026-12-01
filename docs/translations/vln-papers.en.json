@@ -78,7 +78,7 @@
     "paper:dualvln / ③ 动态行人交互新基准：Social-VLN": "99296b8e70ca709d2d7a2399d98fa404be0a4b26953fcf7d129d71c63c7f5b3d",
     "paper:dualvln / ④ 真实世界跨形态机器人部署": "9ce40aa9ab3625ac27d37d6bed58465953101c13725b3fd0cbdf7d2df4579e73",
     "paper:dualvln / 5. 核心消融与机理解析": "19d159e1266f2abafe3ba2ade67812cc66c2cb5559092daccf812a0b4edb0798",
-    "paper:dualvln / ① 目标表征与解耦训练的必要性（R2R-CE Val-Unseen）": "2f6fb370df3ec74f094d0dcaa8b585b4e4fcddc4cc77cc1c749367b268513bf4",
+    "paper:dualvln / ① 目标表征与解耦训练的必要性（R2R-CE Val-Unseen）": "f8c956a67b73e40d0c5fe1c2fcdb0598a018688738539f769bb067905c306708",
     "paper:dualvln / ② 对比 SOTA 传统点目标规划器（VLN-PE Unseen）": "48c0b8e7e54a4a84b26302fc1bbb8b06c9dc21974c08643b70634ee3825f420d",
     "paper:dualvln / ③ 扩散策略的数据扩展律（Data Scaling Law）": "2bd75fb56cc38c539744846578f1baa27e5ab70b8b2f5ec48a422c0611b1b8cd",
     "paper:dualvln / ④ 注意力逐层精化机理（Attention Map Analysis）": "50bee6383c6b154b197d493825449bcd9ce644900b6692151ce5ba4bc83193cc",

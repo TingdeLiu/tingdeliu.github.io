@@ -1325,6 +1325,7 @@ Social-VLN simulation and real-robot obstacle avoidance. Dynamic pedestrians are
 
 #### ① Goal representations and decoupled training: R2R-CE Val-Unseen
 {: id="-目标表征与解耦训练的必要性r2r-ce-val-unseen"}
+
 | Variant | SR ↑ | SPL ↑ | OS ↑ | NE ↓ | Finding |
 |:---|:---:|:---:|:---:|:---:|:---|
 | **DualVLN (full)** | **64.3%** | **58.5%** | **70.7%** | **4.05m** | Combining explicit and implicit goals performs best |
