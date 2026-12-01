@@ -1,0 +1,84 @@
+{
+  "id": "evt-bench",
+  "title": {
+    "zh": "具身视觉追踪 · EVT-Bench",
+    "en": "Embodied visual tracking · EVT-Bench"
+  },
+  "task": {
+    "zh": "目标追踪",
+    "en": "Target tracking"
+  },
+  "columns": [
+    "model",
+    "year",
+    "setting",
+    "paradigm",
+    "base",
+    "SR",
+    "TR",
+    "CR",
+    "code"
+  ],
+  "metrics": [
+    "SR",
+    "TR",
+    "CR"
+  ],
+  "group": "setting",
+  "intro": {
+    "zh": "Habitat 3.0 中按语言描述持续跟随一名移动的行人；STT 只有目标一人，DT 有外观相近的干扰行人，AT 的指令本身存在歧义。TR 为追踪率（目标处于跟随范围内的步数占比），CR 为碰撞率",
+    "en": "Follow a moving person described in language in Habitat 3.0; STT has the target alone, DT adds look-alike distractors, and AT uses ambiguous instructions. TR is the tracking rate (share of steps with the target within following range) and CR the collision rate"
+  },
+  "notes": {
+    "zh": "注：各行取各自论文的报告值；IBVS、PoliFormer、EVT、Uni-NaVid 四条基线取 EVT-Bench 原文（TrackVLA）的数字，IBVS 与 PoliFormer 用 GroundingDINO 做目标检测，EVT + GPT-4o 用 SoM + GPT-4o 识别目标。VLingNav、ReferTrack、LightNav-0 的对照表把 Uni-NaVid 记为 STT 53.3 / 67.2 / 12.6、DT 31.9 / 50.1 / 21.3，注明为与通用导航数据联合训练的版本，本表保留原文数字。NavFoM 原文未报告 CR 与 AT，四视角一行为单视角训练后零样本换成四视角评测。ABot-N1 为三视角主结果（逐任务微调的 ABot-N1† 为 STT 87.0 / 86.9 / 6.83）。CoMaTrack 与 ABot-N0 的数字转引自 ReferTrack / ABot-N1 的对照表，CoMaTrack 的 AT 成绩只见于 ReferTrack。多目 / 四视角 / 三视角与单目不同输入，可用上方「输入」筛选只看单目。",
+    "en": "Note: each row uses the numbers reported in its own paper; the IBVS, PoliFormer, EVT and Uni-NaVid baselines come from the EVT-Bench paper (TrackVLA). IBVS and PoliFormer use GroundingDINO for detection, and EVT + GPT-4o identifies the target with SoM + GPT-4o. The comparison tables in VLingNav, ReferTrack and LightNav-0 list Uni-NaVid as STT 53.3 / 67.2 / 12.6 and DT 31.9 / 50.1 / 21.3, marked as a version co-trained with general navigation data; this table keeps the original numbers. NavFoM reports neither CR nor AT; its four-view row is trained single-view and evaluated zero-shot with four views. ABot-N1 is the three-view main result (ABot-N1†, fine-tuned per task, scores STT 87.0 / 86.9 / 6.83). CoMaTrack and ABot-N0 are quoted from the comparison tables of ReferTrack / ABot-N1; the CoMaTrack AT result appears only in ReferTrack. Multi-view, four-view and three-view rows use different inputs from monocular rows; use the Input filter above to show monocular rows only."
+  },
+  "rows": [
+    {"model": "CoMaTrack (多目)", "link": "https://arxiv.org/abs/2603.22846", "year": 2026, "setting": "单目标 STT", "paradigm": "训练", "base": "–", "SR": "92.1", "TR": "90.3", "CR": "0.9", "code": "–"},
+    {"model": "LightNav-0 (单目)", "link": "lightnav-0", "year": 2026, "setting": "单目标 STT", "paradigm": "训练", "base": "Qwen3-VL-4B", "SR": "91.7", "TR": "87.7", "CR": "1.87", "code": "https://github.com/lightorigins/LightNav-0"},
+    {"model": "TrackVLA++ (四视角)", "link": "https://arxiv.org/abs/2510.07134", "year": 2025, "setting": "单目标 STT", "paradigm": "训练", "base": "–", "SR": "90.9", "TR": "82.7", "CR": "1.50", "code": "–"},
+    {"model": "ABot-N1 (三视角)", "link": "abot-n1", "year": 2026, "setting": "单目标 STT", "paradigm": "训练", "base": "Qwen-3.5-4B + 2B", "SR": "90.1", "TR": "89.8", "CR": "4.27", "code": "否"},
+    {"model": "ReferTrack (单目)", "link": "https://arxiv.org/abs/2607.20061", "year": 2026, "setting": "单目标 STT", "paradigm": "训练", "base": "–", "SR": "89.4", "TR": "92.5", "CR": "1.6", "code": "https://github.com/MedlarTea/referTrack"},
+    {"model": "NavFoM (四视角)", "link": "navfom", "year": 2025, "setting": "单目标 STT", "paradigm": "训练", "base": "Qwen2-7B", "SR": "88.4", "TR": "80.7", "CR": "–", "code": "否"},
+    {"model": "VLingNav (单目)", "link": "vlingnav", "year": 2026, "setting": "单目标 STT", "paradigm": "训练", "base": "LLaVA-Video-7B", "SR": "88.4", "TR": "81.2", "CR": "2.07", "code": "否"},
+    {"model": "ABot-N0 (多目)", "link": "https://arxiv.org/abs/2602.11598", "year": 2026, "setting": "单目标 STT", "paradigm": "训练", "base": "–", "SR": "86.9", "TR": "87.6", "CR": "8.54", "code": "–"},
+    {"model": "TrackVLA++ (单目)", "link": "https://arxiv.org/abs/2510.07134", "year": 2025, "setting": "单目标 STT", "paradigm": "训练", "base": "–", "SR": "86.0", "TR": "81.0", "CR": "2.10", "code": "–"},
+    {"model": "TrackVLA (单目)", "link": "https://arxiv.org/abs/2505.23189", "year": 2025, "setting": "单目标 STT", "paradigm": "训练", "base": "–", "SR": "85.1", "TR": "78.6", "CR": "1.65", "code": "–"},
+    {"model": "NavFoM (单目)", "link": "navfom", "year": 2025, "setting": "单目标 STT", "paradigm": "训练", "base": "Qwen2-7B", "SR": "85.0", "TR": "80.5", "CR": "–", "code": "否"},
+    {"model": "Qwen-RobotNav-8B (单目)", "link": "qwen-robotnav", "year": 2026, "setting": "单目标 STT", "paradigm": "训练", "base": "Qwen3-VL-8B", "SR": "78.6", "TR": "89.7", "CR": "5.70", "code": "否"},
+    {"model": "Qwen-RobotNav-4B (单目)", "link": "qwen-robotnav", "year": 2026, "setting": "单目标 STT", "paradigm": "训练", "base": "–", "SR": "77.4", "TR": "90.0", "CR": "6.40", "code": "否"},
+    {"model": "IBVS + GroundingDINO (单目)", "link": "https://arxiv.org/abs/2505.23189", "year": "–", "setting": "单目标 STT", "paradigm": "免训练", "base": "–", "SR": "42.9", "TR": "56.2", "CR": "3.75", "code": "–"},
+    {"model": "EVT + GPT-4o (单目)", "link": "https://arxiv.org/abs/2505.23189", "api": true, "year": 2024, "setting": "单目标 STT", "paradigm": "训练", "base": "–", "SR": "32.5", "TR": "49.9", "CR": "40.5", "code": "–"},
+    {"model": "Uni-NaVid (单目)", "link": "https://arxiv.org/abs/2412.06224", "year": 2024, "setting": "单目标 STT", "paradigm": "训练", "base": "–", "SR": "25.7", "TR": "39.5", "CR": "41.9", "code": "–"},
+    {"model": "EVT (单目)", "link": "https://arxiv.org/abs/2505.23189", "year": 2024, "setting": "单目标 STT", "paradigm": "训练", "base": "–", "SR": "24.4", "TR": "39.1", "CR": "42.5", "code": "–"},
+    {"model": "PoliFormer + GroundingDINO (单目)", "link": "https://arxiv.org/abs/2505.23189", "year": 2024, "setting": "单目标 STT", "paradigm": "训练", "base": "–", "SR": "4.67", "TR": "15.5", "CR": "40.1", "code": "–"},
+    {"model": "LightNav-0 (单目)", "link": "lightnav-0", "year": 2026, "setting": "干扰 DT", "paradigm": "训练", "base": "Qwen3-VL-4B", "SR": "82.6", "TR": "80.1", "CR": "4.62", "code": "https://github.com/lightorigins/LightNav-0"},
+    {"model": "CoMaTrack (多目)", "link": "https://arxiv.org/abs/2603.22846", "year": 2026, "setting": "干扰 DT", "paradigm": "训练", "base": "–", "SR": "74.2", "TR": "80.5", "CR": "2.1", "code": "–"},
+    {"model": "TrackVLA++ (四视角)", "link": "https://arxiv.org/abs/2510.07134", "year": 2025, "setting": "干扰 DT", "paradigm": "训练", "base": "–", "SR": "74.0", "TR": "73.7", "CR": "3.51", "code": "–"},
+    {"model": "ReferTrack (单目)", "link": "https://arxiv.org/abs/2607.20061", "year": 2026, "setting": "干扰 DT", "paradigm": "训练", "base": "–", "SR": "73.3", "TR": "81.8", "CR": "7.6", "code": "https://github.com/MedlarTea/referTrack"},
+    {"model": "VLingNav (单目)", "link": "vlingnav", "year": 2026, "setting": "干扰 DT", "paradigm": "训练", "base": "LLaVA-Video-7B", "SR": "67.6", "TR": "73.5", "CR": "5.51", "code": "否"},
+    {"model": "ABot-N1 (三视角)", "link": "abot-n1", "year": 2026, "setting": "干扰 DT", "paradigm": "训练", "base": "Qwen-3.5-4B + 2B", "SR": "67.4", "TR": "84.4", "CR": "17.9", "code": "否"},
+    {"model": "ABot-N0 (多目)", "link": "https://arxiv.org/abs/2602.11598", "year": 2026, "setting": "干扰 DT", "paradigm": "训练", "base": "–", "SR": "66.7", "TR": "75.4", "CR": "11.6", "code": "–"},
+    {"model": "TrackVLA++ (单目)", "link": "https://arxiv.org/abs/2510.07134", "year": 2025, "setting": "干扰 DT", "paradigm": "训练", "base": "–", "SR": "66.5", "TR": "68.8", "CR": "4.71", "code": "–"},
+    {"model": "NavFoM (四视角)", "link": "navfom", "year": 2025, "setting": "干扰 DT", "paradigm": "训练", "base": "Qwen2-7B", "SR": "62.0", "TR": "67.9", "CR": "–", "code": "否"},
+    {"model": "NavFoM (单目)", "link": "navfom", "year": 2025, "setting": "干扰 DT", "paradigm": "训练", "base": "Qwen2-7B", "SR": "61.4", "TR": "68.2", "CR": "–", "code": "否"},
+    {"model": "TrackVLA (单目)", "link": "https://arxiv.org/abs/2505.23189", "year": 2025, "setting": "干扰 DT", "paradigm": "训练", "base": "–", "SR": "57.6", "TR": "63.2", "CR": "5.80", "code": "–"},
+    {"model": "EVT + GPT-4o (单目)", "link": "https://arxiv.org/abs/2505.23189", "api": true, "year": 2024, "setting": "干扰 DT", "paradigm": "训练", "base": "–", "SR": "15.7", "TR": "35.7", "CR": "53.3", "code": "–"},
+    {"model": "Uni-NaVid (单目)", "link": "https://arxiv.org/abs/2412.06224", "year": 2024, "setting": "干扰 DT", "paradigm": "训练", "base": "–", "SR": "11.3", "TR": "27.4", "CR": "43.5", "code": "–"},
+    {"model": "IBVS + GroundingDINO (单目)", "link": "https://arxiv.org/abs/2505.23189", "year": "–", "setting": "干扰 DT", "paradigm": "免训练", "base": "–", "SR": "10.6", "TR": "28.4", "CR": "6.14", "code": "–"},
+    {"model": "EVT (单目)", "link": "https://arxiv.org/abs/2505.23189", "year": 2024, "setting": "干扰 DT", "paradigm": "训练", "base": "–", "SR": "3.23", "TR": "11.2", "CR": "47.9", "code": "–"},
+    {"model": "PoliFormer + GroundingDINO (单目)", "link": "https://arxiv.org/abs/2505.23189", "year": 2024, "setting": "干扰 DT", "paradigm": "训练", "base": "–", "SR": "2.62", "TR": "13.2", "CR": "44.5", "code": "–"},
+    {"model": "ReferTrack (单目)", "link": "https://arxiv.org/abs/2607.20061", "year": 2026, "setting": "歧义 AT", "paradigm": "训练", "base": "–", "SR": "74.1", "TR": "85.7", "CR": "7.7", "code": "https://github.com/MedlarTea/referTrack"},
+    {"model": "ABot-N1 (三视角)", "link": "abot-n1", "year": 2026, "setting": "歧义 AT", "paradigm": "训练", "base": "Qwen-3.5-4B + 2B", "SR": "70.0", "TR": "87.8", "CR": "17.9", "code": "否"},
+    {"model": "ABot-N0 (多目)", "link": "https://arxiv.org/abs/2602.11598", "year": 2026, "setting": "歧义 AT", "paradigm": "训练", "base": "–", "SR": "67.3", "TR": "79.5", "CR": "7.05", "code": "–"},
+    {"model": "CoMaTrack (多目)", "link": "https://arxiv.org/abs/2603.22846", "year": 2026, "setting": "歧义 AT", "paradigm": "训练", "base": "–", "SR": "57.5", "TR": "73.4", "CR": "12.0", "code": "–"},
+    {"model": "TrackVLA++ (四视角)", "link": "https://arxiv.org/abs/2510.07134", "year": 2025, "setting": "歧义 AT", "paradigm": "训练", "base": "–", "SR": "55.9", "TR": "63.8", "CR": "15.1", "code": "–"},
+    {"model": "TrackVLA++ (单目)", "link": "https://arxiv.org/abs/2510.07134", "year": 2025, "setting": "歧义 AT", "paradigm": "训练", "base": "–", "SR": "51.2", "TR": "63.4", "CR": "15.9", "code": "–"},
+    {"model": "TrackVLA (单目)", "link": "https://arxiv.org/abs/2505.23189", "year": 2025, "setting": "歧义 AT", "paradigm": "训练", "base": "–", "SR": "50.2", "TR": "63.7", "CR": "17.1", "code": "–"},
+    {"model": "EVT + GPT-4o (单目)", "link": "https://arxiv.org/abs/2505.23189", "api": true, "year": 2024, "setting": "歧义 AT", "paradigm": "训练", "base": "–", "SR": "18.3", "TR": "21.0", "CR": "44.9", "code": "–"},
+    {"model": "EVT (单目)", "link": "https://arxiv.org/abs/2505.23189", "year": 2024, "setting": "歧义 AT", "paradigm": "训练", "base": "–", "SR": "17.4", "TR": "21.1", "CR": "45.6", "code": "–"},
+    {"model": "IBVS + GroundingDINO (单目)", "link": "https://arxiv.org/abs/2505.23189", "year": "–", "setting": "歧义 AT", "paradigm": "免训练", "base": "–", "SR": "15.2", "TR": "39.5", "CR": "4.90", "code": "–"},
+    {"model": "Uni-NaVid (单目)", "link": "https://arxiv.org/abs/2412.06224", "year": 2024, "setting": "歧义 AT", "paradigm": "训练", "base": "–", "SR": "8.26", "TR": "28.6", "CR": "43.7", "code": "–"},
+    {"model": "PoliFormer + GroundingDINO (单目)", "link": "https://arxiv.org/abs/2505.23189", "year": 2024, "setting": "歧义 AT", "paradigm": "训练", "base": "–", "SR": "3.04", "TR": "15.4", "CR": "41.5", "code": "–"}
+  ]
+}

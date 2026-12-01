@@ -33,7 +33,7 @@ excerpt: "50 detailed readings on instruction-following VLN, with benchmark lead
 
 > 📊 **Only here for the numbers?** All leaderboards from this collection and the [goal-navigation collection](/en/VLN-Papers-Extended/#goal-nav-leaderboard) are collected on the [Embodied Navigation Leaderboard](/en/VLN-Leaderboard/), with an overview of every table and a cross-benchmark view of the same models. The tables below are generated from the same data, so the two pages always match.
 
-> ⚠️ **Do not compare scores across different benchmarks.** This page groups instruction-following results by benchmark: ① R2R-CE and ② RxR-CE use continuous environments with step-by-step first-person control; ③ R2R / REVERIE use panoramic decisions on discrete navigation graphs; ⑨ LHPR-VLN evaluates long-horizon multi-stage instruction following in continuous environments. Task definitions and sensor configurations differ, so SR is not comparable across these tables. ObjectNav, HM3D-OVON, image-goal, and point-goal results are in the goal-navigation collection's [leaderboards](/en/VLN-Papers-Extended/#goal-nav-leaderboard).
+> ⚠️ **Do not compare scores across different benchmarks.** This page groups instruction-following results by benchmark: ① R2R-CE and ② RxR-CE use continuous environments with step-by-step first-person control; ③ R2R / REVERIE / SOON use panoramic decisions on discrete navigation graphs; ⑨ LHPR-VLN evaluates long-horizon multi-stage instruction following in continuous environments; ⑩ VLN-PE runs R2R instructions in a physics simulation with a locomotion controller. Task definitions and sensor configurations differ, so SR is not comparable across these tables. ObjectNav, HM3D-OVON, image-goal, and point-goal results are in the goal-navigation collection's [leaderboards](/en/VLN-Papers-Extended/#goal-nav-leaderboard).
 >
 > **Reading the tables:** **Trained** means trained or fine-tuned on navigation data, including navigation foundation models evaluated through cross-task zero-shot transfer. **Training-free** means no navigation model is trained: the system combines existing large models, detection or segmentation models, and rules or planners. Calling a pretrained low-level point-goal controller does not change this classification. The **Closed API** badge marks methods that call a closed model such as GPT, Gemini or Claude through an API at inference time. This is separate from the paradigm: a trained model can still call one at inference time, as NavGPT-3's planner does, while using a large model only to build training data or for offline preprocessing does not count. In the chart view, bar colors show whether a method calls a closed API. Gray rows use nonstandard protocols, such as validation subsets, and are excluded from best-value bolding. Bold values are the best among non-gray rows within the same benchmark. The filters select paradigm, inference, input configuration, and open-source availability, and can hide gray rows.
 
@@ -180,7 +180,7 @@ Supplement: the nDTW of the NavGPT-3 full system and the standalone VLA 8B is 78
 
 <!-- leaderboard:r2r-reverie generated from _data/leaderboards/r2r-reverie.json by scripts/leaderboards.py; do not edit -->
 
-Discrete navigation graph · panoramic observation; residential (ID) / non-residential (OOD) scene division with GSA-R2R
+Discrete navigation graph · panoramic observation; residential (ID) / non-residential (OOD) scene division with GSA-R2R; SOON specifies the target object with a scene-style description over longer routes
 
 | Model | Year | Benchmark | Paradigm | Base model | SR ↑ | SPL ↑ | NE ↓ | OSR ↑ | Open source |
 |:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
@@ -197,8 +197,12 @@ Discrete navigation graph · panoramic observation; residential (ID) / non-resid
 | GR-DUET (panoramic) | 2025 | GSA-R2R (OOD) | Trained | – | 56.6 | 51.5 | 4.4 | – | [Yes](https://github.com/honghd16/GSA-VLN) |
 | [DUET (panoramic)](#duet) | 2022 | REVERIE | Trained | – | **52.51** | **36.06** | – | **56.91** | [Yes](https://github.com/cshizhe/VLN-DUET) |
 | [CA-VLN (panoramic)](/en/Agentic-Navigation-Papers/#ca-vln) | 2026 | REVERIE | Trained | LLaVA-7B | 51.0 | 35.5 | – | 56.3 | No |
+| [GridMM (panoramic)](https://arxiv.org/abs/2307.12907) | 2023 | SOON | Trained | – | **37.46** | **24.81** | – | **53.39** | – |
+| [CA-VLN (panoramic)](/en/Agentic-Navigation-Papers/#ca-vln) | 2026 | SOON | Trained | LLaVA-7B | 37.32 | – | – | – | No |
+| [DUET (panoramic)](#duet) | 2022 | SOON | Trained | – | 36.28 | 22.58 | – | 50.91 | [Yes](https://github.com/cshizhe/VLN-DUET) |
+| [GBE (panoramic)](https://arxiv.org/abs/2103.17138) | 2021 | SOON | Trained | – | 19.52 | 13.34 | – | 28.54 | – |
 
-Note: In the R2R and REVERIE groups, DUET and the R2R baseline report the Test-Unseen split from their papers, while the other rows report val-unseen; they are merged and compared as one benchmark. VLN-Imagine is the R2R val-unseen result of DUET-Imagine (DUET baseline 71.52 / 60.41). GSA-R2R distinguishes between residential (ID, Test-R-Basic) and non-residential (OOD, Test-N-Basic) scenarios, and Slow4fast-VLN improves performance relative to GR-DUET. The REVERIE benchmark uses additional RGS/RGSPL indicators: R³ is 53.76/42.14/37.94/29.86 (SR/SPL/RGS/RGSPL), and the Uncertainty-Aware Gaussian Map has an RGS/RGSPL of 37.65/27.01. Two papers currently report the continuous-environment version REVERIE-CE, both on val-unseen: Image2Nav (180° FOV) SR 53.7 / SPL 42.7 / NE 5.08 / OSR 59.5; [H2E](/en/Agentic-Navigation-Papers/#h2e) (four RGB views, all 3,189 episodes, the VLA must stop on its own) SR 44.9 / SPL 38.4 / NE 6.90 / OSR 50.1. Their observation and evaluation settings differ, and the action space also differs from discrete REVERIE, so they are not merged into this table.
+Note: the SOON group uses val-unseen throughout; RGSPL (object grounding) is 3.75 for DUET, 3.91 for GridMM and 1.16 for GBE. In the R2R and REVERIE groups, DUET and the R2R baseline report the Test-Unseen split from their papers, while the other rows report val-unseen; they are merged and compared as one benchmark. VLN-Imagine is the R2R val-unseen result of DUET-Imagine (DUET baseline 71.52 / 60.41). GSA-R2R distinguishes between residential (ID, Test-R-Basic) and non-residential (OOD, Test-N-Basic) scenarios, and Slow4fast-VLN improves performance relative to GR-DUET. The REVERIE benchmark uses additional RGS/RGSPL indicators: R³ is 53.76/42.14/37.94/29.86 (SR/SPL/RGS/RGSPL), and the Uncertainty-Aware Gaussian Map has an RGS/RGSPL of 37.65/27.01. Two papers currently report the continuous-environment version REVERIE-CE, both on val-unseen: Image2Nav (180° FOV) SR 53.7 / SPL 42.7 / NE 5.08 / OSR 59.5; [H2E](/en/Agentic-Navigation-Papers/#h2e) (four RGB views, all 3,189 episodes, the VLA must stop on its own) SR 44.9 / SPL 38.4 / NE 6.90 / OSR 50.1. Their observation and evaluation settings differ, and the action space also differs from discrete REVERIE, so they are not merged into this table.
 
 <!-- /leaderboard:r2r-reverie -->
 
@@ -256,6 +260,31 @@ Note: ICL uses a frozen knowledge package prepared from training scenes without 
 Search notes (2026-10-20): The [official MMSP 2025 challenge](https://hcplab-sysu.github.io/LH-VLN/contest/) provides evaluation and submission instructions, but its public static page does not list verifiable participant scores. The [EASI dataset adaptation](https://huggingface.co/datasets/oscarqjh/LHPR-VLN_easi) provides data splits but no model scores in its dataset card, so it is not added as a model entry.
 
 <!-- /leaderboard:lhpr-vln -->
+
+## ⑩ VLN-PE · Physically realistic simulation
+{: id="lb-vln-pe"}
+
+<!-- leaderboard:vln-pe generated from _data/leaderboards/vln-pe.json by scripts/leaderboards.py; do not edit -->
+
+R2R instructions run in the GRUTopia / Isaac Sim physics engine and are executed by a Unitree H1 humanoid through an RL locomotion controller, so the robot can fall or get stuck; val-unseen split (stair episodes removed). FR is the fall rate and StR the stuck rate
+
+| Model | Year | Training source | Paradigm | Base model | SR ↑ | SPL ↑ | NE ↓ | OSR ↑ | FR ↓ | StR ↓ | Open source |
+|:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
+| [DualVLN (monocular)](#dualvln) | 2025 | Zero-shot from VLN-CE | Trained | Qwen2.5-VL-7B | **51.60** | **42.49** | **4.66** | **55.9** | 12.32 | 2.23 | [Yes](https://github.com/InternRobotics/InternNav) |
+| [CMA+ (monocular)](#vln-pe) | 2025 | VLN-CE, then VLN-PE fine-tuning | Trained | – | 23.31 | 19.66 | 7.11 | 31.55 | 18.63 | 4.83 | – |
+| [NaVid (monocular)](#navid) | 2024 | Zero-shot from VLN-CE | Trained | – | 22.42 | 18.58 | 5.94 | 27.32 | **8.61** | **0.45** | [Yes](https://github.com/jzhzhang/NaVid-VLN-CE) |
+| [RDP (monocular)](#vln-pe) | 2025 | Trained on VLN-PE | Trained | – | 21.98 | 16.44 | 6.97 | 34.06 | 18.75 | 4.58 | – |
+| [CMA (monocular)](#vln-pe) | 2025 | Trained on VLN-PE | Trained | – | 18.78 | 14.56 | 7.43 | 31.33 | 18.63 | 3.12 | – |
+| [Seq2Seq+ (monocular)](#vln-pe) | 2025 | VLN-CE, then VLN-PE fine-tuning | Trained | – | 18.13 | 14.06 | 7.64 | 30.47 | 21.82 | 5.12 | – |
+| [CMA-Full (monocular)](#vln-pe) | 2025 | Zero-shot from VLN-CE | Trained | – | 16.04 | 14.63 | 7.02 | 19.82 | 15.07 | 4.31 | – |
+| [Seq2Seq (monocular)](#vln-pe) | 2025 | Trained on VLN-PE | Trained | – | 15.89 | 12.58 | 7.91 | 27.62 | 19.67 | 3.71 | – |
+| [Seq2Seq-Full (monocular)](#vln-pe) | 2025 | Zero-shot from VLN-CE | Trained | – | 15.00 | 11.99 | 6.99 | 21.83 | 13.88 | 3.79 | – |
+| [CMA (monocular)](#vln-pe) | 2025 | Zero-shot from VLN-CE | Trained | – | 10.31 | 10.04 | 7.39 | 15.23 | 15.21 | 3.41 | – |
+| [VLMaps](#vln-pe) <span class="lb-flag">200-episode subset</span> | 2025 | – | Training-free | – | 20.00 | 12.70 | 6.98 | 20.00 | 23.00 | 0.00 | – |
+
+Note: all rows except DualVLN come from Table 1 of the VLN-PE paper. The Training source column separates three settings: trained on VLN-CE (Habitat) and transferred zero-shot, trained on VLN-PE only, and trained on VLN-CE then fine-tuned on VLN-PE; Seq2Seq-Full / CMA-Full use about 175K augmented samples. DualVLN comes from Table 2 of its own paper and is zero-shot; the CMA / RDP re-runs in that table differ slightly from the original (e.g. RDP val-unseen SR 25.24), and this table keeps the original numbers. VLMaps is a training-free map-based method evaluated on 200 episodes only. VLN-PE also reports GRU-VLN10 and 3DGS-Lab-VLN scenes and quadruped / wheeled robots under different protocols, which are not merged here.
+
+<!-- /leaderboard:vln-pe -->
 
 > **Note**: The following papers are excluded from the rankings in this article and its extended companion because they are evaluated on real-world or self-built benchmarks or on non-standard benchmarks (such as Open-Nav, SparseVideoNav, CausalNav, and VL-Nav), because they address non-navigation metrics such as motion control, manipulation, or generation (Skill-Nav, RoboClaw, ABot-Claw, etc.), or because they are foundational work. See the respective sections for details.
 

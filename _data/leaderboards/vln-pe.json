@@ -1,0 +1,55 @@
+{
+  "id": "vln-pe",
+  "title": {
+    "zh": "物理真实仿真 · VLN-PE（R2R · 人形机器人）",
+    "en": "Physically realistic simulation · VLN-PE (R2R · humanoid)"
+  },
+  "task": {
+    "zh": "指令跟随",
+    "en": "Instruction following"
+  },
+  "columns": [
+    "model",
+    "year",
+    "train",
+    "paradigm",
+    "base",
+    "SR",
+    "SPL",
+    "NE",
+    "OSR",
+    "FR",
+    "StR",
+    "code"
+  ],
+  "metrics": [
+    "SR",
+    "SPL",
+    "NE",
+    "OSR",
+    "FR",
+    "StR"
+  ],
+  "group": null,
+  "intro": {
+    "zh": "R2R 指令放进 GRUTopia / Isaac Sim 物理引擎，由 Unitree H1 人形机器人经 RL 运动控制器执行，机器人会摔倒、卡住；val-unseen 划分（剔除楼梯路线）。FR 为摔倒率，StR 为卡住率",
+    "en": "R2R instructions run in the GRUTopia / Isaac Sim physics engine and are executed by a Unitree H1 humanoid through an RL locomotion controller, so the robot can fall or get stuck; val-unseen split (stair episodes removed). FR is the fall rate and StR the stuck rate"
+  },
+  "notes": {
+    "zh": "注：除 DualVLN 外均取 VLN-PE 原文表 1。「训练来源」一列区分三种设定：在 VLN-CE（Habitat）上训练后直接零样本迁移、只在 VLN-PE 上训练、在 VLN-CE 上训练后再用 VLN-PE 微调；Seq2Seq-Full / CMA-Full 用了约 175K 条增强数据。DualVLN 取其论文表 2，零样本迁移；该表重跑的 CMA / RDP 与原文略有出入（如 RDP val-unseen SR 25.24），本表仍用原文数字。VLMaps 为免训练的地图式方法，只抽 200 条评测。VLN-PE 另有 GRU-VLN10、3DGS-Lab-VLN 场景与四足、轮式机器人的对比，口径不同，未并入。",
+    "en": "Note: all rows except DualVLN come from Table 1 of the VLN-PE paper. The Training source column separates three settings: trained on VLN-CE (Habitat) and transferred zero-shot, trained on VLN-PE only, and trained on VLN-CE then fine-tuned on VLN-PE; Seq2Seq-Full / CMA-Full use about 175K augmented samples. DualVLN comes from Table 2 of its own paper and is zero-shot; the CMA / RDP re-runs in that table differ slightly from the original (e.g. RDP val-unseen SR 25.24), and this table keeps the original numbers. VLMaps is a training-free map-based method evaluated on 200 episodes only. VLN-PE also reports GRU-VLN10 and 3DGS-Lab-VLN scenes and quadruped / wheeled robots under different protocols, which are not merged here."
+  },
+  "rows": [
+    {"model": "DualVLN (单目)", "link": "dualvln", "year": 2025, "train": "VLN-CE 零样本迁移", "paradigm": "训练", "base": "Qwen2.5-VL-7B", "SR": "51.60", "SPL": "42.49", "NE": "4.66", "OSR": "55.9", "FR": "12.32", "StR": "2.23", "code": "https://github.com/InternRobotics/InternNav"},
+    {"model": "CMA+ (单目)", "link": "vln-pe", "year": 2025, "train": "VLN-CE 预训练 + VLN-PE 微调", "paradigm": "训练", "base": "–", "SR": "23.31", "SPL": "19.66", "NE": "7.11", "OSR": "31.55", "FR": "18.63", "StR": "4.83", "code": "–"},
+    {"model": "NaVid (单目)", "link": "navid", "year": 2024, "train": "VLN-CE 零样本迁移", "paradigm": "训练", "base": "–", "SR": "22.42", "SPL": "18.58", "NE": "5.94", "OSR": "27.32", "FR": "8.61", "StR": "0.45", "code": "https://github.com/jzhzhang/NaVid-VLN-CE"},
+    {"model": "RDP (单目)", "link": "vln-pe", "year": 2025, "train": "VLN-PE 训练", "paradigm": "训练", "base": "–", "SR": "21.98", "SPL": "16.44", "NE": "6.97", "OSR": "34.06", "FR": "18.75", "StR": "4.58", "code": "–"},
+    {"model": "CMA (单目)", "link": "vln-pe", "year": 2025, "train": "VLN-PE 训练", "paradigm": "训练", "base": "–", "SR": "18.78", "SPL": "14.56", "NE": "7.43", "OSR": "31.33", "FR": "18.63", "StR": "3.12", "code": "–"},
+    {"model": "Seq2Seq+ (单目)", "link": "vln-pe", "year": 2025, "train": "VLN-CE 预训练 + VLN-PE 微调", "paradigm": "训练", "base": "–", "SR": "18.13", "SPL": "14.06", "NE": "7.64", "OSR": "30.47", "FR": "21.82", "StR": "5.12", "code": "–"},
+    {"model": "CMA-Full (单目)", "link": "vln-pe", "year": 2025, "train": "VLN-CE 零样本迁移", "paradigm": "训练", "base": "–", "SR": "16.04", "SPL": "14.63", "NE": "7.02", "OSR": "19.82", "FR": "15.07", "StR": "4.31", "code": "–"},
+    {"model": "Seq2Seq (单目)", "link": "vln-pe", "year": 2025, "train": "VLN-PE 训练", "paradigm": "训练", "base": "–", "SR": "15.89", "SPL": "12.58", "NE": "7.91", "OSR": "27.62", "FR": "19.67", "StR": "3.71", "code": "–"},
+    {"model": "Seq2Seq-Full (单目)", "link": "vln-pe", "year": 2025, "train": "VLN-CE 零样本迁移", "paradigm": "训练", "base": "–", "SR": "15.00", "SPL": "11.99", "NE": "6.99", "OSR": "21.83", "FR": "13.88", "StR": "3.79", "code": "–"},
+    {"model": "CMA (单目)", "link": "vln-pe", "year": 2025, "train": "VLN-CE 零样本迁移", "paradigm": "训练", "base": "–", "SR": "10.31", "SPL": "10.04", "NE": "7.39", "OSR": "15.23", "FR": "15.21", "StR": "3.41", "code": "–"},
+    {"model": "VLMaps", "link": "vln-pe", "flag": "200 条子集", "year": 2025, "train": "–", "paradigm": "免训练", "base": "–", "SR": "20.00", "SPL": "12.70", "NE": "6.98", "OSR": "20.00", "FR": "23.00", "StR": "0.00", "code": "–"}
+  ]
+}

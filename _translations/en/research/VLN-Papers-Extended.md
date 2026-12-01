@@ -33,7 +33,7 @@ excerpt: "26 readings on goal navigation and supporting policies, with ObjectNav
 
 > 📊 **Only here for the numbers?** All leaderboards from this collection and the [instruction-following collection](/en/VLN-Papers/#性能排行榜) are collected on the [Embodied Navigation Leaderboard](/en/VLN-Leaderboard/), with an overview of every table and a cross-benchmark view of the same models. The tables below are generated from the same data, so the two pages always match.
 
-> ⚠️ **Do not compare scores across different benchmarks.** Goal navigation specifies an object category, an image, or coordinates, rather than route instructions. Instruction-following VLN is a separate task; see its [leaderboards](/en/VLN-Papers/). The five tables continue the main collection’s numbering: ④ closed-set object goals, ⑤ open-vocabulary object goals, ⑥ image goals, ⑦ point goals, and ⑧ multimodal goals and custom benchmarks. Rows are grouped by benchmark, with thick separators. Scenes, categories, and success criteria differ across groups, including HM3D v1 and v2; compare SR only within a group. ObjectNav benchmarks do not define NE / OSR.
+> ⚠️ **Do not compare scores across different benchmarks.** Goal navigation specifies an object category, an image, or coordinates, rather than route instructions. Instruction-following VLN is a separate task; see its [leaderboards](/en/VLN-Papers/). The tables continue the main collection’s numbering: ④ closed-set object goals, ⑤ open-vocabulary object goals, ⑥ image goals, ⑦ point goals, and ⑧ multimodal goals and custom benchmarks, plus ⑪ embodied visual tracking of a moving person (⑨⑩ are in the main collection). Rows are grouped by benchmark, with thick separators. Scenes, categories, and success criteria differ across groups, including HM3D v1 and v2; compare SR only within a group. ObjectNav benchmarks do not define NE / OSR.
 >
 > **Reading the tables:** **Trained** means trained or fine-tuned on navigation data. **Training-free** means no navigation model is trained: the system combines existing large models, detection or segmentation models, and rules or planners. Calling a pretrained low-level point-goal controller does not change this classification. The **Closed API** badge marks methods that call a closed model such as GPT, Gemini or Claude through an API at inference time. This is separate from the paradigm: a trained model can still call one at inference time, as SuperNav-Learned does, while using a large model only to build training data or for offline preprocessing does not count, as with AECNav's offline DeepSeek distractor lists. In the chart view, bar colors show whether a method calls a closed API. Gray rows use nonstandard protocols, such as validation subsets, and are excluded from best-value bolding. Bold values are the best among non-gray rows within the same benchmark; groups with only one row are not bolded. Filters select paradigm, inference, input configuration, and open-source availability, and can hide gray rows.
 
@@ -206,6 +206,66 @@ SuperNav's InteriorGS (Single-Object) and InteriorGS (Ordered Multi-Object) are 
 For AgenticJevNav, SR covers 60 trials across six simulated task families, and SPL covers the 40 trials in the four static families T1–T4.
 
 <!-- /leaderboard:multimodal-goal -->
+
+## ⑪ EVT-Bench · Embodied visual tracking
+{: id="lb-evt-bench"}
+
+<!-- leaderboard:evt-bench generated from _data/leaderboards/evt-bench.json by scripts/leaderboards.py; do not edit -->
+
+Follow a moving person described in language in Habitat 3.0; STT has the target alone, DT adds look-alike distractors, and AT uses ambiguous instructions. TR is the tracking rate (share of steps with the target within following range) and CR the collision rate
+
+| Model | Year | Evaluation setting | Paradigm | Base model | SR ↑ | TR ↑ | CR ↓ | Open source |
+|:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
+| [CoMaTrack (multi-view)](https://arxiv.org/abs/2603.22846) | 2026 | Single-target STT | Trained | – | **92.1** | 90.3 | **0.9** | – |
+| [LightNav-0 (monocular)](/en/VLN-Papers/#lightnav-0) | 2026 | Single-target STT | Trained | Qwen3-VL-4B | 91.7 | 87.7 | 1.87 | [Yes](https://github.com/lightorigins/LightNav-0) |
+| [TrackVLA++ (four views)](https://arxiv.org/abs/2510.07134) | 2025 | Single-target STT | Trained | – | 90.9 | 82.7 | 1.50 | – |
+| [ABot-N1 (three views)](/en/VLN-Papers/#abot-n1) | 2026 | Single-target STT | Trained | Qwen-3.5-4B + 2B | 90.1 | 89.8 | 4.27 | No |
+| [ReferTrack (monocular)](https://arxiv.org/abs/2607.20061) | 2026 | Single-target STT | Trained | – | 89.4 | **92.5** | 1.6 | [Yes](https://github.com/MedlarTea/referTrack) |
+| [NavFoM (four views)](/en/VLN-Papers/#navfom) | 2025 | Single-target STT | Trained | Qwen2-7B | 88.4 | 80.7 | – | No |
+| [VLingNav (monocular)](#vlingnav) | 2026 | Single-target STT | Trained | LLaVA-Video-7B | 88.4 | 81.2 | 2.07 | No |
+| [ABot-N0 (multi-view)](https://arxiv.org/abs/2602.11598) | 2026 | Single-target STT | Trained | – | 86.9 | 87.6 | 8.54 | – |
+| [TrackVLA++ (monocular)](https://arxiv.org/abs/2510.07134) | 2025 | Single-target STT | Trained | – | 86.0 | 81.0 | 2.10 | – |
+| [TrackVLA (monocular)](https://arxiv.org/abs/2505.23189) | 2025 | Single-target STT | Trained | – | 85.1 | 78.6 | 1.65 | – |
+| [NavFoM (monocular)](/en/VLN-Papers/#navfom) | 2025 | Single-target STT | Trained | Qwen2-7B | 85.0 | 80.5 | – | No |
+| [Qwen-RobotNav-8B (monocular)](/en/VLN-Papers/#qwen-robotnav) | 2026 | Single-target STT | Trained | Qwen3-VL-8B | 78.6 | 89.7 | 5.70 | No |
+| [Qwen-RobotNav-4B (monocular)](/en/VLN-Papers/#qwen-robotnav) | 2026 | Single-target STT | Trained | – | 77.4 | 90.0 | 6.40 | No |
+| [IBVS + GroundingDINO (monocular)](https://arxiv.org/abs/2505.23189) | – | Single-target STT | Training-free | – | 42.9 | 56.2 | 3.75 | – |
+| [EVT + GPT-4o (monocular)](https://arxiv.org/abs/2505.23189) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2024 | Single-target STT | Trained | – | 32.5 | 49.9 | 40.5 | – |
+| [Uni-NaVid (monocular)](https://arxiv.org/abs/2412.06224) | 2024 | Single-target STT | Trained | – | 25.7 | 39.5 | 41.9 | – |
+| [EVT (monocular)](https://arxiv.org/abs/2505.23189) | 2024 | Single-target STT | Trained | – | 24.4 | 39.1 | 42.5 | – |
+| [PoliFormer + GroundingDINO (monocular)](https://arxiv.org/abs/2505.23189) | 2024 | Single-target STT | Trained | – | 4.67 | 15.5 | 40.1 | – |
+| [LightNav-0 (monocular)](/en/VLN-Papers/#lightnav-0) | 2026 | Distracted DT | Trained | Qwen3-VL-4B | **82.6** | 80.1 | 4.62 | [Yes](https://github.com/lightorigins/LightNav-0) |
+| [CoMaTrack (multi-view)](https://arxiv.org/abs/2603.22846) | 2026 | Distracted DT | Trained | – | 74.2 | 80.5 | **2.1** | – |
+| [TrackVLA++ (four views)](https://arxiv.org/abs/2510.07134) | 2025 | Distracted DT | Trained | – | 74.0 | 73.7 | 3.51 | – |
+| [ReferTrack (monocular)](https://arxiv.org/abs/2607.20061) | 2026 | Distracted DT | Trained | – | 73.3 | 81.8 | 7.6 | [Yes](https://github.com/MedlarTea/referTrack) |
+| [VLingNav (monocular)](#vlingnav) | 2026 | Distracted DT | Trained | LLaVA-Video-7B | 67.6 | 73.5 | 5.51 | No |
+| [ABot-N1 (three views)](/en/VLN-Papers/#abot-n1) | 2026 | Distracted DT | Trained | Qwen-3.5-4B + 2B | 67.4 | **84.4** | 17.9 | No |
+| [ABot-N0 (multi-view)](https://arxiv.org/abs/2602.11598) | 2026 | Distracted DT | Trained | – | 66.7 | 75.4 | 11.6 | – |
+| [TrackVLA++ (monocular)](https://arxiv.org/abs/2510.07134) | 2025 | Distracted DT | Trained | – | 66.5 | 68.8 | 4.71 | – |
+| [NavFoM (four views)](/en/VLN-Papers/#navfom) | 2025 | Distracted DT | Trained | Qwen2-7B | 62.0 | 67.9 | – | No |
+| [NavFoM (monocular)](/en/VLN-Papers/#navfom) | 2025 | Distracted DT | Trained | Qwen2-7B | 61.4 | 68.2 | – | No |
+| [TrackVLA (monocular)](https://arxiv.org/abs/2505.23189) | 2025 | Distracted DT | Trained | – | 57.6 | 63.2 | 5.80 | – |
+| [EVT + GPT-4o (monocular)](https://arxiv.org/abs/2505.23189) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2024 | Distracted DT | Trained | – | 15.7 | 35.7 | 53.3 | – |
+| [Uni-NaVid (monocular)](https://arxiv.org/abs/2412.06224) | 2024 | Distracted DT | Trained | – | 11.3 | 27.4 | 43.5 | – |
+| [IBVS + GroundingDINO (monocular)](https://arxiv.org/abs/2505.23189) | – | Distracted DT | Training-free | – | 10.6 | 28.4 | 6.14 | – |
+| [EVT (monocular)](https://arxiv.org/abs/2505.23189) | 2024 | Distracted DT | Trained | – | 3.23 | 11.2 | 47.9 | – |
+| [PoliFormer + GroundingDINO (monocular)](https://arxiv.org/abs/2505.23189) | 2024 | Distracted DT | Trained | – | 2.62 | 13.2 | 44.5 | – |
+| [ReferTrack (monocular)](https://arxiv.org/abs/2607.20061) | 2026 | Ambiguity AT | Trained | – | **74.1** | 85.7 | 7.7 | [Yes](https://github.com/MedlarTea/referTrack) |
+| [ABot-N1 (three views)](/en/VLN-Papers/#abot-n1) | 2026 | Ambiguity AT | Trained | Qwen-3.5-4B + 2B | 70.0 | **87.8** | 17.9 | No |
+| [ABot-N0 (multi-view)](https://arxiv.org/abs/2602.11598) | 2026 | Ambiguity AT | Trained | – | 67.3 | 79.5 | 7.05 | – |
+| [CoMaTrack (multi-view)](https://arxiv.org/abs/2603.22846) | 2026 | Ambiguity AT | Trained | – | 57.5 | 73.4 | 12.0 | – |
+| [TrackVLA++ (four views)](https://arxiv.org/abs/2510.07134) | 2025 | Ambiguity AT | Trained | – | 55.9 | 63.8 | 15.1 | – |
+| [TrackVLA++ (monocular)](https://arxiv.org/abs/2510.07134) | 2025 | Ambiguity AT | Trained | – | 51.2 | 63.4 | 15.9 | – |
+| [TrackVLA (monocular)](https://arxiv.org/abs/2505.23189) | 2025 | Ambiguity AT | Trained | – | 50.2 | 63.7 | 17.1 | – |
+| [EVT + GPT-4o (monocular)](https://arxiv.org/abs/2505.23189) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2024 | Ambiguity AT | Trained | – | 18.3 | 21.0 | 44.9 | – |
+| [EVT (monocular)](https://arxiv.org/abs/2505.23189) | 2024 | Ambiguity AT | Trained | – | 17.4 | 21.1 | 45.6 | – |
+| [IBVS + GroundingDINO (monocular)](https://arxiv.org/abs/2505.23189) | – | Ambiguity AT | Training-free | – | 15.2 | 39.5 | **4.90** | – |
+| [Uni-NaVid (monocular)](https://arxiv.org/abs/2412.06224) | 2024 | Ambiguity AT | Trained | – | 8.26 | 28.6 | 43.7 | – |
+| [PoliFormer + GroundingDINO (monocular)](https://arxiv.org/abs/2505.23189) | 2024 | Ambiguity AT | Trained | – | 3.04 | 15.4 | 41.5 | – |
+
+Note: each row uses the numbers reported in its own paper; the IBVS, PoliFormer, EVT and Uni-NaVid baselines come from the EVT-Bench paper (TrackVLA). IBVS and PoliFormer use GroundingDINO for detection, and EVT + GPT-4o identifies the target with SoM + GPT-4o. The comparison tables in VLingNav, ReferTrack and LightNav-0 list Uni-NaVid as STT 53.3 / 67.2 / 12.6 and DT 31.9 / 50.1 / 21.3, marked as a version co-trained with general navigation data; this table keeps the original numbers. NavFoM reports neither CR nor AT; its four-view row is trained single-view and evaluated zero-shot with four views. ABot-N1 is the three-view main result (ABot-N1†, fine-tuned per task, scores STT 87.0 / 86.9 / 6.83). CoMaTrack and ABot-N0 are quoted from the comparison tables of ReferTrack / ABot-N1; the CoMaTrack AT result appears only in ReferTrack. Multi-view, four-view and three-view rows use different inputs from monocular rows; use the Input filter above to show monocular rows only.
+
+<!-- /leaderboard:evt-bench -->
 
 # Goal-navigation readings
 {: id="goal-navigation-readings"}

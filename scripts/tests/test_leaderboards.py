@@ -1,3 +1,4 @@
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -58,6 +59,12 @@ class LeaderboardTests(unittest.TestCase):
         self.assertEqual(L.href('navx', 'en', 'main', anchors), '/en/Agentic-Navigation-Papers/#navx')
         with self.assertRaises(ValueError):
             L.href('missing', 'zh', 'main', anchors)
+
+    def test_metric_directions_match_page_script(self):
+        js = (L.ROOT / 'assets' / 'js' / 'leaderboard.js').read_text(encoding='utf-8')
+        m = re.search(r"var METRICS = \{([^}]*)\}", js)
+        pairs = dict(re.findall(r"(\w+): '(max|min)'", m.group(1)))
+        self.assertEqual(pairs, L.METRICS)
 
     def test_english_cells(self):
         row = {'model': 'X (单目)', 'link': 'https://example.com', 'api': True, 'flag': '100 条子集、特权向导'}

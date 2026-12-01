@@ -40,18 +40,21 @@ PAGES = {
 PAPER_PAGES = ('main', 'objectnav', 'agentic')
 LEADERBOARD_URL = PAGES['leaderboard'][2]
 
-# 表格顺序即编号顺序：①–③ 指令跟随、④–⑧ 目标导航、⑨ 长程多阶段
+# 表格顺序即编号顺序：①–③ 指令跟随、④–⑧ 目标导航、⑨ 长程多阶段、⑩ 物理真实仿真、⑪ 具身视觉追踪
 ORDER = ['r2r-ce', 'rxr-ce', 'r2r-reverie', 'objectnav', 'hm3d-ovon',
-         'image-goal', 'point-goal', 'multimodal-goal', 'lhpr-vln']
-CIRCLED = '①②③④⑤⑥⑦⑧⑨⑩'
+         'image-goal', 'point-goal', 'multimodal-goal', 'lhpr-vln', 'vln-pe', 'evt-bench']
+CIRCLED = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮'
 
 COLUMN_LABELS = {
     'model': ('模型', 'Model'), 'year': ('年份', 'Year'), 'benchmark': ('基准', 'Benchmark'),
     'paradigm': ('范式', 'Paradigm'), 'base': ('基模', 'Base model'),
     'setting': ('评测设置', 'Evaluation setting'), 'code': ('开源', 'Open source'),
+    'train': ('训练来源', 'Training source'),
 }
+# TR 追踪率、CR 碰撞率（EVT-Bench）；FR 摔倒率、StR 卡住率（VLN-PE）
 METRICS = {'SR': 'max', 'SPL': 'max', 'NE': 'min', 'OSR': 'max',
-           'ISR': 'max', 'CSR': 'max', 'CGT': 'max'}
+           'ISR': 'max', 'CSR': 'max', 'CGT': 'max',
+           'TR': 'max', 'CR': 'min', 'FR': 'min', 'StR': 'min'}
 MISSING = '–'
 
 API_BADGE = {
@@ -64,6 +67,9 @@ CODE_WORD = {'zh': {'yes': '是', 'no': '否'}, 'en': {'yes': 'Yes', 'no': 'No'}
 # 中文 → 英文的常用片段（模型名括号里的输入配置、灰显原因、基准写法）。
 # 行里没写 *_en 字段时按这张表逐段替换；替换后仍含中文就报错，提示补 *_en。
 TERMS = [
+    ('单目标 STT', 'Single-target STT'), ('干扰 DT', 'Distracted DT'), ('歧义 AT', 'Ambiguity AT'),
+    ('VLN-CE 零样本迁移', 'Zero-shot from VLN-CE'), ('VLN-PE 训练', 'Trained on VLN-PE'),
+    ('VLN-CE 预训练 + VLN-PE 微调', 'VLN-CE, then VLN-PE fine-tuning'),
     ('单目，按需三视角', 'monocular, three views on demand'),
     ('四视角 · Astra', 'four views · Astra'), ('四视角 · Opus 5', 'four views · Opus 5'),
     ('单目 · ultra', 'monocular · ultra'), ('单目 · medium', 'monocular · medium'),

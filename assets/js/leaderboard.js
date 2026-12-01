@@ -14,10 +14,10 @@
     { key: 'open', label: label('开源', 'Open source'), opts: [['all', label('全部', 'All')], ['yes', label('仅开源', 'Open source only')]] },
     { key: 'nonstd', label: label('非标准口径', 'Nonstandard evaluation'), opts: [['show', label('显示', 'Show')], ['hide', label('隐藏', 'Hide')]] }
   ];
-  var MULTI_KEYS = ['全景', '多目', '三相机', '四视角', '180°', 'panoramic', 'multi-view', 'three cameras', 'four views'];
+  var MULTI_KEYS = ['全景', '多目', '三相机', '三视角', '四视角', '180°', 'panoramic', 'multi-view', 'three cameras', 'three views', 'four views'];
   // 英文版把「基准」列译成了 Baseline，一并识别
   var COLUMNS = { Model: '模型', Year: '年份', Paradigm: '范式', Base: '基模', Open: '开源', Benchmark: '基准', Baseline: '基准', Evaluation: '评测设置' };
-  var CHART_METRICS = ['SR', 'SPL', 'NE', 'ISR', 'CSR', 'CGT'];
+  var CHART_METRICS = ['SR', 'SPL', 'NE', 'ISR', 'CSR', 'CGT', 'TR'];
   var CHART_TOP = 20;
   // 分组表（带「基准」或「评测设置」列）至少要有一个行数不少于 GROUP_MIN 的组才画图；
   // 画图后行数不少于 TAB_MIN 的组都给切换按钮
@@ -25,7 +25,8 @@
   var TAB_MIN = 2;
   // 图里分组忽略步数预算后缀：「114 条子集 · 5,000 步」与「· 500 步」是同一子集上的成绩
   var BUDGET_SUFFIX = /\s*·\s*[\d,–-]+\s*(步|steps?)$/;
-  var METRICS = { SR: 'max', SPL: 'max', NE: 'min', OSR: 'max', ISR: 'max', CSR: 'max', CGT: 'max' };
+  // 与 scripts/leaderboards.py 的 METRICS 保持一致
+  var METRICS = { SR: 'max', SPL: 'max', NE: 'min', OSR: 'max', ISR: 'max', CSR: 'max', CGT: 'max', TR: 'max', CR: 'min', FR: 'min', StR: 'min' };
   var FOLLOWING = 4; // Node.DOCUMENT_POSITION_FOLLOWING
 
   var state = { paradigm: 'all', api: 'all', input: 'all', open: 'all', nonstd: 'show' };

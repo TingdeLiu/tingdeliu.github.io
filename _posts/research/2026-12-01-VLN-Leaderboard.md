@@ -11,31 +11,31 @@ comments: true
 author: Tingde Liu
 toc: true
 toc_expand: 2
-excerpt: "具身导航排行榜汇总：R2R-CE、RxR-CE、R2R / REVERIE、ObjectNav、HM3D-OVON、图像目标、点目标、多模态目标与 LHPR-VLN 共 9 张表，可按范式、推理方式、输入配置和是否开源筛选，并附同一方法的跨基准对照。"
+excerpt: "具身导航排行榜汇总：R2R-CE、RxR-CE、R2R / REVERIE / SOON、ObjectNav、HM3D-OVON、图像目标、点目标、多模态目标、LHPR-VLN、VLN-PE 与 EVT-Bench 共 11 张表，可按范式、推理方式、输入配置和是否开源筛选，并附同一方法的跨基准对照。"
 ---
 
 
 * 目录
 {:toc}
 
-> 本页只放排行榜，方便只关心成绩的读者直接查看。共 9 张表：指令跟随的 ① R2R-CE、② RxR-CE、③ R2R / REVERIE，目标导航的 ④ ObjectNav、⑤ HM3D-OVON、⑥ 图像目标、⑦ 点目标、⑧ 多模态目标与自建基准，以及长程多阶段指令的 ⑨ LHPR-VLN。
+> 本页只放排行榜，方便只关心成绩的读者直接查看。共 11 张表：指令跟随的 ① R2R-CE、② RxR-CE、③ R2R / REVERIE / SOON，目标导航的 ④ ObjectNav、⑤ HM3D-OVON、⑥ 图像目标、⑦ 点目标、⑧ 多模态目标与自建基准，长程多阶段指令的 ⑨ LHPR-VLN，物理真实仿真中的 ⑩ VLN-PE，以及具身视觉追踪的 ⑪ EVT-Bench。
 >
 > 表格与[指令跟随篇](/VLN-Papers/#性能排行榜)、[目标导航篇](/VLN-Papers-Extended/#goal-nav-leaderboard)里的榜单出自同一份数据，两边始终一致。点模型名可跳到对应的论文精读；方法综述见 [VLN 综述](/VLN-Survey/)。
 
-# 读表前先看
+# 1. 读表前先看
 {: id="how-to-read"}
 
-- **不同基准不可直接混比。** ①② 是连续环境，机器人以第一视角逐步控制；③ 是离散导航图上的全景决策；④–⑧ 只给目标（物体类别、目标图像或坐标），不给路线描述；⑨ 是连续环境中的长程多阶段指令。各表的任务定义、传感器设定与成功判定都不同，SR 不能跨表比较。带「基准」或「评测设置」列的表再按该列分组，组间以粗线分隔，只在组内比较。
+- **不同基准不可直接混比。** ①② 是连续环境，机器人以第一视角逐步控制；③ 是离散导航图上的全景决策；④–⑧ 只给目标（物体类别、目标图像或坐标），不给路线描述；⑨ 是连续环境中的长程多阶段指令；⑩ 把 R2R 指令放进带运动控制器的物理仿真，与 ① 不可混比；⑪ 是跟随移动行人的视觉追踪，SR 的含义也不同。各表的任务定义、传感器设定与成功判定都不同，SR 不能跨表比较。带「基准」或「评测设置」列的表再按该列分组，组间以粗线分隔，只在组内比较。
 - **范式。** **训练**指在导航数据上训练或微调过模型，含跨任务零样本迁移的导航基础模型；**免训练**指不训练任何导航模型，由现成的大模型、检测分割模型与规则 / 规划模块组合而成。调用现成的点目标低层控制器不影响归类。
 - **闭源 API 角标**标出推理时调用 GPT / Gemini / Claude 等闭源大模型 API 的方法，与范式是两回事：训练过的模型也可能在推理时调用（如 NavGPT-3 的 Planner、SuperNav-Learned），只在构造训练数据或离线预处理时用到大模型的不算（如 AECNav 用 DeepSeek 离线生成干扰类别）。图视图中条的颜色按是否调用闭源 API 区分。
 - **灰色行**是非标准口径，例如只评测了验证集子集、带特权信息的向导或与原协议不同的成功判定，原因写在模型名后的灰色标签里。灰色行不参与加粗和名次，与全量行的高低只作参考。EvoLife 的灰色行使用抽样任务和具有目标、路线特权信息的向导，属于辅助导航。
 - **加粗**为同一基准（或评测设置）内非灰色行的最优值，并列都加粗；只有一行的分组不加粗，越大越好的指标全为 0 时也不加粗。
 - **筛选与图视图。** 表格上方的筛选栏可按范式、推理方式、输入配置、是否开源筛选，也可以隐藏灰色行；行数较多的表默认显示条形图，可切换回表格。
 
-# 各榜速览
+# 2. 各榜速览
 {: id="overview"}
 
-「当前最高 SR」只看非灰色行；分组表只看第一组，即 ③ 的 R2R、④ 的 HM3D-v2、⑥ 的 HM3D-IIN、⑦ 的 Clutter/Intern、⑧ 的 GOAT-Bench 与 ⑨ 的汇总结果。点击榜单名跳到对应表格。
+「当前最高 SR」只看非灰色行；分组表只看第一组，即 ③ 的 R2R、④ 的 HM3D-v2、⑥ 的 HM3D-IIN、⑦ 的 Clutter/Intern、⑧ 的 GOAT-Bench 与 ⑨ 的汇总结果与 ⑪ 的 STT。点击榜单名跳到对应表格。
 
 <!-- leaderboard:summary generated from _data/leaderboards/*.json by scripts/leaderboards.py; do not edit -->
 
@@ -43,17 +43,19 @@ excerpt: "具身导航排行榜汇总：R2R-CE、RxR-CE、R2R / REVERIE、Object
 |:-----|:-----|:----:|:-----|:----:|
 | [① R2R-CE](#r2r-ce) | 指令跟随 | 48 | [Navigent (多目)](/Agentic-Navigation-Papers/#navigent) | 84.0 |
 | [② RxR-CE](#rxr-ce) | 指令跟随 | 43 | [NavGPT-3 (四视角 · Astra)](/Agentic-Navigation-Papers/#navgpt-3) | 90.43 |
-| [③ R2R · REVERIE](#r2r-reverie) | 指令跟随 | 13 | [UAGM (全景)](/VLN-Papers/#uncertainty-aware-gaussian-map) · R2R | 78.3 |
+| [③ R2R · REVERIE · SOON](#r2r-reverie) | 指令跟随 | 17 | [UAGM (全景)](/VLN-Papers/#uncertainty-aware-gaussian-map) · R2R | 78.3 |
 | [④ 封闭类别物体目标 · ObjectNav（HM3D · MP3D · Gibson）](#objectnav) | 目标导航 | 32 | [Hydra-Nav (单目)](/VLN-Papers-Extended/#hydra-nav) · HM3D-v2 | 84.8 |
 | [⑤ 开放词汇物体目标 · HM3D-OVON](#hm3d-ovon) | 目标导航 | 23 | [Hydra-Nav (单目)](/VLN-Papers-Extended/#hydra-nav) | 66.3 |
 | [⑥ 图像目标 · HM3D-IIN / Image-Goal](#image-goal) | 目标导航 | 4 | [GaussNav (单目)](/VLN-Papers-Extended/#gaussnav) · HM3D-IIN | 72.5 |
 | [⑦ 点目标 · Point-Goal](#point-goal) | 目标导航 | 2 | [WAM-Nav (单目)](/VLN-Papers-Extended/#wam-nav) · Clutter/Intern (Point-Goal) | 80.4 |
 | [⑧ 多模态目标与自建基准](#multimodal-goal) | 目标导航 | 23 | [HSGNav (单目)](/Agentic-Navigation-Papers/#hsgnav) · GOAT-Bench | 71.2 |
 | [⑨ LHPR-VLN · 长程多阶段导航](#lhpr-vln) | 长程多阶段指令 | 23 | [FantasyVLN](https://github.com/Fantasy-AMAP/fantasy-vln) · 汇总 | 2.44 |
+| [⑩ 物理真实仿真 · VLN-PE（R2R · 人形机器人）](#vln-pe) | 指令跟随 | 11 | [DualVLN (单目)](/VLN-Papers/#dualvln) | 51.60 |
+| [⑪ 具身视觉追踪 · EVT-Bench](#evt-bench) | 目标追踪 | 46 | [CoMaTrack (多目)](https://arxiv.org/abs/2603.22846) · 单目标 STT | 92.1 |
 
 <!-- /leaderboard:summary -->
 
-# 跨基准对照
+# 3. 跨基准对照
 {: id="cross-benchmark"}
 
 同一方法在四个常用基准上的 SR。只取非灰色行，模型名（含输入配置）与基模都相同才算同一方法，至少出现在两个基准上的方法才列入；同一基准有多行时取最高值。按覆盖基准数、再按最高 SR 排序。各列基准难度不同，只适合看同一方法在不同任务上的强弱分布，不适合把不同列的数字放在一起比较。
@@ -110,12 +112,12 @@ excerpt: "具身导航排行榜汇总：R2R-CE、RxR-CE、R2R / REVERIE、Object
 
 <!-- /leaderboard:cross -->
 
-# 排行榜
+# 4. 排行榜
 {: id="leaderboards"}
 
 <div id="lb-filter-bar" class="lb-filter-bar"></div>
 
-## 指令跟随
+## 4.1 指令跟随
 {: id="instruction-following"}
 
 按路线描述逐步导航到终点。①② 为 VLN-CE 连续环境，③ 为 Matterport3D 离散导航图。
@@ -245,12 +247,12 @@ Navigent 以冻结的 GPT-6 运行，离线用训练路线筛选提示词和执�
 
 <!-- /leaderboard:rxr-ce -->
 
-### ③ R2R · REVERIE
+### ③ R2R · REVERIE · SOON
 {: id="r2r-reverie"}
 
 <!-- leaderboard:r2r-reverie generated from _data/leaderboards/r2r-reverie.json by scripts/leaderboards.py; do not edit -->
 
-离散导航图 · 全景观测；含 GSA-R2R 的住宅（ID）/ 非住宅（OOD）场景划分
+离散导航图 · 全景观测；含 GSA-R2R 的住宅（ID）/ 非住宅（OOD）场景划分；SOON 用一段场景式描述指定目标物体，路线更长
 
 | 模型 | 年份 | 基准 | 范式 | 基模 | SR ↑ | SPL ↑ | NE ↓ | OSR ↑ | 开源 |
 |:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
@@ -267,12 +269,16 @@ Navigent 以冻结的 GPT-6 运行，离线用训练路线筛选提示词和执�
 | GR-DUET (全景) | 2025 | GSA-R2R (OOD) | 训练 | – | 56.6 | 51.5 | 4.4 | – | [是](https://github.com/honghd16/GSA-VLN) |
 | [DUET (全景)](/VLN-Papers/#duet) | 2022 | REVERIE | 训练 | – | **52.51** | **36.06** | – | **56.91** | [是](https://github.com/cshizhe/VLN-DUET) |
 | [CA-VLN (全景)](/Agentic-Navigation-Papers/#ca-vln) | 2026 | REVERIE | 训练 | LLaVA-7B | 51.0 | 35.5 | – | 56.3 | 否 |
+| [GridMM (全景)](https://arxiv.org/abs/2307.12907) | 2023 | SOON | 训练 | – | **37.46** | **24.81** | – | **53.39** | – |
+| [CA-VLN (全景)](/Agentic-Navigation-Papers/#ca-vln) | 2026 | SOON | 训练 | LLaVA-7B | 37.32 | – | – | – | 否 |
+| [DUET (全景)](/VLN-Papers/#duet) | 2022 | SOON | 训练 | – | 36.28 | 22.58 | – | 50.91 | [是](https://github.com/cshizhe/VLN-DUET) |
+| [GBE (全景)](https://arxiv.org/abs/2103.17138) | 2021 | SOON | 训练 | – | 19.52 | 13.34 | – | 28.54 | – |
 
-注：R2R 与 REVERIE 两组里，DUET 与 R2R 基线取原文 Test-Unseen 划分的成绩，其余取 val-unseen，按同一基准合并比较。VLN-Imagine 为 DUET-Imagine 的 R2R val-unseen 结果（DUET 基线 71.52 / 60.41）。GSA-R2R 区分住宅（ID，Test-R-Basic）与非住宅（OOD，Test-N-Basic）场景，Slow4fast-VLN 相对 GR-DUET 性能有所提升。REVERIE 基准另用 RGS / RGSPL 指标：R³ 为 53.76 / 42.14 / 37.94 / 29.86（SR/SPL/RGS/RGSPL），Uncertainty-Aware Gaussian Map 的 RGS / RGSPL 为 37.65 / 27.01。 连续环境版 REVERIE-CE 目前有两篇报告，均为 val-unseen：Image2Nav（180° FOV）SR 53.7 / SPL 42.7 / NE 5.08 / OSR 59.5；[H2E](/Agentic-Navigation-Papers/#h2e)（四路 RGB，全部 3,189 个回合，VLA 须自行停止）SR 44.9 / SPL 38.4 / NE 6.90 / OSR 50.1。两者的观测与评测设置不同，动作空间也与离散 REVERIE 不同，因此不并入本表。
+注：SOON 组均取 val-unseen，RGSPL（物体定位）DUET 3.75、GridMM 3.91、GBE 1.16。R2R 与 REVERIE 两组里，DUET 与 R2R 基线取原文 Test-Unseen 划分的成绩，其余取 val-unseen，按同一基准合并比较。VLN-Imagine 为 DUET-Imagine 的 R2R val-unseen 结果（DUET 基线 71.52 / 60.41）。GSA-R2R 区分住宅（ID，Test-R-Basic）与非住宅（OOD，Test-N-Basic）场景，Slow4fast-VLN 相对 GR-DUET 性能有所提升。REVERIE 基准另用 RGS / RGSPL 指标：R³ 为 53.76 / 42.14 / 37.94 / 29.86（SR/SPL/RGS/RGSPL），Uncertainty-Aware Gaussian Map 的 RGS / RGSPL 为 37.65 / 27.01。 连续环境版 REVERIE-CE 目前有两篇报告，均为 val-unseen：Image2Nav（180° FOV）SR 53.7 / SPL 42.7 / NE 5.08 / OSR 59.5；[H2E](/Agentic-Navigation-Papers/#h2e)（四路 RGB，全部 3,189 个回合，VLA 须自行停止）SR 44.9 / SPL 38.4 / NE 6.90 / OSR 50.1。两者的观测与评测设置不同，动作空间也与离散 REVERIE 不同，因此不并入本表。
 
 <!-- /leaderboard:r2r-reverie -->
 
-## 目标导航
+## 4.2 目标导航
 {: id="goal-navigation"}
 
 只给目标，不给路线：物体类别、开放词汇描述、目标图像或坐标。ObjectNav 类基准不定义 NE / OSR；GOAT-Bench 的 SR 为子任务成功率。
@@ -443,7 +449,7 @@ AgenticJevNav 的 SR 统计六类模拟任务的 60 次试验，SPL 仅统计 T1
 
 <!-- /leaderboard:multimodal-goal -->
 
-## 长程多阶段指令导航
+## 4.3 长程多阶段指令导航
 {: id="long-horizon"}
 
 一条指令包含 2–4 个需要按顺序完成的子任务，目前所有方法的完整任务成功率都很低，子任务指标（ISR / CSR / CGT）更能区分方法。
@@ -503,7 +509,102 @@ AgenticJevNav 的 SR 统计六类模拟任务的 60 次试验，SPL 仅统计 T1
 
 <!-- /leaderboard:lhpr-vln -->
 
-# 未收录的评测
+## 4.4 物理真实仿真中的指令导航
+{: id="physical-simulation"}
+
+同样的 R2R 指令，但机器人由物理引擎与运动控制器驱动，会摔倒、卡住，更接近真机部署。
+
+### ⑩ VLN-PE · 物理真实仿真
+{: id="vln-pe"}
+
+<!-- leaderboard:vln-pe generated from _data/leaderboards/vln-pe.json by scripts/leaderboards.py; do not edit -->
+
+R2R 指令放进 GRUTopia / Isaac Sim 物理引擎，由 Unitree H1 人形机器人经 RL 运动控制器执行，机器人会摔倒、卡住；val-unseen 划分（剔除楼梯路线）。FR 为摔倒率，StR 为卡住率
+
+| 模型 | 年份 | 训练来源 | 范式 | 基模 | SR ↑ | SPL ↑ | NE ↓ | OSR ↑ | FR ↓ | StR ↓ | 开源 |
+|:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
+| [DualVLN (单目)](/VLN-Papers/#dualvln) | 2025 | VLN-CE 零样本迁移 | 训练 | Qwen2.5-VL-7B | **51.60** | **42.49** | **4.66** | **55.9** | 12.32 | 2.23 | [是](https://github.com/InternRobotics/InternNav) |
+| [CMA+ (单目)](/VLN-Papers/#vln-pe) | 2025 | VLN-CE 预训练 + VLN-PE 微调 | 训练 | – | 23.31 | 19.66 | 7.11 | 31.55 | 18.63 | 4.83 | – |
+| [NaVid (单目)](/VLN-Papers/#navid) | 2024 | VLN-CE 零样本迁移 | 训练 | – | 22.42 | 18.58 | 5.94 | 27.32 | **8.61** | **0.45** | [是](https://github.com/jzhzhang/NaVid-VLN-CE) |
+| [RDP (单目)](/VLN-Papers/#vln-pe) | 2025 | VLN-PE 训练 | 训练 | – | 21.98 | 16.44 | 6.97 | 34.06 | 18.75 | 4.58 | – |
+| [CMA (单目)](/VLN-Papers/#vln-pe) | 2025 | VLN-PE 训练 | 训练 | – | 18.78 | 14.56 | 7.43 | 31.33 | 18.63 | 3.12 | – |
+| [Seq2Seq+ (单目)](/VLN-Papers/#vln-pe) | 2025 | VLN-CE 预训练 + VLN-PE 微调 | 训练 | – | 18.13 | 14.06 | 7.64 | 30.47 | 21.82 | 5.12 | – |
+| [CMA-Full (单目)](/VLN-Papers/#vln-pe) | 2025 | VLN-CE 零样本迁移 | 训练 | – | 16.04 | 14.63 | 7.02 | 19.82 | 15.07 | 4.31 | – |
+| [Seq2Seq (单目)](/VLN-Papers/#vln-pe) | 2025 | VLN-PE 训练 | 训练 | – | 15.89 | 12.58 | 7.91 | 27.62 | 19.67 | 3.71 | – |
+| [Seq2Seq-Full (单目)](/VLN-Papers/#vln-pe) | 2025 | VLN-CE 零样本迁移 | 训练 | – | 15.00 | 11.99 | 6.99 | 21.83 | 13.88 | 3.79 | – |
+| [CMA (单目)](/VLN-Papers/#vln-pe) | 2025 | VLN-CE 零样本迁移 | 训练 | – | 10.31 | 10.04 | 7.39 | 15.23 | 15.21 | 3.41 | – |
+| [VLMaps](/VLN-Papers/#vln-pe) <span class="lb-flag">200 条子集</span> | 2025 | – | 免训练 | – | 20.00 | 12.70 | 6.98 | 20.00 | 23.00 | 0.00 | – |
+
+注：除 DualVLN 外均取 VLN-PE 原文表 1。「训练来源」一列区分三种设定：在 VLN-CE（Habitat）上训练后直接零样本迁移、只在 VLN-PE 上训练、在 VLN-CE 上训练后再用 VLN-PE 微调；Seq2Seq-Full / CMA-Full 用了约 175K 条增强数据。DualVLN 取其论文表 2，零样本迁移；该表重跑的 CMA / RDP 与原文略有出入（如 RDP val-unseen SR 25.24），本表仍用原文数字。VLMaps 为免训练的地图式方法，只抽 200 条评测。VLN-PE 另有 GRU-VLN10、3DGS-Lab-VLN 场景与四足、轮式机器人的对比，口径不同，未并入。
+
+<!-- /leaderboard:vln-pe -->
+
+## 4.5 具身视觉追踪
+{: id="visual-tracking"}
+
+目标是一个会移动的人，智能体要按语言描述认出目标并持续跟随，同时避开干扰者和障碍。
+
+### ⑪ EVT-Bench · 具身视觉追踪
+{: id="evt-bench"}
+
+<!-- leaderboard:evt-bench generated from _data/leaderboards/evt-bench.json by scripts/leaderboards.py; do not edit -->
+
+Habitat 3.0 中按语言描述持续跟随一名移动的行人；STT 只有目标一人，DT 有外观相近的干扰行人，AT 的指令本身存在歧义。TR 为追踪率（目标处于跟随范围内的步数占比），CR 为碰撞率
+
+| 模型 | 年份 | 评测设置 | 范式 | 基模 | SR ↑ | TR ↑ | CR ↓ | 开源 |
+|:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
+| [CoMaTrack (多目)](https://arxiv.org/abs/2603.22846) | 2026 | 单目标 STT | 训练 | – | **92.1** | 90.3 | **0.9** | – |
+| [LightNav-0 (单目)](/VLN-Papers/#lightnav-0) | 2026 | 单目标 STT | 训练 | Qwen3-VL-4B | 91.7 | 87.7 | 1.87 | [是](https://github.com/lightorigins/LightNav-0) |
+| [TrackVLA++ (四视角)](https://arxiv.org/abs/2510.07134) | 2025 | 单目标 STT | 训练 | – | 90.9 | 82.7 | 1.50 | – |
+| [ABot-N1 (三视角)](/VLN-Papers/#abot-n1) | 2026 | 单目标 STT | 训练 | Qwen-3.5-4B + 2B | 90.1 | 89.8 | 4.27 | 否 |
+| [ReferTrack (单目)](https://arxiv.org/abs/2607.20061) | 2026 | 单目标 STT | 训练 | – | 89.4 | **92.5** | 1.6 | [是](https://github.com/MedlarTea/referTrack) |
+| [NavFoM (四视角)](/VLN-Papers/#navfom) | 2025 | 单目标 STT | 训练 | Qwen2-7B | 88.4 | 80.7 | – | 否 |
+| [VLingNav (单目)](/VLN-Papers-Extended/#vlingnav) | 2026 | 单目标 STT | 训练 | LLaVA-Video-7B | 88.4 | 81.2 | 2.07 | 否 |
+| [ABot-N0 (多目)](https://arxiv.org/abs/2602.11598) | 2026 | 单目标 STT | 训练 | – | 86.9 | 87.6 | 8.54 | – |
+| [TrackVLA++ (单目)](https://arxiv.org/abs/2510.07134) | 2025 | 单目标 STT | 训练 | – | 86.0 | 81.0 | 2.10 | – |
+| [TrackVLA (单目)](https://arxiv.org/abs/2505.23189) | 2025 | 单目标 STT | 训练 | – | 85.1 | 78.6 | 1.65 | – |
+| [NavFoM (单目)](/VLN-Papers/#navfom) | 2025 | 单目标 STT | 训练 | Qwen2-7B | 85.0 | 80.5 | – | 否 |
+| [Qwen-RobotNav-8B (单目)](/VLN-Papers/#qwen-robotnav) | 2026 | 单目标 STT | 训练 | Qwen3-VL-8B | 78.6 | 89.7 | 5.70 | 否 |
+| [Qwen-RobotNav-4B (单目)](/VLN-Papers/#qwen-robotnav) | 2026 | 单目标 STT | 训练 | – | 77.4 | 90.0 | 6.40 | 否 |
+| [IBVS + GroundingDINO (单目)](https://arxiv.org/abs/2505.23189) | – | 单目标 STT | 免训练 | – | 42.9 | 56.2 | 3.75 | – |
+| [EVT + GPT-4o (单目)](https://arxiv.org/abs/2505.23189) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2024 | 单目标 STT | 训练 | – | 32.5 | 49.9 | 40.5 | – |
+| [Uni-NaVid (单目)](https://arxiv.org/abs/2412.06224) | 2024 | 单目标 STT | 训练 | – | 25.7 | 39.5 | 41.9 | – |
+| [EVT (单目)](https://arxiv.org/abs/2505.23189) | 2024 | 单目标 STT | 训练 | – | 24.4 | 39.1 | 42.5 | – |
+| [PoliFormer + GroundingDINO (单目)](https://arxiv.org/abs/2505.23189) | 2024 | 单目标 STT | 训练 | – | 4.67 | 15.5 | 40.1 | – |
+| [LightNav-0 (单目)](/VLN-Papers/#lightnav-0) | 2026 | 干扰 DT | 训练 | Qwen3-VL-4B | **82.6** | 80.1 | 4.62 | [是](https://github.com/lightorigins/LightNav-0) |
+| [CoMaTrack (多目)](https://arxiv.org/abs/2603.22846) | 2026 | 干扰 DT | 训练 | – | 74.2 | 80.5 | **2.1** | – |
+| [TrackVLA++ (四视角)](https://arxiv.org/abs/2510.07134) | 2025 | 干扰 DT | 训练 | – | 74.0 | 73.7 | 3.51 | – |
+| [ReferTrack (单目)](https://arxiv.org/abs/2607.20061) | 2026 | 干扰 DT | 训练 | – | 73.3 | 81.8 | 7.6 | [是](https://github.com/MedlarTea/referTrack) |
+| [VLingNav (单目)](/VLN-Papers-Extended/#vlingnav) | 2026 | 干扰 DT | 训练 | LLaVA-Video-7B | 67.6 | 73.5 | 5.51 | 否 |
+| [ABot-N1 (三视角)](/VLN-Papers/#abot-n1) | 2026 | 干扰 DT | 训练 | Qwen-3.5-4B + 2B | 67.4 | **84.4** | 17.9 | 否 |
+| [ABot-N0 (多目)](https://arxiv.org/abs/2602.11598) | 2026 | 干扰 DT | 训练 | – | 66.7 | 75.4 | 11.6 | – |
+| [TrackVLA++ (单目)](https://arxiv.org/abs/2510.07134) | 2025 | 干扰 DT | 训练 | – | 66.5 | 68.8 | 4.71 | – |
+| [NavFoM (四视角)](/VLN-Papers/#navfom) | 2025 | 干扰 DT | 训练 | Qwen2-7B | 62.0 | 67.9 | – | 否 |
+| [NavFoM (单目)](/VLN-Papers/#navfom) | 2025 | 干扰 DT | 训练 | Qwen2-7B | 61.4 | 68.2 | – | 否 |
+| [TrackVLA (单目)](https://arxiv.org/abs/2505.23189) | 2025 | 干扰 DT | 训练 | – | 57.6 | 63.2 | 5.80 | – |
+| [EVT + GPT-4o (单目)](https://arxiv.org/abs/2505.23189) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2024 | 干扰 DT | 训练 | – | 15.7 | 35.7 | 53.3 | – |
+| [Uni-NaVid (单目)](https://arxiv.org/abs/2412.06224) | 2024 | 干扰 DT | 训练 | – | 11.3 | 27.4 | 43.5 | – |
+| [IBVS + GroundingDINO (单目)](https://arxiv.org/abs/2505.23189) | – | 干扰 DT | 免训练 | – | 10.6 | 28.4 | 6.14 | – |
+| [EVT (单目)](https://arxiv.org/abs/2505.23189) | 2024 | 干扰 DT | 训练 | – | 3.23 | 11.2 | 47.9 | – |
+| [PoliFormer + GroundingDINO (单目)](https://arxiv.org/abs/2505.23189) | 2024 | 干扰 DT | 训练 | – | 2.62 | 13.2 | 44.5 | – |
+| [ReferTrack (单目)](https://arxiv.org/abs/2607.20061) | 2026 | 歧义 AT | 训练 | – | **74.1** | 85.7 | 7.7 | [是](https://github.com/MedlarTea/referTrack) |
+| [ABot-N1 (三视角)](/VLN-Papers/#abot-n1) | 2026 | 歧义 AT | 训练 | Qwen-3.5-4B + 2B | 70.0 | **87.8** | 17.9 | 否 |
+| [ABot-N0 (多目)](https://arxiv.org/abs/2602.11598) | 2026 | 歧义 AT | 训练 | – | 67.3 | 79.5 | 7.05 | – |
+| [CoMaTrack (多目)](https://arxiv.org/abs/2603.22846) | 2026 | 歧义 AT | 训练 | – | 57.5 | 73.4 | 12.0 | – |
+| [TrackVLA++ (四视角)](https://arxiv.org/abs/2510.07134) | 2025 | 歧义 AT | 训练 | – | 55.9 | 63.8 | 15.1 | – |
+| [TrackVLA++ (单目)](https://arxiv.org/abs/2510.07134) | 2025 | 歧义 AT | 训练 | – | 51.2 | 63.4 | 15.9 | – |
+| [TrackVLA (单目)](https://arxiv.org/abs/2505.23189) | 2025 | 歧义 AT | 训练 | – | 50.2 | 63.7 | 17.1 | – |
+| [EVT + GPT-4o (单目)](https://arxiv.org/abs/2505.23189) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2024 | 歧义 AT | 训练 | – | 18.3 | 21.0 | 44.9 | – |
+| [EVT (单目)](https://arxiv.org/abs/2505.23189) | 2024 | 歧义 AT | 训练 | – | 17.4 | 21.1 | 45.6 | – |
+| [IBVS + GroundingDINO (单目)](https://arxiv.org/abs/2505.23189) | – | 歧义 AT | 免训练 | – | 15.2 | 39.5 | **4.90** | – |
+| [Uni-NaVid (单目)](https://arxiv.org/abs/2412.06224) | 2024 | 歧义 AT | 训练 | – | 8.26 | 28.6 | 43.7 | – |
+| [PoliFormer + GroundingDINO (单目)](https://arxiv.org/abs/2505.23189) | 2024 | 歧义 AT | 训练 | – | 3.04 | 15.4 | 41.5 | – |
+
+注：各行取各自论文的报告值；IBVS、PoliFormer、EVT、Uni-NaVid 四条基线取 EVT-Bench 原文（TrackVLA）的数字，IBVS 与 PoliFormer 用 GroundingDINO 做目标检测，EVT + GPT-4o 用 SoM + GPT-4o 识别目标。VLingNav、ReferTrack、LightNav-0 的对照表把 Uni-NaVid 记为 STT 53.3 / 67.2 / 12.6、DT 31.9 / 50.1 / 21.3，注明为与通用导航数据联合训练的版本，本表保留原文数字。NavFoM 原文未报告 CR 与 AT，四视角一行为单视角训练后零样本换成四视角评测。ABot-N1 为三视角主结果（逐任务微调的 ABot-N1† 为 STT 87.0 / 86.9 / 6.83）。CoMaTrack 与 ABot-N0 的数字转引自 ReferTrack / ABot-N1 的对照表，CoMaTrack 的 AT 成绩只见于 ReferTrack。多目 / 四视角 / 三视角与单目不同输入，可用上方「输入」筛选只看单目。
+
+<!-- /leaderboard:evt-bench -->
+
+# 5. 未收录的评测
 {: id="not-included"}
 
 - **真实世界、自建或非标准基准**：如 Open-Nav、SparseVideoNav、CausalNav、VL-Nav，结果写在各自的精读章节里。只有一篇论文报告的自建基准例外，统一放在表 ⑧。
