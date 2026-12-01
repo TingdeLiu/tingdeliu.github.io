@@ -4,7 +4,7 @@ lang: zh-CN
 translation_id: vln-papers
 permalink: /VLN-Papers/
 title: "VLN 论文精读：指令跟随篇"
-date: 2026-11-26
+date: 2026-12-01
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: true
@@ -26,7 +26,9 @@ excerpt: "本文系统梳理 VLN 指令跟随任务的论文，涵盖 DualVLN、
 # 性能排行榜
 {: id="性能排行榜"}
 
-> ⚠️ **不同基准不可直接混比**：本篇只收指令跟随类基准，按基准分表——① R2R-CE 与 ② RxR-CE 是连续环境（机器人第一视角逐步控制），③ R2R / REVERIE 是离散导航图上的全景决策，④ LHPR-VLN 是连续环境中的长程多阶段指令导航。各表任务定义或传感器设定不同，SR 不可跨表比较。目标导航（ObjectNav、HM3D-OVON、图像 / 点目标等）的排行榜在目标导航篇：[目标导航性能排行榜](/VLN-Papers-Extended/#goal-nav-leaderboard)。
+> 📊 **只想看榜单？** 本篇与[目标导航篇](/VLN-Papers-Extended/#goal-nav-leaderboard)的全部排行榜已汇总到 [具身导航排行榜](/VLN-Leaderboard/)，那里还有各榜速览和同一模型的跨基准对照。下面的表格与汇总页出自同一份数据，内容始终一致。
+
+> ⚠️ **不同基准不可直接混比**：本篇只收指令跟随类基准，按基准分表——① R2R-CE 与 ② RxR-CE 是连续环境（机器人第一视角逐步控制），③ R2R / REVERIE 是离散导航图上的全景决策，⑨ LHPR-VLN 是连续环境中的长程多阶段指令导航。各表任务定义或传感器设定不同，SR 不可跨表比较。目标导航（ObjectNav、HM3D-OVON、图像 / 点目标等）的排行榜在目标导航篇：[目标导航性能排行榜](/VLN-Papers-Extended/#goal-nav-leaderboard)。
 >
 > **读表**：「范式」列中，**训练**指在导航数据上训练或微调过模型（含跨任务零样本迁移的导航基础模型）；**免训练**指不训练任何导航模型，由现成的大模型、检测分割模型与规则 / 规划模块组合而成（调用现成的点目标低层控制器不影响归类）。**闭源 API** 角标标出推理时调用 GPT / Gemini / Claude 等闭源大模型 API 的方法，与范式是两回事：训练过的模型也可能在推理时调用（如 NavGPT-3 的 Planner），只在构造训练数据或离线预处理时用到大模型的不算；图视图中条的颜色按是否调用闭源 API 区分。灰色行是非标准口径（如只评测了验证集子集），不参与加粗；加粗为同一基准内非灰色行的最优值。表格上方的筛选栏可按范式、推理方式、输入配置、是否开源筛选，也可以隐藏灰色行。
 
@@ -34,6 +36,8 @@ excerpt: "本文系统梳理 VLN 指令跟随任务的论文，涵盖 DualVLN、
 
 ## ① R2R-CE
 {: id="-r2r-ce"}
+
+<!-- leaderboard:r2r-ce generated from _data/leaderboards/r2r-ce.json by scripts/leaderboards.py; do not edit -->
 
 连续环境 · 英文指令 · val-unseen（全量 1839 条）
 
@@ -94,8 +98,12 @@ excerpt: "本文系统梳理 VLN 指令跟随任务的论文，涵盖 DualVLN、
 
 Navigent 以冻结的 GPT-6 运行，离线用训练路线筛选提示词和执行检查代码补丁，全程冻结导航模型权重，归为免训练。84.0 SR 为全量结果，82.0 SR 来自 Open-Nav100 消融子集。
 
+<!-- /leaderboard:r2r-ce -->
+
 ## ② RxR-CE
 {: id="-rxr-ce"}
+
+<!-- leaderboard:rxr-ce generated from _data/leaderboards/rxr-ce.json by scripts/leaderboards.py; do not edit -->
 
 连续环境 · 多语言指令（英语 / 印地语 / 泰卢固语）· val-unseen
 
@@ -149,8 +157,12 @@ Navigent 以冻结的 GPT-6 运行，离线用训练路线筛选提示词和执�
 
 补充：NavGPT-3 完整系统与独立 VLA 8B 的 nDTW 分别为 78.47 与 74.85，原文未给出这两行的 RxR-CE OSR，故记为 –。其[公开评测代码](https://github.com/metacognitionai/NavGPT-3)默认选择英语 guide 指令；基准支持多语言不代表每行都汇总三种语言，跨论文比较还需核对语种与指令划分。论文对比的英文人类跟随者 SR 90.4 / nDTW 77.7 来自离散环境，系统使用连续环境；接近该历史基线不等同于同一实机控制协议下的人类对照。
 
+<!-- /leaderboard:rxr-ce -->
+
 ## ③ R2R · REVERIE
 {: id="-r2r--reverie"}
+
+<!-- leaderboard:r2r-reverie generated from _data/leaderboards/r2r-reverie.json by scripts/leaderboards.py; do not edit -->
 
 离散导航图 · 全景观测；含 GSA-R2R 的住宅（ID）/ 非住宅（OOD）场景划分
 
@@ -172,8 +184,12 @@ Navigent 以冻结的 GPT-6 运行，离线用训练路线筛选提示词和执�
 
 注：R2R 与 REVERIE 两组里，DUET 与 R2R 基线取原文 Test-Unseen 划分的成绩，其余取 val-unseen，按同一基准合并比较。VLN-Imagine 为 DUET-Imagine 的 R2R val-unseen 结果（DUET 基线 71.52 / 60.41）。GSA-R2R 区分住宅（ID，Test-R-Basic）与非住宅（OOD，Test-N-Basic）场景，Slow4fast-VLN 相对 GR-DUET 性能有所提升。REVERIE 基准另用 RGS / RGSPL 指标：R³ 为 53.76 / 42.14 / 37.94 / 29.86（SR/SPL/RGS/RGSPL），Uncertainty-Aware Gaussian Map 的 RGS / RGSPL 为 37.65 / 27.01。 连续环境版 REVERIE-CE 目前有两篇报告，均为 val-unseen：Image2Nav（180° FOV）SR 53.7 / SPL 42.7 / NE 5.08 / OSR 59.5；[H2E](/Agentic-Navigation-Papers/#h2e)（四路 RGB，全部 3,189 个回合，VLA 须自行停止）SR 44.9 / SPL 38.4 / NE 6.90 / OSR 50.1。两者的观测与评测设置不同，动作空间也与离散 REVERIE 不同，因此不并入本表。
 
-## ④ LHPR-VLN · 长程多阶段导航
+<!-- /leaderboard:r2r-reverie -->
+
+## ⑨ LHPR-VLN · 长程多阶段导航
 {: id="-lhpr-vln--长程多阶段导航"}
+
+<!-- leaderboard:lhpr-vln generated from _data/leaderboards/lhpr-vln.json by scripts/leaderboards.py; do not edit -->
 
 连续环境 · Habitat 3 / HM3D · 多目 RGB（前方及左右 ±60°）· 2–4 个顺序子任务
 
@@ -222,6 +238,8 @@ Navigent 以冻结的 GPT-6 运行，离线用训练路线筛选提示词和执�
 注：ICL 使用训练场景准备的冻结知识包，不更新模型权重。10× 设置保留 1× 成功结果，仅扩展未成功任务，较早得分更高时保留该分数。Claude 对照的独立预算配置未在此节明确，记为 –；不假定与 GPT 完全相同。报告引用的 FantasyVLN / Aux-Think 成绩不视作它们在此 114 条子集上重新评测的证据。
 
 检索补充（2026-10-20）：[MMSP 2025 官方挑战赛](https://hcplab-sysu.github.io/LH-VLN/contest/) 提供评测与提交说明，但公开静态页未列出可核验的参赛方法成绩；[EASI 数据适配](https://huggingface.co/datasets/oscarqjh/LHPR-VLN_easi) 提供数据划分，数据卡本身没有模型成绩，暂不作为新增模型条目。
+
+<!-- /leaderboard:lhpr-vln -->
 
 > **说明**：以下论文因评测于真实世界 / 自建或非标准基准（如 Open-Nav、SparseVideoNav、CausalNav、VL-Nav 等），或属运动控制 / 操作 / 生成等非导航指标任务（Skill-Nav、RoboClaw、ABot-Claw 等），或为依赖性基础工作，未列入本篇与扩展篇的排行榜。详见各自章节。
 

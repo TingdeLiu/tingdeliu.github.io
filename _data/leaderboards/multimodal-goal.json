@@ -1,0 +1,59 @@
+{
+  "id": "multimodal-goal",
+  "title": {
+    "zh": "多模态目标与自建基准",
+    "en": "Multimodal goals and custom benchmarks"
+  },
+  "task": {
+    "zh": "目标导航",
+    "en": "Goal navigation"
+  },
+  "columns": [
+    "model",
+    "year",
+    "benchmark",
+    "paradigm",
+    "base",
+    "SR",
+    "SPL",
+    "code"
+  ],
+  "metrics": [
+    "SR",
+    "SPL"
+  ],
+  "group": "benchmark",
+  "intro": {
+    "zh": "多模态长程目标（GOAT-Bench）、交互实例与连续多阶段任务，以及目前只有一篇论文报告的自建基准",
+    "en": "Multimodal long-range goals (GOAT-Bench), interactive instance and continuous multi-stage tasks, and custom benchmarks currently reported by only one paper"
+  },
+  "notes": {
+    "zh": "注：GOAT-Bench 为 val-unseen，一个 episode 内依次给出类别、文字描述或图像形式的多个目标。IsaacLab 40-Scenes 为 X-NavDP 的点目标评测；ABotN-PointBench、Short-Horizon OVON 与 ABotN-POIBench 为 ABot-N1 的自建设定，PointBench 室内用零碰撞成功率（SR<1col），室外用三次碰撞内成功率（SR<3col），两者判定不同；POIBench 以到达入口 2 m 内为成功。HM3D (Point-Goal, 先验探索帧) 为 VNT-PA 的设定：规划器只读取一段先验探索轨迹的深度帧与位姿，不看当前视图，以停在目标 0.2 m 内为成功。仅有一行的基准不加粗；自建基准的结果不宜与其他表的数字比较。\n\nSuperNav 的 InteriorGS (Single-Object) 与 InteriorGS (Ordered Multi-Object) 是 Habitat-GS 中各 150 项的自建实例导航任务；多目标包含 2–5 个目标，要求按序到达批准视点的可导航距离 1 m 内并显式 STOP。Demand-Bench (Ordered Navigation) 使用 200 项需求驱动任务的改编协议，要求按序进入相关物体水平包围盒的 2 m 范围、不重复使用物体并显式 STOP，没有额外可见性检查；其数字不能直接与 DemandAgent 原协议比较，也不代表完成搬运或整理活动。同组两行比较 SuperNav 的几何与学习式后端，底层几何资源不同。\n\nAgenticJevNav 的 SR 统计六类模拟任务的 60 次试验，SPL 仅统计 T1–T4 四类静态任务的 40 次试验。",
+    "en": "Note: GOAT-Bench is val-unseen. Multiple goals in the form of categories, text descriptions or images are given in one episode. IsaacLab 40-Scenes is the point-goal evaluation of X-NavDP; ABotN-PointBench, Short-Horizon OVON and ABotN-POIBench are the self-built settings of ABot-N1. PointBench uses a zero-collision success rate indoors (SR&lt;1col) and a three-collision success rate (SR&lt;3col) outdoors. The two judgments are different; POIBench counts arrival within 2 m of the entrance as success. HM3D (Point-Goal, a priori exploration frame) is the setting of VNT-PA: the planner only reads the depth frame and pose of a segment of the a priori exploration trajectory, without looking at the current view, and stops within 0.2 m of the target as success. Benchmarks with a single row are not bolded; custom-benchmark results should not be compared with scores in other tables.\n\nSuperNav's InteriorGS (Single-Object) and InteriorGS (Ordered Multi-Object) are custom Habitat-GS instance-navigation benchmarks with 150 tasks each. Multi-object tasks contain 2–5 goals and require ordered arrivals within a 1 m navigable distance of approved viewpoints and explicit STOP. Demand-Bench (Ordered Navigation) adapts 200 demand-driven tasks to ordered arrivals within 2 m of objects' horizontal bounding boxes, without reusing objects and with explicit STOP, but without additional visibility checks. These scores cannot be directly compared to DemandAgent's original protocol and do not show completion of moving or organizing objects. Each group compares SuperNav's geometric and learned backends, whose low-level geometric resources differ.\n\nFor AgenticJevNav, SR covers 60 trials across six simulated task families, and SPL covers the 40 trials in the four static families T1–T4."
+  },
+  "rows": [
+    {"model": "EvoLife (四视角)", "link": "evolife", "api": true, "flag": "50 条序列、特权向导", "year": 2026, "benchmark": "GOAT-Bench", "paradigm": "免训练", "base": "GPT-6 Astra (ultra)", "SR": "99.3", "SPL": "81.9", "code": "–"},
+    {"model": "HSGNav (单目)", "link": "hsgnav", "api": true, "year": 2026, "benchmark": "GOAT-Bench", "paradigm": "免训练", "base": "GPT-4o", "SR": "71.2", "SPL": "50.3", "code": "否"},
+    {"model": "GSMem (单目)", "link": "gsmem", "api": true, "year": 2025, "benchmark": "GOAT-Bench", "paradigm": "免训练", "base": "GPT-4o", "SR": "67.2", "SPL": "46.9", "code": "否"},
+    {"model": "EvoMemNav (单目)", "link": "evomemnav", "year": 2026, "benchmark": "GOAT-Bench", "paradigm": "免训练", "base": "Qwen-8B", "SR": "59.6", "SPL": "38.9", "code": "否"},
+    {"model": "X-NavDP (单目)", "link": "x-navdp", "year": 2026, "benchmark": "IsaacLab 40-Scenes (Point-Goal)", "paradigm": "训练", "base": "–", "SR": "84.28", "SPL": "77.19", "code": "https://github.com/InternRobotics/NavDP"},
+    {"model": "ABot-N1 (三相机)", "link": "abot-n1", "year": 2026, "benchmark": "ABotN-PointBench (Indoor)", "paradigm": "训练", "base": "Qwen-3.5-4B + 2B", "SR": "95.4", "SPL": "93.7", "code": "否"},
+    {"model": "ABot-N1 (三相机)", "link": "abot-n1", "year": 2026, "benchmark": "ABotN-PointBench (Outdoor)", "paradigm": "训练", "base": "Qwen-3.5-4B + 2B", "SR": "92.9", "SPL": "91.4", "code": "否"},
+    {"model": "ABot-N1 (三相机)", "link": "abot-n1", "year": 2026, "benchmark": "Short-Horizon OVON", "paradigm": "训练", "base": "Qwen-3.5-4B + 2B", "SR": "84.9", "SPL": "51.8", "code": "否"},
+    {"model": "ABot-N1 (三相机)", "link": "abot-n1", "year": 2026, "benchmark": "ABotN-POIBench", "paradigm": "训练", "base": "Qwen-3.5-4B + 2B", "SR": "77.3", "SPL": "72.6", "code": "否"},
+    {"model": "VNT-PA (单目)", "link": "vnt-pa", "year": 2026, "benchmark": "HM3D (Point-Goal, 先验探索帧)", "paradigm": "训练", "base": "–", "SR": "93.3", "SPL": "90.4", "code": "否"},
+    {"model": "SuperNav-1.5 (四视角)", "link": "supernav-1-5", "api": true, "year": 2026, "benchmark": "InteriorGS (Single-Object)", "paradigm": "免训练", "base": "GPT-5.6-terra (high)", "SR": "79.33", "SPL": "42.46", "code": "–"},
+    {"model": "SuperNav-Geo (四视角)", "link": "supernav", "api": true, "year": 2026, "benchmark": "InteriorGS (Single-Object)", "paradigm": "免训练", "base": "GPT-5.6 Terra (high)", "SR": "78.00", "SPL": "41.27", "code": "–"},
+    {"model": "SuperNav-Learned (四视角)", "link": "supernav", "api": true, "year": 2026, "benchmark": "InteriorGS (Single-Object)", "paradigm": "训练", "base": "GPT-5.6 Terra (high)", "SR": "68.00", "SPL": "20.59", "code": "–"},
+    {"model": "SuperNav-1.5 (四视角)", "link": "supernav-1-5", "api": true, "year": 2026, "benchmark": "InteriorGS (Ordered Multi-Object)", "paradigm": "免训练", "base": "GPT-5.6-terra (high)", "SR": "52.00", "SPL": "24.94", "code": "–"},
+    {"model": "SuperNav-Geo (四视角)", "link": "supernav", "api": true, "year": 2026, "benchmark": "InteriorGS (Ordered Multi-Object)", "paradigm": "免训练", "base": "GPT-5.6 Terra (high)", "SR": "34.00", "SPL": "13.88", "code": "–"},
+    {"model": "SuperNav-Learned (四视角)", "link": "supernav", "api": true, "year": 2026, "benchmark": "InteriorGS (Ordered Multi-Object)", "paradigm": "训练", "base": "GPT-5.6 Terra (high)", "SR": "34.00", "SPL": "8.62", "code": "–"},
+    {"model": "SuperNav-1.5 (四视角)", "link": "supernav-1-5", "api": true, "year": 2026, "benchmark": "Demand-Bench (Ordered Navigation)", "paradigm": "免训练", "base": "GPT-5.6-terra (high)", "SR": "61.00", "SPL": "38.67", "code": "–"},
+    {"model": "SuperNav-Geo (四视角)", "link": "supernav", "api": true, "year": 2026, "benchmark": "Demand-Bench (Ordered Navigation)", "paradigm": "免训练", "base": "GPT-5.6 Terra (high)", "SR": "59.50", "SPL": "18.01", "code": "–"},
+    {"model": "SuperNav-Learned (四视角)", "link": "supernav", "api": true, "year": 2026, "benchmark": "Demand-Bench (Ordered Navigation)", "paradigm": "训练", "base": "GPT-5.6 Terra (high)", "SR": "45.00", "SPL": "16.03", "code": "–"},
+    {"model": "EvoLife (四视角)", "link": "evolife", "api": true, "flag": "100 条子集、特权向导", "year": 2026, "benchmark": "VL-LN", "paradigm": "免训练", "base": "GPT-6 Astra (ultra)", "SR": "99", "SPL": "76.2", "code": "–"},
+    {"model": "EvoLife (四视角)", "link": "evolife", "api": true, "flag": "100 条子集、特权向导", "year": 2026, "benchmark": "CoIN", "paradigm": "免训练", "base": "GPT-6 Astra (ultra)", "SR": "100", "SPL": "73.5", "code": "–"},
+    {"model": "EvoLife (四视角)", "link": "evolife", "api": true, "flag": "50 条序列、特权向导", "year": 2026, "benchmark": "LHPR-VLN", "paradigm": "免训练", "base": "GPT-6 Astra (ultra)", "SR": "98", "SPL": "–", "code": "–"},
+    {"model": "AgenticJevNav (单目)", "link": "agenticjevnav", "api": true, "year": 2026, "benchmark": "AgenticJevNav（六任务模拟）", "paradigm": "免训练", "base": "GPT-6 Astra (low)", "SR": "73.33", "SPL": "59.1", "code": "–"}
+  ]
+}

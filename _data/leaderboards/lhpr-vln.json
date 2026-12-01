@@ -1,0 +1,65 @@
+{
+  "id": "lhpr-vln",
+  "title": {
+    "zh": "LHPR-VLN · 长程多阶段导航",
+    "en": "LHPR-VLN · Long-horizon multi-stage navigation"
+  },
+  "task": {
+    "zh": "长程多阶段指令",
+    "en": "Long-horizon multi-stage"
+  },
+  "columns": [
+    "model",
+    "year",
+    "paradigm",
+    "base",
+    "setting",
+    "SR",
+    "ISR",
+    "CSR",
+    "CGT",
+    "NE",
+    "code"
+  ],
+  "metrics": [
+    "SR",
+    "ISR",
+    "CSR",
+    "CGT",
+    "NE"
+  ],
+  "group": "setting",
+  "intro": {
+    "zh": "连续环境 · Habitat 3 / HM3D · 多目 RGB（前方及左右 ±60°）· 2–4 个顺序子任务\n\n**LH-VLN** 是任务名称，**LHPR-VLN**（Long-Horizon Planning and Reasoning in VLN）是对应的 benchmark，由 NavGen 平台生成，包含 216 个场景中的 3,260 个任务，平均 150.95 个动作步。来源：[论文（CVPR 2025）](https://arxiv.org/abs/2412.09082) · [项目与代码](https://github.com/HCPLab-SYSU/LH-VLN)。\n\n按 SR 降序、同分按 CGT 降序排列。灰色行为筛选子集或额外输入条件下的参考成绩；加粗仅表示相同评测设置内的非零最优成功率指标（或最低 NE），不含灰色行。年份指结果来源发表年份；– 表示未报告或未核实。",
+    "en": "Continuous environments · Habitat 3 / HM3D · multi-view RGB (forward and ±60°) · 2–4 sequential subtasks\n\n**LH-VLN** names the task; **LHPR-VLN** (Long-Horizon Planning and Reasoning in VLN) is its benchmark. Generated with NavGen, it contains 3,260 tasks across 216 scenes, averaging 150.95 action steps. Sources: [paper (CVPR 2025)](https://arxiv.org/abs/2412.09082) · [project and code](https://github.com/HCPLab-SYSU/LH-VLN).\n\nRows are sorted by SR, then CGT, descending. Gray rows use a filtered subset or additional inputs and are reference-only; bold values mark nonzero best success scores (or lowest NE) within the same evaluation setting, excluding gray rows. Year refers to the result source; – means unreported or unverified."
+  },
+  "notes": {
+    "zh": "[A] 收录[论文 v3 Table 2](https://arxiv.org/html/2412.09082v3#S5.T2) 的多阶段任务结果，保留原文的「2–3 / 3–4 Subtasks」分组，SR 要求按指令顺序完成全部子任务；ISR 衡量独立子任务成功率，CSR 考虑前后子任务的成功依赖，CGT 在 CSR 基础上引入真值路径长度权重。成功率类指标沿用原表百分数，NE 单位为米；子任务成功不等于整个任务成功。\n\n注：开源列的 – 表示未核实该基准适配代码的公开情况。适配方式保留原文标签，Pretrain 表示使用预训练模型，Finetuned 表示在该数据集上微调，Zero-shot 表示零样本提示。MGDM 使用 Vicuna-7B v0，并结合 GPT-4 的 CoT 反馈及多粒度动态记忆。原表所有模型的完整任务 SR 均为 0；MGDM 的 4.69 / 3.30 / 5.83 是 3–4 子任务组的 ISR / CSR / CGT，不能当作完整任务 SR。论文 Table 3 的 step-by-step 结果属于另一种指令粒度，不混入本表。\n\n来源：[FantasyVLN（CVPR 2026）Table 2、§4.1](https://arxiv.org/html/2601.13976#S4.SS1) · [代码与模型入口](https://github.com/Fantasy-AMAP/fantasy-vln)。在任务与场景均未见的测试集上评测；[B] 为汇总结果，不能与按任务长度拆分的成绩直接比较。\n\n注：Aux-Think、CoT-VLA 由 FantasyVLN 作者依据论文实现；WorldVLA 基于官方代码适配 LH-VLN，不能把这些结果归为各方法原论文自行报告的成绩。开源列仍指该基准适配实现，– 表示未核实。MGDM 的汇总值按此文原表保留；FantasyVLN 采用 LH-VLN 公开实现，其中没有 GPT-4 CoT 模块，因此 [B] 行的 MGDM 不标闭源 API，原论文 [A] 行在导航中调用 GPT-4 生成思维链，标闭源 API。\n\n[LH-VLN 原论文附录 §9.3 / Table 8](https://arxiv.org/html/2412.09082v3#S9.SS3) 还评测了 InstructNav。它额外使用深度图、俯视地图及部分 Habitat 贪婪寻路接口，以灰色标记为不同输入条件的参考 [C]。\n\n来源：[Has GPT-6-Astra Achieved Embodied Intelligence? §9.7 / Table 9](https://arxiv.org/html/2610.22471#S9.SS7)。从 205 条 unseen 测试任务中按参考轨迹上的目标可见性筛选出 114 条、25 个场景；使用三视角 RGB，并允许同一指定房间内匹配物体作为成功目标。与原论文及 FantasyVLN 的评测口径不同，对应成绩灰显保留 [D]。\n\n注：ICL 使用训练场景准备的冻结知识包，不更新模型权重。10× 设置保留 1× 成功结果，仅扩展未成功任务，较早得分更高时保留该分数。Claude 对照的独立预算配置未在此节明确，记为 –；不假定与 GPT 完全相同。报告引用的 FantasyVLN / Aux-Think 成绩不视作它们在此 114 条子集上重新评测的证据。\n\n检索补充（2026-10-20）：[MMSP 2025 官方挑战赛](https://hcplab-sysu.github.io/LH-VLN/contest/) 提供评测与提交说明，但公开静态页未列出可核验的参赛方法成绩；[EASI 数据适配](https://huggingface.co/datasets/oscarqjh/LHPR-VLN_easi) 提供数据划分，数据卡本身没有模型成绩，暂不作为新增模型条目。",
+    "en": "[A] reproduces the multi-stage results from [v3 Table 2](https://arxiv.org/html/2412.09082v3#S5.T2), preserving its “2–3 / 3–4 Subtasks” groups. SR requires completing every subtask in the instructed order; ISR measures independent subtask success, CSR accounts for dependencies between successive successes, and CGT adds ground-truth path-length weighting to CSR. Success metrics retain the paper's percentages; NE is in meters. Subtask success does not imply full-task success.\n\nNote: – in the Open column means that public availability of the benchmark-specific implementation has not been verified. Adaptation labels follow the paper: Pretrain uses a pretrained model, Finetuned adapts it to this dataset, and Zero-shot uses prompting. MGDM uses Vicuna-7B v0 with GPT-4 CoT feedback and multi-granularity dynamic memory. All models in the original table have zero full-task SR. MGDM's 4.69 / 3.30 / 5.83 are ISR / CSR / CGT for the 3–4-subtask group, not full-task SR. The paper's Table 3 evaluates step-by-step instructions at a different granularity and is excluded here.\n\nSources: [FantasyVLN (CVPR 2026), Table 2 and §4.1](https://arxiv.org/html/2601.13976#S4.SS1) · [code and model links](https://github.com/Fantasy-AMAP/fantasy-vln). Evaluation uses unseen tasks and scenes. [B] reports aggregate results, which are not directly comparable to task-length groups.\n\nNote: The FantasyVLN authors reimplemented Aux-Think and CoT-VLA from their papers and adapted WorldVLA's official implementation to LH-VLN. These are not LH-VLN results reported by those methods' original authors. The Open column refers to the benchmark-specific implementation; – means unverified. MGDM's aggregate scores are preserved as reported in this comparison. FantasyVLN uses the public LH-VLN implementation, which has no GPT-4 CoT module, so the [B] MGDM row carries no Closed API badge; the original paper's [A] rows call GPT-4 for chain-of-thought during navigation and do.\n\nThe [LH-VLN appendix, §9.3 / Table 8](https://arxiv.org/html/2412.09082v3#S9.SS3), also evaluates InstructNav. It uses additional depth images, top-down maps, and parts of Habitat's greedy pathfinding interface, so its rows are gray reference entries [C].\n\nSource: [Has GPT-6-Astra Achieved Embodied Intelligence?, §9.7 / Table 9](https://arxiv.org/html/2610.22471#S9.SS7). The study filters 205 unseen test episodes by target visibility along reference trajectories, retaining 114 episodes across 25 scenes. It uses three RGB views and accepts a matching target object in the specified room. This differs from the original and FantasyVLN protocols; the corresponding rows are flagged as nonstandard [D].\n\nNote: ICL uses a frozen knowledge package prepared from training scenes without updating model weights. The 10× setting retains successful 1× outcomes, extends only unsuccessful episodes, and preserves earlier scores when higher. This section does not specify Claude's separate action budget, so it is marked – rather than assumed identical to GPT's. The report's cited FantasyVLN / Aux-Think scores are not evidence of reevaluation on this 114-episode subset.\n\nSearch notes (2026-10-20): The [official MMSP 2025 challenge](https://hcplab-sysu.github.io/LH-VLN/contest/) provides evaluation and submission instructions, but its public static page does not list verifiable participant scores. The [EASI dataset adaptation](https://huggingface.co/datasets/oscarqjh/LHPR-VLN_easi) provides data splits but no model scores in its dataset card, so it is not added as a model entry."
+  },
+  "rows": [
+    {"model": "GPT-6-Astra Max + ICL (多目)", "api": true, "flag": "114 条子集 · 10× 预算", "suffix": "[D]", "year": 2026, "paradigm": "免训练", "base": "GPT-6-Astra", "setting": "114 条子集 · 5,000 步", "SR": "28.95", "ISR": "62.87", "CSR": "52.97", "CGT": "52.58", "NE": "–", "code": "–"},
+    {"model": "GPT-6-Astra Max + ICL (多目)", "api": true, "flag": "114 条子集 · 1× 预算", "suffix": "[D]", "year": 2026, "paradigm": "免训练", "base": "GPT-6-Astra", "setting": "114 条子集 · 500 步", "SR": "21.05", "ISR": "54.68", "CSR": "44.55", "CGT": "43.91", "NE": "–", "code": "–"},
+    {"model": "Claude Code Opus-5", "api": true, "flag": "报告中的 Agent 对照", "suffix": "[D]", "year": 2026, "paradigm": "免训练", "base": "Opus-5", "setting": "114 条子集 · – 步", "SR": "5.26", "ISR": "26.87", "CSR": "17.82", "CGT": "17.84", "NE": "–", "code": "–"},
+    {"model": "FantasyVLN", "link": "https://github.com/Fantasy-AMAP/fantasy-vln", "suffix": "[B]", "year": 2026, "paradigm": "训练", "base": "–", "setting": "汇总", "SR": "2.44", "ISR": "11.01", "CSR": "9.64", "CGT": "8.99", "NE": "–", "code": "https://github.com/Fantasy-AMAP/fantasy-vln"},
+    {"model": "Aux-Think [B]", "year": 2026, "paradigm": "训练", "base": "–", "setting": "汇总", "SR": "0.65", "ISR": "3.16", "CSR": "2.04", "CGT": "1.47", "NE": "–", "code": "–"},
+    {"model": "MGDM (多目)", "link": "https://github.com/HCPLab-SYSU/LH-VLN", "api": true, "suffix": "(Finetuned) [A]", "year": 2025, "paradigm": "训练", "base": "Vicuna-7B v0", "setting": "3–4 子任务", "SR": "0.0", "ISR": "4.69", "CSR": "3.30", "CGT": "5.83", "NE": "1.23", "code": "https://github.com/HCPLab-SYSU/LH-VLN"},
+    {"model": "NaviLLM (多目) (Finetuned) [A]", "year": 2025, "paradigm": "训练", "base": "–", "setting": "3–4 子任务", "SR": "0.0", "ISR": "3.54", "CSR": "2.53", "CGT": "5.24", "NE": "9.79", "code": "–"},
+    {"model": "GPT-4 + NaviLLM (多目) (Pretrain)", "api": true, "suffix": "[A]", "year": 2025, "paradigm": "训练", "base": "–", "setting": "3–4 子任务", "SR": "0.0", "ISR": "4.37", "CSR": "2.91", "CGT": "5.23", "NE": "10.00", "code": "–"},
+    {"model": "MGDM [B]", "year": 2026, "paradigm": "训练", "base": "Vicuna-7B v0", "setting": "汇总", "SR": "0.00", "ISR": "2.34", "CSR": "1.65", "CGT": "2.91", "NE": "–", "code": "https://github.com/HCPLab-SYSU/LH-VLN"},
+    {"model": "GPT-4 + NaviLLM", "api": true, "suffix": "[B]", "year": 2026, "paradigm": "训练", "base": "–", "setting": "汇总", "SR": "0.00", "ISR": "2.19", "CSR": "1.45", "CGT": "2.61", "NE": "–", "code": "–"},
+    {"model": "MGDM (多目)", "link": "https://github.com/HCPLab-SYSU/LH-VLN", "api": true, "suffix": "(Finetuned) [A]", "year": 2025, "paradigm": "训练", "base": "Vicuna-7B v0", "setting": "2–3 子任务", "SR": "0.0", "ISR": "0.0", "CSR": "0.0", "CGT": "0.0", "NE": "3.54", "code": "https://github.com/HCPLab-SYSU/LH-VLN"},
+    {"model": "NaviLLM (多目) (Pretrain) [A]", "year": 2025, "paradigm": "训练", "base": "–", "setting": "2–3 子任务", "SR": "0.0", "ISR": "0.0", "CSR": "0.0", "CGT": "0.0", "NE": "12.11", "code": "–"},
+    {"model": "GPT-4 + NaviLLM (多目) (Pretrain)", "api": true, "suffix": "[A]", "year": 2025, "paradigm": "训练", "base": "–", "setting": "2–3 子任务", "SR": "0.0", "ISR": "0.0", "CSR": "0.0", "CGT": "0.0", "NE": "12.23", "code": "–"},
+    {"model": "NaviLLM (多目) (Finetuned) [A]", "year": 2025, "paradigm": "训练", "base": "–", "setting": "2–3 子任务", "SR": "0.0", "ISR": "0.0", "CSR": "0.0", "CGT": "0.0", "NE": "12.24", "code": "–"},
+    {"model": "Random [A]", "year": 2025, "paradigm": "–", "base": "–", "setting": "2–3 子任务", "SR": "0.0", "ISR": "0.0", "CSR": "0.0", "CGT": "0.0", "NE": "14.09", "code": "–"},
+    {"model": "GLM-4v prompt (多目) (Zero-shot) [A]", "year": 2025, "paradigm": "免训练", "base": "GLM-4v", "setting": "2–3 子任务", "SR": "0.0", "ISR": "0.0", "CSR": "0.0", "CGT": "0.0", "NE": "15.63", "code": "–"},
+    {"model": "NaviLLM (多目) (Pretrain) [A]", "year": 2025, "paradigm": "训练", "base": "–", "setting": "3–4 子任务", "SR": "0.0", "ISR": "0.0", "CSR": "0.0", "CGT": "0.0", "NE": "10.04", "code": "–"},
+    {"model": "Random [A]", "year": 2025, "paradigm": "–", "base": "–", "setting": "3–4 子任务", "SR": "0.0", "ISR": "0.0", "CSR": "0.0", "CGT": "0.0", "NE": "10.91", "code": "–"},
+    {"model": "GLM-4v prompt (多目) (Zero-shot) [A]", "year": 2025, "paradigm": "免训练", "base": "GLM-4v", "setting": "3–4 子任务", "SR": "0.0", "ISR": "0.0", "CSR": "0.0", "CGT": "0.0", "NE": "10.97", "code": "–"},
+    {"model": "CoT-VLA [B]", "year": 2026, "paradigm": "训练", "base": "–", "setting": "汇总", "SR": "0.00", "ISR": "0.00", "CSR": "0.00", "CGT": "0.00", "NE": "–", "code": "–"},
+    {"model": "WorldVLA [B]", "year": 2026, "paradigm": "训练", "base": "–", "setting": "汇总", "SR": "0.00", "ISR": "0.00", "CSR": "0.00", "CGT": "0.00", "NE": "–", "code": "–"},
+    {"model": "InstructNav", "link": "https://arxiv.org/abs/2406.04882", "api": true, "flag": "额外深度 / 地图 / 寻路接口", "suffix": "[C]", "year": 2025, "paradigm": "免训练", "base": "–", "setting": "2–3 子任务", "SR": "0.00", "ISR": "0.00", "CSR": "0.00", "CGT": "0.00", "NE": "10.80", "code": "–"},
+    {"model": "InstructNav", "link": "https://arxiv.org/abs/2406.04882", "api": true, "flag": "额外深度 / 地图 / 寻路接口", "suffix": "[C]", "year": 2025, "paradigm": "免训练", "base": "–", "setting": "3–4 子任务", "SR": "0.00", "ISR": "0.00", "CSR": "0.00", "CGT": "0.00", "NE": "8.38", "code": "–"}
+  ]
+}

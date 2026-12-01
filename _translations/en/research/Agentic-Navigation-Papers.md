@@ -5,10 +5,10 @@ translation_id: agentic-navigation-papers
 permalink: /en/Agentic-Navigation-Papers/
 source_path: _posts/research/2026-11-07-VLN-Papers-AgenticNav.md
 source_url: /Agentic-Navigation-Papers/
-source_revision_date: 2026-11-26
-translation_updated: 2026-11-26
+source_revision_date: 2026-12-01
+translation_updated: 2026-12-01
 title: "VLN Papers: Agentic Navigation"
-date: 2026-11-26
+date: 2026-12-01
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: false
@@ -22,7 +22,7 @@ excerpt: "29 readings on tool use, active interaction, spatial memory, and conti
 
 > This collection covers 29 works on how LLM/VLM agents call perception and movement tools, request help, read and write spatial memory, and replan or resume tasks using execution feedback. It includes supporting work on mobile manipulation and spatial mapping; individual papers need not implement every mechanism.
 >
-> Papers are grouped by research focus. Agent systems evaluated on goal navigation, such as SuperNav, NavHarness, and EvoLife, are read here. See [Goal Navigation](/en/VLN-Papers-Extended/) for goal-navigation methods and leaderboards, and [Instruction Following](/en/VLN-Papers/) for instruction-following methods and results.
+> Papers are grouped by research focus. Agent systems evaluated on goal navigation, such as SuperNav, NavHarness, and EvoLife, are read here. See [Goal Navigation](/en/VLN-Papers-Extended/) for goal-navigation methods and leaderboards, and [Instruction Following](/en/VLN-Papers/) for instruction-following methods and results. Results that papers here report on standard benchmarks appear in those leaderboards, and all leaderboards are collected on the [Embodied Navigation Leaderboard](/en/VLN-Leaderboard/).
 
 <div id="paper-filter-bar" class="paper-filter-bar"></div>
 

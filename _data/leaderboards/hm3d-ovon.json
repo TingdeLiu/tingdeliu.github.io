@@ -1,0 +1,58 @@
+{
+  "id": "hm3d-ovon",
+  "title": {
+    "zh": "开放词汇物体目标 · HM3D-OVON",
+    "en": "Open-vocabulary object goals · HM3D-OVON"
+  },
+  "task": {
+    "zh": "目标导航",
+    "en": "Goal navigation"
+  },
+  "columns": [
+    "model",
+    "year",
+    "paradigm",
+    "base",
+    "SR",
+    "SPL",
+    "code"
+  ],
+  "metrics": [
+    "SR",
+    "SPL"
+  ],
+  "group": null,
+  "intro": {
+    "zh": "开放词汇物体导航；除注明外均为 val-unseen，标 † 的行原文未写明划分",
+    "en": "Open-vocabulary object navigation; val-unseen unless otherwise noted, lines marked † are unspecified in the original text"
+  },
+  "notes": {
+    "zh": "注：† SysNav、AstraNav-World 与 JanusVLN 原文只给出一列 HM3D-OVON 结果，未写明划分；NavFoM 为四视角设定（单视角为 43.6 / 31.3）；OmniNav 为启用慢思考系统的 OmniNav*。LocalNav-Claude 是直接用 Claude Sonnet 4.6 做决策的免训练版本，LocalNav-Qwen 是用 Claude 轨迹做 SFT 蒸馏的 Qwen3.5-4B。\n\n补充：SuperNav 使用 120 条 val-unseen 子集，分别报告 0.25 m 与 1 m 阈值，均列为灰色行；评测不额外要求 Habitat STOP，各配置中两项指定的不可达目标任务按采用的规则贡献 SR 与 SPL 为 1。SuperNav-Geo-Astra 为相同几何后端与完整框架上的 GPT-6 Astra（medium）配置，其余 SuperNav 行使用 GPT-5.6 Terra（high）；模型与推理设置同时变化。\n\nSuperNav-1.5 使用 120 条 val-unseen 子集，要求显式 STOP 且到目标视点的可导航距离严格小于 1 m。论文将 3 条目标在导航网格上不可达的任务计为成功，并各赋予 SPL 1。3600 秒和 500 步两种预算分开灰显，不参与最优值加粗。",
+    "en": "Note: † The original text of SysNav, AstraNav-World and JanusVLN only gives one column of HM3D-OVON results, without specifying the division; NavFoM is four views setting (single viewing angle is 43.6 / 31.3); OmniNav is OmniNav* with slow thinking system enabled. LocalNav-Claude is a training-free version that directly uses Claude Sonnet 4.6 to make decisions. LocalNav-Qwen is Qwen3.5-4B that uses Claude trajectories for SFT distillation.\n\nAdditional note: SuperNav uses a 120-episode val-unseen subset, reporting 0.25 m and 1 m thresholds separately; all these rows are gray. Scoring does not additionally require Habitat STOP, and two designated unreachable-goal episodes per configuration contribute one to SR and SPL under the adopted rule. SuperNav-Geo-Astra uses GPT-6 Astra (medium) with the same geometric backend and full harness; the other SuperNav rows use GPT-5.6 Terra (high), changing both the model and reasoning setting.\n\nSuperNav-1.5 reports the 120-episode val-unseen subset with a strict threshold below 1 m and an explicit STOP. The paper counts three episodes whose goals are unreachable on the navigation mesh as successful with SPL 1. The 3600-second and 500-step rows are shown separately in gray and excluded from the best-score highlighting."
+  },
+  "rows": [
+    {"model": "EvoLife (四视角)", "link": "evolife", "api": true, "flag": "100 条子集、特权向导", "year": 2026, "paradigm": "免训练", "base": "GPT-6 Astra (ultra)", "SR": "100", "SPL": "71.4", "code": "–"},
+    {"model": "SuperNav-1.5 (四视角)", "link": "supernav-1-5", "api": true, "flag": "120 条子集，1 m，3600 s", "year": 2026, "paradigm": "免训练", "base": "GPT-5.6-terra (high)", "SR": "80.00", "SPL": "43.17", "code": "–"},
+    {"model": "SuperNav-Geo-Astra (四视角)", "link": "supernav", "api": true, "flag": "120 条子集，1 m", "year": 2026, "paradigm": "免训练", "base": "GPT-6 Astra (medium)", "SR": "79.17", "SPL": "49.74", "code": "–"},
+    {"model": "SuperNav-1.5 (四视角)", "link": "supernav-1-5", "api": true, "flag": "120 条子集，1 m，500 步", "year": 2026, "paradigm": "免训练", "base": "GPT-5.6-terra (high)", "SR": "78.33", "SPL": "43.54", "code": "–"},
+    {"model": "SuperNav-Geo (四视角)", "link": "supernav", "api": true, "flag": "120 条子集，1 m", "year": 2026, "paradigm": "免训练", "base": "GPT-5.6 Terra (high)", "SR": "73.33", "SPL": "41.05", "code": "–"},
+    {"model": "SuperNav-Geo-Astra (四视角)", "link": "supernav", "api": true, "flag": "120 条子集，0.25 m", "year": 2026, "paradigm": "免训练", "base": "GPT-6 Astra (medium)", "SR": "71.67", "SPL": "45.79", "code": "–"},
+    {"model": "SuperNav-Learned (四视角)", "link": "supernav", "api": true, "flag": "120 条子集，1 m", "year": 2026, "paradigm": "训练", "base": "GPT-5.6 Terra (high)", "SR": "70.83", "SPL": "14.43", "code": "–"},
+    {"model": "SuperNav-Geo (四视角)", "link": "supernav", "api": true, "flag": "120 条子集，0.25 m", "year": 2026, "paradigm": "免训练", "base": "GPT-5.6 Terra (high)", "SR": "68.33", "SPL": "38.37", "code": "–"},
+    {"model": "Hydra-Nav (单目)", "link": "hydra-nav", "year": 2026, "paradigm": "训练", "base": "Qwen2.5-VL-7B", "SR": "66.3", "SPL": "37.4", "code": "否"},
+    {"model": "SuperNav-Learned (四视角)", "link": "supernav", "api": true, "flag": "120 条子集，0.25 m", "year": 2026, "paradigm": "训练", "base": "GPT-5.6 Terra (high)", "SR": "65.00", "SPL": "13.55", "code": "–"},
+    {"model": "HarnessVLN (单目)", "link": "harnessvln", "api": true, "year": 2026, "paradigm": "免训练", "base": "GPT-5.6-luna", "SR": "59.3", "SPL": "36.6", "code": "否"},
+    {"model": "OmniNav (多目)", "link": "omninav", "year": 2026, "paradigm": "训练", "base": "Qwen2.5-VL-3B", "SR": "59.2", "SPL": "33.2", "code": "https://github.com/amap-cvlab/OmniNav"},
+    {"model": "AECNav (单目)", "link": "aecnav", "year": 2026, "paradigm": "免训练", "base": "DeepSeek-V4-Flash", "SR": "57.3", "SPL": "30.5", "code": "否"},
+    {"model": "SysNav (单目)", "link": "sysnav", "api": true, "suffix": "<sup>†</sup>", "year": 2026, "paradigm": "免训练", "base": "Gemini-2.5-Flash", "SR": "54.9", "SPL": "26.1", "code": "https://github.com/zwandering/SysNav"},
+    {"model": "Qwen-RobotNav (单目)", "link": "qwen-robotnav", "year": 2026, "paradigm": "训练", "base": "Qwen3-VL-4B", "SR": "53.1", "SPL": "20.9", "code": "否"},
+    {"model": "Qwen-RobotNav (单目)", "link": "qwen-robotnav", "year": 2026, "paradigm": "训练", "base": "Qwen3-VL-8B", "SR": "51.2", "SPL": "24.0", "code": "否"},
+    {"model": "VLingNav (单目)", "link": "vlingnav", "year": 2026, "paradigm": "训练", "base": "LLaVA-Video-7B", "SR": "50.1", "SPL": "24.6", "code": "否"},
+    {"model": "LightNav-0 (单目)", "link": "lightnav-0", "year": 2026, "paradigm": "训练", "base": "Qwen3-VL-4B", "SR": "47.0", "SPL": "24.2", "code": "https://github.com/lightorigins/LightNav-0"},
+    {"model": "AstraNav-World (多目)", "link": "astranav-world", "suffix": "<sup>†</sup>", "year": 2025, "paradigm": "训练", "base": "Qwen2.5-VL-3B", "SR": "45.7", "SPL": "28.7", "code": "https://github.com/amap-cvlab/AstraNav-World"},
+    {"model": "NavFoM (多目)", "link": "navfom", "year": 2025, "paradigm": "训练", "base": "Qwen2-7B", "SR": "45.2", "SPL": "31.9", "code": "否"},
+    {"model": "JanusVLN (单目)", "link": "janusvln", "suffix": "<sup>†</sup>", "year": 2026, "paradigm": "训练", "base": "Janus-Pro-7B", "SR": "44.9", "SPL": "31.7", "code": "https://github.com/MIV-XJTU/JanusVLN"},
+    {"model": "LocalNav-Claude (单目)", "link": "localnav", "api": true, "year": 2026, "paradigm": "免训练", "base": "Claude Sonnet 4.6", "SR": "39.7", "SPL": "19.7", "code": "否"},
+    {"model": "LocalNav-Qwen (单目)", "link": "localnav", "year": 2026, "paradigm": "训练", "base": "Qwen3.5-4B", "SR": "34.5", "SPL": "17.2", "code": "否"}
+  ]
+}

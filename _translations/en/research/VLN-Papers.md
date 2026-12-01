@@ -5,10 +5,10 @@ translation_id: vln-papers
 permalink: /en/VLN-Papers/
 source_path: _posts/research/2026-01-05-VLN-Papers-InstructionFollowing.md
 source_url: /VLN-Papers/
-source_revision_date: 2026-11-26
-translation_updated: 2026-11-26
+source_revision_date: 2026-12-01
+translation_updated: 2026-12-01
 title: "VLN Papers: Instruction Following"
-date: 2026-11-26
+date: 2026-12-01
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: false
@@ -31,67 +31,72 @@ excerpt: "50 detailed readings on instruction-following VLN, with benchmark lead
 # Performance leaderboards
 {: id="性能排行榜"}
 
-> ⚠️ **Do not compare scores across different benchmarks.** This page groups instruction-following results by benchmark: ① R2R-CE and ② RxR-CE use continuous environments with step-by-step first-person control; ③ R2R / REVERIE use panoramic decisions on discrete navigation graphs; ④ LHPR-VLN evaluates long-horizon multi-stage instruction following in continuous environments. Task definitions and sensor configurations differ, so SR is not comparable across these tables. ObjectNav, HM3D-OVON, image-goal, and point-goal results are in the goal-navigation collection's [leaderboards](/en/VLN-Papers-Extended/#goal-nav-leaderboard).
+> 📊 **Only here for the numbers?** All leaderboards from this collection and the [goal-navigation collection](/en/VLN-Papers-Extended/#goal-nav-leaderboard) are collected on the [Embodied Navigation Leaderboard](/en/VLN-Leaderboard/), with an overview of every table and a cross-benchmark view of the same models. The tables below are generated from the same data, so the two pages always match.
+
+> ⚠️ **Do not compare scores across different benchmarks.** This page groups instruction-following results by benchmark: ① R2R-CE and ② RxR-CE use continuous environments with step-by-step first-person control; ③ R2R / REVERIE use panoramic decisions on discrete navigation graphs; ⑨ LHPR-VLN evaluates long-horizon multi-stage instruction following in continuous environments. Task definitions and sensor configurations differ, so SR is not comparable across these tables. ObjectNav, HM3D-OVON, image-goal, and point-goal results are in the goal-navigation collection's [leaderboards](/en/VLN-Papers-Extended/#goal-nav-leaderboard).
 >
 > **Reading the tables:** **Trained** means trained or fine-tuned on navigation data, including navigation foundation models evaluated through cross-task zero-shot transfer. **Training-free** means no navigation model is trained: the system combines existing large models, detection or segmentation models, and rules or planners. Calling a pretrained low-level point-goal controller does not change this classification. The **Closed API** badge marks methods that call a closed model such as GPT, Gemini or Claude through an API at inference time. This is separate from the paradigm: a trained model can still call one at inference time, as NavGPT-3's planner does, while using a large model only to build training data or for offline preprocessing does not count. In the chart view, bar colors show whether a method calls a closed API. Gray rows use nonstandard protocols, such as validation subsets, and are excluded from best-value bolding. Bold values are the best among non-gray rows within the same benchmark. The filters select paradigm, inference, input configuration, and open-source availability, and can hide gray rows.
+
 
 <div id="lb-filter-bar" class="lb-filter-bar"></div>
 
 ## ① R2R-CE
 {: id="-r2r-ce"}
 
+<!-- leaderboard:r2r-ce generated from _data/leaderboards/r2r-ce.json by scripts/leaderboards.py; do not edit -->
+
 Continuous environment · English commands · val-unseen (1839 items in total)
 
-|Model|Year|Paradigm|Base model|SR ↑|SPL ↑|NE ↓|OSR ↑|Open source|
+| Model | Year | Paradigm | Base model | SR ↑ | SPL ↑ | NE ↓ | OSR ↑ | Open source |
 |:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
 | [Navigent (multi-view)](/en/Agentic-Navigation-Papers/#navigent) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | Training-free | GPT-6 | **84.0** | 72.9 | 2.22 | 86.1 | [Yes](https://github.com/MarsLab-Navigent/Navigent) |
-|[NavGPT-3 (four views · Astra)](/en/Agentic-Navigation-Papers/#navgpt-3) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span>|2026|Trained|GPT-6-Astra/Qwen3-VL-8B|81.51|70.42|**2.18**|**86.99**|[Yes](https://github.com/metacognitionai/NavGPT-3)|
-|[GPT-6-Astra (monocular · ultra)](/en/Agentic-Navigation-Papers/#gpt-6-astra) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">100 subset </span>|2026|Training-free|GPT-6-Astra|81.3|71.5|2.9|83.7|No|
-|[Robostral Navigate (monocular)](#robostral-navigate)|2026|Trained|Mistral-8B|77.4|**74.2**|3.20|81.3|No|
-|[SimpleVLN (monocular)](#simplevln)|2026|Trained|Qwen3.5-9B|76.7|72.6|2.63|84.1|No|
-|[GPT-6-Astra (monocular · medium)](/en/Agentic-Navigation-Papers/#gpt-6-astra) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">100 subset </span>|2026|Training-free|GPT-6-Astra|75.7|65.6|3.0|80.7|No|
-|[NavGPT VLA 8B (four views)](/en/Agentic-Navigation-Papers/#navgpt-3)|2026|Trained|Qwen3-VL-8B|74.51|68.54|3.29|80.19|[Yes](https://github.com/metacognitionai/NavGPT-3)|
-|[Efficient-VLN (monocular)](#efficient-vln)|2025|Trained|Qwen3-VL-8B|73.2|65.0|3.29|78.2|No|
-|[Qwen-RobotNav (panoramic)](#qwen-robotnav)|2026|Trained|Qwen3-VL-8B|72.1|66.6|3.53|78.5|No|
-|[Talk2Escape + GTA (four views)](/en/Agentic-Navigation-Papers/#talk2escape) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">100 subset</span>|2026|Training-free|Gemini 3.1 Pro|72.0|49.4|4.80|66.0|No|
-|[ABot-N1 (three cameras)](#abot-n1)|2026|Trained|Qwen-3.5-4B + 2B|70.9|67.5|3.32|75.2|No|
-|[Image2Nav (180° FOV)](#image2sim)|2026|Trained|Qwen3-VL-4B|70.3|65.6|3.71|76.1|[Yes](https://github.com/MrZihan/Image2Sim)|
-|[GroundingVLN (three cameras)](#groundingvln)|2026|Trained|Qwen3.5-4B|69.9|64.1|3.66|74.8|No|
-|[OmniNav (multi-view)](#omninav)|2026|Trained|Qwen2.5-VL-3B|69.5|66.1|3.74|74.6|[Yes](https://github.com/amap-cvlab/OmniNav)|
-|[RSI-Nav](#rsi-nav)|2026|Trained|Qwen3.5-9B|68.6|58.6|3.70|78.0|[Yes](https://github.com/OpenGVLab/RSI-Nav)|
-|[LightNav-0 (monocular)](#lightnav-0)|2026|Trained|Qwen3-VL-4B|68.5|62.8|3.91|73.7|[Yes](https://github.com/lightorigins/LightNav-0)|
-|[AstraNav-World (multi-view)](#astranav-world)|2025|Trained|Qwen2.5-VL-3B|67.9|65.4|3.86|73.9|[Yes](https://github.com/amap-cvlab/AstraNav-World)|
-|[SeekVLN (monocular, three views on demand)](#seekvln)|2026|Trained|Aux-Think / NVILA-lite-8B|67.5|61.4|3.7|75.2|No|
-|[SEDualVLN (monocular)](#sedualvln)|2026|Trained|LLaVA-Video-7B|67.3|62.5|3.75|73.7|No|
-|[AgentVLN (monocular)](/en/Agentic-Navigation-Papers/#agentvln)|2026|Trained|Qwen2.5-VL-3B|67.2|64.7|3.88|73.5|[Yes](https://github.com/Allenxinn/AgentVLN)|
-|[Qwen-RobotNav (monocular)](#qwen-robotnav)|2026|Trained|Qwen3-VL-4B|66.9|60.5|4.22|73.6|No|
-|[TAMP-Nav (multi-view)](#tamp-nav)|2026|Trained|Qwen2.5-VL-7B|66.2|58.8|3.85|74.5|[Yes](https://github.com/ZJU-OmniAI/Embodied-Omni)|
-|[Dual-Anchoring (monocular)](#dual-anchoring)|2026|Trained|LLaVA-Video-7B|65.6|62.1|–|–|No|
-|[AwareVLN (monocular)](#awarevln)|2026|Trained|Vicuna-7B|65.4|55.1|4.02|73.5|[Yes](https://github.com/GWxuan/AwareVLN)|
-|[CorrectNav (monocular)](#correctnav)|2025|Trained|–|65.1|62.3|4.24|67.5|[Yes](https://github.com/owlet914/CorrectNav)|
-|[DualVLN (monocular)](#dualvln)|2025|Trained|Qwen2.5-VL-7B|64.3|58.5|4.05|70.7|[Yes](https://github.com/InternRobotics/InternNav)|
-|[Talk2Escape + NavGPT (four views)](/en/Agentic-Navigation-Papers/#talk2escape) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">100 subset</span>|2026|Training-free|Gemini 3.1 Pro|64.0|46.4|4.84|60.0|No|
-|[VLN-Cache (monocular)](#vln-cache)|2026|Trained|Qwen2.5-VL-7B|63.1|57.6|–|–|No|
-|[ReflectVLN (monocular)](/en/Agentic-Navigation-Papers/#reflectvln)|2026|Trained|Qwen2.5-VL-3B|62.8|58.5|4.19|67.3|No|
-|[NavFoM (multi-view)](#navfom)|2025|Trained|Qwen2-7B|61.7|55.3|4.61|72.1|No|
-|[GA-VLN (monocular)](#ga-vln)|2026|Trained|LLaVA-Video-7B|61.0|55.2|4.80|67.6|[Yes](https://github.com/jahhaoyang/GA-VLN)|
-|[HarnessVLN (monocular)](/en/Agentic-Navigation-Papers/#harnessvln) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span>|2026|Training-free|GPT-5.5|60.8|43.5|4.01|72.7|No|
-|[JanusVLN (monocular)](#janusvln)|2026|Trained|Janus-Pro-7B|60.5|56.8|4.78|65.2|[Yes](https://github.com/MIV-XJTU/JanusVLN)|
-|[RynnBrain-Nav (monocular)](#rynnbrain)|2026|Trained|–|58.6|49.6|4.92|71.6|[Yes](https://github.com/alibaba-damo-academy/RynnBrain)|
-|[DGNav (panoramic)](#dgnav)|2026|Trained|–|58.56|50.08|4.66|64.82|[Yes](https://github.com/shannanshouyin/DGNav)|
-|[MemVLN-8B (monocular)](#memvln)|2026|Trained|Qwen3-VL-8B|58.4|51.2|4.98|65.3|No|
-|[BudVLN (monocular)](#budvln)|2026|Trained|LLaVA-1.5-7B|57.6|51.1|–|–|No|
-|[StreamVLN (monocular)](#streamvln)|2025|Trained|LLaVA-Video-7B|56.4|50.2|4.90|63.6|[Yes](https://github.com/OpenRobotLab/StreamVLN)|
-|[DecoVLN (monocular)](#decovln)|2026|Trained|LLaVA-Video-7B|56.3|50.5|5.01|63.5|No|
-|[AgenticNav (panoramic)](/en/Agentic-Navigation-Papers/#agenticnav) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">100 subset</span>|2026|Training-free|GPT-5.5|55.0|48.41|5.19|65.0|No|
-|[Goal2Pixel (monocular)](#goal2pixel)|2025|Trained|LLaVA-1.5-7B|54.1|52.5|4.85|59.9|No|
-|[HSGM (monocular)](#hsgm) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span>|2026|Training-free|GPT-5|47.9|32.8|5.42|58.7|[Yes](https://github.com/Teacher-Tom/HSGM_public)|
-|[SparseNav (monocular)](/en/Agentic-Navigation-Papers/#sparsenav) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span>|2026|Training-free|GPT-5|42.8|35.2|5.96|53.4|No|
-|[MapNav (monocular)](#mapnav)|2025|Trained|LLaVA-Onevision-7B|39.7|37.2|5.43|53.0|[Yes](https://github.com/linglingxiansen/MapNav)|
-|[NaVid (monocular)](#navid)|2024|Trained|–|37.4|35.9|5.47|49.1|[Yes](https://github.com/jzhzhang/NaVid-VLN-CE)|
-|[VLN-R1 (monocular)](#vln-r1)|2025|Trained|Qwen2-VL-7B|30.2|21.8|7.0|41.2|No|
-|[VLN-R1 (monocular)](#vln-r1)|2025|Trained|Qwen2-VL-2B|25.6|20.5|10.2|37.5|No|
-|[OneVLA (monocular)](#onevla-a-unified-framework-for-embodied-tasks)|2026|Trained|Qwen2.5-VL-3B|–|–|–|68.6|[Yes](https://github.com/linglingxiansen/OneVLA)|
+| [NavGPT-3 (four views · Astra)](/en/Agentic-Navigation-Papers/#navgpt-3) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | Trained | GPT-6-Astra/Qwen3-VL-8B | 81.51 | 70.42 | **2.18** | **86.99** | [Yes](https://github.com/metacognitionai/NavGPT-3) |
+| [GPT-6-Astra (monocular · ultra)](/en/Agentic-Navigation-Papers/#gpt-6-astra) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">100-episode subset</span> | 2026 | Training-free | GPT-6-Astra | 81.3 | 71.5 | 2.9 | 83.7 | No |
+| [Robostral Navigate (monocular)](#robostral-navigate) | 2026 | Trained | Mistral-8B | 77.4 | **74.2** | 3.20 | 81.3 | No |
+| [SimpleVLN (monocular)](#simplevln) | 2026 | Trained | Qwen3.5-9B | 76.7 | 72.6 | 2.63 | 84.1 | No |
+| [GPT-6-Astra (monocular · medium)](/en/Agentic-Navigation-Papers/#gpt-6-astra) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">100-episode subset</span> | 2026 | Training-free | GPT-6-Astra | 75.7 | 65.6 | 3.0 | 80.7 | No |
+| [NavGPT VLA 8B (four views)](/en/Agentic-Navigation-Papers/#navgpt-3) | 2026 | Trained | Qwen3-VL-8B | 74.51 | 68.54 | 3.29 | 80.19 | [Yes](https://github.com/metacognitionai/NavGPT-3) |
+| [Efficient-VLN (monocular)](#efficient-vln) | 2025 | Trained | Qwen3-VL-8B | 73.2 | 65.0 | 3.29 | 78.2 | No |
+| [Qwen-RobotNav (panoramic)](#qwen-robotnav) | 2026 | Trained | Qwen3-VL-8B | 72.1 | 66.6 | 3.53 | 78.5 | No |
+| [Talk2Escape + GTA (four views)](/en/Agentic-Navigation-Papers/#talk2escape) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">100-episode subset</span> | 2026 | Training-free | Gemini 3.1 Pro | 72.0 | 49.4 | 4.80 | 66.0 | No |
+| [ABot-N1 (three cameras)](#abot-n1) | 2026 | Trained | Qwen-3.5-4B + 2B | 70.9 | 67.5 | 3.32 | 75.2 | No |
+| [Image2Nav (180° FOV)](#image2sim) | 2026 | Trained | Qwen3-VL-4B | 70.3 | 65.6 | 3.71 | 76.1 | [Yes](https://github.com/MrZihan/Image2Sim) |
+| [GroundingVLN (three cameras)](#groundingvln) | 2026 | Trained | Qwen3.5-4B | 69.9 | 64.1 | 3.66 | 74.8 | No |
+| [OmniNav (multi-view)](#omninav) | 2026 | Trained | Qwen2.5-VL-3B | 69.5 | 66.1 | 3.74 | 74.6 | [Yes](https://github.com/amap-cvlab/OmniNav) |
+| [RSI-Nav](#rsi-nav) | 2026 | Trained | Qwen3.5-9B | 68.6 | 58.6 | 3.70 | 78.0 | [Yes](https://github.com/OpenGVLab/RSI-Nav) |
+| [LightNav-0 (monocular)](#lightnav-0) | 2026 | Trained | Qwen3-VL-4B | 68.5 | 62.8 | 3.91 | 73.7 | [Yes](https://github.com/lightorigins/LightNav-0) |
+| [AstraNav-World (multi-view)](#astranav-world) | 2025 | Trained | Qwen2.5-VL-3B | 67.9 | 65.4 | 3.86 | 73.9 | [Yes](https://github.com/amap-cvlab/AstraNav-World) |
+| [SeekVLN (monocular, three views on demand)](#seekvln) | 2026 | Trained | Aux-Think / NVILA-lite-8B | 67.5 | 61.4 | 3.7 | 75.2 | No |
+| [SEDualVLN (monocular)](#sedualvln) | 2026 | Trained | LLaVA-Video-7B | 67.3 | 62.5 | 3.75 | 73.7 | No |
+| [AgentVLN (monocular)](/en/Agentic-Navigation-Papers/#agentvln) | 2026 | Trained | Qwen2.5-VL-3B | 67.2 | 64.7 | 3.88 | 73.5 | [Yes](https://github.com/Allenxinn/AgentVLN) |
+| [Qwen-RobotNav (monocular)](#qwen-robotnav) | 2026 | Trained | Qwen3-VL-4B | 66.9 | 60.5 | 4.22 | 73.6 | No |
+| [TAMP-Nav (multi-view)](#tamp-nav) | 2026 | Trained | Qwen2.5-VL-7B | 66.2 | 58.8 | 3.85 | 74.5 | [Yes](https://github.com/ZJU-OmniAI/Embodied-Omni) |
+| [Dual-Anchoring (monocular)](#dual-anchoring) | 2026 | Trained | LLaVA-Video-7B | 65.6 | 62.1 | – | – | No |
+| [AwareVLN (monocular)](#awarevln) | 2026 | Trained | Vicuna-7B | 65.4 | 55.1 | 4.02 | 73.5 | [Yes](https://github.com/GWxuan/AwareVLN) |
+| [CorrectNav (monocular)](#correctnav) | 2025 | Trained | – | 65.1 | 62.3 | 4.24 | 67.5 | [Yes](https://github.com/owlet914/CorrectNav) |
+| [DualVLN (monocular)](#dualvln) | 2025 | Trained | Qwen2.5-VL-7B | 64.3 | 58.5 | 4.05 | 70.7 | [Yes](https://github.com/InternRobotics/InternNav) |
+| [Talk2Escape + NavGPT (four views)](/en/Agentic-Navigation-Papers/#talk2escape) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">100-episode subset</span> | 2026 | Training-free | Gemini 3.1 Pro | 64.0 | 46.4 | 4.84 | 60.0 | No |
+| [VLN-Cache (monocular)](#vln-cache) | 2026 | Trained | Qwen2.5-VL-7B | 63.1 | 57.6 | – | – | No |
+| [ReflectVLN (monocular)](/en/Agentic-Navigation-Papers/#reflectvln) | 2026 | Trained | Qwen2.5-VL-3B | 62.8 | 58.5 | 4.19 | 67.3 | No |
+| [NavFoM (multi-view)](#navfom) | 2025 | Trained | Qwen2-7B | 61.7 | 55.3 | 4.61 | 72.1 | No |
+| [GA-VLN (monocular)](#ga-vln) | 2026 | Trained | LLaVA-Video-7B | 61.0 | 55.2 | 4.80 | 67.6 | [Yes](https://github.com/jahhaoyang/GA-VLN) |
+| [HarnessVLN (monocular)](/en/Agentic-Navigation-Papers/#harnessvln) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | Training-free | GPT-5.5 | 60.8 | 43.5 | 4.01 | 72.7 | No |
+| [JanusVLN (monocular)](#janusvln) | 2026 | Trained | Janus-Pro-7B | 60.5 | 56.8 | 4.78 | 65.2 | [Yes](https://github.com/MIV-XJTU/JanusVLN) |
+| [RynnBrain-Nav (monocular)](#rynnbrain) | 2026 | Trained | – | 58.6 | 49.6 | 4.92 | 71.6 | [Yes](https://github.com/alibaba-damo-academy/RynnBrain) |
+| [DGNav (panoramic)](#dgnav) | 2026 | Trained | – | 58.56 | 50.08 | 4.66 | 64.82 | [Yes](https://github.com/shannanshouyin/DGNav) |
+| [MemVLN-8B (monocular)](#memvln) | 2026 | Trained | Qwen3-VL-8B | 58.4 | 51.2 | 4.98 | 65.3 | No |
+| [BudVLN (monocular)](#budvln) | 2026 | Trained | LLaVA-1.5-7B | 57.6 | 51.1 | – | – | No |
+| [StreamVLN (monocular)](#streamvln) | 2025 | Trained | LLaVA-Video-7B | 56.4 | 50.2 | 4.90 | 63.6 | [Yes](https://github.com/OpenRobotLab/StreamVLN) |
+| [DecoVLN (monocular)](#decovln) | 2026 | Trained | LLaVA-Video-7B | 56.3 | 50.5 | 5.01 | 63.5 | No |
+| [AgenticNav (panoramic)](/en/Agentic-Navigation-Papers/#agenticnav) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">100-episode subset</span> | 2026 | Training-free | GPT-5.5 | 55.0 | 48.41 | 5.19 | 65.0 | No |
+| [Goal2Pixel (monocular)](#goal2pixel) | 2025 | Trained | LLaVA-1.5-7B | 54.1 | 52.5 | 4.85 | 59.9 | No |
+| [HSGM (monocular)](#hsgm) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | Training-free | GPT-5 | 47.9 | 32.8 | 5.42 | 58.7 | [Yes](https://github.com/Teacher-Tom/HSGM_public) |
+| [SparseNav (monocular)](/en/Agentic-Navigation-Papers/#sparsenav) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | Training-free | GPT-5 | 42.8 | 35.2 | 5.96 | 53.4 | No |
+| [MapNav (monocular)](#mapnav) | 2025 | Trained | LLaVA-Onevision-7B | 39.7 | 37.2 | 5.43 | 53.0 | [Yes](https://github.com/linglingxiansen/MapNav) |
+| [NaVid (monocular)](#navid) | 2024 | Trained | – | 37.4 | 35.9 | 5.47 | 49.1 | [Yes](https://github.com/jzhzhang/NaVid-VLN-CE) |
+| [VLN-R1 (monocular)](#vln-r1) | 2025 | Trained | Qwen2-VL-7B | 30.2 | 21.8 | 7.0 | 41.2 | No |
+| [VLN-R1 (monocular)](#vln-r1) | 2025 | Trained | Qwen2-VL-2B | 25.6 | 20.5 | 10.2 | 37.5 | No |
+| [OneVLA (monocular)](#onevla-a-unified-framework-for-embodied-tasks) | 2026 | Trained | Qwen2.5-VL-3B | – | – | – | 68.6 | [Yes](https://github.com/linglingxiansen/OneVLA) |
 
 Note: NavFoM uses four views (the single-view result is SR 56.2 / SPL 51.2); DGNav follows the panoramic RGB-D input of ETPNav; DualVLN and StreamVLN are single-view comparisons under the same evaluation protocol; VLN-Cache is an acceleration scheme for DualVLN that is almost lossless (baseline 64.3 / 58.5).
 
@@ -109,86 +114,98 @@ These rows are placed in the table by SR and are not bolded. They are for refere
 
 Supplement: the two NavGPT-3 rows are the full system (a GPT-6 Astra Planner + 8B VLA) and the standalone NavGPT VLA 8B; both use four views and the full Val-Unseen split. Their VLA is trained on navigation data, so both rows are classified as "Trained"; the Planner having no navigation fine-tuning does not make the system training-free. 81.51 is the full system's SR, while its SPL of 70.42 is still below Robostral Navigate's 74.2. The released code covers VLA inference, the Harness, and simulation evaluation; the real-robot deployment runtime is still to be released separately.
 
+<!-- /leaderboard:r2r-ce -->
+
 ## ② RxR-CE
 {: id="-rxr-ce"}
 
+<!-- leaderboard:rxr-ce generated from _data/leaderboards/rxr-ce.json by scripts/leaderboards.py; do not edit -->
+
 Continuous environment · Multilingual commands (English/Hindi/Telugu) · val-unseen
 
-|Model|Year|Paradigm|Base model|SR ↑|SPL ↑|NE ↓|OSR ↑|Open source|
+| Model | Year | Paradigm | Base model | SR ↑ | SPL ↑ | NE ↓ | OSR ↑ | Open source |
 |:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
-|[NavGPT-3 (four views · Astra)](/en/Agentic-Navigation-Papers/#navgpt-3) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span>|2026|Trained|GPT-6-Astra/Qwen3-VL-8B|**90.43**|**74.31**|**1.56**|–|[Yes](https://github.com/metacognitionai/NavGPT-3)|
+| [NavGPT-3 (four views · Astra)](/en/Agentic-Navigation-Papers/#navgpt-3) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | Trained | GPT-6-Astra/Qwen3-VL-8B | **90.43** | **74.31** | **1.56** | – | [Yes](https://github.com/metacognitionai/NavGPT-3) |
 | [Navigent (multi-view)](/en/Agentic-Navigation-Papers/#navigent) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | Training-free | GPT-6 | 86.0 | 69.1 | 1.92 | – | [Yes](https://github.com/MarsLab-Navigent/Navigent) |
-|[SimpleVLN (monocular)](#simplevln)|2026|Trained|Qwen3.5-9B|80.1|69.9|2.51|–|No|
-|[NavGPT VLA 8B (four views)](/en/Agentic-Navigation-Papers/#navgpt-3)|2026|Trained|Qwen3-VL-8B|78.19|68.98|3.05|–|[Yes](https://github.com/metacognitionai/NavGPT-3)|
-|[Qwen-RobotNav (panoramic)](#qwen-robotnav)|2026|Trained|Qwen3-VL-8B|76.5|65.7|3.58|–|No|
-|[Efficient-VLN (monocular)](#efficient-vln)|2025|Trained|Qwen3-VL-8B|75.6|60.0|3.18|–|No|
-|[Robostral Navigate (monocular)](#robostral-navigate)|2026|Trained|Mistral-8B|75.1|68.7|3.47|–|No|
-|[GroundingVLN (three cameras)](#groundingvln)|2026|Trained|Qwen3.5-4B|75.1|62.0|3.54|–|No|
-|[ABot-N1 (three cameras)](#abot-n1)|2026|Trained|Qwen-3.5-4B + 2B|73.9|63.9|3.13|–|No|
-|[OmniNav (multi-view)](#omninav)|2026|Trained|Qwen2.5-VL-3B|73.6|62.0|3.77|–|[Yes](https://github.com/amap-cvlab/OmniNav)|
-|[LightNav-0 (monocular)](#lightnav-0)|2026|Trained|Qwen3-VL-4B|73.6|64.5|3.66|–|[Yes](https://github.com/lightorigins/LightNav-0)|
-|[Qwen-RobotNav (monocular)](#qwen-robotnav)|2026|Trained|Qwen3-VL-8B|73.4|63.5|4.16|–|No|
-|[AstraNav-World (multi-view)](#astranav-world)|2025|Trained|Qwen2.5-VL-3B|72.9|61.5|3.82|–|[Yes](https://github.com/amap-cvlab/AstraNav-World)|
-|[RSI-Nav](#rsi-nav)|2026|Trained|Qwen3.5-9B|72.4|56.5|3.53|–|[Yes](https://github.com/OpenGVLab/RSI-Nav)|
-|[Image2Nav (180° FOV)](#image2sim)|2026|Trained|Qwen3-VL-4B|70.7|59.1|3.74|–|[Yes](https://github.com/MrZihan/Image2Sim)|
-|[AgentVLN (monocular)](/en/Agentic-Navigation-Papers/#agentvln)|2026|Trained|Qwen2.5-VL-3B|69.5|61.3|3.92|–|[Yes](https://github.com/Allenxinn/AgentVLN)|
-|[CorrectNav (monocular)](#correctnav)|2025|Trained|–|69.3|63.3|4.09|–|[Yes](https://github.com/owlet914/CorrectNav)|
-|[AwareVLN (monocular)](#awarevln)|2026|Trained|Vicuna-7B|67.6|56.1|3.95|–|[Yes](https://github.com/GWxuan/AwareVLN)|
-|[MemVLN-4B (monocular)](#memvln)|2026|Trained|Qwen3-VL-4B|66.5|57.4|4.22|–|No|
-|[ReflectVLN (monocular)](/en/Agentic-Navigation-Papers/#reflectvln)|2026|Trained|Qwen2.5-VL-3B|66.0|57.2|3.98|–|No|
-|[TAMP-Nav (multi-view)](#tamp-nav)|2026|Trained|Qwen2.5-VL-7B|65.7|56.9|4.32|–|[Yes](https://github.com/ZJU-OmniAI/Embodied-Omni)|
-|[NavFoM (multi-view)](#navfom)|2025|Trained|Qwen2-7B|64.4|56.2|4.74|–|No|
-|[SEDualVLN (monocular)](#sedualvln)|2026|Trained|LLaVA-Video-7B|63.9|52.4|4.12|–|No|
-|[Talk2Escape + GTA (four views)](/en/Agentic-Navigation-Papers/#talk2escape) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">260 subset</span>|2026|Training-free|Gemini 3.1 Pro|62.9|34.2|5.89|–|No|
-|[Dual-Anchoring (monocular)](#dual-anchoring)|2026|Trained|LLaVA-Video-7B|61.7|53.3|–|–|No|
-|[DualVLN (monocular)](#dualvln)|2025|Trained|Qwen2.5-VL-7B|61.4|51.8|4.58|–|[Yes](https://github.com/InternRobotics/InternNav)|
-|[SeekVLN (monocular, three views on demand)](#seekvln)|2026|Trained|Aux-Think / NVILA-lite-8B|59.7|50.3|4.9|–|No|
-|[JanusVLN (monocular)](#janusvln)|2026|Trained|Janus-Pro-7B|56.2|47.5|6.06|–|[Yes](https://github.com/MIV-XJTU/JanusVLN)|
-|[RynnBrain-Nav (monocular)](#rynnbrain)|2026|Trained|–|56.1|49.6|6.20|–|[Yes](https://github.com/alibaba-damo-academy/RynnBrain)|
-|[GA-VLN (monocular)](#ga-vln)|2026|Trained|LLaVA-Video-7B|55.4|45.2|5.88|**67.0**|[Yes](https://github.com/jahhaoyang/GA-VLN)|
-|[StreamVLN (monocular)](#streamvln)|2025|Trained|LLaVA-Video-7B|54.4|45.4|5.65|–|[Yes](https://github.com/OpenRobotLab/StreamVLN)|
-|[DecoVLN (monocular)](#decovln)|2026|Trained|LLaVA-Video-7B|54.2|46.3|5.73|–|No|
-|[HarnessVLN (monocular)](/en/Agentic-Navigation-Papers/#harnessvln) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span>|2026|Training-free|GPT-5.5|53.9|38.0|6.42|–|No|
-|[DGNav (panoramic)](#dgnav)|2026|Trained|–|53.78|44.37|6.00|–|[Yes](https://github.com/shannanshouyin/DGNav)|
-|[Talk2Escape + NavGPT (four views)](/en/Agentic-Navigation-Papers/#talk2escape) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">260 subset</span>|2026|Training-free|Gemini 3.1 Pro|50.4|27.2|6.01|–|No|
-|[Goal2Pixel (monocular)](#goal2pixel)|2025|Trained|LLaVA-1.5-7B|43.8|40.4|7.50|–|No|
-|[HSGM (monocular)](#hsgm) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span>|2026|Training-free|GPT-5|41.8|25.1|7.43|–|[Yes](https://github.com/Teacher-Tom/HSGM_public)|
-|[SparseNav (monocular)](/en/Agentic-Navigation-Papers/#sparsenav) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span>|2026|Training-free|GPT-5|40.7|24.1|7.82|–|No|
-|[MapNav (monocular)](#mapnav)|2025|Trained|LLaVA-Onevision-7B|32.6|27.7|7.62|–|[Yes](https://github.com/linglingxiansen/MapNav)|
-|[NaVid (monocular)](#navid)|2024|Trained|–|23.8|21.2|8.41|34.5|[Yes](https://github.com/jzhzhang/NaVid-VLN-CE)|
-|[VLN-R1 (monocular)](#vln-r1)|2025|Trained|Qwen2-VL-7B|22.7|17.6|9.1|30.4|No|
-|[VLN-R1 (monocular)](#vln-r1)|2025|Trained|Qwen2-VL-2B|20.7|16.9|10.2|30.1|No|
-|[OneVLA (monocular)](#onevla-a-unified-framework-for-embodied-tasks)|2026|Trained|Qwen2.5-VL-3B|–|–|–|58.2|[Yes](https://github.com/linglingxiansen/OneVLA)|
+| [SimpleVLN (monocular)](#simplevln) | 2026 | Trained | Qwen3.5-9B | 80.1 | 69.9 | 2.51 | – | No |
+| [NavGPT VLA 8B (four views)](/en/Agentic-Navigation-Papers/#navgpt-3) | 2026 | Trained | Qwen3-VL-8B | 78.19 | 68.98 | 3.05 | – | [Yes](https://github.com/metacognitionai/NavGPT-3) |
+| [Qwen-RobotNav (panoramic)](#qwen-robotnav) | 2026 | Trained | Qwen3-VL-8B | 76.5 | 65.7 | 3.58 | – | No |
+| [Efficient-VLN (monocular)](#efficient-vln) | 2025 | Trained | Qwen3-VL-8B | 75.6 | 60.0 | 3.18 | – | No |
+| [Robostral Navigate (monocular)](#robostral-navigate) | 2026 | Trained | Mistral-8B | 75.1 | 68.7 | 3.47 | – | No |
+| [GroundingVLN (three cameras)](#groundingvln) | 2026 | Trained | Qwen3.5-4B | 75.1 | 62.0 | 3.54 | – | No |
+| [ABot-N1 (three cameras)](#abot-n1) | 2026 | Trained | Qwen-3.5-4B + 2B | 73.9 | 63.9 | 3.13 | – | No |
+| [OmniNav (multi-view)](#omninav) | 2026 | Trained | Qwen2.5-VL-3B | 73.6 | 62.0 | 3.77 | – | [Yes](https://github.com/amap-cvlab/OmniNav) |
+| [LightNav-0 (monocular)](#lightnav-0) | 2026 | Trained | Qwen3-VL-4B | 73.6 | 64.5 | 3.66 | – | [Yes](https://github.com/lightorigins/LightNav-0) |
+| [Qwen-RobotNav (monocular)](#qwen-robotnav) | 2026 | Trained | Qwen3-VL-8B | 73.4 | 63.5 | 4.16 | – | No |
+| [AstraNav-World (multi-view)](#astranav-world) | 2025 | Trained | Qwen2.5-VL-3B | 72.9 | 61.5 | 3.82 | – | [Yes](https://github.com/amap-cvlab/AstraNav-World) |
+| [RSI-Nav](#rsi-nav) | 2026 | Trained | Qwen3.5-9B | 72.4 | 56.5 | 3.53 | – | [Yes](https://github.com/OpenGVLab/RSI-Nav) |
+| [Image2Nav (180° FOV)](#image2sim) | 2026 | Trained | Qwen3-VL-4B | 70.7 | 59.1 | 3.74 | – | [Yes](https://github.com/MrZihan/Image2Sim) |
+| [AgentVLN (monocular)](/en/Agentic-Navigation-Papers/#agentvln) | 2026 | Trained | Qwen2.5-VL-3B | 69.5 | 61.3 | 3.92 | – | [Yes](https://github.com/Allenxinn/AgentVLN) |
+| [CorrectNav (monocular)](#correctnav) | 2025 | Trained | – | 69.3 | 63.3 | 4.09 | – | [Yes](https://github.com/owlet914/CorrectNav) |
+| [AwareVLN (monocular)](#awarevln) | 2026 | Trained | Vicuna-7B | 67.6 | 56.1 | 3.95 | – | [Yes](https://github.com/GWxuan/AwareVLN) |
+| [MemVLN-4B (monocular)](#memvln) | 2026 | Trained | Qwen3-VL-4B | 66.5 | 57.4 | 4.22 | – | No |
+| [ReflectVLN (monocular)](/en/Agentic-Navigation-Papers/#reflectvln) | 2026 | Trained | Qwen2.5-VL-3B | 66.0 | 57.2 | 3.98 | – | No |
+| [TAMP-Nav (multi-view)](#tamp-nav) | 2026 | Trained | Qwen2.5-VL-7B | 65.7 | 56.9 | 4.32 | – | [Yes](https://github.com/ZJU-OmniAI/Embodied-Omni) |
+| [NavFoM (multi-view)](#navfom) | 2025 | Trained | Qwen2-7B | 64.4 | 56.2 | 4.74 | – | No |
+| [SEDualVLN (monocular)](#sedualvln) | 2026 | Trained | LLaVA-Video-7B | 63.9 | 52.4 | 4.12 | – | No |
+| [Talk2Escape + GTA (four views)](/en/Agentic-Navigation-Papers/#talk2escape) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">260-episode subset</span> | 2026 | Training-free | Gemini 3.1 Pro | 62.9 | 34.2 | 5.89 | – | No |
+| [Dual-Anchoring (monocular)](#dual-anchoring) | 2026 | Trained | LLaVA-Video-7B | 61.7 | 53.3 | – | – | No |
+| [DualVLN (monocular)](#dualvln) | 2025 | Trained | Qwen2.5-VL-7B | 61.4 | 51.8 | 4.58 | – | [Yes](https://github.com/InternRobotics/InternNav) |
+| [SeekVLN (monocular, three views on demand)](#seekvln) | 2026 | Trained | Aux-Think / NVILA-lite-8B | 59.7 | 50.3 | 4.9 | – | No |
+| [JanusVLN (monocular)](#janusvln) | 2026 | Trained | Janus-Pro-7B | 56.2 | 47.5 | 6.06 | – | [Yes](https://github.com/MIV-XJTU/JanusVLN) |
+| [RynnBrain-Nav (monocular)](#rynnbrain) | 2026 | Trained | – | 56.1 | 49.6 | 6.20 | – | [Yes](https://github.com/alibaba-damo-academy/RynnBrain) |
+| [GA-VLN (monocular)](#ga-vln) | 2026 | Trained | LLaVA-Video-7B | 55.4 | 45.2 | 5.88 | **67.0** | [Yes](https://github.com/jahhaoyang/GA-VLN) |
+| [StreamVLN (monocular)](#streamvln) | 2025 | Trained | LLaVA-Video-7B | 54.4 | 45.4 | 5.65 | – | [Yes](https://github.com/OpenRobotLab/StreamVLN) |
+| [DecoVLN (monocular)](#decovln) | 2026 | Trained | LLaVA-Video-7B | 54.2 | 46.3 | 5.73 | – | No |
+| [HarnessVLN (monocular)](/en/Agentic-Navigation-Papers/#harnessvln) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | Training-free | GPT-5.5 | 53.9 | 38.0 | 6.42 | – | No |
+| [DGNav (panoramic)](#dgnav) | 2026 | Trained | – | 53.78 | 44.37 | 6.00 | – | [Yes](https://github.com/shannanshouyin/DGNav) |
+| [Talk2Escape + NavGPT (four views)](/en/Agentic-Navigation-Papers/#talk2escape) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">260-episode subset</span> | 2026 | Training-free | Gemini 3.1 Pro | 50.4 | 27.2 | 6.01 | – | No |
+| [Goal2Pixel (monocular)](#goal2pixel) | 2025 | Trained | LLaVA-1.5-7B | 43.8 | 40.4 | 7.50 | – | No |
+| [HSGM (monocular)](#hsgm) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | Training-free | GPT-5 | 41.8 | 25.1 | 7.43 | – | [Yes](https://github.com/Teacher-Tom/HSGM_public) |
+| [SparseNav (monocular)](/en/Agentic-Navigation-Papers/#sparsenav) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | Training-free | GPT-5 | 40.7 | 24.1 | 7.82 | – | No |
+| [MapNav (monocular)](#mapnav) | 2025 | Trained | LLaVA-Onevision-7B | 32.6 | 27.7 | 7.62 | – | [Yes](https://github.com/linglingxiansen/MapNav) |
+| [NaVid (monocular)](#navid) | 2024 | Trained | – | 23.8 | 21.2 | 8.41 | 34.5 | [Yes](https://github.com/jzhzhang/NaVid-VLN-CE) |
+| [VLN-R1 (monocular)](#vln-r1) | 2025 | Trained | Qwen2-VL-7B | 22.7 | 17.6 | 9.1 | 30.4 | No |
+| [VLN-R1 (monocular)](#vln-r1) | 2025 | Trained | Qwen2-VL-2B | 20.7 | 16.9 | 10.2 | 30.1 | No |
+| [OneVLA (monocular)](#onevla-a-unified-framework-for-embodied-tasks) | 2026 | Trained | Qwen2.5-VL-3B | – | – | – | 58.2 | [Yes](https://github.com/linglingxiansen/OneVLA) |
 
 Note: StreamVLN uses the arXiv v2 numbers (v1 is 52.9 / 46.0); the comparison between Dual-Anchoring and the StreamVLN baseline (52.9%) comes from the original Dual-Anchoring paper. Both Qwen-RobotNav rows are 8B (the 8B monocular result of 73.4 is higher than the 4B result of 71.3).
 
 Supplement: the nDTW of the NavGPT-3 full system and the standalone VLA 8B is 78.47 and 74.85; the paper does not report RxR-CE OSR for these rows, so they are marked –. Its [public evaluation code](https://github.com/metacognitionai/NavGPT-3) selects English guide instructions by default. A benchmark that supports multiple languages does not mean every row aggregates all three, so cross-paper comparisons should check the language and instruction split. The English human followers the paper compares against (SR 90.4 / nDTW 77.7) used a discrete environment, while the system runs in a continuous environment; approaching that historical baseline is not a human comparison under the same real-robot control protocol.
 
+<!-- /leaderboard:rxr-ce -->
+
 ## ③ R2R · REVERIE
 {: id="-r2r--reverie"}
 
+<!-- leaderboard:r2r-reverie generated from _data/leaderboards/r2r-reverie.json by scripts/leaderboards.py; do not edit -->
+
 Discrete navigation graph · panoramic observation; residential (ID) / non-residential (OOD) scene division with GSA-R2R
 
-|Model|Year|Baseline|Paradigm|Base model|SR ↑|SPL ↑|NE ↓|OSR ↑|Open source|
+| Model | Year | Benchmark | Paradigm | Base model | SR ↑ | SPL ↑ | NE ↓ | OSR ↑ | Open source |
 |:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
-|[UAGM (panoramic)](#uncertainty-aware-gaussian-map)|2026|R2R|Trained|–|**78.3**|**66**|–|–|No|
-|[R³ (panoramic)](#r3) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span>|2026|R2R|Trained|GPT-4o|77|**66**|**2.76**|–|No|
-|[CA-VLN (panoramic)](/en/Agentic-Navigation-Papers/#ca-vln)|2026|R2R|Trained|LLaVA-7B|73.3|62.0|3.03|–|No|
-|[VLN-Imagine (DUET) (panoramic)](#vln-imagine)|2025|R2R|Trained|–|72.12|60.48|3.19|–|[Yes](https://github.com/akhilperincherry/VLN-Imagine)|
-|[NavGPT-2 (panoramic)](#navgpt-2)|2024|R2R|Trained|Vicuna-7B|71|60|3.18|**80**|[Yes](https://github.com/GengzeZhou/NavGPT-2)|
-|[DUET (panoramic)](#duet)|2022|R2R|Trained|–|69.0|59.0|3.65|–|[Yes](https://github.com/cshizhe/VLN-DUET)|
-|[R2R (panoramic)](#r2r)|2018|R2R|Trained|–|20.4|18.0|7.85|26.6|No|
-|[Slow4fast-VLN (panoramic)](#slow4fast-vln)|2026|GSA-R2R (ID)|Trained|–|**70.8**|**65.0**|**2.9**|–|[Yes](https://github.com/yl6017339/Slow4Fast-VLN)|
-|GR-DUET (panoramic)|2025|GSA-R2R (ID)|Trained|–|69.3|64.3|3.1|–|[Yes](https://github.com/honghd16/GSA-VLN)|
-|[Slow4fast-VLN (panoramic)](#slow4fast-vln)|2026|GSA-R2R (OOD)|Trained|–|**58.4**|**52.9**|**4.2**|–|[Yes](https://github.com/yl6017339/Slow4Fast-VLN)|
-|GR-DUET (panoramic)|2025|GSA-R2R (OOD)|Trained|–|56.6|51.5|4.4|–|[Yes](https://github.com/honghd16/GSA-VLN)|
-|[DUET (panoramic)](#duet)|2022|REVERIE|Trained|–|**52.51**|**36.06**|–|**56.91**|[Yes](https://github.com/cshizhe/VLN-DUET)|
-|[CA-VLN (panoramic)](/en/Agentic-Navigation-Papers/#ca-vln)|2026|REVERIE|Trained|LLaVA-7B|51.0|35.5|–|56.3|No|
+| [UAGM (panoramic)](#uncertainty-aware-gaussian-map) | 2026 | R2R | Trained | – | **78.3** | **66** | – | – | No |
+| [R³ (panoramic)](#r3) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | R2R | Trained | GPT-4o | 77 | **66** | **2.76** | – | No |
+| [CA-VLN (panoramic)](/en/Agentic-Navigation-Papers/#ca-vln) | 2026 | R2R | Trained | LLaVA-7B | 73.3 | 62.0 | 3.03 | – | No |
+| [VLN-Imagine (DUET) (panoramic)](#vln-imagine) | 2025 | R2R | Trained | – | 72.12 | 60.48 | 3.19 | – | [Yes](https://github.com/akhilperincherry/VLN-Imagine) |
+| [NavGPT-2 (panoramic)](#navgpt-2) | 2024 | R2R | Trained | Vicuna-7B | 71 | 60 | 3.18 | **80** | [Yes](https://github.com/GengzeZhou/NavGPT-2) |
+| [DUET (panoramic)](#duet) | 2022 | R2R | Trained | – | 69.0 | 59.0 | 3.65 | – | [Yes](https://github.com/cshizhe/VLN-DUET) |
+| [R2R (panoramic)](#r2r) | 2018 | R2R | Trained | – | 20.4 | 18.0 | 7.85 | 26.6 | No |
+| [Slow4fast-VLN (panoramic)](#slow4fast-vln) | 2026 | GSA-R2R (ID) | Trained | – | **70.8** | **65.0** | **2.9** | – | [Yes](https://github.com/yl6017339/Slow4Fast-VLN) |
+| GR-DUET (panoramic) | 2025 | GSA-R2R (ID) | Trained | – | 69.3 | 64.3 | 3.1 | – | [Yes](https://github.com/honghd16/GSA-VLN) |
+| [Slow4fast-VLN (panoramic)](#slow4fast-vln) | 2026 | GSA-R2R (OOD) | Trained | – | **58.4** | **52.9** | **4.2** | – | [Yes](https://github.com/yl6017339/Slow4Fast-VLN) |
+| GR-DUET (panoramic) | 2025 | GSA-R2R (OOD) | Trained | – | 56.6 | 51.5 | 4.4 | – | [Yes](https://github.com/honghd16/GSA-VLN) |
+| [DUET (panoramic)](#duet) | 2022 | REVERIE | Trained | – | **52.51** | **36.06** | – | **56.91** | [Yes](https://github.com/cshizhe/VLN-DUET) |
+| [CA-VLN (panoramic)](/en/Agentic-Navigation-Papers/#ca-vln) | 2026 | REVERIE | Trained | LLaVA-7B | 51.0 | 35.5 | – | 56.3 | No |
 
 Note: In the R2R and REVERIE groups, DUET and the R2R baseline report the Test-Unseen split from their papers, while the other rows report val-unseen; they are merged and compared as one benchmark. VLN-Imagine is the R2R val-unseen result of DUET-Imagine (DUET baseline 71.52 / 60.41). GSA-R2R distinguishes between residential (ID, Test-R-Basic) and non-residential (OOD, Test-N-Basic) scenarios, and Slow4fast-VLN improves performance relative to GR-DUET. The REVERIE benchmark uses additional RGS/RGSPL indicators: R³ is 53.76/42.14/37.94/29.86 (SR/SPL/RGS/RGSPL), and the Uncertainty-Aware Gaussian Map has an RGS/RGSPL of 37.65/27.01. Two papers currently report the continuous-environment version REVERIE-CE, both on val-unseen: Image2Nav (180° FOV) SR 53.7 / SPL 42.7 / NE 5.08 / OSR 59.5; [H2E](/en/Agentic-Navigation-Papers/#h2e) (four RGB views, all 3,189 episodes, the VLA must stop on its own) SR 44.9 / SPL 38.4 / NE 6.90 / OSR 50.1. Their observation and evaluation settings differ, and the action space also differs from discrete REVERIE, so they are not merged into this table.
 
-## ④ LHPR-VLN · Long-horizon multi-stage navigation
+<!-- /leaderboard:r2r-reverie -->
+
+## ⑨ LHPR-VLN · Long-horizon multi-stage navigation
 {: id="-lhpr-vln--长程多阶段导航"}
+
+<!-- leaderboard:lhpr-vln generated from _data/leaderboards/lhpr-vln.json by scripts/leaderboards.py; do not edit -->
 
 Continuous environments · Habitat 3 / HM3D · multi-view RGB (forward and ±60°) · 2–4 sequential subtasks
 
@@ -196,11 +213,11 @@ Continuous environments · Habitat 3 / HM3D · multi-view RGB (forward and ±60�
 
 Rows are sorted by SR, then CGT, descending. Gray rows use a filtered subset or additional inputs and are reference-only; bold values mark nonzero best success scores (or lowest NE) within the same evaluation setting, excluding gray rows. Year refers to the result source; – means unreported or unverified.
 
-| Model | Year | Paradigm | Base model | Evaluation setting | SR ↑ | ISR ↑ | CSR ↑ | CGT ↑ | NE ↓ | Open |
+| Model | Year | Paradigm | Base model | Evaluation setting | SR ↑ | ISR ↑ | CSR ↑ | CGT ↑ | NE ↓ | Open source |
 |:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
-| GPT-6-Astra Max + ICL (multi-view) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">114-episode subset · 10× budget</span> [D] | 2026 | Training-free | GPT-6-Astra | 114 episodes · 5,000 steps | 28.95 | 62.87 | 52.97 | 52.58 | – | – |
-| GPT-6-Astra Max + ICL (multi-view) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">114-episode subset · 1× budget</span> [D] | 2026 | Training-free | GPT-6-Astra | 114 episodes · 500 steps | 21.05 | 54.68 | 44.55 | 43.91 | – | – |
-| Claude Code Opus-5 <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">Agent comparison in the report</span> [D] | 2026 | Training-free | Opus-5 | 114 episodes · – steps | 5.26 | 26.87 | 17.82 | 17.84 | – | – |
+| GPT-6-Astra Max + ICL (multi-view) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">114-episode subset · 10× budget</span> [D] | 2026 | Training-free | GPT-6-Astra | 114-episode subset · 5,000 steps | 28.95 | 62.87 | 52.97 | 52.58 | – | – |
+| GPT-6-Astra Max + ICL (multi-view) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">114-episode subset · 1× budget</span> [D] | 2026 | Training-free | GPT-6-Astra | 114-episode subset · 500 steps | 21.05 | 54.68 | 44.55 | 43.91 | – | – |
+| Claude Code Opus-5 <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">agent comparison in the report</span> [D] | 2026 | Training-free | Opus-5 | 114-episode subset · – steps | 5.26 | 26.87 | 17.82 | 17.84 | – | – |
 | [FantasyVLN](https://github.com/Fantasy-AMAP/fantasy-vln) [B] | 2026 | Trained | – | Aggregate | **2.44** | **11.01** | **9.64** | **8.99** | – | [Yes](https://github.com/Fantasy-AMAP/fantasy-vln) |
 | Aux-Think [B] | 2026 | Trained | – | Aggregate | 0.65 | 3.16 | 2.04 | 1.47 | – | – |
 | [MGDM (multi-view)](https://github.com/HCPLab-SYSU/LH-VLN) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> (Finetuned) [A] | 2025 | Trained | Vicuna-7B v0 | 3–4 subtasks | 0.0 | **4.69** | **3.30** | **5.83** | **1.23** | [Yes](https://github.com/HCPLab-SYSU/LH-VLN) |
@@ -219,8 +236,8 @@ Rows are sorted by SR, then CGT, descending. Gray rows use a filtered subset or 
 | GLM-4v prompt (multi-view) (Zero-shot) [A] | 2025 | Training-free | GLM-4v | 3–4 subtasks | 0.0 | 0.0 | 0.0 | 0.0 | 10.97 | – |
 | CoT-VLA [B] | 2026 | Trained | – | Aggregate | 0.00 | 0.00 | 0.00 | 0.00 | – | – |
 | WorldVLA [B] | 2026 | Trained | – | Aggregate | 0.00 | 0.00 | 0.00 | 0.00 | – | – |
-| [InstructNav](https://arxiv.org/abs/2406.04882) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">Extra depth / maps / pathfinding</span> [C] | 2025 | Training-free | – | 2–3 subtasks | 0.00 | 0.00 | 0.00 | 0.00 | 10.80 | – |
-| [InstructNav](https://arxiv.org/abs/2406.04882) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">Extra depth / maps / pathfinding</span> [C] | 2025 | Training-free | – | 3–4 subtasks | 0.00 | 0.00 | 0.00 | 0.00 | 8.38 | – |
+| [InstructNav](https://arxiv.org/abs/2406.04882) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">extra depth / map / pathfinding interfaces</span> [C] | 2025 | Training-free | – | 2–3 subtasks | 0.00 | 0.00 | 0.00 | 0.00 | 10.80 | – |
+| [InstructNav](https://arxiv.org/abs/2406.04882) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">extra depth / map / pathfinding interfaces</span> [C] | 2025 | Training-free | – | 3–4 subtasks | 0.00 | 0.00 | 0.00 | 0.00 | 8.38 | – |
 
 [A] reproduces the multi-stage results from [v3 Table 2](https://arxiv.org/html/2412.09082v3#S5.T2), preserving its “2–3 / 3–4 Subtasks” groups. SR requires completing every subtask in the instructed order; ISR measures independent subtask success, CSR accounts for dependencies between successive successes, and CGT adds ground-truth path-length weighting to CSR. Success metrics retain the paper's percentages; NE is in meters. Subtask success does not imply full-task success.
 
@@ -237,6 +254,8 @@ Source: [Has GPT-6-Astra Achieved Embodied Intelligence?, §9.7 / Table 9](https
 Note: ICL uses a frozen knowledge package prepared from training scenes without updating model weights. The 10× setting retains successful 1× outcomes, extends only unsuccessful episodes, and preserves earlier scores when higher. This section does not specify Claude's separate action budget, so it is marked – rather than assumed identical to GPT's. The report's cited FantasyVLN / Aux-Think scores are not evidence of reevaluation on this 114-episode subset.
 
 Search notes (2026-10-20): The [official MMSP 2025 challenge](https://hcplab-sysu.github.io/LH-VLN/contest/) provides evaluation and submission instructions, but its public static page does not list verifiable participant scores. The [EASI dataset adaptation](https://huggingface.co/datasets/oscarqjh/LHPR-VLN_easi) provides data splits but no model scores in its dataset card, so it is not added as a model entry.
+
+<!-- /leaderboard:lhpr-vln -->
 
 > **Note**: The following papers are excluded from the rankings in this article and its extended companion because they are evaluated on real-world or self-built benchmarks or on non-standard benchmarks (such as Open-Nav, SparseVideoNav, CausalNav, and VL-Nav), because they address non-navigation metrics such as motion control, manipulation, or generation (Skill-Nav, RoboClaw, ABot-Claw, etc.), or because they are foundational work. See the respective sections for details.
 

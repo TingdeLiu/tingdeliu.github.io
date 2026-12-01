@@ -1,11 +1,11 @@
 {
   "source": "_posts/research/2026-11-07-VLN-Papers-AgenticNav.md",
   "translation": "_translations/en/research/Agentic-Navigation-Papers.md",
-  "reviewed_on": "2026-11-26",
-  "source_revision_date": "2026-11-26",
+  "reviewed_on": "2026-12-01",
+  "source_revision_date": "2026-12-01",
   "sections": {
-    "metadata": "d97fc3b19efe1a7bd6ec09ec0716718a17feb68a81516b88579e01ca80c6361d",
-    "introduction": "cc9fdab3bf2f016a57f43ca56a0727d2f38e007465bb75246cef561f0f2c71f2",
+    "metadata": "2c2557e06bdd1c9c6b83ed40920cfa8be118816ec8b09e854b421d7617c502cc",
+    "introduction": "25580068cd574e23a9e98424f6c3736170fdfbd311affaf4d1cb9840c69ae447",
     "Agentic 导航论文精读": "ead9a0fa8143490ef5a25cbc149bd6bb5a372b6effbbac47a77aec4571b0ba2e",
     "paper:panonav / 1. PanoNav (2025)": "5e657dbccdf25628156d12dc7e97f4e0004e394c63aba6a888a5f65e345cfbf4",
     "paper:odyssey / 2. ODYSSEY (2025)": "2956aac02c125c6703ca106dd943086d1251a9b276f30b9ea0a7789e832a8f9e",

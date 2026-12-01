@@ -25,6 +25,9 @@ jobs:
       - name: Lint posts (format rules from CLAUDE.md)
         run: python3 scripts/lint_posts.py
 
+      - name: Check leaderboard tables match _data/leaderboards
+        run: python3 scripts/leaderboards.py --check
+
       - name: Check translation synchronization
         run: python3 scripts/check_translations.py
 

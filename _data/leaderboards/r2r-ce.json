@@ -1,0 +1,87 @@
+{
+  "id": "r2r-ce",
+  "title": {
+    "zh": "R2R-CE",
+    "en": "R2R-CE"
+  },
+  "task": {
+    "zh": "指令跟随",
+    "en": "Instruction following"
+  },
+  "columns": [
+    "model",
+    "year",
+    "paradigm",
+    "base",
+    "SR",
+    "SPL",
+    "NE",
+    "OSR",
+    "code"
+  ],
+  "metrics": [
+    "SR",
+    "SPL",
+    "NE",
+    "OSR"
+  ],
+  "group": null,
+  "intro": {
+    "zh": "连续环境 · 英文指令 · val-unseen（全量 1839 条）",
+    "en": "Continuous environment · English commands · val-unseen (1839 items in total)"
+  },
+  "notes": {
+    "zh": "注：NavFoM 为四视角结果（单视角为 SR 56.2 / SPL 51.2）；DGNav 沿用 ETPNav 的全景 RGB-D 输入；DualVLN 与 StreamVLN 为同口径单视角对比；VLN-Cache 为对 DualVLN 的加速方案，几乎无损（基线 64.3 / 58.5）。 StreamVLN 取 arXiv v2（ICRA 2026 版）的 StreamVLN† 数字（用了 ScaleVLN 子集等额外数据），v1 为 56.9 / 51.9，其他论文作为基线引用的多是 v1 数字。 Qwen-RobotNav 取 arXiv v3：全景行是 8B（底座 Qwen3-VL-8B），单目行是 4B（单目下 4B 的 66.9 高于 8B 的 65.7；8B 单目为 65.7 / 59.6）。灰色的 GPT-6-Astra 与 AgenticNav 三行只在 R2R-CE-100 上评测：这是 Open-Nav 从 val-unseen 中固定抽取的 100 条 episode（覆盖 10 个场景），免训练方法为控制大模型调用成本普遍只报这一子集。1 条 episode 就是 1 个百分点，SR 在 81% 附近时标准误约 4 个点（95% 区间约 73–89），全量 1839 条时约 1 个点；GPT-6-Astra 取 arXiv v2 的三次运行均值（v1 为单次 79.0 / 76.0），三次运行的标准差仅 1.5–2.5 个点，只反映运行间波动，不含这 100 个任务本身的抽样误差。这几行按 SR 排在表里、不参与加粗，与全量行的高低只作参考。\n\n补充：NavGPT-3 两行分别为 GPT-6 Astra Planner + 8B VLA 的完整系统，以及独立的 NavGPT VLA 8B，均使用四视角与全量 Val-Unseen；其 VLA 经过导航数据训练，两行均归为“训练”，不能因 Planner 无导航微调就标为免训练。81.51 为完整系统的 SR，SPL 70.42 仍低于 Robostral Navigate 的 74.2；已公开代码包含 VLA 推理、Harness 与仿真评测，实机部署运行时代码仍待另行发布。\n\nNavigent 以冻结的 GPT-6 运行，离线用训练路线筛选提示词和执行检查代码补丁，全程冻结导航模型权重，归为免训练。84.0 SR 为全量结果，82.0 SR 来自 Open-Nav100 消融子集。",
+    "en": "Note: NavFoM uses four views (the single-view result is SR 56.2 / SPL 51.2); DGNav follows the panoramic RGB-D input of ETPNav; DualVLN and StreamVLN are single-view comparisons under the same evaluation protocol; VLN-Cache is an acceleration scheme for DualVLN that is almost lossless (baseline 64.3 / 58.5).\n\nStreamVLN uses the StreamVLN† numbers from arXiv v2 (the ICRA 2026 version), which rely on additional data such as a ScaleVLN subset; v1 reports 56.9 / 51.9, and most other papers quote the v1 numbers as their baseline.\n\nQwen-RobotNav uses arXiv v3: the panoramic row is the 8B model (base Qwen3-VL-8B), and the monocular row is the 4B model (the monocular 4B result of 66.9 is higher than the 8B result of 65.7; the 8B monocular result is 65.7 / 59.6).\n\nThe three gray GPT-6-Astra and AgenticNav rows are evaluated only on R2R-CE-100: 100 episodes (covering 10 scenes) drawn by Open-Nav from val-unseen. Training-free methods generally report only this subset to control the cost of large-model calls. One episode equals one percentage point.\n\nNavigent runs a frozen GPT-6 and uses training routes to select prompt and execution-critic patches offline. Navigation model weights stay fixed, so the table classifies it as training-free. Its 84.0 SR comes from the full split, and its 82.0 SR comes from the Open-Nav100 ablation subset.\n\nAt an SR around 81%, the standard error is about 4 points (a 95% interval of roughly 73-89), versus about 1 point on the full 1839 episodes. GPT-6-Astra reports the mean of three runs from arXiv v2 (v1 is a single run at 79.0 / 76.0); the standard deviation across the three runs is only 1.5-2.5 points, which reflects run-to-run variation only and does not include the sampling error of the 100 tasks themselves.\n\nThese rows are placed in the table by SR and are not bolded. They are for reference against the full-split rows only.\n\nSupplement: the two NavGPT-3 rows are the full system (a GPT-6 Astra Planner + 8B VLA) and the standalone NavGPT VLA 8B; both use four views and the full Val-Unseen split. Their VLA is trained on navigation data, so both rows are classified as \"Trained\"; the Planner having no navigation fine-tuning does not make the system training-free. 81.51 is the full system's SR, while its SPL of 70.42 is still below Robostral Navigate's 74.2. The released code covers VLA inference, the Harness, and simulation evaluation; the real-robot deployment runtime is still to be released separately."
+  },
+  "rows": [
+    {"model": "Navigent (多目)", "link": "navigent", "api": true, "year": 2026, "paradigm": "免训练", "base": "GPT-6", "SR": "84.0", "SPL": "72.9", "NE": "2.22", "OSR": "86.1", "code": "https://github.com/MarsLab-Navigent/Navigent"},
+    {"model": "NavGPT-3 (四视角 · Astra)", "link": "navgpt-3", "api": true, "year": 2026, "paradigm": "训练", "base": "GPT-6-Astra/Qwen3-VL-8B", "SR": "81.51", "SPL": "70.42", "NE": "2.18", "OSR": "86.99", "code": "https://github.com/metacognitionai/NavGPT-3"},
+    {"model": "GPT-6-Astra (单目 · ultra)", "link": "gpt-6-astra", "api": true, "flag": "100 条子集", "year": 2026, "paradigm": "免训练", "base": "GPT-6-Astra", "SR": "81.3", "SPL": "71.5", "NE": "2.9", "OSR": "83.7", "code": "否"},
+    {"model": "Robostral Navigate (单目)", "link": "robostral-navigate", "year": 2026, "paradigm": "训练", "base": "Mistral-8B", "SR": "77.4", "SPL": "74.2", "NE": "3.20", "OSR": "81.3", "code": "否"},
+    {"model": "SimpleVLN (单目)", "link": "simplevln", "year": 2026, "paradigm": "训练", "base": "Qwen3.5-9B", "SR": "76.7", "SPL": "72.6", "NE": "2.63", "OSR": "84.1", "code": "否"},
+    {"model": "GPT-6-Astra (单目 · medium)", "link": "gpt-6-astra", "api": true, "flag": "100 条子集", "year": 2026, "paradigm": "免训练", "base": "GPT-6-Astra", "SR": "75.7", "SPL": "65.6", "NE": "3.0", "OSR": "80.7", "code": "否"},
+    {"model": "NavGPT VLA 8B (四视角)", "link": "navgpt-3", "year": 2026, "paradigm": "训练", "base": "Qwen3-VL-8B", "SR": "74.51", "SPL": "68.54", "NE": "3.29", "OSR": "80.19", "code": "https://github.com/metacognitionai/NavGPT-3"},
+    {"model": "Efficient-VLN (单目)", "link": "efficient-vln", "year": 2025, "paradigm": "训练", "base": "Qwen3-VL-8B", "SR": "73.2", "SPL": "65.0", "NE": "3.29", "OSR": "78.2", "code": "否"},
+    {"model": "Qwen-RobotNav (全景)", "link": "qwen-robotnav", "year": 2026, "paradigm": "训练", "base": "Qwen3-VL-8B", "SR": "72.1", "SPL": "66.6", "NE": "3.53", "OSR": "78.5", "code": "否"},
+    {"model": "Talk2Escape + GTA (四视角)", "link": "talk2escape", "api": true, "flag": "100 条子集", "year": 2026, "paradigm": "免训练", "base": "Gemini 3.1 Pro", "SR": "72.0", "SPL": "49.4", "NE": "4.80", "OSR": "66.0", "code": "否"},
+    {"model": "ABot-N1 (三相机)", "link": "abot-n1", "year": 2026, "paradigm": "训练", "base": "Qwen-3.5-4B + 2B", "SR": "70.9", "SPL": "67.5", "NE": "3.32", "OSR": "75.2", "code": "否"},
+    {"model": "Image2Nav (180° FOV)", "link": "image2sim", "year": 2026, "paradigm": "训练", "base": "Qwen3-VL-4B", "SR": "70.3", "SPL": "65.6", "NE": "3.71", "OSR": "76.1", "code": "https://github.com/MrZihan/Image2Sim"},
+    {"model": "GroundingVLN (三相机)", "link": "groundingvln", "year": 2026, "paradigm": "训练", "base": "Qwen3.5-4B", "SR": "69.9", "SPL": "64.1", "NE": "3.66", "OSR": "74.8", "code": "否"},
+    {"model": "OmniNav (多目)", "link": "omninav", "year": 2026, "paradigm": "训练", "base": "Qwen2.5-VL-3B", "SR": "69.5", "SPL": "66.1", "NE": "3.74", "OSR": "74.6", "code": "https://github.com/amap-cvlab/OmniNav"},
+    {"model": "RSI-Nav", "link": "rsi-nav", "year": 2026, "paradigm": "训练", "base": "Qwen3.5-9B", "SR": "68.6", "SPL": "58.6", "NE": "3.70", "OSR": "78.0", "code": "https://github.com/OpenGVLab/RSI-Nav"},
+    {"model": "LightNav-0 (单目)", "link": "lightnav-0", "year": 2026, "paradigm": "训练", "base": "Qwen3-VL-4B", "SR": "68.5", "SPL": "62.8", "NE": "3.91", "OSR": "73.7", "code": "https://github.com/lightorigins/LightNav-0"},
+    {"model": "AstraNav-World (多目)", "link": "astranav-world", "year": 2025, "paradigm": "训练", "base": "Qwen2.5-VL-3B", "SR": "67.9", "SPL": "65.4", "NE": "3.86", "OSR": "73.9", "code": "https://github.com/amap-cvlab/AstraNav-World"},
+    {"model": "SeekVLN (单目，按需三视角)", "link": "seekvln", "year": 2026, "paradigm": "训练", "base": "Aux-Think / NVILA-lite-8B", "SR": "67.5", "SPL": "61.4", "NE": "3.7", "OSR": "75.2", "code": "否"},
+    {"model": "SEDualVLN (单目)", "link": "sedualvln", "year": 2026, "paradigm": "训练", "base": "LLaVA-Video-7B", "SR": "67.3", "SPL": "62.5", "NE": "3.75", "OSR": "73.7", "code": "否"},
+    {"model": "AgentVLN (单目)", "link": "agentvln", "year": 2026, "paradigm": "训练", "base": "Qwen2.5-VL-3B", "SR": "67.2", "SPL": "64.7", "NE": "3.88", "OSR": "73.5", "code": "https://github.com/Allenxinn/AgentVLN"},
+    {"model": "Qwen-RobotNav (单目)", "link": "qwen-robotnav", "year": 2026, "paradigm": "训练", "base": "Qwen3-VL-4B", "SR": "66.9", "SPL": "60.5", "NE": "4.22", "OSR": "73.6", "code": "否"},
+    {"model": "TAMP-Nav (多目)", "link": "tamp-nav", "year": 2026, "paradigm": "训练", "base": "Qwen2.5-VL-7B", "SR": "66.2", "SPL": "58.8", "NE": "3.85", "OSR": "74.5", "code": "https://github.com/ZJU-OmniAI/Embodied-Omni"},
+    {"model": "Dual-Anchoring (单目)", "link": "dual-anchoring", "year": 2026, "paradigm": "训练", "base": "LLaVA-Video-7B", "SR": "65.6", "SPL": "62.1", "NE": "–", "OSR": "–", "code": "否"},
+    {"model": "AwareVLN (单目)", "link": "awarevln", "year": 2026, "paradigm": "训练", "base": "Vicuna-7B", "SR": "65.4", "SPL": "55.1", "NE": "4.02", "OSR": "73.5", "code": "https://github.com/GWxuan/AwareVLN"},
+    {"model": "CorrectNav (单目)", "link": "correctnav", "year": 2025, "paradigm": "训练", "base": "–", "SR": "65.1", "SPL": "62.3", "NE": "4.24", "OSR": "67.5", "code": "https://github.com/owlet914/CorrectNav"},
+    {"model": "DualVLN (单目)", "link": "dualvln", "year": 2025, "paradigm": "训练", "base": "Qwen2.5-VL-7B", "SR": "64.3", "SPL": "58.5", "NE": "4.05", "OSR": "70.7", "code": "https://github.com/InternRobotics/InternNav"},
+    {"model": "Talk2Escape + NavGPT (四视角)", "link": "talk2escape", "api": true, "flag": "100 条子集", "year": 2026, "paradigm": "免训练", "base": "Gemini 3.1 Pro", "SR": "64.0", "SPL": "46.4", "NE": "4.84", "OSR": "60.0", "code": "否"},
+    {"model": "VLN-Cache (单目)", "link": "vln-cache", "year": 2026, "paradigm": "训练", "base": "Qwen2.5-VL-7B", "SR": "63.1", "SPL": "57.6", "NE": "–", "OSR": "–", "code": "否"},
+    {"model": "ReflectVLN (单目)", "link": "reflectvln", "year": 2026, "paradigm": "训练", "base": "Qwen2.5-VL-3B", "SR": "62.8", "SPL": "58.5", "NE": "4.19", "OSR": "67.3", "code": "否"},
+    {"model": "NavFoM (多目)", "link": "navfom", "year": 2025, "paradigm": "训练", "base": "Qwen2-7B", "SR": "61.7", "SPL": "55.3", "NE": "4.61", "OSR": "72.1", "code": "否"},
+    {"model": "GA-VLN (单目)", "link": "ga-vln", "year": 2026, "paradigm": "训练", "base": "LLaVA-Video-7B", "SR": "61.0", "SPL": "55.2", "NE": "4.80", "OSR": "67.6", "code": "https://github.com/jahhaoyang/GA-VLN"},
+    {"model": "HarnessVLN (单目)", "link": "harnessvln", "api": true, "year": 2026, "paradigm": "免训练", "base": "GPT-5.5", "SR": "60.8", "SPL": "43.5", "NE": "4.01", "OSR": "72.7", "code": "否"},
+    {"model": "JanusVLN (单目)", "link": "janusvln", "year": 2026, "paradigm": "训练", "base": "Janus-Pro-7B", "SR": "60.5", "SPL": "56.8", "NE": "4.78", "OSR": "65.2", "code": "https://github.com/MIV-XJTU/JanusVLN"},
+    {"model": "RynnBrain-Nav (单目)", "link": "rynnbrain", "year": 2026, "paradigm": "训练", "base": "–", "SR": "58.6", "SPL": "49.6", "NE": "4.92", "OSR": "71.6", "code": "https://github.com/alibaba-damo-academy/RynnBrain"},
+    {"model": "DGNav (全景)", "link": "dgnav", "year": 2026, "paradigm": "训练", "base": "–", "SR": "58.56", "SPL": "50.08", "NE": "4.66", "OSR": "64.82", "code": "https://github.com/shannanshouyin/DGNav"},
+    {"model": "MemVLN-8B (单目)", "link": "memvln", "year": 2026, "paradigm": "训练", "base": "Qwen3-VL-8B", "SR": "58.4", "SPL": "51.2", "NE": "4.98", "OSR": "65.3", "code": "否"},
+    {"model": "BudVLN (单目)", "link": "budvln", "year": 2026, "paradigm": "训练", "base": "LLaVA-1.5-7B", "SR": "57.6", "SPL": "51.1", "NE": "–", "OSR": "–", "code": "否"},
+    {"model": "StreamVLN (单目)", "link": "streamvln", "year": 2025, "paradigm": "训练", "base": "LLaVA-Video-7B", "SR": "56.4", "SPL": "50.2", "NE": "4.90", "OSR": "63.6", "code": "https://github.com/OpenRobotLab/StreamVLN"},
+    {"model": "DecoVLN (单目)", "link": "decovln", "year": 2026, "paradigm": "训练", "base": "LLaVA-Video-7B", "SR": "56.3", "SPL": "50.5", "NE": "5.01", "OSR": "63.5", "code": "否"},
+    {"model": "AgenticNav (全景)", "link": "agenticnav", "api": true, "flag": "100 条子集", "year": 2026, "paradigm": "免训练", "base": "GPT-5.5", "SR": "55.0", "SPL": "48.41", "NE": "5.19", "OSR": "65.0", "code": "否"},
+    {"model": "Goal2Pixel (单目)", "link": "goal2pixel", "year": 2025, "paradigm": "训练", "base": "LLaVA-1.5-7B", "SR": "54.1", "SPL": "52.5", "NE": "4.85", "OSR": "59.9", "code": "否"},
+    {"model": "HSGM (单目)", "link": "hsgm", "api": true, "year": 2026, "paradigm": "免训练", "base": "GPT-5", "SR": "47.9", "SPL": "32.8", "NE": "5.42", "OSR": "58.7", "code": "https://github.com/Teacher-Tom/HSGM_public"},
+    {"model": "SparseNav (单目)", "link": "sparsenav", "api": true, "year": 2026, "paradigm": "免训练", "base": "GPT-5", "SR": "42.8", "SPL": "35.2", "NE": "5.96", "OSR": "53.4", "code": "否"},
+    {"model": "MapNav (单目)", "link": "mapnav", "year": 2025, "paradigm": "训练", "base": "LLaVA-Onevision-7B", "SR": "39.7", "SPL": "37.2", "NE": "5.43", "OSR": "53.0", "code": "https://github.com/linglingxiansen/MapNav"},
+    {"model": "NaVid (单目)", "link": "navid", "year": 2024, "paradigm": "训练", "base": "–", "SR": "37.4", "SPL": "35.9", "NE": "5.47", "OSR": "49.1", "code": "https://github.com/jzhzhang/NaVid-VLN-CE"},
+    {"model": "VLN-R1 (单目)", "link": "vln-r1", "year": 2025, "paradigm": "训练", "base": "Qwen2-VL-7B", "SR": "30.2", "SPL": "21.8", "NE": "7.0", "OSR": "41.2", "code": "否"},
+    {"model": "VLN-R1 (单目)", "link": "vln-r1", "year": 2025, "paradigm": "训练", "base": "Qwen2-VL-2B", "SR": "25.6", "SPL": "20.5", "NE": "10.2", "OSR": "37.5", "code": "否"},
+    {"model": "OneVLA (单目)", "link": "onevla-a-unified-framework-for-embodied-tasks", "year": 2026, "paradigm": "训练", "base": "Qwen2.5-VL-3B", "SR": "–", "SPL": "–", "NE": "–", "OSR": "68.6", "code": "https://github.com/linglingxiansen/OneVLA"}
+  ]
+}

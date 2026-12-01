@@ -1,0 +1,40 @@
+{
+  "id": "image-goal",
+  "title": {
+    "zh": "图像目标 · HM3D-IIN / Image-Goal",
+    "en": "Image goals · HM3D-IIN / Image-Goal"
+  },
+  "task": {
+    "zh": "目标导航",
+    "en": "Goal navigation"
+  },
+  "columns": [
+    "model",
+    "year",
+    "benchmark",
+    "paradigm",
+    "base",
+    "SR",
+    "SPL",
+    "code"
+  ],
+  "metrics": [
+    "SR",
+    "SPL"
+  ],
+  "group": "benchmark",
+  "intro": {
+    "zh": "以一张图像给出目标：HM3D-IIN 为实例图像导航（给出目标物体的照片，找到同一个实例），Image-Goal 给出在目标位置拍摄的图像",
+    "en": "The target is given in an image: HM3D-IIN is an instance image navigation (given a photo of the target object, find the same instance), Image-Goal is given an image taken at the target location"
+  },
+  "notes": {
+    "zh": "注：Clutter/Intern 为 ClutterScenes（Easy / Hard）与 InternScenes（Home / Commercial）四组场景的平均；WAM-Nav 与 NavDP 均为端到端扩散 / 世界模型策略，高频输出轨迹。NavDP 的行取自 WAM-Nav 原文（arXiv v2）Table 3 的基线复现，NavDP 原文未报告该基准。",
+    "en": "Note: Clutter/Intern is the average of the four groups of ClutterScenes (Easy/Hard) and InternScenes (Home/Commercial); WAM-Nav and NavDP are both end-to-end diffusion/world model strategies and high-frequency output trajectories. The lines of NavDP are taken from the baseline reproduction of Table 3 of the WAM-Nav original text (arXiv v2). The original NavDP text does not report this benchmark."
+  },
+  "rows": [
+    {"model": "GaussNav (单目)", "link": "gaussnav", "year": 2025, "benchmark": "HM3D-IIN", "paradigm": "训练", "base": "–", "SR": "72.5", "SPL": "57.8", "code": "https://github.com/XiaohanLei/GaussNav"},
+    {"model": "VLingNav (单目)", "link": "vlingnav", "year": 2026, "benchmark": "HM3D-IIN", "paradigm": "训练", "base": "LLaVA-Video-7B", "SR": "60.8", "SPL": "37.4", "code": "否"},
+    {"model": "WAM-Nav (单目)", "link": "wam-nav", "year": 2026, "benchmark": "Clutter/Intern (Image-Goal)", "paradigm": "训练", "base": "–", "SR": "50.2", "SPL": "48.2", "code": "否"},
+    {"model": "NavDP (单目)", "link": "navdp", "year": 2025, "benchmark": "Clutter/Intern (Image-Goal)", "paradigm": "训练", "base": "–", "SR": "43.4", "SPL": "41.4", "code": "https://github.com/InternRobotics/NavDP"}
+  ]
+}

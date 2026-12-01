@@ -5,10 +5,10 @@ translation_id: vln-papers-extended
 permalink: /en/VLN-Papers-Extended/
 source_path: _posts/research/2026-01-06-VLN-Papers-ObjectNav.md
 source_url: /VLN-Papers-Extended/
-source_revision_date: 2026-11-26
-translation_updated: 2026-11-26
+source_revision_date: 2026-12-01
+translation_updated: 2026-12-01
 title: "VLN Papers: Goal Navigation"
-date: 2026-11-26
+date: 2026-12-01
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: false
@@ -31,6 +31,8 @@ excerpt: "26 readings on goal navigation and supporting policies, with ObjectNav
 # Goal-navigation leaderboards
 {: id="goal-nav-leaderboard"}
 
+> 📊 **Only here for the numbers?** All leaderboards from this collection and the [instruction-following collection](/en/VLN-Papers/#性能排行榜) are collected on the [Embodied Navigation Leaderboard](/en/VLN-Leaderboard/), with an overview of every table and a cross-benchmark view of the same models. The tables below are generated from the same data, so the two pages always match.
+
 > ⚠️ **Do not compare scores across different benchmarks.** Goal navigation specifies an object category, an image, or coordinates, rather than route instructions. Instruction-following VLN is a separate task; see its [leaderboards](/en/VLN-Papers/). The five tables continue the main collection’s numbering: ④ closed-set object goals, ⑤ open-vocabulary object goals, ⑥ image goals, ⑦ point goals, and ⑧ multimodal goals and custom benchmarks. Rows are grouped by benchmark, with thick separators. Scenes, categories, and success criteria differ across groups, including HM3D v1 and v2; compare SR only within a group. ObjectNav benchmarks do not define NE / OSR.
 >
 > **Reading the tables:** **Trained** means trained or fine-tuned on navigation data. **Training-free** means no navigation model is trained: the system combines existing large models, detection or segmentation models, and rules or planners. Calling a pretrained low-level point-goal controller does not change this classification. The **Closed API** badge marks methods that call a closed model such as GPT, Gemini or Claude through an API at inference time. This is separate from the paradigm: a trained model can still call one at inference time, as SuperNav-Learned does, while using a large model only to build training data or for offline preprocessing does not count, as with AECNav's offline DeepSeek distractor lists. In the chart view, bar colors show whether a method calls a closed API. Gray rows use nonstandard protocols, such as validation subsets, and are excluded from best-value bolding. Bold values are the best among non-gray rows within the same benchmark; groups with only one row are not bolded. Filters select paradigm, inference, input configuration, and open-source availability, and can hide gray rows.
@@ -41,6 +43,8 @@ excerpt: "26 readings on goal navigation and supporting policies, with ObjectNav
 
 ## ④ Closed-set object goals · ObjectNav (HM3D · MP3D · Gibson)
 {: id="-封闭类别物体目标--objectnavhm3d--mp3d--gibson"}
+
+<!-- leaderboard:objectnav generated from _data/leaderboards/objectnav.json by scripts/leaderboards.py; do not edit -->
 
 Closed-set object navigation: given an object category, find any instance in an unseen scene and stop near it
 
@@ -67,7 +71,7 @@ Closed-set object navigation: given an object category, find any instance in an 
 | [SysNav (monocular)](/en/Agentic-Navigation-Papers/#sysnav) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | HM3D-v1 | Training-free | Gemini-2.5-Flash | 63.7 | 30.5 | [Yes](https://github.com/zwandering/SysNav) |
 | [EvoMemNav (monocular)](/en/Agentic-Navigation-Papers/#evomemnav) | 2026 | HM3D-v1 | Training-free | Qwen-8B | 59.2 | 33.6 | No |
 | [VLFM (monocular)](#vlfm) | 2023 | HM3D-v1 | Training-free | – | 52.5 | 30.4 | [Yes](https://github.com/rai-opensource/vlfm) |
-| [PanoNav (panoramic)](/en/Agentic-Navigation-Papers/#panonav) <span class="lb-flag">200-episode subset</span> | 2025 | HM3D（version unspecified） | Training-free | Qwen2.5-VL + DeepSeek-V3 | 43.5 | 23.7 | No |
+| [PanoNav (panoramic)](/en/Agentic-Navigation-Papers/#panonav) <span class="lb-flag">200-episode subset</span> | 2025 | HM3D (version unspecified) | Training-free | Qwen2.5-VL + DeepSeek-V3 | 43.5 | 23.7 | No |
 | [Hydra-Nav (monocular)](#hydra-nav) | 2026 | MP3D | Trained | Qwen2.5-VL-7B | **64.0** | **29.6** | No |
 | [NavGPT-3 (four views · Opus 5)](/en/Agentic-Navigation-Papers/#navgpt-3) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">500-episode subset, stop facing the goal</span> | 2026 | MP3D | Trained | Claude Opus 5 + Qwen3-VL-8B | 59.2 | 25.2 | [Yes](https://github.com/metacognitionai/NavGPT-3) |
 | [VLingNav (monocular)](#vlingnav) | 2026 | MP3D | Trained | LLaVA-Video-7B | 58.9 | 26.5 | No |
@@ -85,8 +89,12 @@ Additional note: SuperNav-Geo executes movement using depth and navigation geome
 
 Additional note: NavGPT-3 uses a Claude Opus 5 Planner + 8B VLA and evaluates 500-episode validation subsets of MP3D and HM3D-v2, where success also requires facing the goal when stopping, so its rows are gray and excluded from bolding. Appendix Table 16 re-evaluates Qwen-RobotNav 8B on exactly the same subsets and protocol, giving SR/SPL of 47.8/17.5 on MP3D and 72.4/33.1 on HM3D-v2; the Qwen-RobotNav rows in this table remain the original paper's full-set results and cannot be read as that matched comparison. The full system has no corresponding full-set ObjectNav result yet.
 
+<!-- /leaderboard:objectnav -->
+
 ## ⑤ Open-vocabulary object goals · HM3D-OVON
 {: id="-开放词汇物体目标--hm3d-ovon"}
+
+<!-- leaderboard:hm3d-ovon generated from _data/leaderboards/hm3d-ovon.json by scripts/leaderboards.py; do not edit -->
 
 Open-vocabulary object navigation; val-unseen unless otherwise noted, lines marked † are unspecified in the original text
 
@@ -122,8 +130,12 @@ Additional note: SuperNav uses a 120-episode val-unseen subset, reporting 0.25 m
 
 SuperNav-1.5 reports the 120-episode val-unseen subset with a strict threshold below 1 m and an explicit STOP. The paper counts three episodes whose goals are unreachable on the navigation mesh as successful with SPL 1. The 3600-second and 500-step rows are shown separately in gray and excluded from the best-score highlighting.
 
+<!-- /leaderboard:hm3d-ovon -->
+
 ## ⑥ Image goals · HM3D-IIN / Image-Goal
 {: id="-图像目标--hm3d-iin--image-goal"}
+
+<!-- leaderboard:image-goal generated from _data/leaderboards/image-goal.json by scripts/leaderboards.py; do not edit -->
 
 The target is given in an image: HM3D-IIN is an instance image navigation (given a photo of the target object, find the same instance), Image-Goal is given an image taken at the target location
 
@@ -136,8 +148,12 @@ The target is given in an image: HM3D-IIN is an instance image navigation (given
 
 Note: Clutter/Intern is the average of the four groups of ClutterScenes (Easy/Hard) and InternScenes (Home/Commercial); WAM-Nav and NavDP are both end-to-end diffusion/world model strategies and high-frequency output trajectories. The lines of NavDP are taken from the baseline reproduction of Table 3 of the WAM-Nav original text (arXiv v2). The original NavDP text does not report this benchmark.
 
+<!-- /leaderboard:image-goal -->
+
 ## ⑦ Point goals · Point-Goal
 {: id="-点目标--point-goal"}
+
+<!-- leaderboard:point-goal generated from _data/leaderboards/point-goal.json by scripts/leaderboards.py; do not edit -->
 
 The target is given in coordinates relative to the starting point, and does not involve semantic recognition. It mainly examines obstacle avoidance and local path planning.
 
@@ -148,8 +164,12 @@ The target is given in coordinates relative to the starting point, and does not 
 
 Note: The scene composition of Clutter/Intern is the same as the source of NavDP line in table ⑥. Only one paper reported point-goal benchmark (IsaacLab 40-Scenes, ABotN-PointBench) listed in Table ⑧.
 
+<!-- /leaderboard:point-goal -->
+
 ## ⑧ Multimodal goals and custom benchmarks
 {: id="-多模态目标与自建基准"}
+
+<!-- leaderboard:multimodal-goal generated from _data/leaderboards/multimodal-goal.json by scripts/leaderboards.py; do not edit -->
 
 Multimodal long-range goals (GOAT-Bench), interactive instance and continuous multi-stage tasks, and custom benchmarks currently reported by only one paper
 
@@ -159,7 +179,7 @@ Multimodal long-range goals (GOAT-Bench), interactive instance and continuous mu
 | [HSGNav (monocular)](/en/Agentic-Navigation-Papers/#hsgnav) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | GOAT-Bench | Training-free | GPT-4o | **71.2** | **50.3** | No |
 | [GSMem (monocular)](/en/Agentic-Navigation-Papers/#gsmem) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2025 | GOAT-Bench | Training-free | GPT-4o | 67.2 | 46.9 | No |
 | [EvoMemNav (monocular)](/en/Agentic-Navigation-Papers/#evomemnav) | 2026 | GOAT-Bench | Training-free | Qwen-8B | 59.6 | 38.9 | No |
-| [X-NavDP (monocular)](/en/VLN-Papers-Extended/#x-navdp) | 2026 | IsaacLab 40-Scenes (Point-Goal) | Trained | – | 84.28 | 77.19 | [Yes](https://github.com/InternRobotics/NavDP) |
+| [X-NavDP (monocular)](#x-navdp) | 2026 | IsaacLab 40-Scenes (Point-Goal) | Trained | – | 84.28 | 77.19 | [Yes](https://github.com/InternRobotics/NavDP) |
 | [ABot-N1 (three cameras)](/en/VLN-Papers/#abot-n1) | 2026 | ABotN-PointBench (Indoor) | Trained | Qwen-3.5-4B + 2B | 95.4 | 93.7 | No |
 | [ABot-N1 (three cameras)](/en/VLN-Papers/#abot-n1) | 2026 | ABotN-PointBench (Outdoor) | Trained | Qwen-3.5-4B + 2B | 92.9 | 91.4 | No |
 | [ABot-N1 (three cameras)](/en/VLN-Papers/#abot-n1) | 2026 | Short-Horizon OVON | Trained | Qwen-3.5-4B + 2B | 84.9 | 51.8 | No |
@@ -184,6 +204,8 @@ Note: GOAT-Bench is val-unseen. Multiple goals in the form of categories, text d
 SuperNav's InteriorGS (Single-Object) and InteriorGS (Ordered Multi-Object) are custom Habitat-GS instance-navigation benchmarks with 150 tasks each. Multi-object tasks contain 2–5 goals and require ordered arrivals within a 1 m navigable distance of approved viewpoints and explicit STOP. Demand-Bench (Ordered Navigation) adapts 200 demand-driven tasks to ordered arrivals within 2 m of objects' horizontal bounding boxes, without reusing objects and with explicit STOP, but without additional visibility checks. These scores cannot be directly compared to DemandAgent's original protocol and do not show completion of moving or organizing objects. Each group compares SuperNav's geometric and learned backends, whose low-level geometric resources differ.
 
 For AgenticJevNav, SR covers 60 trials across six simulated task families, and SPL covers the 40 trials in the four static families T1–T4.
+
+<!-- /leaderboard:multimodal-goal -->
 
 # Goal-navigation readings
 {: id="goal-navigation-readings"}

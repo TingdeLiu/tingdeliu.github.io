@@ -4,7 +4,7 @@ lang: zh-CN
 translation_id: vln-papers-extended
 permalink: /VLN-Papers-Extended/
 title: "VLN 论文精读：目标导航"
-date: 2026-11-26
+date: 2026-12-01
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: true
@@ -27,6 +27,8 @@ excerpt: "26 篇目标导航及支撑方法精读，覆盖 ObjectNav、图像目
 # 目标导航性能排行榜
 {: id="goal-nav-leaderboard"}
 
+> 📊 **只想看榜单？** 本篇与[指令跟随篇](/VLN-Papers/#性能排行榜)的全部排行榜已汇总到 [具身导航排行榜](/VLN-Leaderboard/)，那里还有各榜速览和同一模型的跨基准对照。下面的表格与汇总页出自同一份数据，内容始终一致。
+
 > ⚠️ **不同基准不可直接混比**：目标导航只给目标（物体类别、目标图像或坐标），不给路线描述，与主篇的指令跟随 VLN 是两类任务，指令跟随的排行榜见主篇 [性能排行榜](/VLN-Papers/)。本篇按目标形式分表，编号接主篇指令跟随的 ①–③：④ 封闭类别物体目标、⑤ 开放词汇物体目标、⑥ 图像目标、⑦ 点目标、⑧ 多模态目标与自建基准。表内再按基准分组，组间以粗线分隔，各组的场景、类别与成功判定不同（HM3D v1 与 v2 也不同），SR 只在组内比较；ObjectNav 类基准不定义 NE / OSR。
 >
 > **读表**：「范式」列中，**训练**指在导航数据上训练或微调过模型；**免训练**指不训练任何导航模型，由现成的大模型、检测分割模型与规则 / 规划模块组合而成（调用现成的点目标低层控制器不影响归类）。**闭源 API** 角标标出推理时调用 GPT / Gemini / Claude 等闭源大模型 API 的方法，与范式是两回事：训练过的模型也可能在推理时调用（如 SuperNav-Learned），只在构造训练数据或离线预处理时用到大模型的不算（如 AECNav 用 DeepSeek 离线生成干扰类别）；图视图中条的颜色按是否调用闭源 API 区分。灰色行是非标准口径（如只评测了验证集子集），不参与加粗；加粗为同一基准内非灰色行的最优值，只有一行的基准不加粗。筛选栏可按范式、推理方式、输入配置、是否开源筛选，也可以隐藏灰色行。
@@ -37,6 +39,8 @@ excerpt: "26 篇目标导航及支撑方法精读，覆盖 ObjectNav、图像目
 
 ## ④ 封闭类别物体目标 · ObjectNav（HM3D · MP3D · Gibson）
 {: id="-封闭类别物体目标--objectnavhm3d--mp3d--gibson"}
+
+<!-- leaderboard:objectnav generated from _data/leaderboards/objectnav.json by scripts/leaderboards.py; do not edit -->
 
 封闭类别物体导航：给出物体类别，在未见过的场景中找到任一实例并在其附近停下
 
@@ -81,8 +85,12 @@ excerpt: "26 篇目标导航及支撑方法精读，覆盖 ObjectNav、图像目
 
 补充：NavGPT-3 使用 Claude Opus 5 Planner + 8B VLA，MP3D 与 HM3D-v2 各评测 500 条验证子集，成功还要求停止时面向目标，因此灰显且不参与加粗。附录表 16 在完全相同的子集与协议下重评 Qwen-RobotNav 8B，其 MP3D SR/SPL 为 47.8/17.5、HM3D-v2 为 72.4/33.1；表内 Qwen-RobotNav 的历史行仍为原论文全量结果，不能直接当作这个匹配对照。完整系统尚无对应的 ObjectNav 全量结果。
 
+<!-- /leaderboard:objectnav -->
+
 ## ⑤ 开放词汇物体目标 · HM3D-OVON
 {: id="-开放词汇物体目标--hm3d-ovon"}
+
+<!-- leaderboard:hm3d-ovon generated from _data/leaderboards/hm3d-ovon.json by scripts/leaderboards.py; do not edit -->
 
 开放词汇物体导航；除注明外均为 val-unseen，标 † 的行原文未写明划分
 
@@ -118,8 +126,12 @@ excerpt: "26 篇目标导航及支撑方法精读，覆盖 ObjectNav、图像目
 
 SuperNav-1.5 使用 120 条 val-unseen 子集，要求显式 STOP 且到目标视点的可导航距离严格小于 1 m。论文将 3 条目标在导航网格上不可达的任务计为成功，并各赋予 SPL 1。3600 秒和 500 步两种预算分开灰显，不参与最优值加粗。
 
+<!-- /leaderboard:hm3d-ovon -->
+
 ## ⑥ 图像目标 · HM3D-IIN / Image-Goal
 {: id="-图像目标--hm3d-iin--image-goal"}
+
+<!-- leaderboard:image-goal generated from _data/leaderboards/image-goal.json by scripts/leaderboards.py; do not edit -->
 
 以一张图像给出目标：HM3D-IIN 为实例图像导航（给出目标物体的照片，找到同一个实例），Image-Goal 给出在目标位置拍摄的图像
 
@@ -132,8 +144,12 @@ SuperNav-1.5 使用 120 条 val-unseen 子集，要求显式 STOP 且到目标�
 
 注：Clutter/Intern 为 ClutterScenes（Easy / Hard）与 InternScenes（Home / Commercial）四组场景的平均；WAM-Nav 与 NavDP 均为端到端扩散 / 世界模型策略，高频输出轨迹。NavDP 的行取自 WAM-Nav 原文（arXiv v2）Table 3 的基线复现，NavDP 原文未报告该基准。
 
+<!-- /leaderboard:image-goal -->
+
 ## ⑦ 点目标 · Point-Goal
 {: id="-点目标--point-goal"}
+
+<!-- leaderboard:point-goal generated from _data/leaderboards/point-goal.json by scripts/leaderboards.py; do not edit -->
 
 以相对起点的坐标给出目标，不涉及语义识别，主要考察避障与局部路径规划
 
@@ -144,8 +160,12 @@ SuperNav-1.5 使用 120 条 val-unseen 子集，要求显式 STOP 且到目标�
 
 注：Clutter/Intern 的场景构成与 NavDP 行的来源同表 ⑥。只有一篇论文报告的点目标基准（IsaacLab 40-Scenes、ABotN-PointBench）列在表 ⑧。
 
+<!-- /leaderboard:point-goal -->
+
 ## ⑧ 多模态目标与自建基准
 {: id="-多模态目标与自建基准"}
+
+<!-- leaderboard:multimodal-goal generated from _data/leaderboards/multimodal-goal.json by scripts/leaderboards.py; do not edit -->
 
 多模态长程目标（GOAT-Bench）、交互实例与连续多阶段任务，以及目前只有一篇论文报告的自建基准
 
@@ -155,7 +175,7 @@ SuperNav-1.5 使用 120 条 val-unseen 子集，要求显式 STOP 且到目标�
 | [HSGNav (单目)](/Agentic-Navigation-Papers/#hsgnav) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | GOAT-Bench | 免训练 | GPT-4o | **71.2** | **50.3** | 否 |
 | [GSMem (单目)](/Agentic-Navigation-Papers/#gsmem) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2025 | GOAT-Bench | 免训练 | GPT-4o | 67.2 | 46.9 | 否 |
 | [EvoMemNav (单目)](/Agentic-Navigation-Papers/#evomemnav) | 2026 | GOAT-Bench | 免训练 | Qwen-8B | 59.6 | 38.9 | 否 |
-| [X-NavDP (单目)](/VLN-Papers-Extended/#x-navdp) | 2026 | IsaacLab 40-Scenes (Point-Goal) | 训练 | – | 84.28 | 77.19 | [是](https://github.com/InternRobotics/NavDP) |
+| [X-NavDP (单目)](#x-navdp) | 2026 | IsaacLab 40-Scenes (Point-Goal) | 训练 | – | 84.28 | 77.19 | [是](https://github.com/InternRobotics/NavDP) |
 | [ABot-N1 (三相机)](/VLN-Papers/#abot-n1) | 2026 | ABotN-PointBench (Indoor) | 训练 | Qwen-3.5-4B + 2B | 95.4 | 93.7 | 否 |
 | [ABot-N1 (三相机)](/VLN-Papers/#abot-n1) | 2026 | ABotN-PointBench (Outdoor) | 训练 | Qwen-3.5-4B + 2B | 92.9 | 91.4 | 否 |
 | [ABot-N1 (三相机)](/VLN-Papers/#abot-n1) | 2026 | Short-Horizon OVON | 训练 | Qwen-3.5-4B + 2B | 84.9 | 51.8 | 否 |
@@ -180,6 +200,8 @@ SuperNav-1.5 使用 120 条 val-unseen 子集，要求显式 STOP 且到目标�
 SuperNav 的 InteriorGS (Single-Object) 与 InteriorGS (Ordered Multi-Object) 是 Habitat-GS 中各 150 项的自建实例导航任务；多目标包含 2–5 个目标，要求按序到达批准视点的可导航距离 1 m 内并显式 STOP。Demand-Bench (Ordered Navigation) 使用 200 项需求驱动任务的改编协议，要求按序进入相关物体水平包围盒的 2 m 范围、不重复使用物体并显式 STOP，没有额外可见性检查；其数字不能直接与 DemandAgent 原协议比较，也不代表完成搬运或整理活动。同组两行比较 SuperNav 的几何与学习式后端，底层几何资源不同。
 
 AgenticJevNav 的 SR 统计六类模拟任务的 60 次试验，SPL 仅统计 T1–T4 四类静态任务的 40 次试验。
+
+<!-- /leaderboard:multimodal-goal -->
 
 # 目标导航论文精读
 {: id="goal-navigation-readings"}

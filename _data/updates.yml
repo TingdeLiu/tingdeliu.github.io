@@ -10,6 +10,11 @@
 #
 # 新条目加在最上面；同一篇文章只显示最新的一条，旧条目可以保留。
 
+- slug: VLN-Leaderboard
+  date: "2026-12-01"
+  zh: 具身导航九张排行榜汇总成一页，可筛选并附跨基准对照
+  en: New page collecting nine embodied navigation leaderboards, with filters and a cross-benchmark view
+
 - slug: Agentic-Navigation-Papers
   date: "2026-11-26"
   zh: 新增 AgenticJevNav、SuperNav-1.5、Navigent 三篇精读

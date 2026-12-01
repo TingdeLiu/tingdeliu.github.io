@@ -5,10 +5,10 @@ translation_id: vln-survey
 permalink: /en/VLN-Survey/
 source_path: _posts/research/2026-01-04-VLN-Survey.md
 source_url: /VLN-Survey/
-source_revision_date: 2026-11-11
-translation_updated: 2026-11-19
+source_revision_date: 2026-12-01
+translation_updated: 2026-12-01
 title: "Vision-Language Navigation: A Survey"
-date: 2026-11-11
+date: 2026-12-01
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: false
@@ -30,6 +30,7 @@ excerpt: "A survey of VLN through tasks, policy architecture, spatial memory, ac
 | {% include content-link.html path='/Agentic-Navigation-Papers/' fragment='' label='Agentic navigation' %} | How are tools, memory, plans, and execution feedback organized? |
 | [Outdoor navigation (Chinese)](/VLN-Papers-Outdoor/) | How are maps, vision, and language combined on streets, in parks, and on trails? |
 | {% include content-link.html path='/Robot-Navigation-Survey/' fragment='' label='Traditional Navigation Survey' %} | How do localization, mapping, planning, and control support execution? |
+| {% include content-link.html path='/VLN-Leaderboard/' fragment='' label='Embodied Navigation Leaderboard' %} | Only need the numbers? Nine leaderboards on one page, with filters and a cross-benchmark view of the same methods. |
 
 The four paper collections are **reading categories, not mutually exclusive algorithm classes**: outdoor methods can use agent orchestration, and instruction following can rely on traditional planners. Establish the task and evaluation protocol here, then consult the relevant readings for implementation and evidence. Return to traditional navigation when the execution stack is unclear.
 
@@ -48,7 +49,7 @@ The four paper collections are **reading categories, not mutually exclusive algo
 | How can policies be improved beyond architecture changes? | [Data scaling and closed-loop training](#survey-training) | {% include content-link.html path='/VLN-Papers/' fragment='#correctnav' label='CorrectNav' %}, {% include content-link.html path='/VLN-Papers/' fragment='#macroaction-vln' label='MacroAction-VLN' %} |
 | How does reinforcement learning improve correction, stopping, and route following? | [RL feedback levels](#survey-rl-levels), [reward design](#survey-rl-rewards), [PPO / GRPO](#survey-rl-algorithms) | [ActiveVLN](https://arxiv.org/html/2509.12618v1), [ETP-R1](https://arxiv.org/html/2512.20940v1) |
 | Which data and experimental environment should I use? | [Datasets](#survey-datasets), [simulators](#survey-simulators) | Fix observations, actions, and splits before comparing results |
-| Does a higher SR mean better navigation? | [Evaluation](#survey-evaluation) | {% include content-link.html path='/VLN-Papers/' fragment='' label='Task-specific performance tables' %} and the original experimental protocols |
+| Does a higher SR mean better navigation? | [Evaluation](#survey-evaluation) | {% include content-link.html path='/VLN-Leaderboard/' fragment='' label='Embodied Navigation Leaderboard' %} and the original experimental protocols |
 | What really distinguishes methods? | [Method combinations and evidence comparison](#survey-comparison) | Compare mechanisms under matched states, interfaces, training, and budgets |
 | Which problems remain open? | [Evidence and open questions](#survey-open-questions) | Separate paper findings from this survey's research recommendations |
 | How do I turn a paper into a reproducible experiment? | [Experiment and deployment workflow](#survey-practice) | Pin code, weights, and data configurations to the paper version |

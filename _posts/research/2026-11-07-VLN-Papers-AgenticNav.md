@@ -4,7 +4,7 @@ lang: zh-CN
 translation_id: agentic-navigation-papers
 permalink: /Agentic-Navigation-Papers/
 title: "VLN 论文精读：Agentic 导航"
-date: 2026-11-26
+date: 2026-12-01
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: true
@@ -18,7 +18,7 @@ excerpt: "29 篇 Agentic 导航论文精读，聚焦工具调用、主动交互�
 
 > 本篇收录 29 篇工作，聚焦 LLM/VLM Agent 如何调用感知与运动工具、按需交互求助、读写空间记忆，并根据执行反馈重规划或恢复任务。包含移动操作、空间建图等支撑方向；这些机制不要求每篇论文全部具备。
 >
-> 按论文的研究重点归类，目标导航中的 Agent 系统也收录于本篇，例如 SuperNav、NavHarness 与 EvoLife。目标导航方法与性能排行榜见[目标导航篇](/VLN-Papers-Extended/)；指令跟随方法与排行榜见[指令跟随篇](/VLN-Papers/)。
+> 按论文的研究重点归类，目标导航中的 Agent 系统也收录于本篇，例如 SuperNav、NavHarness 与 EvoLife。目标导航方法与性能排行榜见[目标导航篇](/VLN-Papers-Extended/)；指令跟随方法与排行榜见[指令跟随篇](/VLN-Papers/)。本篇论文在标准基准上的成绩已列入对应榜单，全部榜单汇总在[具身导航排行榜](/VLN-Leaderboard/)。
 
 <div id="paper-filter-bar" class="paper-filter-bar"></div>
 

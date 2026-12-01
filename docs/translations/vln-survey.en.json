@@ -1,13 +1,13 @@
 {
   "source": "_posts/research/2026-01-04-VLN-Survey.md",
   "translation": "_translations/en/research/VLN-Survey.md",
-  "reviewed_on": "2026-11-19",
-  "source_revision_date": "2026-11-11",
+  "reviewed_on": "2026-12-01",
+  "source_revision_date": "2026-12-01",
   "sections": {
-    "metadata": "a9f33bbc7c11737da059ed8d40edad73c65d7097a01f1367d698d5aa7a24fb8d",
+    "metadata": "57947a820b0bdcdbc292b23f541ac3bb958d38f77452674dfee243c3a3a8a796",
     "introduction": "cab6b41c02f5e4b9daf66bf5b83627fe30c9cf7150f9504cf5daae1f10c41c27",
-    "这组文章怎么读": "7979323f13f8938c54bab84faedae47b83c3ef655b25ef26c56426c3b3e4fc44",
-    "阅读导航": "01eff5d39955c4d5efb9af327f523184c12b3b84778f85d236cdc15ac8371216",
+    "这组文章怎么读": "9d7fee8563065c47181070695ea6ec307b2a5c0ff2e5a7105190e05e9cf97f9f",
+    "阅读导航": "332e523aeaeb3af2b3830dce57af39be0981cdad0b2c83c9ea4a4afb01cbfc81",
     "1. 引言": "a6ae10fbd10ca9319979b8a3990226f300158e253aafab6ba94964e5d3b3fd5e",
     "2. VLN 基本概述": "db5ca05a5e3807cf6356b5aa28c98e0e8d98e6368f178339af9fae70d17f2c4d",
     "2.1 任务定义": "77c70765eb3795ea4d502cc1416a430e6fb7a84d08e35aedb0e9f05f3f494feb",

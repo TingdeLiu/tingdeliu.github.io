@@ -1,0 +1,38 @@
+{
+  "id": "point-goal",
+  "title": {
+    "zh": "点目标 · Point-Goal",
+    "en": "Point goals · Point-Goal"
+  },
+  "task": {
+    "zh": "目标导航",
+    "en": "Goal navigation"
+  },
+  "columns": [
+    "model",
+    "year",
+    "benchmark",
+    "paradigm",
+    "base",
+    "SR",
+    "SPL",
+    "code"
+  ],
+  "metrics": [
+    "SR",
+    "SPL"
+  ],
+  "group": "benchmark",
+  "intro": {
+    "zh": "以相对起点的坐标给出目标，不涉及语义识别，主要考察避障与局部路径规划",
+    "en": "The target is given in coordinates relative to the starting point, and does not involve semantic recognition. It mainly examines obstacle avoidance and local path planning."
+  },
+  "notes": {
+    "zh": "注：Clutter/Intern 的场景构成与 NavDP 行的来源同表 ⑥。只有一篇论文报告的点目标基准（IsaacLab 40-Scenes、ABotN-PointBench）列在表 ⑧。",
+    "en": "Note: The scene composition of Clutter/Intern is the same as the source of NavDP line in table ⑥. Only one paper reported point-goal benchmark (IsaacLab 40-Scenes, ABotN-PointBench) listed in Table ⑧."
+  },
+  "rows": [
+    {"model": "WAM-Nav (单目)", "link": "wam-nav", "year": 2026, "benchmark": "Clutter/Intern (Point-Goal)", "paradigm": "训练", "base": "–", "SR": "80.4", "SPL": "78.0", "code": "否"},
+    {"model": "NavDP (单目)", "link": "navdp", "year": 2025, "benchmark": "Clutter/Intern (Point-Goal)", "paradigm": "训练", "base": "–", "SR": "77.8", "SPL": "74.8", "code": "https://github.com/InternRobotics/NavDP"}
+  ]
+}

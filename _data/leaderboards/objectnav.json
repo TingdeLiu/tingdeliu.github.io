@@ -1,0 +1,68 @@
+{
+  "id": "objectnav",
+  "title": {
+    "zh": "封闭类别物体目标 · ObjectNav（HM3D · MP3D · Gibson）",
+    "en": "Closed-set object goals · ObjectNav (HM3D · MP3D · Gibson)"
+  },
+  "task": {
+    "zh": "目标导航",
+    "en": "Goal navigation"
+  },
+  "columns": [
+    "model",
+    "year",
+    "benchmark",
+    "paradigm",
+    "base",
+    "SR",
+    "SPL",
+    "code"
+  ],
+  "metrics": [
+    "SR",
+    "SPL"
+  ],
+  "group": "benchmark",
+  "intro": {
+    "zh": "封闭类别物体导航：给出物体类别，在未见过的场景中找到任一实例并在其附近停下",
+    "en": "Closed-set object navigation: given an object category, find any instance in an unseen scene and stop near it"
+  },
+  "notes": {
+    "zh": "注：HM3D-v1 为 Habitat 2022 挑战赛的 val（2000 条 / 20 场景 / 6 类），HM3D-v2 为 2023 挑战赛的 val（1000 条 / 36 场景 / 6 类），两者场景与标注不同。VLFM 原文只写 HM3D，但给出的 2000 条 / 20 场景 / 6 类与 v1 一致；Hydra-Nav 原文也未写版本，但其 Table 2 的基线 WMNav 取 72.2，与 WMNav 原文的 HM3D-v2 成绩一致，据此归入 v2；PanoNav 原文未写明版本，单列一组。PanoNav 只从 HM3D val 随机抽取 200 条评测，列为灰色。Hydra-Nav 取原文 Table 2 的 IRFT（Stage 3）结果。Qwen-RobotNav 取 arXiv v3，4B / 8B 两个尺寸分列；LightNav-0 取 arXiv v2 数字（v1 的 HM3D-v2 为 79.5 / 43.7）。\n\n补充：SuperNav-Geo 使用深度与导航几何执行移动，按免训练归类；SuperNav-Learned 的底层运动策略用导航专家轨迹训练，按训练归类，两者的上层 MLLM 均不做导航专用微调。其 HM3D-v2 两个成功阈值分别列行；论文说明外部方法的预算、STOP 规则与执行资源存在差异，因此这些行以灰色保留，不参与最优值加粗。SuperNav 的 SPL 已从原文的 0–1 数值换算为本表使用的百分数，开源列“–”表示摘要未提供可核实的代码仓库链接。\n\n补充：NavGPT-3 使用 Claude Opus 5 Planner + 8B VLA，MP3D 与 HM3D-v2 各评测 500 条验证子集，成功还要求停止时面向目标，因此灰显且不参与加粗。附录表 16 在完全相同的子集与协议下重评 Qwen-RobotNav 8B，其 MP3D SR/SPL 为 47.8/17.5、HM3D-v2 为 72.4/33.1；表内 Qwen-RobotNav 的历史行仍为原论文全量结果，不能直接当作这个匹配对照。完整系统尚无对应的 ObjectNav 全量结果。",
+    "en": "Note: HM3D-v1 is the val of the Habitat 2022 Challenge (2000 items/20 scenes/6 categories), and HM3D-v2 is the val of the 2023 Challenge (1000 items/36 scenes/6 categories). The scenes and annotations of the two are different. The original text of VLFM only writes HM3D, but the 2000 items/20 scenes/6 categories given are consistent with v1; the original text of Hydra-Nav does not specify a version, but its baseline WMNav in Table 2 is 72.2, which is consistent with the HM3D-v2 score of the original WMNav text, and is therefore classified into v2; the original text of PanoNav does not specify the version, and is listed in a separate group. PanoNav evaluates only 200 randomly sampled HM3D validation episodes, listed in gray. Hydra-Nav takes the IRFT (Stage 3) results of the original Table 2. Qwen-RobotNav takes arXiv v3, divided into two sizes of 4B / 8B; LightNav-0 takes arXiv v2 numbers (HM3D-v2 of v1 is 79.5 / 43.7).\n\nAdditional note: SuperNav-Geo executes movement using depth and navigation geometry and is classified as training-free; SuperNav-Learned trains its low-level motion policy on navigation expert trajectories and is classified as trained. Neither high-level MLLM receives navigation-specific fine-tuning. HM3D-v2 rows report two success thresholds; differences in budgets, STOP rules, and execution resources across published methods make these rows nonstandard, so they remain gray and do not participate in bolding. SuperNav SPL is converted from the paper's 0–1 scale to the percentages used in this table. The open-source value “–” means that the summary supplies no verified code-repository link.\n\nAdditional note: NavGPT-3 uses a Claude Opus 5 Planner + 8B VLA and evaluates 500-episode validation subsets of MP3D and HM3D-v2, where success also requires facing the goal when stopping, so its rows are gray and excluded from bolding. Appendix Table 16 re-evaluates Qwen-RobotNav 8B on exactly the same subsets and protocol, giving SR/SPL of 47.8/17.5 on MP3D and 72.4/33.1 on HM3D-v2; the Qwen-RobotNav rows in this table remain the original paper's full-set results and cannot be read as that matched comparison. The full system has no corresponding full-set ObjectNav result yet."
+  },
+  "rows": [
+    {"model": "EvoLife (四视角)", "link": "evolife", "api": true, "flag": "100 条子集、特权向导", "year": 2026, "benchmark": "HM3D-v2", "paradigm": "免训练", "base": "GPT-6 Astra (ultra)", "SR": "100", "SPL": "64.3", "code": "–"},
+    {"model": "SuperNav-Geo (四视角)", "link": "supernav", "api": true, "flag": "1 m，协议差异", "year": 2026, "benchmark": "HM3D-v2", "paradigm": "免训练", "base": "GPT-5.6 Terra (high)", "SR": "86.50", "SPL": "36.38", "code": "–"},
+    {"model": "SuperNav-Learned (四视角)", "link": "supernav", "api": true, "flag": "1 m，协议差异", "year": 2026, "benchmark": "HM3D-v2", "paradigm": "训练", "base": "GPT-5.6 Terra (high)", "SR": "85.40", "SPL": "13.83", "code": "–"},
+    {"model": "Hydra-Nav (单目)", "link": "hydra-nav", "year": 2026, "benchmark": "HM3D-v2", "paradigm": "训练", "base": "Qwen2.5-VL-7B", "SR": "84.8", "SPL": "41.1", "code": "否"},
+    {"model": "AECNav (单目)", "link": "aecnav", "year": 2026, "benchmark": "HM3D-v2", "paradigm": "免训练", "base": "DeepSeek-V4-Flash", "SR": "84.7", "SPL": "45.3", "code": "否"},
+    {"model": "VLingNav (单目)", "link": "vlingnav", "year": 2026, "benchmark": "HM3D-v2", "paradigm": "训练", "base": "LLaVA-Video-7B", "SR": "83.0", "SPL": "40.5", "code": "否"},
+    {"model": "SysNav (单目)", "link": "sysnav", "api": true, "year": 2026, "benchmark": "HM3D-v2", "paradigm": "免训练", "base": "Gemini-2.5-Flash", "SR": "80.8", "SPL": "37.2", "code": "https://github.com/zwandering/SysNav"},
+    {"model": "SuperNav-Geo (四视角)", "link": "supernav", "api": true, "flag": "0.2 m，协议差异", "year": 2026, "benchmark": "HM3D-v2", "paradigm": "免训练", "base": "GPT-5.6 Terra (high)", "SR": "80.30", "SPL": "33.38", "code": "–"},
+    {"model": "SuperNav-Learned (四视角)", "link": "supernav", "api": true, "flag": "0.2 m，协议差异", "year": 2026, "benchmark": "HM3D-v2", "paradigm": "训练", "base": "GPT-5.6 Terra (high)", "SR": "79.00", "SPL": "12.88", "code": "–"},
+    {"model": "LightNav-0 (单目)", "link": "lightnav-0", "year": 2026, "benchmark": "HM3D-v2", "paradigm": "训练", "base": "Qwen3-VL-4B", "SR": "77.2", "SPL": "41.5", "code": "https://github.com/lightorigins/LightNav-0"},
+    {"model": "HarnessVLN (单目)", "link": "harnessvln", "api": true, "year": 2026, "benchmark": "HM3D-v2", "paradigm": "免训练", "base": "GPT-5.6-luna", "SR": "76.0", "SPL": "37.9", "code": "否"},
+    {"model": "Qwen-RobotNav (单目)", "link": "qwen-robotnav", "year": 2026, "benchmark": "HM3D-v2", "paradigm": "训练", "base": "Qwen3-VL-4B", "SR": "75.6", "SPL": "30.6", "code": "否"},
+    {"model": "NavGPT-3 (四视角 · Opus 5)", "link": "navgpt-3", "api": true, "flag": "500 条子集，面向目标停止", "year": 2026, "benchmark": "HM3D-v2", "paradigm": "训练", "base": "Claude Opus 5 + Qwen3-VL-8B", "SR": "75.3", "SPL": "40.8", "code": "https://github.com/metacognitionai/NavGPT-3"},
+    {"model": "3DGSNav (单目)", "link": "nav-3dgs", "api": true, "year": 2026, "benchmark": "HM3D-v2", "paradigm": "免训练", "base": "Gemini 3 Pro + GLM-4.5V", "SR": "75.0", "SPL": "44.2", "code": "否"},
+    {"model": "Qwen-RobotNav (单目)", "link": "qwen-robotnav", "year": 2026, "benchmark": "HM3D-v2", "paradigm": "训练", "base": "Qwen3-VL-8B", "SR": "71.2", "SPL": "33.0", "code": "否"},
+    {"model": "EvoMemNav (单目)", "link": "evomemnav", "year": 2026, "benchmark": "HM3D-v2", "paradigm": "免训练", "base": "Qwen-8B", "SR": "63.8", "SPL": "39.4", "code": "否"},
+    {"model": "3DGSNav (单目)", "link": "nav-3dgs", "api": true, "year": 2026, "benchmark": "HM3D-v1", "paradigm": "免训练", "base": "Gemini 3 Pro + GLM-4.5V", "SR": "80.0", "SPL": "51.8", "code": "否"},
+    {"model": "VLingNav (单目)", "link": "vlingnav", "year": 2026, "benchmark": "HM3D-v1", "paradigm": "训练", "base": "LLaVA-Video-7B", "SR": "79.1", "SPL": "42.9", "code": "否"},
+    {"model": "SysNav (单目)", "link": "sysnav", "api": true, "year": 2026, "benchmark": "HM3D-v1", "paradigm": "免训练", "base": "Gemini-2.5-Flash", "SR": "63.7", "SPL": "30.5", "code": "https://github.com/zwandering/SysNav"},
+    {"model": "EvoMemNav (单目)", "link": "evomemnav", "year": 2026, "benchmark": "HM3D-v1", "paradigm": "免训练", "base": "Qwen-8B", "SR": "59.2", "SPL": "33.6", "code": "否"},
+    {"model": "VLFM (单目)", "link": "vlfm", "year": 2023, "benchmark": "HM3D-v1", "paradigm": "免训练", "base": "–", "SR": "52.5", "SPL": "30.4", "code": "https://github.com/rai-opensource/vlfm"},
+    {"model": "PanoNav (全景)", "link": "panonav", "flag": "200 条子集", "year": 2025, "benchmark": "HM3D（未注明版本）", "paradigm": "免训练", "base": "Qwen2.5-VL + DeepSeek-V3", "SR": "43.5", "SPL": "23.7", "code": "否"},
+    {"model": "Hydra-Nav (单目)", "link": "hydra-nav", "year": 2026, "benchmark": "MP3D", "paradigm": "训练", "base": "Qwen2.5-VL-7B", "SR": "64.0", "SPL": "29.6", "code": "否"},
+    {"model": "NavGPT-3 (四视角 · Opus 5)", "link": "navgpt-3", "api": true, "flag": "500 条子集，面向目标停止", "year": 2026, "benchmark": "MP3D", "paradigm": "训练", "base": "Claude Opus 5 + Qwen3-VL-8B", "SR": "59.2", "SPL": "25.2", "code": "https://github.com/metacognitionai/NavGPT-3"},
+    {"model": "VLingNav (单目)", "link": "vlingnav", "year": 2026, "benchmark": "MP3D", "paradigm": "训练", "base": "LLaVA-Video-7B", "SR": "58.9", "SPL": "26.5", "code": "否"},
+    {"model": "Qwen-RobotNav (单目)", "link": "qwen-robotnav", "year": 2026, "benchmark": "MP3D", "paradigm": "训练", "base": "Qwen3-VL-4B", "SR": "52.2", "SPL": "16.0", "code": "否"},
+    {"model": "AECNav (单目)", "link": "aecnav", "year": 2026, "benchmark": "MP3D", "paradigm": "免训练", "base": "DeepSeek-V4-Flash", "SR": "51.3", "SPL": "25.9", "code": "否"},
+    {"model": "SysNav (单目)", "link": "sysnav", "api": true, "year": 2026, "benchmark": "MP3D", "paradigm": "免训练", "base": "Gemini-2.5-Flash", "SR": "50.7", "SPL": "18.1", "code": "https://github.com/zwandering/SysNav"},
+    {"model": "Qwen-RobotNav (单目)", "link": "qwen-robotnav", "year": 2026, "benchmark": "MP3D", "paradigm": "训练", "base": "Qwen3-VL-8B", "SR": "48.8", "SPL": "17.7", "code": "否"},
+    {"model": "3DGSNav (单目)", "link": "nav-3dgs", "api": true, "year": 2026, "benchmark": "MP3D", "paradigm": "免训练", "base": "Gemini 3 Pro + GLM-4.5V", "SR": "43.6", "SPL": "21.3", "code": "否"},
+    {"model": "VLFM (单目)", "link": "vlfm", "year": 2023, "benchmark": "MP3D", "paradigm": "免训练", "base": "–", "SR": "36.4", "SPL": "17.5", "code": "https://github.com/rai-opensource/vlfm"},
+    {"model": "VLFM (单目)", "link": "vlfm", "year": 2023, "benchmark": "Gibson", "paradigm": "免训练", "base": "–", "SR": "84.0", "SPL": "52.2", "code": "https://github.com/rai-opensource/vlfm"}
+  ]
+}

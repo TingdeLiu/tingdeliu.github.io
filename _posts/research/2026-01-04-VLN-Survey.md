@@ -3,7 +3,7 @@ layout: post
 lang: zh-CN
 translation_id: vln-survey
 title: "VLN 综述"
-date: 2026-11-11
+date: 2026-12-01
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: true
@@ -25,6 +25,7 @@ excerpt: "从任务、策略架构、空间记忆、动作接口、进度判断�
 | [Agentic 导航篇](/Agentic-Navigation-Papers/) | 如何组织工具、记忆、计划与执行反馈？ |
 | [户外导航篇](/VLN-Papers-Outdoor/) | 如何结合地图、视觉和语言，在街道、园区与步道执行任务？ |
 | [传统导航综述](/Robot-Navigation-Survey/) | 定位、建图、规划和控制怎样支撑实际执行？ |
+| [具身导航排行榜](/VLN-Leaderboard/) | 只想看成绩？九张排行榜集中在一页，可筛选，也可看同一方法的跨基准对照。 |
 
 这四篇精读是**阅读分类，不是互斥的算法分类**：户外方法也可能使用 Agent 编排，指令跟随也可能依赖传统规划器。先用本篇确认任务与评价口径，再到对应精读查实现和证据；底层执行不清楚时，回看传统导航综述。
 
@@ -42,7 +43,7 @@ excerpt: "从任务、策略架构、空间记忆、动作接口、进度判断�
 | 架构之外，还能怎样训练策略？ | [数据扩展与闭环训练](#survey-training) | [CorrectNav](/VLN-Papers/#correctnav)、[MacroAction-VLN](/VLN-Papers/#macroaction-vln) |
 | 强化学习怎样改善纠错、停止与路线跟随？ | [RL 反馈层级](#survey-rl-levels)、[奖励设计](#survey-rl-rewards)、[PPO / GRPO](#survey-rl-algorithms) | [ActiveVLN](https://arxiv.org/html/2509.12618v1)、[ETP-R1](https://arxiv.org/html/2512.20940v1) |
 | 应该选什么数据与实验环境？ | [数据集](#survey-datasets)、[模拟器](#survey-simulators) | 先确定观测、动作和划分，再查同设定结果 |
-| SR 提高是否意味着导航更好？ | [评测体系](#survey-evaluation) | [分任务性能表](/VLN-Papers/)与原论文实验协议 |
+| SR 提高是否意味着导航更好？ | [评测体系](#survey-evaluation) | [具身导航排行榜](/VLN-Leaderboard/)与原论文实验协议 |
 | 方法之间的真正差异是什么？ | [方法组合与证据比较](#survey-comparison) | 按状态、接口、训练和预算比较机制 |
 | 哪些问题仍未解决？ | [证据与开放问题](#survey-open-questions) | 区分论文结论和本文研究建议 |
 | 怎样从论文走到可复现实验？ | [实验与部署流程](#survey-practice) | 按论文版本固定代码、权重和数据配置 |
