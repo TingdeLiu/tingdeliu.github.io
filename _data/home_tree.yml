@@ -4,11 +4,11 @@
     - zh: 具身导航
       en: Embodied navigation
       readings:
+        - {slug: VLN-Leaderboard, zh: 查看各基准排行榜, en: Compare benchmark results}
         - {slug: VLN-Survey, zh: 按指令走, en: Follow instructions}
         - {slug: VLN-Papers}
         - {slug: VLN-Papers-Extended, zh: 寻找目标, en: Find a target}
         - {slug: VLN-Papers-Outdoor, zh: 户外长程导航, en: Navigate outdoors}
-        - {slug: VLN-Leaderboard, zh: 查看各基准排行榜, en: Compare benchmark results}
         - {slug: Agentic-Navigation-Papers, zh: 自主探索与决策, en: Explore and make decisions}
         - {slug: Robot-Navigation-Survey, zh: 定位与规划, en: Localize and plan}
     - zh: 具身操作
