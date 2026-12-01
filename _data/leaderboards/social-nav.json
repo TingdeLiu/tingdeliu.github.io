@@ -1,0 +1,52 @@
+{
+  "id": "social-nav",
+  "title": {
+    "zh": "社交导航 · Social-HM3D / Social-MP3D",
+    "en": "Social navigation · Social-HM3D / Social-MP3D"
+  },
+  "task": {
+    "zh": "社交导航",
+    "en": "Social navigation"
+  },
+  "columns": [
+    "model",
+    "year",
+    "setting",
+    "paradigm",
+    "base",
+    "SR",
+    "SPL",
+    "PSC",
+    "H-Coll",
+    "code"
+  ],
+  "metrics": [
+    "SR",
+    "SPL",
+    "PSC",
+    "H-Coll"
+  ],
+  "group": "setting",
+  "intro": {
+    "zh": "Habitat 3.0 里最多 6 名行人在场景中走动，机器人只用深度图与点目标（GPS + 罗盘）到达终点，同时与行人保持距离。PSC 为个人空间遵守率，H-Coll 为与行人的碰撞率；Social-MP3D 为在 Social-HM3D 上训练后的零样本测试",
+    "en": "Up to six people walk around Habitat 3.0 scenes while the robot reaches a point goal from depth and GPS + compass alone, keeping its distance from them. PSC is personal-space compliance and H-Coll the human collision rate; Social-MP3D is a zero-shot test after training on Social-HM3D"
+  },
+  "notes": {
+    "zh": "注：Social-HM3D 与 Social-MP3D 两组取 Falcon 与 NavThinker 各自论文的报告值，A*、ORCA、Proximity-Aware 取 Falcon 原文（PSC 阈值 1.0 m）。NavThinker 论文重跑的 Falcon 为 Social-HM3D SR 56.26 / Social-MP3D 51.67，与 Falcon 原文的 55.15 / 55.05 不同，跨论文比较只作参考；在 Social-MP3D 上 NavThinker 的 SR、SPL 低于 Falcon，PSC 与 H-Coll 更好。ORCA 在评测时能直接拿到行人的位置与速度，标为灰色。RoboSense 2025 一组来自 IROS 2025 RoboSense 挑战赛社交导航赛道的私有测试集（约 500 回合，成功为到达终点 1.0 m 内，PSC 阈值 0.5 m），口径与前两组不同；Proactive Risk Perception 为该赛道第 2 名的技术报告，第 1 名队伍（Are Ivan，SR 66.00 / SPL 59.77 / PSC 86.29 / H-Coll 32.40）没有公开论文，未单列。NavThinker 另报告了多机器人设置（SR 30.04），不并入本表。",
+    "en": "Note: the Social-HM3D and Social-MP3D groups use the numbers reported in the Falcon and NavThinker papers themselves; A*, ORCA and Proximity-Aware come from the Falcon paper (PSC threshold 1.0 m). NavThinker's re-run of Falcon gives SR 56.26 on Social-HM3D and 51.67 on Social-MP3D, unlike the 55.15 / 55.05 in the Falcon paper, so cross-paper comparisons are only indicative; on Social-MP3D NavThinker has lower SR and SPL than Falcon but better PSC and H-Coll. ORCA reads pedestrian positions and velocities directly at evaluation time, so it is grayed out. The RoboSense 2025 group comes from the private test set of the IROS 2025 RoboSense Challenge social navigation track (about 500 episodes, success within 1.0 m of the goal, PSC threshold 0.5 m) and is not comparable with the other two groups; Proactive Risk Perception is the technical report of the second-placed team, and the winning team (Are Ivan: SR 66.00 / SPL 59.77 / PSC 86.29 / H-Coll 32.40) has no public paper, so it is not listed. NavThinker also reports a multi-robot setting (SR 30.04), which is not merged here."
+  },
+  "rows": [
+    {"model": "NavThinker", "link": "https://arxiv.org/abs/2603.15359", "year": 2026, "setting": "Social-HM3D", "paradigm": "训练", "base": "–", "SR": "59.46", "SPL": "55.00", "PSC": "89.91", "H-Coll": "39.09", "code": "–"},
+    {"model": "Falcon", "link": "https://arxiv.org/abs/2409.13244", "year": 2024, "setting": "Social-HM3D", "paradigm": "训练", "base": "–", "SR": "55.15", "SPL": "55.15", "PSC": "89.56", "H-Coll": "42.96", "code": "–"},
+    {"model": "A*", "link": "https://arxiv.org/abs/2409.13244", "year": "–", "setting": "Social-HM3D", "paradigm": "免训练", "base": "–", "SR": "46.14", "SPL": "46.14", "PSC": "90.56", "H-Coll": "53.50", "code": "–"},
+    {"model": "ORCA", "link": "https://arxiv.org/abs/2409.13244", "flag": "已知行人位置与速度", "year": "–", "setting": "Social-HM3D", "paradigm": "免训练", "base": "–", "SR": "38.91", "SPL": "38.91", "PSC": "90.55", "H-Coll": "47.52", "code": "–"},
+    {"model": "Proximity-Aware", "link": "https://arxiv.org/abs/2409.13244", "year": 2023, "setting": "Social-HM3D", "paradigm": "训练", "base": "–", "SR": "20.11", "SPL": "18.57", "PSC": "92.91", "H-Coll": "33.99", "code": "–"},
+    {"model": "Falcon", "link": "https://arxiv.org/abs/2409.13244", "year": 2024, "setting": "Social-MP3D (zero-shot)", "paradigm": "训练", "base": "–", "SR": "55.05", "SPL": "55.04", "PSC": "90.01", "H-Coll": "42.19", "code": "–"},
+    {"model": "NavThinker", "link": "https://arxiv.org/abs/2603.15359", "year": 2026, "setting": "Social-MP3D (zero-shot)", "paradigm": "训练", "base": "–", "SR": "47.33", "SPL": "41.71", "PSC": "93.68", "H-Coll": "37.67", "code": "–"},
+    {"model": "A*", "link": "https://arxiv.org/abs/2409.13244", "year": "–", "setting": "Social-MP3D (zero-shot)", "paradigm": "免训练", "base": "–", "SR": "43.85", "SPL": "43.85", "PSC": "86.74", "H-Coll": "57.94", "code": "–"},
+    {"model": "ORCA", "link": "https://arxiv.org/abs/2409.13244", "flag": "已知行人位置与速度", "year": "–", "setting": "Social-MP3D (zero-shot)", "paradigm": "免训练", "base": "–", "SR": "40.38", "SPL": "40.38", "PSC": "91.76", "H-Coll": "47.16", "code": "–"},
+    {"model": "Proximity-Aware", "link": "https://arxiv.org/abs/2409.13244", "year": 2023, "setting": "Social-MP3D (zero-shot)", "paradigm": "训练", "base": "–", "SR": "18.45", "SPL": "17.09", "PSC": "93.37", "H-Coll": "32.18", "code": "–"},
+    {"model": "Proactive Risk Perception", "link": "https://arxiv.org/abs/2510.07871", "year": 2025, "setting": "RoboSense 2025 (private test)", "paradigm": "训练", "base": "–", "SR": "65.60", "SPL": "59.58", "PSC": "86.08", "H-Coll": "33.00", "code": "–"},
+    {"model": "Falcon", "link": "https://arxiv.org/abs/2409.13244", "year": 2024, "setting": "RoboSense 2025 (private test)", "paradigm": "训练", "base": "–", "SR": "54.00", "SPL": "49.97", "PSC": "86.30", "H-Coll": "39.20", "code": "–"}
+  ]
+}

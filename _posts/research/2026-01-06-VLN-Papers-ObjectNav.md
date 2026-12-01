@@ -29,7 +29,7 @@ excerpt: "26 篇目标导航及支撑方法精读，覆盖 ObjectNav、图像目
 
 > 📊 **只想看榜单？** 本篇与[指令跟随篇](/VLN-Papers/#性能排行榜)的全部排行榜已汇总到 [具身导航排行榜](/VLN-Leaderboard/)，那里还有各榜速览和同一模型的跨基准对照。下面的表格与汇总页出自同一份数据，内容始终一致。
 
-> ⚠️ **不同基准不可直接混比**：目标导航只给目标（物体类别、目标图像或坐标），不给路线描述，与主篇的指令跟随 VLN 是两类任务，指令跟随的排行榜见主篇 [性能排行榜](/VLN-Papers/)。本篇按目标形式分表，编号接主篇指令跟随的 ①–③：④ 封闭类别物体目标、⑤ 开放词汇物体目标、⑥ 图像目标、⑦ 点目标、⑧ 多模态目标与自建基准，另附跟随移动行人的 ⑪ 具身视觉追踪（⑨⑩ 在主篇）。表内再按基准分组，组间以粗线分隔，各组的场景、类别与成功判定不同（HM3D v1 与 v2 也不同），SR 只在组内比较；ObjectNav 类基准不定义 NE / OSR。
+> ⚠️ **不同基准不可直接混比**：目标导航只给目标（物体类别、目标图像或坐标），不给路线描述，与主篇的指令跟随 VLN 是两类任务，指令跟随的排行榜见主篇 [性能排行榜](/VLN-Papers/)。本篇按目标形式分表，编号接主篇指令跟随的 ①–③：④ 封闭类别物体目标、⑤ 开放词汇物体目标、⑥ 图像目标、⑦ 点目标、⑧ 多模态目标与自建基准，另附跟随移动行人的 ⑪ 具身视觉追踪与避让行人的 ⑬ 社交导航（⑨⑩⑫ 在主篇）。表内再按基准分组，组间以粗线分隔，各组的场景、类别与成功判定不同（HM3D v1 与 v2 也不同），SR 只在组内比较；ObjectNav 类基准不定义 NE / OSR。
 >
 > **读表**：「范式」列中，**训练**指在导航数据上训练或微调过模型；**免训练**指不训练任何导航模型，由现成的大模型、检测分割模型与规则 / 规划模块组合而成（调用现成的点目标低层控制器不影响归类）。**闭源 API** 角标标出推理时调用 GPT / Gemini / Claude 等闭源大模型 API 的方法，与范式是两回事：训练过的模型也可能在推理时调用（如 SuperNav-Learned），只在构造训练数据或离线预处理时用到大模型的不算（如 AECNav 用 DeepSeek 离线生成干扰类别）；图视图中条的颜色按是否调用闭源 API 区分。灰色行是非标准口径（如只评测了验证集子集），不参与加粗；加粗为同一基准内非灰色行的最优值，只有一行的基准不加粗。筛选栏可按范式、推理方式、输入配置、是否开源筛选，也可以隐藏灰色行。
 
@@ -262,6 +262,32 @@ Habitat 3.0 中按语言描述持续跟随一名移动的行人；STT 只有目�
 注：各行取各自论文的报告值；IBVS、PoliFormer、EVT、Uni-NaVid 四条基线取 EVT-Bench 原文（TrackVLA）的数字，IBVS 与 PoliFormer 用 GroundingDINO 做目标检测，EVT + GPT-4o 用 SoM + GPT-4o 识别目标。VLingNav、ReferTrack、LightNav-0 的对照表把 Uni-NaVid 记为 STT 53.3 / 67.2 / 12.6、DT 31.9 / 50.1 / 21.3，注明为与通用导航数据联合训练的版本，本表保留原文数字。NavFoM 原文未报告 CR 与 AT，四视角一行为单视角训练后零样本换成四视角评测。ABot-N1 为三视角主结果（逐任务微调的 ABot-N1† 为 STT 87.0 / 86.9 / 6.83）。CoMaTrack 与 ABot-N0 的数字转引自 ReferTrack / ABot-N1 的对照表，CoMaTrack 的 AT 成绩只见于 ReferTrack。多目 / 四视角 / 三视角与单目不同输入，可用上方「输入」筛选只看单目。
 
 <!-- /leaderboard:evt-bench -->
+
+## ⑬ 社交导航 · Social-HM3D / Social-MP3D
+{: id="lb-social-nav"}
+
+<!-- leaderboard:social-nav generated from _data/leaderboards/social-nav.json by scripts/leaderboards.py; do not edit -->
+
+Habitat 3.0 里最多 6 名行人在场景中走动，机器人只用深度图与点目标（GPS + 罗盘）到达终点，同时与行人保持距离。PSC 为个人空间遵守率，H-Coll 为与行人的碰撞率；Social-MP3D 为在 Social-HM3D 上训练后的零样本测试
+
+| 模型 | 年份 | 评测设置 | 范式 | 基模 | SR ↑ | SPL ↑ | PSC ↑ | H-Coll ↓ | 开源 |
+|:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
+| [NavThinker](https://arxiv.org/abs/2603.15359) | 2026 | Social-HM3D | 训练 | – | **59.46** | 55.00 | 89.91 | 39.09 | – |
+| [Falcon](https://arxiv.org/abs/2409.13244) | 2024 | Social-HM3D | 训练 | – | 55.15 | **55.15** | 89.56 | 42.96 | – |
+| [A*](https://arxiv.org/abs/2409.13244) | – | Social-HM3D | 免训练 | – | 46.14 | 46.14 | 90.56 | 53.50 | – |
+| [ORCA](https://arxiv.org/abs/2409.13244) <span class="lb-flag">已知行人位置与速度</span> | – | Social-HM3D | 免训练 | – | 38.91 | 38.91 | 90.55 | 47.52 | – |
+| [Proximity-Aware](https://arxiv.org/abs/2409.13244) | 2023 | Social-HM3D | 训练 | – | 20.11 | 18.57 | **92.91** | **33.99** | – |
+| [Falcon](https://arxiv.org/abs/2409.13244) | 2024 | Social-MP3D (zero-shot) | 训练 | – | **55.05** | **55.04** | 90.01 | 42.19 | – |
+| [NavThinker](https://arxiv.org/abs/2603.15359) | 2026 | Social-MP3D (zero-shot) | 训练 | – | 47.33 | 41.71 | **93.68** | 37.67 | – |
+| [A*](https://arxiv.org/abs/2409.13244) | – | Social-MP3D (zero-shot) | 免训练 | – | 43.85 | 43.85 | 86.74 | 57.94 | – |
+| [ORCA](https://arxiv.org/abs/2409.13244) <span class="lb-flag">已知行人位置与速度</span> | – | Social-MP3D (zero-shot) | 免训练 | – | 40.38 | 40.38 | 91.76 | 47.16 | – |
+| [Proximity-Aware](https://arxiv.org/abs/2409.13244) | 2023 | Social-MP3D (zero-shot) | 训练 | – | 18.45 | 17.09 | 93.37 | **32.18** | – |
+| [Proactive Risk Perception](https://arxiv.org/abs/2510.07871) | 2025 | RoboSense 2025 (private test) | 训练 | – | **65.60** | **59.58** | 86.08 | **33.00** | – |
+| [Falcon](https://arxiv.org/abs/2409.13244) | 2024 | RoboSense 2025 (private test) | 训练 | – | 54.00 | 49.97 | **86.30** | 39.20 | – |
+
+注：Social-HM3D 与 Social-MP3D 两组取 Falcon 与 NavThinker 各自论文的报告值，A*、ORCA、Proximity-Aware 取 Falcon 原文（PSC 阈值 1.0 m）。NavThinker 论文重跑的 Falcon 为 Social-HM3D SR 56.26 / Social-MP3D 51.67，与 Falcon 原文的 55.15 / 55.05 不同，跨论文比较只作参考；在 Social-MP3D 上 NavThinker 的 SR、SPL 低于 Falcon，PSC 与 H-Coll 更好。ORCA 在评测时能直接拿到行人的位置与速度，标为灰色。RoboSense 2025 一组来自 IROS 2025 RoboSense 挑战赛社交导航赛道的私有测试集（约 500 回合，成功为到达终点 1.0 m 内，PSC 阈值 0.5 m），口径与前两组不同；Proactive Risk Perception 为该赛道第 2 名的技术报告，第 1 名队伍（Are Ivan，SR 66.00 / SPL 59.77 / PSC 86.29 / H-Coll 32.40）没有公开论文，未单列。NavThinker 另报告了多机器人设置（SR 30.04），不并入本表。
+
+<!-- /leaderboard:social-nav -->
 
 # 目标导航论文精读
 {: id="goal-navigation-readings"}

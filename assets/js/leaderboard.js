@@ -26,7 +26,7 @@
   // 图里分组忽略步数预算后缀：「114 条子集 · 5,000 步」与「· 500 步」是同一子集上的成绩
   var BUDGET_SUFFIX = /\s*·\s*[\d,–-]+\s*(步|steps?)$/;
   // 与 scripts/leaderboards.py 的 METRICS 保持一致
-  var METRICS = { SR: 'max', SPL: 'max', NE: 'min', OSR: 'max', ISR: 'max', CSR: 'max', CGT: 'max', TR: 'max', CR: 'min', FR: 'min', StR: 'min' };
+  var METRICS = { SR: 'max', SPL: 'max', NE: 'min', OSR: 'max', ISR: 'max', CSR: 'max', CGT: 'max', TR: 'max', CR: 'min', FR: 'min', StR: 'min', PSC: 'max', 'H-Coll': 'min' };
   var FOLLOWING = 4; // Node.DOCUMENT_POSITION_FOLLOWING
 
   var state = { paradigm: 'all', api: 'all', input: 'all', open: 'all', nonstd: 'show' };

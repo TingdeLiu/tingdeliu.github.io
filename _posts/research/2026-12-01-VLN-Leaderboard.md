@@ -11,21 +11,21 @@ comments: true
 author: Tingde Liu
 toc: true
 toc_expand: 2
-excerpt: "具身导航排行榜汇总：R2R-CE、RxR-CE、R2R / REVERIE / SOON、ObjectNav、HM3D-OVON、图像目标、点目标、多模态目标、LHPR-VLN、VLN-PE、EVT-Bench 与 OpenUAV 共 12 张表，可按范式、推理方式、输入配置和是否开源筛选，并附同一方法的跨基准对照。"
+excerpt: "具身导航排行榜汇总：R2R-CE、RxR-CE、R2R / REVERIE / SOON、ObjectNav、HM3D-OVON、图像目标、点目标、多模态目标、LHPR-VLN、VLN-PE、EVT-Bench、OpenUAV 与 Social-HM3D 共 13 张表，可按范式、推理方式、输入配置和是否开源筛选，并附同一方法的跨基准对照。"
 ---
 
 
 * 目录
 {:toc}
 
-> 本页只放排行榜，方便只关心成绩的读者直接查看。共 12 张表：指令跟随的 ① R2R-CE、② RxR-CE、③ R2R / REVERIE / SOON，目标导航的 ④ ObjectNav、⑤ HM3D-OVON、⑥ 图像目标、⑦ 点目标、⑧ 多模态目标与自建基准，长程多阶段指令的 ⑨ LHPR-VLN，物理真实仿真中的 ⑩ VLN-PE，具身视觉追踪的 ⑪ EVT-Bench，以及空中导航的 ⑫ OpenUAV。
+> 本页只放排行榜，方便只关心成绩的读者直接查看。共 13 张表：指令跟随的 ① R2R-CE、② RxR-CE、③ R2R / REVERIE / SOON，目标导航的 ④ ObjectNav、⑤ HM3D-OVON、⑥ 图像目标、⑦ 点目标、⑧ 多模态目标与自建基准，长程多阶段指令的 ⑨ LHPR-VLN，物理真实仿真中的 ⑩ VLN-PE，具身视觉追踪的 ⑪ EVT-Bench，空中导航的 ⑫ OpenUAV，以及社交导航的 ⑬ Social-HM3D / Social-MP3D。
 >
 > 表格与[指令跟随篇](/VLN-Papers/#性能排行榜)、[目标导航篇](/VLN-Papers-Extended/#goal-nav-leaderboard)里的榜单出自同一份数据，两边始终一致。点模型名可跳到对应的论文精读；方法综述见 [VLN 综述](/VLN-Survey/)。
 
 # 1. 各榜速览
 {: id="overview"}
 
-「当前最高 SR」只看非灰色行；分组表只看第一组，即 ③ 的 R2R、④ 的 HM3D-v2、⑥ 的 HM3D-IIN、⑦ 的 Clutter/Intern、⑧ 的 GOAT-Bench 与 ⑨ 的汇总结果、⑪ 的 STT 与 ⑫ 的 Test Seen。点击榜单名跳到对应表格。
+「当前最高 SR」只看非灰色行；分组表只看第一组，即 ③ 的 R2R、④ 的 HM3D-v2、⑥ 的 HM3D-IIN、⑦ 的 Clutter/Intern、⑧ 的 GOAT-Bench 与 ⑨ 的汇总结果、⑪ 的 STT 与 ⑫ 的 Test Seen 与 ⑬ 的 Social-HM3D。点击榜单名跳到对应表格。
 
 <!-- leaderboard:summary generated from _data/leaderboards/*.json by scripts/leaderboards.py; do not edit -->
 
@@ -43,6 +43,7 @@ excerpt: "具身导航排行榜汇总：R2R-CE、RxR-CE、R2R / REVERIE / SOON�
 | [⑩ 物理真实仿真 · VLN-PE（R2R · 人形机器人）](#vln-pe) | 指令跟随 | 11 | [DualVLN (单目)](/VLN-Papers/#dualvln) | 51.60 |
 | [⑪ 具身视觉追踪 · EVT-Bench](#evt-bench) | 目标追踪 | 46 | [CoMaTrack (多目)](https://arxiv.org/abs/2603.22846) · 单目标 STT | 92.1 |
 | [⑫ 空中导航 · OpenUAV（TravelUAV）](#openuav) | 无人机指令导航 | 25 | [FreqNav (前视 + 下视)](https://arxiv.org/abs/2608.00970) · Test Seen | 51.55 |
+| [⑬ 社交导航 · Social-HM3D / Social-MP3D](#social-nav) | 社交导航 | 12 | [NavThinker](https://arxiv.org/abs/2603.15359) · Social-HM3D | 59.46 |
 
 <!-- /leaderboard:summary -->
 
@@ -584,6 +585,37 @@ Habitat 3.0 中按语言描述持续跟随一名移动的行人；STT 只有目�
 
 <!-- /leaderboard:openuav -->
 
+## 2.7 社交导航
+{: id="social-navigation"}
+
+到达点目标的同时要避让场景里走动的行人，既看能否到达，也看是否侵入行人的个人空间、有没有撞人。
+
+### ⑬ 社交导航 · Social-HM3D / Social-MP3D
+{: id="social-nav"}
+
+<!-- leaderboard:social-nav generated from _data/leaderboards/social-nav.json by scripts/leaderboards.py; do not edit -->
+
+Habitat 3.0 里最多 6 名行人在场景中走动，机器人只用深度图与点目标（GPS + 罗盘）到达终点，同时与行人保持距离。PSC 为个人空间遵守率，H-Coll 为与行人的碰撞率；Social-MP3D 为在 Social-HM3D 上训练后的零样本测试
+
+| 模型 | 年份 | 评测设置 | 范式 | 基模 | SR ↑ | SPL ↑ | PSC ↑ | H-Coll ↓ | 开源 |
+|:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
+| [NavThinker](https://arxiv.org/abs/2603.15359) | 2026 | Social-HM3D | 训练 | – | **59.46** | 55.00 | 89.91 | 39.09 | – |
+| [Falcon](https://arxiv.org/abs/2409.13244) | 2024 | Social-HM3D | 训练 | – | 55.15 | **55.15** | 89.56 | 42.96 | – |
+| [A*](https://arxiv.org/abs/2409.13244) | – | Social-HM3D | 免训练 | – | 46.14 | 46.14 | 90.56 | 53.50 | – |
+| [ORCA](https://arxiv.org/abs/2409.13244) <span class="lb-flag">已知行人位置与速度</span> | – | Social-HM3D | 免训练 | – | 38.91 | 38.91 | 90.55 | 47.52 | – |
+| [Proximity-Aware](https://arxiv.org/abs/2409.13244) | 2023 | Social-HM3D | 训练 | – | 20.11 | 18.57 | **92.91** | **33.99** | – |
+| [Falcon](https://arxiv.org/abs/2409.13244) | 2024 | Social-MP3D (zero-shot) | 训练 | – | **55.05** | **55.04** | 90.01 | 42.19 | – |
+| [NavThinker](https://arxiv.org/abs/2603.15359) | 2026 | Social-MP3D (zero-shot) | 训练 | – | 47.33 | 41.71 | **93.68** | 37.67 | – |
+| [A*](https://arxiv.org/abs/2409.13244) | – | Social-MP3D (zero-shot) | 免训练 | – | 43.85 | 43.85 | 86.74 | 57.94 | – |
+| [ORCA](https://arxiv.org/abs/2409.13244) <span class="lb-flag">已知行人位置与速度</span> | – | Social-MP3D (zero-shot) | 免训练 | – | 40.38 | 40.38 | 91.76 | 47.16 | – |
+| [Proximity-Aware](https://arxiv.org/abs/2409.13244) | 2023 | Social-MP3D (zero-shot) | 训练 | – | 18.45 | 17.09 | 93.37 | **32.18** | – |
+| [Proactive Risk Perception](https://arxiv.org/abs/2510.07871) | 2025 | RoboSense 2025 (private test) | 训练 | – | **65.60** | **59.58** | 86.08 | **33.00** | – |
+| [Falcon](https://arxiv.org/abs/2409.13244) | 2024 | RoboSense 2025 (private test) | 训练 | – | 54.00 | 49.97 | **86.30** | 39.20 | – |
+
+注：Social-HM3D 与 Social-MP3D 两组取 Falcon 与 NavThinker 各自论文的报告值，A*、ORCA、Proximity-Aware 取 Falcon 原文（PSC 阈值 1.0 m）。NavThinker 论文重跑的 Falcon 为 Social-HM3D SR 56.26 / Social-MP3D 51.67，与 Falcon 原文的 55.15 / 55.05 不同，跨论文比较只作参考；在 Social-MP3D 上 NavThinker 的 SR、SPL 低于 Falcon，PSC 与 H-Coll 更好。ORCA 在评测时能直接拿到行人的位置与速度，标为灰色。RoboSense 2025 一组来自 IROS 2025 RoboSense 挑战赛社交导航赛道的私有测试集（约 500 回合，成功为到达终点 1.0 m 内，PSC 阈值 0.5 m），口径与前两组不同；Proactive Risk Perception 为该赛道第 2 名的技术报告，第 1 名队伍（Are Ivan，SR 66.00 / SPL 59.77 / PSC 86.29 / H-Coll 32.40）没有公开论文，未单列。NavThinker 另报告了多机器人设置（SR 30.04），不并入本表。
+
+<!-- /leaderboard:social-nav -->
+
 # 3. 跨基准对照
 {: id="cross-benchmark"}
 
@@ -644,7 +676,7 @@ Habitat 3.0 中按语言描述持续跟随一名移动的行人；STT 只有目�
 # 4. 读表说明
 {: id="how-to-read"}
 
-- **不同基准不可直接混比。** ①② 是连续环境，机器人以第一视角逐步控制；③ 是离散导航图上的全景决策；④–⑧ 只给目标（物体类别、目标图像或坐标），不给路线描述；⑨ 是连续环境中的长程多阶段指令；⑩ 把 R2R 指令放进带运动控制器的物理仿真，与 ① 不可混比；⑪ 是跟随移动行人的视觉追踪，SR 的含义也不同；⑫ 是无人机在三维空间里的飞行导航，NE 以米计、尺度远大于地面任务。各表的任务定义、传感器设定与成功判定都不同，SR 不能跨表比较。带「基准」或「评测设置」列的表再按该列分组，组间以粗线分隔，只在组内比较。
+- **不同基准不可直接混比。** ①② 是连续环境，机器人以第一视角逐步控制；③ 是离散导航图上的全景决策；④–⑧ 只给目标（物体类别、目标图像或坐标），不给路线描述；⑨ 是连续环境中的长程多阶段指令；⑩ 把 R2R 指令放进带运动控制器的物理仿真，与 ① 不可混比；⑪ 是跟随移动行人的视觉追踪，SR 的含义也不同；⑫ 是无人机在三维空间里的飞行导航，NE 以米计、尺度远大于地面任务；⑬ 在点目标导航之外还要避让行人，另看个人空间与碰撞。各表的任务定义、传感器设定与成功判定都不同，SR 不能跨表比较。带「基准」或「评测设置」列的表再按该列分组，组间以粗线分隔，只在组内比较。
 - **范式。** **训练**指在导航数据上训练或微调过模型，含跨任务零样本迁移的导航基础模型；**免训练**指不训练任何导航模型，由现成的大模型、检测分割模型与规则 / 规划模块组合而成。调用现成的点目标低层控制器不影响归类。
 - **闭源 API 角标**标出推理时调用 GPT / Gemini / Claude 等闭源大模型 API 的方法，与范式是两回事：训练过的模型也可能在推理时调用（如 NavGPT-3 的 Planner、SuperNav-Learned），只在构造训练数据或离线预处理时用到大模型的不算（如 AECNav 用 DeepSeek 离线生成干扰类别）。图视图中条的颜色按是否调用闭源 API 区分。
 - **灰色行**是非标准口径，例如只评测了验证集子集、带特权信息的向导或与原协议不同的成功判定，原因写在模型名后的灰色标签里。灰色行不参与加粗和名次，与全量行的高低只作参考。EvoLife 的灰色行使用抽样任务和具有目标、路线特权信息的向导，属于辅助导航。

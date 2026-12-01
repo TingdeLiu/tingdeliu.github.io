@@ -33,7 +33,7 @@ excerpt: "26 readings on goal navigation and supporting policies, with ObjectNav
 
 > 📊 **Only here for the numbers?** All leaderboards from this collection and the [instruction-following collection](/en/VLN-Papers/#性能排行榜) are collected on the [Embodied Navigation Leaderboard](/en/VLN-Leaderboard/), with an overview of every table and a cross-benchmark view of the same models. The tables below are generated from the same data, so the two pages always match.
 
-> ⚠️ **Do not compare scores across different benchmarks.** Goal navigation specifies an object category, an image, or coordinates, rather than route instructions. Instruction-following VLN is a separate task; see its [leaderboards](/en/VLN-Papers/). The tables continue the main collection’s numbering: ④ closed-set object goals, ⑤ open-vocabulary object goals, ⑥ image goals, ⑦ point goals, and ⑧ multimodal goals and custom benchmarks, plus ⑪ embodied visual tracking of a moving person (⑨⑩ are in the main collection). Rows are grouped by benchmark, with thick separators. Scenes, categories, and success criteria differ across groups, including HM3D v1 and v2; compare SR only within a group. ObjectNav benchmarks do not define NE / OSR.
+> ⚠️ **Do not compare scores across different benchmarks.** Goal navigation specifies an object category, an image, or coordinates, rather than route instructions. Instruction-following VLN is a separate task; see its [leaderboards](/en/VLN-Papers/). The tables continue the main collection’s numbering: ④ closed-set object goals, ⑤ open-vocabulary object goals, ⑥ image goals, ⑦ point goals, and ⑧ multimodal goals and custom benchmarks, plus ⑪ embodied visual tracking of a moving person and ⑬ social navigation among pedestrians (⑨⑩⑫ are in the main collection). Rows are grouped by benchmark, with thick separators. Scenes, categories, and success criteria differ across groups, including HM3D v1 and v2; compare SR only within a group. ObjectNav benchmarks do not define NE / OSR.
 >
 > **Reading the tables:** **Trained** means trained or fine-tuned on navigation data. **Training-free** means no navigation model is trained: the system combines existing large models, detection or segmentation models, and rules or planners. Calling a pretrained low-level point-goal controller does not change this classification. The **Closed API** badge marks methods that call a closed model such as GPT, Gemini or Claude through an API at inference time. This is separate from the paradigm: a trained model can still call one at inference time, as SuperNav-Learned does, while using a large model only to build training data or for offline preprocessing does not count, as with AECNav's offline DeepSeek distractor lists. In the chart view, bar colors show whether a method calls a closed API. Gray rows use nonstandard protocols, such as validation subsets, and are excluded from best-value bolding. Bold values are the best among non-gray rows within the same benchmark; groups with only one row are not bolded. Filters select paradigm, inference, input configuration, and open-source availability, and can hide gray rows.
 
@@ -266,6 +266,32 @@ Follow a moving person described in language in Habitat 3.0; STT has the target 
 Note: each row uses the numbers reported in its own paper; the IBVS, PoliFormer, EVT and Uni-NaVid baselines come from the EVT-Bench paper (TrackVLA). IBVS and PoliFormer use GroundingDINO for detection, and EVT + GPT-4o identifies the target with SoM + GPT-4o. The comparison tables in VLingNav, ReferTrack and LightNav-0 list Uni-NaVid as STT 53.3 / 67.2 / 12.6 and DT 31.9 / 50.1 / 21.3, marked as a version co-trained with general navigation data; this table keeps the original numbers. NavFoM reports neither CR nor AT; its four-view row is trained single-view and evaluated zero-shot with four views. ABot-N1 is the three-view main result (ABot-N1†, fine-tuned per task, scores STT 87.0 / 86.9 / 6.83). CoMaTrack and ABot-N0 are quoted from the comparison tables of ReferTrack / ABot-N1; the CoMaTrack AT result appears only in ReferTrack. Multi-view, four-view and three-view rows use different inputs from monocular rows; use the Input filter above to show monocular rows only.
 
 <!-- /leaderboard:evt-bench -->
+
+## ⑬ Social navigation · Social-HM3D / Social-MP3D
+{: id="lb-social-nav"}
+
+<!-- leaderboard:social-nav generated from _data/leaderboards/social-nav.json by scripts/leaderboards.py; do not edit -->
+
+Up to six people walk around Habitat 3.0 scenes while the robot reaches a point goal from depth and GPS + compass alone, keeping its distance from them. PSC is personal-space compliance and H-Coll the human collision rate; Social-MP3D is a zero-shot test after training on Social-HM3D
+
+| Model | Year | Evaluation setting | Paradigm | Base model | SR ↑ | SPL ↑ | PSC ↑ | H-Coll ↓ | Open source |
+|:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
+| [NavThinker](https://arxiv.org/abs/2603.15359) | 2026 | Social-HM3D | Trained | – | **59.46** | 55.00 | 89.91 | 39.09 | – |
+| [Falcon](https://arxiv.org/abs/2409.13244) | 2024 | Social-HM3D | Trained | – | 55.15 | **55.15** | 89.56 | 42.96 | – |
+| [A*](https://arxiv.org/abs/2409.13244) | – | Social-HM3D | Training-free | – | 46.14 | 46.14 | 90.56 | 53.50 | – |
+| [ORCA](https://arxiv.org/abs/2409.13244) <span class="lb-flag">oracle pedestrian positions and velocities</span> | – | Social-HM3D | Training-free | – | 38.91 | 38.91 | 90.55 | 47.52 | – |
+| [Proximity-Aware](https://arxiv.org/abs/2409.13244) | 2023 | Social-HM3D | Trained | – | 20.11 | 18.57 | **92.91** | **33.99** | – |
+| [Falcon](https://arxiv.org/abs/2409.13244) | 2024 | Social-MP3D (zero-shot) | Trained | – | **55.05** | **55.04** | 90.01 | 42.19 | – |
+| [NavThinker](https://arxiv.org/abs/2603.15359) | 2026 | Social-MP3D (zero-shot) | Trained | – | 47.33 | 41.71 | **93.68** | 37.67 | – |
+| [A*](https://arxiv.org/abs/2409.13244) | – | Social-MP3D (zero-shot) | Training-free | – | 43.85 | 43.85 | 86.74 | 57.94 | – |
+| [ORCA](https://arxiv.org/abs/2409.13244) <span class="lb-flag">oracle pedestrian positions and velocities</span> | – | Social-MP3D (zero-shot) | Training-free | – | 40.38 | 40.38 | 91.76 | 47.16 | – |
+| [Proximity-Aware](https://arxiv.org/abs/2409.13244) | 2023 | Social-MP3D (zero-shot) | Trained | – | 18.45 | 17.09 | 93.37 | **32.18** | – |
+| [Proactive Risk Perception](https://arxiv.org/abs/2510.07871) | 2025 | RoboSense 2025 (private test) | Trained | – | **65.60** | **59.58** | 86.08 | **33.00** | – |
+| [Falcon](https://arxiv.org/abs/2409.13244) | 2024 | RoboSense 2025 (private test) | Trained | – | 54.00 | 49.97 | **86.30** | 39.20 | – |
+
+Note: the Social-HM3D and Social-MP3D groups use the numbers reported in the Falcon and NavThinker papers themselves; A*, ORCA and Proximity-Aware come from the Falcon paper (PSC threshold 1.0 m). NavThinker's re-run of Falcon gives SR 56.26 on Social-HM3D and 51.67 on Social-MP3D, unlike the 55.15 / 55.05 in the Falcon paper, so cross-paper comparisons are only indicative; on Social-MP3D NavThinker has lower SR and SPL than Falcon but better PSC and H-Coll. ORCA reads pedestrian positions and velocities directly at evaluation time, so it is grayed out. The RoboSense 2025 group comes from the private test set of the IROS 2025 RoboSense Challenge social navigation track (about 500 episodes, success within 1.0 m of the goal, PSC threshold 0.5 m) and is not comparable with the other two groups; Proactive Risk Perception is the technical report of the second-placed team, and the winning team (Are Ivan: SR 66.00 / SPL 59.77 / PSC 86.29 / H-Coll 32.40) has no public paper, so it is not listed. NavThinker also reports a multi-robot setting (SR 30.04), which is not merged here.
+
+<!-- /leaderboard:social-nav -->
 
 # Goal-navigation readings
 {: id="goal-navigation-readings"}

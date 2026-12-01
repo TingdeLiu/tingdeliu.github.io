@@ -4,9 +4,9 @@
   "reviewed_on": "2026-12-01",
   "source_revision_date": "2026-12-01",
   "sections": {
-    "metadata": "1a63f809e8c2ee2b5e67f2b04ef15c85b8dbeccdaa62ac0988c67fd18b6642ce",
-    "introduction": "adc95effb55dcb78d0ab90d628734716887cfc45f282c5babb47848006cd43ba",
-    "1. 各榜速览": "b3a1a5ac22ccccc5b5ebafe9dee639927724fe4c0e25ae54f56a6716ec6e6c44",
+    "metadata": "bc7cab9dc4a89cda79588085b8d4ffa8afaab071d14d4d98b9ae362bb4606273",
+    "introduction": "68efd287ab1f3aea8315262325c32c290b0b4d3fac04da07336c8cf6bda35827",
+    "1. 各榜速览": "c3a41b1f89ee32b13f61ecbd49c01231e9da499ed582e7b2d6221b5bbd722cc4",
     "2. 排行榜": "0c9a33209258230e20e0f0546d2ef48625ffd87b99001a28acfc28e1d925f211",
     "2.1 指令跟随": "e2bceddd3674e1bce5273c94e9bd62841346e4fb112efd5d3a0cc687d6a47b8d",
     "① R2R-CE": "caa65dfa33da04e41b64639b5eea4192be3b7addd3086a941dc20e99676a1642",
@@ -26,8 +26,10 @@
     "⑪ 具身视觉追踪 · EVT-Bench": "87139a5da4d635a8b9cc252487e7ac2ff64040a3ef1e223d7a991da1fabfbda1",
     "2.6 空中导航": "b1c1200933b99bae12a7a47b58e2f2669431dbb467068b49692a248768832318",
     "⑫ 空中导航 · OpenUAV（TravelUAV）": "f3ac3c2e12f2b22c2076faf820eeb9b9082e67d6059f1c3aec2a9a314df6ab89",
+    "2.7 社交导航": "117459357b155464eefe101cd638a3878131a3992b8754c4bbbc77a49cadb1ce",
+    "⑬ 社交导航 · Social-HM3D / Social-MP3D": "2776343e404c27720ec05ddf449406957a259acbd2ec5efd988cb75ea7cdf968",
     "3. 跨基准对照": "24c7834eb70d53daf7fcdc5abfaf3881cc367cf36af6adcf77e1835cc097f8f2",
-    "4. 读表说明": "745c1b3f1abfd68a81f485aedc1271799d2833eff4b8b3b46a062054ad858379",
+    "4. 读表说明": "f690b32703e219dcd956c6666032de61666df4e869f7952ceaf4b9486262a7a5",
     "5. 未收录的评测": "fe06cad5b4e31eca28200d0b622c490e3e5a13b101fef860a26d65de28e38ec3"
   }
 }

@@ -63,7 +63,7 @@ class LeaderboardTests(unittest.TestCase):
     def test_metric_directions_match_page_script(self):
         js = (L.ROOT / 'assets' / 'js' / 'leaderboard.js').read_text(encoding='utf-8')
         m = re.search(r"var METRICS = \{([^}]*)\}", js)
-        pairs = dict(re.findall(r"(\w+): '(max|min)'", m.group(1)))
+        pairs = dict(re.findall(r"'?([\w-]+)'?: '(max|min)'", m.group(1)))
         self.assertEqual(pairs, L.METRICS)
 
     def test_english_cells(self):
