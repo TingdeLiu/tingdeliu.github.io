@@ -22,17 +22,7 @@ excerpt: "具身导航排行榜汇总：R2R-CE、RxR-CE、R2R / REVERIE / SOON�
 >
 > 表格与[指令跟随篇](/VLN-Papers/#性能排行榜)、[目标导航篇](/VLN-Papers-Extended/#goal-nav-leaderboard)里的榜单出自同一份数据，两边始终一致。点模型名可跳到对应的论文精读；方法综述见 [VLN 综述](/VLN-Survey/)。
 
-# 1. 读表前先看
-{: id="how-to-read"}
-
-- **不同基准不可直接混比。** ①② 是连续环境，机器人以第一视角逐步控制；③ 是离散导航图上的全景决策；④–⑧ 只给目标（物体类别、目标图像或坐标），不给路线描述；⑨ 是连续环境中的长程多阶段指令；⑩ 把 R2R 指令放进带运动控制器的物理仿真，与 ① 不可混比；⑪ 是跟随移动行人的视觉追踪，SR 的含义也不同；⑫ 是无人机在三维空间里的飞行导航，NE 以米计、尺度远大于地面任务。各表的任务定义、传感器设定与成功判定都不同，SR 不能跨表比较。带「基准」或「评测设置」列的表再按该列分组，组间以粗线分隔，只在组内比较。
-- **范式。** **训练**指在导航数据上训练或微调过模型，含跨任务零样本迁移的导航基础模型；**免训练**指不训练任何导航模型，由现成的大模型、检测分割模型与规则 / 规划模块组合而成。调用现成的点目标低层控制器不影响归类。
-- **闭源 API 角标**标出推理时调用 GPT / Gemini / Claude 等闭源大模型 API 的方法，与范式是两回事：训练过的模型也可能在推理时调用（如 NavGPT-3 的 Planner、SuperNav-Learned），只在构造训练数据或离线预处理时用到大模型的不算（如 AECNav 用 DeepSeek 离线生成干扰类别）。图视图中条的颜色按是否调用闭源 API 区分。
-- **灰色行**是非标准口径，例如只评测了验证集子集、带特权信息的向导或与原协议不同的成功判定，原因写在模型名后的灰色标签里。灰色行不参与加粗和名次，与全量行的高低只作参考。EvoLife 的灰色行使用抽样任务和具有目标、路线特权信息的向导，属于辅助导航。
-- **加粗**为同一基准（或评测设置）内非灰色行的最优值，并列都加粗；只有一行的分组不加粗，越大越好的指标全为 0 时也不加粗。
-- **筛选与图视图。** 表格上方的筛选栏可按范式、推理方式、输入配置、是否开源筛选，也可以隐藏灰色行；行数较多的表默认显示条形图，可切换回表格。
-
-# 2. 各榜速览
+# 1. 各榜速览
 {: id="overview"}
 
 「当前最高 SR」只看非灰色行；分组表只看第一组，即 ③ 的 R2R、④ 的 HM3D-v2、⑥ 的 HM3D-IIN、⑦ 的 Clutter/Intern、⑧ 的 GOAT-Bench 与 ⑨ 的汇总结果、⑪ 的 STT 与 ⑫ 的 Test Seen。点击榜单名跳到对应表格。
@@ -56,69 +46,14 @@ excerpt: "具身导航排行榜汇总：R2R-CE、RxR-CE、R2R / REVERIE / SOON�
 
 <!-- /leaderboard:summary -->
 
-# 3. 跨基准对照
-{: id="cross-benchmark"}
-
-同一方法在四个常用基准上的 SR。只取非灰色行，模型名（含输入配置）与基模都相同才算同一方法，至少出现在两个基准上的方法才列入；同一基准有多行时取最高值。按覆盖基准数、再按最高 SR 排序。各列基准难度不同，只适合看同一方法在不同任务上的强弱分布，不适合把不同列的数字放在一起比较。
-
-<!-- leaderboard:cross generated from _data/leaderboards/*.json by scripts/leaderboards.py; do not edit -->
-
-| 方法 | 基模 | R2R-CE SR | RxR-CE SR | ObjectNav HM3D-v2 SR | HM3D-OVON SR |
-|:-----|:----:|:----:|:----:|:----:|:----:|
-| [LightNav-0 (单目)](/VLN-Papers/#lightnav-0) | Qwen3-VL-4B | 68.5 | 73.6 | 77.2 | 47.0 |
-| [Qwen-RobotNav (单目)](/VLN-Papers/#qwen-robotnav) | Qwen3-VL-4B | 66.9 | – | 75.6 | 53.1 |
-| [OmniNav (多目)](/VLN-Papers/#omninav) | Qwen2.5-VL-3B | 69.5 | 73.6 | – | 59.2 |
-| [Qwen-RobotNav (单目)](/VLN-Papers/#qwen-robotnav) | Qwen3-VL-8B | – | 73.4 | 71.2 | 51.2 |
-| [AstraNav-World (多目)](/VLN-Papers/#astranav-world) | Qwen2.5-VL-3B | 67.9 | 72.9 | – | 45.7 |
-| [NavFoM (多目)](/VLN-Papers/#navfom) | Qwen2-7B | 61.7 | 64.4 | – | 45.2 |
-| [JanusVLN (单目)](/VLN-Papers/#janusvln) | Janus-Pro-7B | 60.5 | 56.2 | – | 44.9 |
-| [NavGPT-3 (四视角 · Astra)](/Agentic-Navigation-Papers/#navgpt-3) | GPT-6-Astra/Qwen3-VL-8B | 81.51 | 90.43 | – | – |
-| [Navigent (多目)](/Agentic-Navigation-Papers/#navigent) | GPT-6 | 84.0 | 86.0 | – | – |
-| [Hydra-Nav (单目)](/VLN-Papers-Extended/#hydra-nav) | Qwen2.5-VL-7B | – | – | 84.8 | 66.3 |
-| [AECNav (单目)](/VLN-Papers-Extended/#aecnav) | DeepSeek-V4-Flash | – | – | 84.7 | 57.3 |
-| [VLingNav (单目)](/VLN-Papers-Extended/#vlingnav) | LLaVA-Video-7B | – | – | 83.0 | 50.1 |
-| [SysNav (单目)](/Agentic-Navigation-Papers/#sysnav) | Gemini-2.5-Flash | – | – | 80.8 | 54.9 |
-| [SimpleVLN (单目)](/VLN-Papers/#simplevln) | Qwen3.5-9B | 76.7 | 80.1 | – | – |
-| [NavGPT VLA 8B (四视角)](/Agentic-Navigation-Papers/#navgpt-3) | Qwen3-VL-8B | 74.51 | 78.19 | – | – |
-| [Robostral Navigate (单目)](/VLN-Papers/#robostral-navigate) | Mistral-8B | 77.4 | 75.1 | – | – |
-| [Qwen-RobotNav (全景)](/VLN-Papers/#qwen-robotnav) | Qwen3-VL-8B | 72.1 | 76.5 | – | – |
-| [HarnessVLN (单目)](/Agentic-Navigation-Papers/#harnessvln) | GPT-5.6-luna | – | – | 76.0 | 59.3 |
-| [Efficient-VLN (单目)](/VLN-Papers/#efficient-vln) | Qwen3-VL-8B | 73.2 | 75.6 | – | – |
-| [GroundingVLN (三相机)](/VLN-Papers/#groundingvln) | Qwen3.5-4B | 69.9 | 75.1 | – | – |
-| [ABot-N1 (三相机)](/VLN-Papers/#abot-n1) | Qwen-3.5-4B + 2B | 70.9 | 73.9 | – | – |
-| [RSI-Nav](/VLN-Papers/#rsi-nav) | Qwen3.5-9B | 68.6 | 72.4 | – | – |
-| [Image2Nav (180° FOV)](/VLN-Papers/#image2sim) | Qwen3-VL-4B | 70.3 | 70.7 | – | – |
-| [AgentVLN (单目)](/Agentic-Navigation-Papers/#agentvln) | Qwen2.5-VL-3B | 67.2 | 69.5 | – | – |
-| [CorrectNav (单目)](/VLN-Papers/#correctnav) | – | 65.1 | 69.3 | – | – |
-| [AwareVLN (单目)](/VLN-Papers/#awarevln) | Vicuna-7B | 65.4 | 67.6 | – | – |
-| [SeekVLN (单目，按需三视角)](/VLN-Papers/#seekvln) | Aux-Think / NVILA-lite-8B | 67.5 | 59.7 | – | – |
-| [SEDualVLN (单目)](/VLN-Papers/#sedualvln) | LLaVA-Video-7B | 67.3 | 63.9 | – | – |
-| [TAMP-Nav (多目)](/VLN-Papers/#tamp-nav) | Qwen2.5-VL-7B | 66.2 | 65.7 | – | – |
-| [ReflectVLN (单目)](/Agentic-Navigation-Papers/#reflectvln) | Qwen2.5-VL-3B | 62.8 | 66.0 | – | – |
-| [Dual-Anchoring (单目)](/VLN-Papers/#dual-anchoring) | LLaVA-Video-7B | 65.6 | 61.7 | – | – |
-| [DualVLN (单目)](/VLN-Papers/#dualvln) | Qwen2.5-VL-7B | 64.3 | 61.4 | – | – |
-| [GA-VLN (单目)](/VLN-Papers/#ga-vln) | LLaVA-Video-7B | 61.0 | 55.4 | – | – |
-| [HarnessVLN (单目)](/Agentic-Navigation-Papers/#harnessvln) | GPT-5.5 | 60.8 | 53.9 | – | – |
-| [RynnBrain-Nav (单目)](/VLN-Papers/#rynnbrain) | – | 58.6 | 56.1 | – | – |
-| [DGNav (全景)](/VLN-Papers/#dgnav) | – | 58.56 | 53.78 | – | – |
-| [StreamVLN (单目)](/VLN-Papers/#streamvln) | LLaVA-Video-7B | 56.4 | 54.4 | – | – |
-| [DecoVLN (单目)](/VLN-Papers/#decovln) | LLaVA-Video-7B | 56.3 | 54.2 | – | – |
-| [Goal2Pixel (单目)](/VLN-Papers/#goal2pixel) | LLaVA-1.5-7B | 54.1 | 43.8 | – | – |
-| [HSGM (单目)](/VLN-Papers/#hsgm) | GPT-5 | 47.9 | 41.8 | – | – |
-| [SparseNav (单目)](/Agentic-Navigation-Papers/#sparsenav) | GPT-5 | 42.8 | 40.7 | – | – |
-| [MapNav (单目)](/VLN-Papers/#mapnav) | LLaVA-Onevision-7B | 39.7 | 32.6 | – | – |
-| [NaVid (单目)](/VLN-Papers/#navid) | – | 37.4 | 23.8 | – | – |
-| [VLN-R1 (单目)](/VLN-Papers/#vln-r1) | Qwen2-VL-7B | 30.2 | 22.7 | – | – |
-| [VLN-R1 (单目)](/VLN-Papers/#vln-r1) | Qwen2-VL-2B | 25.6 | 20.7 | – | – |
-
-<!-- /leaderboard:cross -->
-
-# 4. 排行榜
+# 2. 排行榜
 {: id="leaderboards"}
+
+读表规则（范式、闭源 API 角标、灰色行、加粗）见文末的[读表说明](#how-to-read)。
 
 <div id="lb-filter-bar" class="lb-filter-bar"></div>
 
-## 4.1 指令跟随
+## 2.1 指令跟随
 {: id="instruction-following"}
 
 按路线描述逐步导航到终点。①② 为 VLN-CE 连续环境，③ 为 Matterport3D 离散导航图。
@@ -279,7 +214,7 @@ Navigent 以冻结的 GPT-6 运行，离线用训练路线筛选提示词和执�
 
 <!-- /leaderboard:r2r-reverie -->
 
-## 4.2 目标导航
+## 2.2 目标导航
 {: id="goal-navigation"}
 
 只给目标，不给路线：物体类别、开放词汇描述、目标图像或坐标。ObjectNav 类基准不定义 NE / OSR；GOAT-Bench 的 SR 为子任务成功率。
@@ -450,7 +385,7 @@ AgenticJevNav 的 SR 统计六类模拟任务的 60 次试验，SPL 仅统计 T1
 
 <!-- /leaderboard:multimodal-goal -->
 
-## 4.3 长程多阶段指令导航
+## 2.3 长程多阶段指令导航
 {: id="long-horizon"}
 
 一条指令包含 2–4 个需要按顺序完成的子任务，目前所有方法的完整任务成功率都很低，子任务指标（ISR / CSR / CGT）更能区分方法。
@@ -510,7 +445,7 @@ AgenticJevNav 的 SR 统计六类模拟任务的 60 次试验，SPL 仅统计 T1
 
 <!-- /leaderboard:lhpr-vln -->
 
-## 4.4 物理真实仿真中的指令导航
+## 2.4 物理真实仿真中的指令导航
 {: id="physical-simulation"}
 
 同样的 R2R 指令，但机器人由物理引擎与运动控制器驱动，会摔倒、卡住，更接近真机部署。
@@ -540,7 +475,7 @@ R2R 指令放进 GRUTopia / Isaac Sim 物理引擎，由 Unitree H1 人形机器
 
 <!-- /leaderboard:vln-pe -->
 
-## 4.5 具身视觉追踪
+## 2.5 具身视觉追踪
 {: id="visual-tracking"}
 
 目标是一个会移动的人，智能体要按语言描述认出目标并持续跟随，同时避开干扰者和障碍。
@@ -605,7 +540,7 @@ Habitat 3.0 中按语言描述持续跟随一名移动的行人；STT 只有目�
 
 <!-- /leaderboard:evt-bench -->
 
-## 4.6 空中导航
+## 2.6 空中导航
 {: id="aerial-navigation"}
 
 无人机在三维城市与自然场景里按语言描述飞行，高度可变、航程长达数百米，与地面机器人的评测不可混比。
@@ -648,6 +583,73 @@ Habitat 3.0 中按语言描述持续跟随一名移动的行人；STT 只有目�
 注：各行取各自论文的报告值，CMA 为 TravelUAV 原文改成输出轨迹的基线。人类在 Test Seen 的 Full 子集上 SR 94.51 / SPL 77.84 / NE 14.15，可作上限参考。TravelUAV 原文表 2 的 SPL 为 14.30，同文表 4 与附录记为 39.66，本表按表 2。Test Unseen (UO + UM) 把两个未见划分的 1,587 条轨迹合并统计，最早由 LongFly 给出，其中 TravelUAV、NavFoM、CMA 的数字由 LongFly 按原始结果合并，ProtoVis-Nav 沿用这一口径。AeroVLA 的数字转引自 FreqNav 的对照表，未找到其原文。[No Training, Better Flights](https://arxiv.org/abs/2607.19288) 在 TravelUAV 上做测试时扩展（Test Seen SR 24.96），但对照的是作者自己复现的 TravelUAV（SR 22.94，高于原文 16.10），未并入本表。各方法的相机配置不同：TravelUAV 等基线使用含下视在内的多路相机，NavFoM 为四视角、不用下视，LongFly 为前后左右加下视五路。
 
 <!-- /leaderboard:openuav -->
+
+# 3. 跨基准对照
+{: id="cross-benchmark"}
+
+同一方法在四个常用基准上的 SR。只取非灰色行，模型名（含输入配置）与基模都相同才算同一方法，至少出现在两个基准上的方法才列入；同一基准有多行时取最高值。按覆盖基准数、再按最高 SR 排序。各列基准难度不同，只适合看同一方法在不同任务上的强弱分布，不适合把不同列的数字放在一起比较。
+
+<!-- leaderboard:cross generated from _data/leaderboards/*.json by scripts/leaderboards.py; do not edit -->
+
+| 方法 | 基模 | R2R-CE SR | RxR-CE SR | ObjectNav HM3D-v2 SR | HM3D-OVON SR |
+|:-----|:----:|:----:|:----:|:----:|:----:|
+| [LightNav-0 (单目)](/VLN-Papers/#lightnav-0) | Qwen3-VL-4B | 68.5 | 73.6 | 77.2 | 47.0 |
+| [Qwen-RobotNav (单目)](/VLN-Papers/#qwen-robotnav) | Qwen3-VL-4B | 66.9 | – | 75.6 | 53.1 |
+| [OmniNav (多目)](/VLN-Papers/#omninav) | Qwen2.5-VL-3B | 69.5 | 73.6 | – | 59.2 |
+| [Qwen-RobotNav (单目)](/VLN-Papers/#qwen-robotnav) | Qwen3-VL-8B | – | 73.4 | 71.2 | 51.2 |
+| [AstraNav-World (多目)](/VLN-Papers/#astranav-world) | Qwen2.5-VL-3B | 67.9 | 72.9 | – | 45.7 |
+| [NavFoM (多目)](/VLN-Papers/#navfom) | Qwen2-7B | 61.7 | 64.4 | – | 45.2 |
+| [JanusVLN (单目)](/VLN-Papers/#janusvln) | Janus-Pro-7B | 60.5 | 56.2 | – | 44.9 |
+| [NavGPT-3 (四视角 · Astra)](/Agentic-Navigation-Papers/#navgpt-3) | GPT-6-Astra/Qwen3-VL-8B | 81.51 | 90.43 | – | – |
+| [Navigent (多目)](/Agentic-Navigation-Papers/#navigent) | GPT-6 | 84.0 | 86.0 | – | – |
+| [Hydra-Nav (单目)](/VLN-Papers-Extended/#hydra-nav) | Qwen2.5-VL-7B | – | – | 84.8 | 66.3 |
+| [AECNav (单目)](/VLN-Papers-Extended/#aecnav) | DeepSeek-V4-Flash | – | – | 84.7 | 57.3 |
+| [VLingNav (单目)](/VLN-Papers-Extended/#vlingnav) | LLaVA-Video-7B | – | – | 83.0 | 50.1 |
+| [SysNav (单目)](/Agentic-Navigation-Papers/#sysnav) | Gemini-2.5-Flash | – | – | 80.8 | 54.9 |
+| [SimpleVLN (单目)](/VLN-Papers/#simplevln) | Qwen3.5-9B | 76.7 | 80.1 | – | – |
+| [NavGPT VLA 8B (四视角)](/Agentic-Navigation-Papers/#navgpt-3) | Qwen3-VL-8B | 74.51 | 78.19 | – | – |
+| [Robostral Navigate (单目)](/VLN-Papers/#robostral-navigate) | Mistral-8B | 77.4 | 75.1 | – | – |
+| [Qwen-RobotNav (全景)](/VLN-Papers/#qwen-robotnav) | Qwen3-VL-8B | 72.1 | 76.5 | – | – |
+| [HarnessVLN (单目)](/Agentic-Navigation-Papers/#harnessvln) | GPT-5.6-luna | – | – | 76.0 | 59.3 |
+| [Efficient-VLN (单目)](/VLN-Papers/#efficient-vln) | Qwen3-VL-8B | 73.2 | 75.6 | – | – |
+| [GroundingVLN (三相机)](/VLN-Papers/#groundingvln) | Qwen3.5-4B | 69.9 | 75.1 | – | – |
+| [ABot-N1 (三相机)](/VLN-Papers/#abot-n1) | Qwen-3.5-4B + 2B | 70.9 | 73.9 | – | – |
+| [RSI-Nav](/VLN-Papers/#rsi-nav) | Qwen3.5-9B | 68.6 | 72.4 | – | – |
+| [Image2Nav (180° FOV)](/VLN-Papers/#image2sim) | Qwen3-VL-4B | 70.3 | 70.7 | – | – |
+| [AgentVLN (单目)](/Agentic-Navigation-Papers/#agentvln) | Qwen2.5-VL-3B | 67.2 | 69.5 | – | – |
+| [CorrectNav (单目)](/VLN-Papers/#correctnav) | – | 65.1 | 69.3 | – | – |
+| [AwareVLN (单目)](/VLN-Papers/#awarevln) | Vicuna-7B | 65.4 | 67.6 | – | – |
+| [SeekVLN (单目，按需三视角)](/VLN-Papers/#seekvln) | Aux-Think / NVILA-lite-8B | 67.5 | 59.7 | – | – |
+| [SEDualVLN (单目)](/VLN-Papers/#sedualvln) | LLaVA-Video-7B | 67.3 | 63.9 | – | – |
+| [TAMP-Nav (多目)](/VLN-Papers/#tamp-nav) | Qwen2.5-VL-7B | 66.2 | 65.7 | – | – |
+| [ReflectVLN (单目)](/Agentic-Navigation-Papers/#reflectvln) | Qwen2.5-VL-3B | 62.8 | 66.0 | – | – |
+| [Dual-Anchoring (单目)](/VLN-Papers/#dual-anchoring) | LLaVA-Video-7B | 65.6 | 61.7 | – | – |
+| [DualVLN (单目)](/VLN-Papers/#dualvln) | Qwen2.5-VL-7B | 64.3 | 61.4 | – | – |
+| [GA-VLN (单目)](/VLN-Papers/#ga-vln) | LLaVA-Video-7B | 61.0 | 55.4 | – | – |
+| [HarnessVLN (单目)](/Agentic-Navigation-Papers/#harnessvln) | GPT-5.5 | 60.8 | 53.9 | – | – |
+| [RynnBrain-Nav (单目)](/VLN-Papers/#rynnbrain) | – | 58.6 | 56.1 | – | – |
+| [DGNav (全景)](/VLN-Papers/#dgnav) | – | 58.56 | 53.78 | – | – |
+| [StreamVLN (单目)](/VLN-Papers/#streamvln) | LLaVA-Video-7B | 56.4 | 54.4 | – | – |
+| [DecoVLN (单目)](/VLN-Papers/#decovln) | LLaVA-Video-7B | 56.3 | 54.2 | – | – |
+| [Goal2Pixel (单目)](/VLN-Papers/#goal2pixel) | LLaVA-1.5-7B | 54.1 | 43.8 | – | – |
+| [HSGM (单目)](/VLN-Papers/#hsgm) | GPT-5 | 47.9 | 41.8 | – | – |
+| [SparseNav (单目)](/Agentic-Navigation-Papers/#sparsenav) | GPT-5 | 42.8 | 40.7 | – | – |
+| [MapNav (单目)](/VLN-Papers/#mapnav) | LLaVA-Onevision-7B | 39.7 | 32.6 | – | – |
+| [NaVid (单目)](/VLN-Papers/#navid) | – | 37.4 | 23.8 | – | – |
+| [VLN-R1 (单目)](/VLN-Papers/#vln-r1) | Qwen2-VL-7B | 30.2 | 22.7 | – | – |
+| [VLN-R1 (单目)](/VLN-Papers/#vln-r1) | Qwen2-VL-2B | 25.6 | 20.7 | – | – |
+
+<!-- /leaderboard:cross -->
+
+# 4. 读表说明
+{: id="how-to-read"}
+
+- **不同基准不可直接混比。** ①② 是连续环境，机器人以第一视角逐步控制；③ 是离散导航图上的全景决策；④–⑧ 只给目标（物体类别、目标图像或坐标），不给路线描述；⑨ 是连续环境中的长程多阶段指令；⑩ 把 R2R 指令放进带运动控制器的物理仿真，与 ① 不可混比；⑪ 是跟随移动行人的视觉追踪，SR 的含义也不同；⑫ 是无人机在三维空间里的飞行导航，NE 以米计、尺度远大于地面任务。各表的任务定义、传感器设定与成功判定都不同，SR 不能跨表比较。带「基准」或「评测设置」列的表再按该列分组，组间以粗线分隔，只在组内比较。
+- **范式。** **训练**指在导航数据上训练或微调过模型，含跨任务零样本迁移的导航基础模型；**免训练**指不训练任何导航模型，由现成的大模型、检测分割模型与规则 / 规划模块组合而成。调用现成的点目标低层控制器不影响归类。
+- **闭源 API 角标**标出推理时调用 GPT / Gemini / Claude 等闭源大模型 API 的方法，与范式是两回事：训练过的模型也可能在推理时调用（如 NavGPT-3 的 Planner、SuperNav-Learned），只在构造训练数据或离线预处理时用到大模型的不算（如 AECNav 用 DeepSeek 离线生成干扰类别）。图视图中条的颜色按是否调用闭源 API 区分。
+- **灰色行**是非标准口径，例如只评测了验证集子集、带特权信息的向导或与原协议不同的成功判定，原因写在模型名后的灰色标签里。灰色行不参与加粗和名次，与全量行的高低只作参考。EvoLife 的灰色行使用抽样任务和具有目标、路线特权信息的向导，属于辅助导航。
+- **加粗**为同一基准（或评测设置）内非灰色行的最优值，并列都加粗；只有一行的分组不加粗，越大越好的指标全为 0 时也不加粗。
+- **筛选与图视图。** 表格上方的筛选栏可按范式、推理方式、输入配置、是否开源筛选，也可以隐藏灰色行；行数较多的表默认显示条形图，可切换回表格。
 
 # 5. 未收录的评测
 {: id="not-included"}

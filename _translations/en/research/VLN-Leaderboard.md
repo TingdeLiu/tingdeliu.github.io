@@ -27,17 +27,7 @@ excerpt: "All embodied navigation leaderboards in one place: twelve tables cover
 >
 > The tables are generated from the same data as the leaderboards in [Instruction Following](/en/VLN-Papers/#性能排行榜) and [Goal Navigation](/en/VLN-Papers-Extended/#goal-nav-leaderboard), so the pages always match. Click a model name to open its paper reading; the [VLN survey](/en/VLN-Survey/) covers the methods.
 
-# 1. Before reading the tables
-{: id="how-to-read"}
-
-- **Do not compare scores across benchmarks.** ①② use continuous environments with step-by-step first-person control; ③ uses panoramic decisions on discrete navigation graphs; ④–⑧ give only a goal (an object category, a goal image, or coordinates), not a route description; ⑨ evaluates long-horizon multi-stage instructions in continuous environments; ⑩ runs R2R instructions in a physics simulation with a locomotion controller and is not comparable with ①; ⑪ tracks a moving person, where SR also means something different; ⑫ is UAV flight in 3D space, with NE in metres on a far larger scale than ground tasks. Task definitions, sensors, and success criteria differ, so SR is not comparable across tables. Tables with a Benchmark or Evaluation setting column are grouped by that column, with thick separators; compare only within a group.
-- **Paradigm.** **Trained** means trained or fine-tuned on navigation data, including navigation foundation models evaluated through cross-task zero-shot transfer. **Training-free** means no navigation model is trained: the system combines existing large models, detection or segmentation models, and rules or planners. Calling a pretrained low-level point-goal controller does not change this classification.
-- **The Closed API badge** marks methods that call a closed model such as GPT, Gemini or Claude through an API at inference time. This is separate from the paradigm: a trained model can still call one at inference time, as NavGPT-3's planner and SuperNav-Learned do, while using a large model only to build training data or for offline preprocessing does not count, as with AECNav's offline DeepSeek distractor lists. In the chart view, bar colors show whether a method calls a closed API.
-- **Gray rows** use nonstandard protocols, such as validation subsets, guides with privileged information, or success criteria that differ from the original protocol; the gray label after the model name gives the reason. Gray rows are excluded from bolding and ranking, and comparisons with full-set rows are only indicative. EvoLife's gray rows use sampled tasks and a guide with privileged target and route information, so they describe assisted navigation.
-- **Bold values** are the best among non-gray rows within the same benchmark or evaluation setting, with ties all bolded. Groups with only one row are not bolded, and neither are higher-is-better metrics whose best value is 0.
-- **Filters and chart view.** The filters above the tables select paradigm, inference, input configuration, and open-source availability, and can hide gray rows. Larger tables open as bar charts and can be switched back to tables.
-
-# 2. Overview
+# 1. Overview
 {: id="overview"}
 
 The highest SR considers only non-gray rows. For grouped tables it uses the first group: R2R in ③, HM3D-v2 in ④, HM3D-IIN in ⑥, Clutter/Intern in ⑦, GOAT-Bench in ⑧, the aggregate results in ⑨, STT in ⑪, and Test Seen in ⑫. Click a leaderboard name to jump to its table.
@@ -61,69 +51,14 @@ The highest SR considers only non-gray rows. For grouped tables it uses the firs
 
 <!-- /leaderboard:summary -->
 
-# 3. Cross-benchmark view
-{: id="cross-benchmark"}
-
-SR of the same method on four common benchmarks. Only non-gray rows count; two rows are the same method only when the model name, including its input configuration, and the base model both match. Methods appear only if they report at least two of these benchmarks, and the highest value is used when a benchmark has several rows. Rows are sorted by the number of benchmarks covered, then by the highest SR. The benchmarks differ in difficulty, so this view shows how one method fares across tasks; it does not support comparing numbers from different columns.
-
-<!-- leaderboard:cross generated from _data/leaderboards/*.json by scripts/leaderboards.py; do not edit -->
-
-| Method | Base model | R2R-CE SR | RxR-CE SR | ObjectNav HM3D-v2 SR | HM3D-OVON SR |
-|:-----|:----:|:----:|:----:|:----:|:----:|
-| [LightNav-0 (monocular)](/en/VLN-Papers/#lightnav-0) | Qwen3-VL-4B | 68.5 | 73.6 | 77.2 | 47.0 |
-| [Qwen-RobotNav (monocular)](/en/VLN-Papers/#qwen-robotnav) | Qwen3-VL-4B | 66.9 | – | 75.6 | 53.1 |
-| [OmniNav (multi-view)](/en/VLN-Papers/#omninav) | Qwen2.5-VL-3B | 69.5 | 73.6 | – | 59.2 |
-| [Qwen-RobotNav (monocular)](/en/VLN-Papers/#qwen-robotnav) | Qwen3-VL-8B | – | 73.4 | 71.2 | 51.2 |
-| [AstraNav-World (multi-view)](/en/VLN-Papers/#astranav-world) | Qwen2.5-VL-3B | 67.9 | 72.9 | – | 45.7 |
-| [NavFoM (multi-view)](/en/VLN-Papers/#navfom) | Qwen2-7B | 61.7 | 64.4 | – | 45.2 |
-| [JanusVLN (monocular)](/en/VLN-Papers/#janusvln) | Janus-Pro-7B | 60.5 | 56.2 | – | 44.9 |
-| [NavGPT-3 (four views · Astra)](/en/Agentic-Navigation-Papers/#navgpt-3) | GPT-6-Astra/Qwen3-VL-8B | 81.51 | 90.43 | – | – |
-| [Navigent (multi-view)](/en/Agentic-Navigation-Papers/#navigent) | GPT-6 | 84.0 | 86.0 | – | – |
-| [Hydra-Nav (monocular)](/en/VLN-Papers-Extended/#hydra-nav) | Qwen2.5-VL-7B | – | – | 84.8 | 66.3 |
-| [AECNav (monocular)](/en/VLN-Papers-Extended/#aecnav) | DeepSeek-V4-Flash | – | – | 84.7 | 57.3 |
-| [VLingNav (monocular)](/en/VLN-Papers-Extended/#vlingnav) | LLaVA-Video-7B | – | – | 83.0 | 50.1 |
-| [SysNav (monocular)](/en/Agentic-Navigation-Papers/#sysnav) | Gemini-2.5-Flash | – | – | 80.8 | 54.9 |
-| [SimpleVLN (monocular)](/en/VLN-Papers/#simplevln) | Qwen3.5-9B | 76.7 | 80.1 | – | – |
-| [NavGPT VLA 8B (four views)](/en/Agentic-Navigation-Papers/#navgpt-3) | Qwen3-VL-8B | 74.51 | 78.19 | – | – |
-| [Robostral Navigate (monocular)](/en/VLN-Papers/#robostral-navigate) | Mistral-8B | 77.4 | 75.1 | – | – |
-| [Qwen-RobotNav (panoramic)](/en/VLN-Papers/#qwen-robotnav) | Qwen3-VL-8B | 72.1 | 76.5 | – | – |
-| [HarnessVLN (monocular)](/en/Agentic-Navigation-Papers/#harnessvln) | GPT-5.6-luna | – | – | 76.0 | 59.3 |
-| [Efficient-VLN (monocular)](/en/VLN-Papers/#efficient-vln) | Qwen3-VL-8B | 73.2 | 75.6 | – | – |
-| [GroundingVLN (three cameras)](/en/VLN-Papers/#groundingvln) | Qwen3.5-4B | 69.9 | 75.1 | – | – |
-| [ABot-N1 (three cameras)](/en/VLN-Papers/#abot-n1) | Qwen-3.5-4B + 2B | 70.9 | 73.9 | – | – |
-| [RSI-Nav](/en/VLN-Papers/#rsi-nav) | Qwen3.5-9B | 68.6 | 72.4 | – | – |
-| [Image2Nav (180° FOV)](/en/VLN-Papers/#image2sim) | Qwen3-VL-4B | 70.3 | 70.7 | – | – |
-| [AgentVLN (monocular)](/en/Agentic-Navigation-Papers/#agentvln) | Qwen2.5-VL-3B | 67.2 | 69.5 | – | – |
-| [CorrectNav (monocular)](/en/VLN-Papers/#correctnav) | – | 65.1 | 69.3 | – | – |
-| [AwareVLN (monocular)](/en/VLN-Papers/#awarevln) | Vicuna-7B | 65.4 | 67.6 | – | – |
-| [SeekVLN (monocular, three views on demand)](/en/VLN-Papers/#seekvln) | Aux-Think / NVILA-lite-8B | 67.5 | 59.7 | – | – |
-| [SEDualVLN (monocular)](/en/VLN-Papers/#sedualvln) | LLaVA-Video-7B | 67.3 | 63.9 | – | – |
-| [TAMP-Nav (multi-view)](/en/VLN-Papers/#tamp-nav) | Qwen2.5-VL-7B | 66.2 | 65.7 | – | – |
-| [ReflectVLN (monocular)](/en/Agentic-Navigation-Papers/#reflectvln) | Qwen2.5-VL-3B | 62.8 | 66.0 | – | – |
-| [Dual-Anchoring (monocular)](/en/VLN-Papers/#dual-anchoring) | LLaVA-Video-7B | 65.6 | 61.7 | – | – |
-| [DualVLN (monocular)](/en/VLN-Papers/#dualvln) | Qwen2.5-VL-7B | 64.3 | 61.4 | – | – |
-| [GA-VLN (monocular)](/en/VLN-Papers/#ga-vln) | LLaVA-Video-7B | 61.0 | 55.4 | – | – |
-| [HarnessVLN (monocular)](/en/Agentic-Navigation-Papers/#harnessvln) | GPT-5.5 | 60.8 | 53.9 | – | – |
-| [RynnBrain-Nav (monocular)](/en/VLN-Papers/#rynnbrain) | – | 58.6 | 56.1 | – | – |
-| [DGNav (panoramic)](/en/VLN-Papers/#dgnav) | – | 58.56 | 53.78 | – | – |
-| [StreamVLN (monocular)](/en/VLN-Papers/#streamvln) | LLaVA-Video-7B | 56.4 | 54.4 | – | – |
-| [DecoVLN (monocular)](/en/VLN-Papers/#decovln) | LLaVA-Video-7B | 56.3 | 54.2 | – | – |
-| [Goal2Pixel (monocular)](/en/VLN-Papers/#goal2pixel) | LLaVA-1.5-7B | 54.1 | 43.8 | – | – |
-| [HSGM (monocular)](/en/VLN-Papers/#hsgm) | GPT-5 | 47.9 | 41.8 | – | – |
-| [SparseNav (monocular)](/en/Agentic-Navigation-Papers/#sparsenav) | GPT-5 | 42.8 | 40.7 | – | – |
-| [MapNav (monocular)](/en/VLN-Papers/#mapnav) | LLaVA-Onevision-7B | 39.7 | 32.6 | – | – |
-| [NaVid (monocular)](/en/VLN-Papers/#navid) | – | 37.4 | 23.8 | – | – |
-| [VLN-R1 (monocular)](/en/VLN-Papers/#vln-r1) | Qwen2-VL-7B | 30.2 | 22.7 | – | – |
-| [VLN-R1 (monocular)](/en/VLN-Papers/#vln-r1) | Qwen2-VL-2B | 25.6 | 20.7 | – | – |
-
-<!-- /leaderboard:cross -->
-
-# 4. Leaderboards
+# 2. Leaderboards
 {: id="leaderboards"}
+
+The reading rules (paradigm, Closed API badge, gray rows, bold) are in [How to read the tables](#how-to-read) near the end.
 
 <div id="lb-filter-bar" class="lb-filter-bar"></div>
 
-## 4.1 Instruction following
+## 2.1 Instruction following
 {: id="instruction-following"}
 
 The agent follows a route description to the destination. ①② use VLN-CE continuous environments; ③ uses Matterport3D discrete navigation graphs.
@@ -294,7 +229,7 @@ Note: the SOON group uses val-unseen throughout; RGSPL (object grounding) is 3.7
 
 <!-- /leaderboard:r2r-reverie -->
 
-## 4.2 Goal navigation
+## 2.2 Goal navigation
 {: id="goal-navigation"}
 
 Only the goal is given, not the route: an object category, an open-vocabulary description, a goal image, or coordinates. ObjectNav benchmarks do not define NE / OSR; GOAT-Bench SR is subtask success.
@@ -465,7 +400,7 @@ For AgenticJevNav, SR covers 60 trials across six simulated task families, and S
 
 <!-- /leaderboard:multimodal-goal -->
 
-## 4.3 Long-horizon multi-stage instruction navigation
+## 2.3 Long-horizon multi-stage instruction navigation
 {: id="long-horizon"}
 
 Each instruction contains 2–4 subtasks that must be completed in order. Full-task success remains very low for every method, so the subtask metrics (ISR / CSR / CGT) separate methods more clearly.
@@ -525,7 +460,7 @@ Search notes (2026-10-20): The [official MMSP 2025 challenge](https://hcplab-sys
 
 <!-- /leaderboard:lhpr-vln -->
 
-## 4.4 Instruction navigation in physically realistic simulation
+## 2.4 Instruction navigation in physically realistic simulation
 {: id="physical-simulation"}
 
 The same R2R instructions, but the robot is driven by a physics engine and a locomotion controller, so it can fall or get stuck, which is closer to real deployment.
@@ -555,7 +490,7 @@ Note: all rows except DualVLN come from Table 1 of the VLN-PE paper. The Trainin
 
 <!-- /leaderboard:vln-pe -->
 
-## 4.5 Embodied visual tracking
+## 2.5 Embodied visual tracking
 {: id="visual-tracking"}
 
 The goal is a moving person: the agent must recognize the target from a language description and keep following it while avoiding distractors and obstacles.
@@ -620,7 +555,7 @@ Note: each row uses the numbers reported in its own paper; the IBVS, PoliFormer,
 
 <!-- /leaderboard:evt-bench -->
 
-## 4.6 Aerial navigation
+## 2.6 Aerial navigation
 {: id="aerial-navigation"}
 
 A UAV flies through 3D urban and natural scenes following a language description, with variable altitude and routes of several hundred metres, so it is not comparable with ground robots.
@@ -663,6 +598,73 @@ A UAV flies to a target object described in language in UE4 / AirSim urban and n
 Note: each row uses the numbers reported in its own paper; CMA is the baseline that the TravelUAV paper modified to output trajectories. Humans score SR 94.51 / SPL 77.84 / NE 14.15 on the Test Seen Full subset, an upper reference. Table 2 of the TravelUAV paper gives SPL 14.30, while its Table 4 and appendix give 39.66; this table follows Table 2. Test Unseen (UO + UM) pools the 1,587 trajectories of both unseen splits. LongFly introduced it and pooled the TravelUAV, NavFoM and CMA numbers from their original results; ProtoVis-Nav reports on the same basis. AeroVLA is quoted from the comparison table in FreqNav; its own paper was not found. [No Training, Better Flights](https://arxiv.org/abs/2607.19288) applies test-time scaling to TravelUAV (Test Seen SR 24.96) but compares against the authors' own TravelUAV replication (SR 22.94, above the original 16.10), so it is not merged here. Camera setups differ: TravelUAV and the other baselines use several cameras including a downward view, NavFoM uses four views without the downward camera, and LongFly uses five (front, back, left, right, down).
 
 <!-- /leaderboard:openuav -->
+
+# 3. Cross-benchmark view
+{: id="cross-benchmark"}
+
+SR of the same method on four common benchmarks. Only non-gray rows count; two rows are the same method only when the model name, including its input configuration, and the base model both match. Methods appear only if they report at least two of these benchmarks, and the highest value is used when a benchmark has several rows. Rows are sorted by the number of benchmarks covered, then by the highest SR. The benchmarks differ in difficulty, so this view shows how one method fares across tasks; it does not support comparing numbers from different columns.
+
+<!-- leaderboard:cross generated from _data/leaderboards/*.json by scripts/leaderboards.py; do not edit -->
+
+| Method | Base model | R2R-CE SR | RxR-CE SR | ObjectNav HM3D-v2 SR | HM3D-OVON SR |
+|:-----|:----:|:----:|:----:|:----:|:----:|
+| [LightNav-0 (monocular)](/en/VLN-Papers/#lightnav-0) | Qwen3-VL-4B | 68.5 | 73.6 | 77.2 | 47.0 |
+| [Qwen-RobotNav (monocular)](/en/VLN-Papers/#qwen-robotnav) | Qwen3-VL-4B | 66.9 | – | 75.6 | 53.1 |
+| [OmniNav (multi-view)](/en/VLN-Papers/#omninav) | Qwen2.5-VL-3B | 69.5 | 73.6 | – | 59.2 |
+| [Qwen-RobotNav (monocular)](/en/VLN-Papers/#qwen-robotnav) | Qwen3-VL-8B | – | 73.4 | 71.2 | 51.2 |
+| [AstraNav-World (multi-view)](/en/VLN-Papers/#astranav-world) | Qwen2.5-VL-3B | 67.9 | 72.9 | – | 45.7 |
+| [NavFoM (multi-view)](/en/VLN-Papers/#navfom) | Qwen2-7B | 61.7 | 64.4 | – | 45.2 |
+| [JanusVLN (monocular)](/en/VLN-Papers/#janusvln) | Janus-Pro-7B | 60.5 | 56.2 | – | 44.9 |
+| [NavGPT-3 (four views · Astra)](/en/Agentic-Navigation-Papers/#navgpt-3) | GPT-6-Astra/Qwen3-VL-8B | 81.51 | 90.43 | – | – |
+| [Navigent (multi-view)](/en/Agentic-Navigation-Papers/#navigent) | GPT-6 | 84.0 | 86.0 | – | – |
+| [Hydra-Nav (monocular)](/en/VLN-Papers-Extended/#hydra-nav) | Qwen2.5-VL-7B | – | – | 84.8 | 66.3 |
+| [AECNav (monocular)](/en/VLN-Papers-Extended/#aecnav) | DeepSeek-V4-Flash | – | – | 84.7 | 57.3 |
+| [VLingNav (monocular)](/en/VLN-Papers-Extended/#vlingnav) | LLaVA-Video-7B | – | – | 83.0 | 50.1 |
+| [SysNav (monocular)](/en/Agentic-Navigation-Papers/#sysnav) | Gemini-2.5-Flash | – | – | 80.8 | 54.9 |
+| [SimpleVLN (monocular)](/en/VLN-Papers/#simplevln) | Qwen3.5-9B | 76.7 | 80.1 | – | – |
+| [NavGPT VLA 8B (four views)](/en/Agentic-Navigation-Papers/#navgpt-3) | Qwen3-VL-8B | 74.51 | 78.19 | – | – |
+| [Robostral Navigate (monocular)](/en/VLN-Papers/#robostral-navigate) | Mistral-8B | 77.4 | 75.1 | – | – |
+| [Qwen-RobotNav (panoramic)](/en/VLN-Papers/#qwen-robotnav) | Qwen3-VL-8B | 72.1 | 76.5 | – | – |
+| [HarnessVLN (monocular)](/en/Agentic-Navigation-Papers/#harnessvln) | GPT-5.6-luna | – | – | 76.0 | 59.3 |
+| [Efficient-VLN (monocular)](/en/VLN-Papers/#efficient-vln) | Qwen3-VL-8B | 73.2 | 75.6 | – | – |
+| [GroundingVLN (three cameras)](/en/VLN-Papers/#groundingvln) | Qwen3.5-4B | 69.9 | 75.1 | – | – |
+| [ABot-N1 (three cameras)](/en/VLN-Papers/#abot-n1) | Qwen-3.5-4B + 2B | 70.9 | 73.9 | – | – |
+| [RSI-Nav](/en/VLN-Papers/#rsi-nav) | Qwen3.5-9B | 68.6 | 72.4 | – | – |
+| [Image2Nav (180° FOV)](/en/VLN-Papers/#image2sim) | Qwen3-VL-4B | 70.3 | 70.7 | – | – |
+| [AgentVLN (monocular)](/en/Agentic-Navigation-Papers/#agentvln) | Qwen2.5-VL-3B | 67.2 | 69.5 | – | – |
+| [CorrectNav (monocular)](/en/VLN-Papers/#correctnav) | – | 65.1 | 69.3 | – | – |
+| [AwareVLN (monocular)](/en/VLN-Papers/#awarevln) | Vicuna-7B | 65.4 | 67.6 | – | – |
+| [SeekVLN (monocular, three views on demand)](/en/VLN-Papers/#seekvln) | Aux-Think / NVILA-lite-8B | 67.5 | 59.7 | – | – |
+| [SEDualVLN (monocular)](/en/VLN-Papers/#sedualvln) | LLaVA-Video-7B | 67.3 | 63.9 | – | – |
+| [TAMP-Nav (multi-view)](/en/VLN-Papers/#tamp-nav) | Qwen2.5-VL-7B | 66.2 | 65.7 | – | – |
+| [ReflectVLN (monocular)](/en/Agentic-Navigation-Papers/#reflectvln) | Qwen2.5-VL-3B | 62.8 | 66.0 | – | – |
+| [Dual-Anchoring (monocular)](/en/VLN-Papers/#dual-anchoring) | LLaVA-Video-7B | 65.6 | 61.7 | – | – |
+| [DualVLN (monocular)](/en/VLN-Papers/#dualvln) | Qwen2.5-VL-7B | 64.3 | 61.4 | – | – |
+| [GA-VLN (monocular)](/en/VLN-Papers/#ga-vln) | LLaVA-Video-7B | 61.0 | 55.4 | – | – |
+| [HarnessVLN (monocular)](/en/Agentic-Navigation-Papers/#harnessvln) | GPT-5.5 | 60.8 | 53.9 | – | – |
+| [RynnBrain-Nav (monocular)](/en/VLN-Papers/#rynnbrain) | – | 58.6 | 56.1 | – | – |
+| [DGNav (panoramic)](/en/VLN-Papers/#dgnav) | – | 58.56 | 53.78 | – | – |
+| [StreamVLN (monocular)](/en/VLN-Papers/#streamvln) | LLaVA-Video-7B | 56.4 | 54.4 | – | – |
+| [DecoVLN (monocular)](/en/VLN-Papers/#decovln) | LLaVA-Video-7B | 56.3 | 54.2 | – | – |
+| [Goal2Pixel (monocular)](/en/VLN-Papers/#goal2pixel) | LLaVA-1.5-7B | 54.1 | 43.8 | – | – |
+| [HSGM (monocular)](/en/VLN-Papers/#hsgm) | GPT-5 | 47.9 | 41.8 | – | – |
+| [SparseNav (monocular)](/en/Agentic-Navigation-Papers/#sparsenav) | GPT-5 | 42.8 | 40.7 | – | – |
+| [MapNav (monocular)](/en/VLN-Papers/#mapnav) | LLaVA-Onevision-7B | 39.7 | 32.6 | – | – |
+| [NaVid (monocular)](/en/VLN-Papers/#navid) | – | 37.4 | 23.8 | – | – |
+| [VLN-R1 (monocular)](/en/VLN-Papers/#vln-r1) | Qwen2-VL-7B | 30.2 | 22.7 | – | – |
+| [VLN-R1 (monocular)](/en/VLN-Papers/#vln-r1) | Qwen2-VL-2B | 25.6 | 20.7 | – | – |
+
+<!-- /leaderboard:cross -->
+
+# 4. How to read the tables
+{: id="how-to-read"}
+
+- **Do not compare scores across benchmarks.** ①② use continuous environments with step-by-step first-person control; ③ uses panoramic decisions on discrete navigation graphs; ④–⑧ give only a goal (an object category, a goal image, or coordinates), not a route description; ⑨ evaluates long-horizon multi-stage instructions in continuous environments; ⑩ runs R2R instructions in a physics simulation with a locomotion controller and is not comparable with ①; ⑪ tracks a moving person, where SR also means something different; ⑫ is UAV flight in 3D space, with NE in metres on a far larger scale than ground tasks. Task definitions, sensors, and success criteria differ, so SR is not comparable across tables. Tables with a Benchmark or Evaluation setting column are grouped by that column, with thick separators; compare only within a group.
+- **Paradigm.** **Trained** means trained or fine-tuned on navigation data, including navigation foundation models evaluated through cross-task zero-shot transfer. **Training-free** means no navigation model is trained: the system combines existing large models, detection or segmentation models, and rules or planners. Calling a pretrained low-level point-goal controller does not change this classification.
+- **The Closed API badge** marks methods that call a closed model such as GPT, Gemini or Claude through an API at inference time. This is separate from the paradigm: a trained model can still call one at inference time, as NavGPT-3's planner and SuperNav-Learned do, while using a large model only to build training data or for offline preprocessing does not count, as with AECNav's offline DeepSeek distractor lists. In the chart view, bar colors show whether a method calls a closed API.
+- **Gray rows** use nonstandard protocols, such as validation subsets, guides with privileged information, or success criteria that differ from the original protocol; the gray label after the model name gives the reason. Gray rows are excluded from bolding and ranking, and comparisons with full-set rows are only indicative. EvoLife's gray rows use sampled tasks and a guide with privileged target and route information, so they describe assisted navigation.
+- **Bold values** are the best among non-gray rows within the same benchmark or evaluation setting, with ties all bolded. Groups with only one row are not bolded, and neither are higher-is-better metrics whose best value is 0.
+- **Filters and chart view.** The filters above the tables select paradigm, inference, input configuration, and open-source availability, and can hide gray rows. Larger tables open as bar charts and can be switched back to tables.
 
 # 5. Evaluations not included
 {: id="not-included"}
