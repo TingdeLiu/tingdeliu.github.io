@@ -175,7 +175,7 @@ Supplement: the nDTW of the NavGPT-3 full system and the standalone VLA 8B is 78
 
 <!-- /leaderboard:rxr-ce -->
 
-## ③ R2R · REVERIE
+## ③ R2R · REVERIE · SOON
 {: id="-r2r--reverie"}
 
 <!-- leaderboard:r2r-reverie generated from _data/leaderboards/r2r-reverie.json by scripts/leaderboards.py; do not edit -->

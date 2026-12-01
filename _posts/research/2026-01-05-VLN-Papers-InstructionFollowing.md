@@ -159,7 +159,7 @@ Navigent 以冻结的 GPT-6 运行，离线用训练路线筛选提示词和执�
 
 <!-- /leaderboard:rxr-ce -->
 
-## ③ R2R · REVERIE
+## ③ R2R · REVERIE · SOON
 {: id="-r2r--reverie"}
 
 <!-- leaderboard:r2r-reverie generated from _data/leaderboards/r2r-reverie.json by scripts/leaderboards.py; do not edit -->
