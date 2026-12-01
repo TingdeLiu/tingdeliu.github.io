@@ -529,7 +529,7 @@ Search notes (2026-10-20): The [official MMSP 2025 challenge](https://hcplab-sys
 
 The same R2R instructions, but the robot is driven by a physics engine and a locomotion controller, so it can fall or get stuck, which is closer to real deployment.
 
-### ⑩ VLN-PE · Physically realistic simulation
+### ⑩ Physically realistic simulation · VLN-PE (R2R · humanoid)
 {: id="vln-pe"}
 
 <!-- leaderboard:vln-pe generated from _data/leaderboards/vln-pe.json by scripts/leaderboards.py; do not edit -->
@@ -559,7 +559,7 @@ Note: all rows except DualVLN come from Table 1 of the VLN-PE paper. The Trainin
 
 The goal is a moving person: the agent must recognize the target from a language description and keep following it while avoiding distractors and obstacles.
 
-### ⑪ EVT-Bench · Embodied visual tracking
+### ⑪ Embodied visual tracking · EVT-Bench
 {: id="evt-bench"}
 
 <!-- leaderboard:evt-bench generated from _data/leaderboards/evt-bench.json by scripts/leaderboards.py; do not edit -->

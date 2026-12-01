@@ -203,7 +203,7 @@ AgenticJevNav 的 SR 统计六类模拟任务的 60 次试验，SPL 仅统计 T1
 
 <!-- /leaderboard:multimodal-goal -->
 
-## ⑪ EVT-Bench · 具身视觉追踪
+## ⑪ 具身视觉追踪 · EVT-Bench
 {: id="lb-evt-bench"}
 
 <!-- leaderboard:evt-bench generated from _data/leaderboards/evt-bench.json by scripts/leaderboards.py; do not edit -->

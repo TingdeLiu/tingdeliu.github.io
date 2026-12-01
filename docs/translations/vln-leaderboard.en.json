@@ -23,9 +23,9 @@
     "4.3 长程多阶段指令导航": "439284e49f200c04f4f9beb9a23aa039a21d133e3b6f10ee9f30acafb1e08267",
     "⑨ LHPR-VLN · 长程多阶段导航": "1248a43c7242fe7e7f2ca28eddc49296c74d5e48e3fa5a0b7742e909fcd12d3c",
     "4.4 物理真实仿真中的指令导航": "a666e065183ba7d05917f7c4657c558cb334787942d7278da1dd3b9e0d4fa1a4",
-    "⑩ VLN-PE · 物理真实仿真": "3b6297b710b2d0224bf4fcbb1b681a344d41e4745fef5eb018cfe6ebc985f7a1",
+    "⑩ 物理真实仿真 · VLN-PE（R2R · 人形机器人）": "693111478c01daa04c89b369399e69c6797c91c502db6cb27e829b7823f5b9ca",
     "4.5 具身视觉追踪": "3ceffd57e25527de84455c9e672ad0bd9e11552e214d7ba94a57b658d0faa53c",
-    "⑪ EVT-Bench · 具身视觉追踪": "6c0643415dc52559a8a14d719323d2e46306fd5aa244ebf48f57fc0f0cc673fa",
+    "⑪ 具身视觉追踪 · EVT-Bench": "87139a5da4d635a8b9cc252487e7ac2ff64040a3ef1e223d7a991da1fabfbda1",
     "5. 未收录的评测": "fe06cad5b4e31eca28200d0b622c490e3e5a13b101fef860a26d65de28e38ec3"
   }
 }

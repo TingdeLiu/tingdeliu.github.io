@@ -207,7 +207,7 @@ For AgenticJevNav, SR covers 60 trials across six simulated task families, and S
 
 <!-- /leaderboard:multimodal-goal -->
 
-## ⑪ EVT-Bench · Embodied visual tracking
+## ⑪ Embodied visual tracking · EVT-Bench
 {: id="lb-evt-bench"}
 
 <!-- leaderboard:evt-bench generated from _data/leaderboards/evt-bench.json by scripts/leaderboards.py; do not edit -->

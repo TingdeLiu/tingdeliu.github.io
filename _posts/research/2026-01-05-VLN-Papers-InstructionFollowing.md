@@ -245,7 +245,7 @@ Navigent 以冻结的 GPT-6 运行，离线用训练路线筛选提示词和执�
 
 <!-- /leaderboard:lhpr-vln -->
 
-## ⑩ VLN-PE · 物理真实仿真
+## ⑩ 物理真实仿真 · VLN-PE（R2R · 人形机器人）
 {: id="lb-vln-pe"}
 
 <!-- leaderboard:vln-pe generated from _data/leaderboards/vln-pe.json by scripts/leaderboards.py; do not edit -->

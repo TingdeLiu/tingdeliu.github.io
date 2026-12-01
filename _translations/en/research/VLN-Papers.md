@@ -261,7 +261,7 @@ Search notes (2026-10-20): The [official MMSP 2025 challenge](https://hcplab-sys
 
 <!-- /leaderboard:lhpr-vln -->
 
-## ⑩ VLN-PE · Physically realistic simulation
+## ⑩ Physically realistic simulation · VLN-PE (R2R · humanoid)
 {: id="lb-vln-pe"}
 
 <!-- leaderboard:vln-pe generated from _data/leaderboards/vln-pe.json by scripts/leaderboards.py; do not edit -->

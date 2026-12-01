@@ -514,7 +514,7 @@ AgenticJevNav 的 SR 统计六类模拟任务的 60 次试验，SPL 仅统计 T1
 
 同样的 R2R 指令，但机器人由物理引擎与运动控制器驱动，会摔倒、卡住，更接近真机部署。
 
-### ⑩ VLN-PE · 物理真实仿真
+### ⑩ 物理真实仿真 · VLN-PE（R2R · 人形机器人）
 {: id="vln-pe"}
 
 <!-- leaderboard:vln-pe generated from _data/leaderboards/vln-pe.json by scripts/leaderboards.py; do not edit -->
@@ -544,7 +544,7 @@ R2R 指令放进 GRUTopia / Isaac Sim 物理引擎，由 Unitree H1 人形机器
 
 目标是一个会移动的人，智能体要按语言描述认出目标并持续跟随，同时避开干扰者和障碍。
 
-### ⑪ EVT-Bench · 具身视觉追踪
+### ⑪ 具身视觉追踪 · EVT-Bench
 {: id="evt-bench"}
 
 <!-- leaderboard:evt-bench generated from _data/leaderboards/evt-bench.json by scripts/leaderboards.py; do not edit -->
