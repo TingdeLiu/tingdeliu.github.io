@@ -30,7 +30,7 @@ excerpt: "A survey of VLN through tasks, policy architecture, spatial memory, ac
 | {% include content-link.html path='/Agentic-Navigation-Papers/' fragment='' label='Agentic navigation' %} | How are tools, memory, plans, and execution feedback organized? |
 | [Outdoor navigation (Chinese)](/VLN-Papers-Outdoor/) | How are maps, vision, and language combined on streets, in parks, and on trails? |
 | {% include content-link.html path='/Robot-Navigation-Survey/' fragment='' label='Traditional Navigation Survey' %} | How do localization, mapping, planning, and control support execution? |
-| {% include content-link.html path='/VLN-Leaderboard/' fragment='' label='Embodied Navigation Leaderboard' %} | Only need the numbers? Eleven leaderboards on one page, with filters and a cross-benchmark view of the same methods. |
+| {% include content-link.html path='/VLN-Leaderboard/' fragment='' label='Embodied Navigation Leaderboard' %} | Only need the numbers? Twelve leaderboards on one page, with filters and a cross-benchmark view of the same methods. |
 
 The four paper collections are **reading categories, not mutually exclusive algorithm classes**: outdoor methods can use agent orchestration, and instruction following can rely on traditional planners. Establish the task and evaluation protocol here, then consult the relevant readings for implementation and evidence. Return to traditional navigation when the execution stack is unclear.
 

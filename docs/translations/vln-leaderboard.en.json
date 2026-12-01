@@ -4,10 +4,10 @@
   "reviewed_on": "2026-12-01",
   "source_revision_date": "2026-12-01",
   "sections": {
-    "metadata": "b49361b17bc519cd0a501b9cc5a86fc43545da94343a1b980f96ac3af47f2f93",
-    "introduction": "24fd950532c20b9ebb6cdc5f4294be8766bf0e759a555ba84d100e1c60fcdd2a",
-    "1. 读表前先看": "fb45fe2dc2cd86f08980247ace66b0528a0d319f65b65236d713731462727852",
-    "2. 各榜速览": "f15353d6e63bd4b54e89e814fbfff580e0ad0018d39ce520b3aad27946f2c6a4",
+    "metadata": "1a63f809e8c2ee2b5e67f2b04ef15c85b8dbeccdaa62ac0988c67fd18b6642ce",
+    "introduction": "adc95effb55dcb78d0ab90d628734716887cfc45f282c5babb47848006cd43ba",
+    "1. 读表前先看": "d14f34d08033bbebab0ae1925725f250e876a6a138c2de9f8b067b3bab507ca6",
+    "2. 各榜速览": "9086381a4e4001424fa93ef2b9f9d1420cc8f5cf1f556ea13a3883fd350d8958",
     "3. 跨基准对照": "24c7834eb70d53daf7fcdc5abfaf3881cc367cf36af6adcf77e1835cc097f8f2",
     "4. 排行榜": "003663c02877f77354ed00cfeab595f3f61d4a830211cca3982346f4d358d8b5",
     "4.1 指令跟随": "92b76c898403fce23b148e349ebb3e4518e2018a987b7d7f7fbaf040a35532f1",
@@ -26,6 +26,8 @@
     "⑩ 物理真实仿真 · VLN-PE（R2R · 人形机器人）": "693111478c01daa04c89b369399e69c6797c91c502db6cb27e829b7823f5b9ca",
     "4.5 具身视觉追踪": "3ceffd57e25527de84455c9e672ad0bd9e11552e214d7ba94a57b658d0faa53c",
     "⑪ 具身视觉追踪 · EVT-Bench": "87139a5da4d635a8b9cc252487e7ac2ff64040a3ef1e223d7a991da1fabfbda1",
+    "4.6 空中导航": "28540197af50cbdb8f87fee0f8091e7e2bfeb0b6e67b3eecfce7f78f3bb03860",
+    "⑫ 空中导航 · OpenUAV（TravelUAV）": "f3ac3c2e12f2b22c2076faf820eeb9b9082e67d6059f1c3aec2a9a314df6ab89",
     "5. 未收录的评测": "fe06cad5b4e31eca28200d0b622c490e3e5a13b101fef860a26d65de28e38ec3"
   }
 }

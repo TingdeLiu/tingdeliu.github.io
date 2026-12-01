@@ -40,9 +40,9 @@ PAGES = {
 PAPER_PAGES = ('main', 'objectnav', 'agentic')
 LEADERBOARD_URL = PAGES['leaderboard'][2]
 
-# 表格顺序即编号顺序：①–③ 指令跟随、④–⑧ 目标导航、⑨ 长程多阶段、⑩ 物理真实仿真、⑪ 具身视觉追踪
+# 表格顺序即编号顺序：①–③ 指令跟随、④–⑧ 目标导航、⑨ 长程多阶段、⑩ 物理真实仿真、⑪ 具身视觉追踪、⑫ 空中导航
 ORDER = ['r2r-ce', 'rxr-ce', 'r2r-reverie', 'objectnav', 'hm3d-ovon',
-         'image-goal', 'point-goal', 'multimodal-goal', 'lhpr-vln', 'vln-pe', 'evt-bench']
+         'image-goal', 'point-goal', 'multimodal-goal', 'lhpr-vln', 'vln-pe', 'evt-bench', 'openuav']
 CIRCLED = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮'
 
 COLUMN_LABELS = {
@@ -70,6 +70,7 @@ TERMS = [
     ('单目标 STT', 'Single-target STT'), ('干扰 DT', 'Distracted DT'), ('歧义 AT', 'Ambiguity AT'),
     ('VLN-CE 零样本迁移', 'Zero-shot from VLN-CE'), ('VLN-PE 训练', 'Trained on VLN-PE'),
     ('VLN-CE 预训练 + VLN-PE 微调', 'VLN-CE, then VLN-PE fine-tuning'),
+    ('前视 + 下视', 'front + down views'), ('五视角', 'five views'),
     ('单目，按需三视角', 'monocular, three views on demand'),
     ('四视角 · Astra', 'four views · Astra'), ('四视角 · Opus 5', 'four views · Opus 5'),
     ('单目 · ultra', 'monocular · ultra'), ('单目 · medium', 'monocular · medium'),

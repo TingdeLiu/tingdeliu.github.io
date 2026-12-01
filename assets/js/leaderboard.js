@@ -14,7 +14,7 @@
     { key: 'open', label: label('开源', 'Open source'), opts: [['all', label('全部', 'All')], ['yes', label('仅开源', 'Open source only')]] },
     { key: 'nonstd', label: label('非标准口径', 'Nonstandard evaluation'), opts: [['show', label('显示', 'Show')], ['hide', label('隐藏', 'Hide')]] }
   ];
-  var MULTI_KEYS = ['全景', '多目', '三相机', '三视角', '四视角', '180°', 'panoramic', 'multi-view', 'three cameras', 'three views', 'four views'];
+  var MULTI_KEYS = ['全景', '多目', '三相机', '三视角', '四视角', '五视角', '下视', '180°', 'panoramic', 'multi-view', 'three cameras', 'three views', 'four views', 'five views', 'down views'];
   // 英文版把「基准」列译成了 Baseline，一并识别
   var COLUMNS = { Model: '模型', Year: '年份', Paradigm: '范式', Base: '基模', Open: '开源', Benchmark: '基准', Baseline: '基准', Evaluation: '评测设置' };
   var CHART_METRICS = ['SR', 'SPL', 'NE', 'ISR', 'CSR', 'CGT', 'TR'];

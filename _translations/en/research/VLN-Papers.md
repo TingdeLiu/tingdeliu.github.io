@@ -33,7 +33,7 @@ excerpt: "50 detailed readings on instruction-following VLN, with benchmark lead
 
 > 📊 **Only here for the numbers?** All leaderboards from this collection and the [goal-navigation collection](/en/VLN-Papers-Extended/#goal-nav-leaderboard) are collected on the [Embodied Navigation Leaderboard](/en/VLN-Leaderboard/), with an overview of every table and a cross-benchmark view of the same models. The tables below are generated from the same data, so the two pages always match.
 
-> ⚠️ **Do not compare scores across different benchmarks.** This page groups instruction-following results by benchmark: ① R2R-CE and ② RxR-CE use continuous environments with step-by-step first-person control; ③ R2R / REVERIE / SOON use panoramic decisions on discrete navigation graphs; ⑨ LHPR-VLN evaluates long-horizon multi-stage instruction following in continuous environments; ⑩ VLN-PE runs R2R instructions in a physics simulation with a locomotion controller. Task definitions and sensor configurations differ, so SR is not comparable across these tables. ObjectNav, HM3D-OVON, image-goal, and point-goal results are in the goal-navigation collection's [leaderboards](/en/VLN-Papers-Extended/#goal-nav-leaderboard).
+> ⚠️ **Do not compare scores across different benchmarks.** This page groups instruction-following results by benchmark: ① R2R-CE and ② RxR-CE use continuous environments with step-by-step first-person control; ③ R2R / REVERIE / SOON use panoramic decisions on discrete navigation graphs; ⑨ LHPR-VLN evaluates long-horizon multi-stage instruction following in continuous environments; ⑩ VLN-PE runs R2R instructions in a physics simulation with a locomotion controller; ⑫ OpenUAV is aerial instruction navigation for UAVs. Task definitions and sensor configurations differ, so SR is not comparable across these tables. ObjectNav, HM3D-OVON, image-goal, and point-goal results are in the goal-navigation collection's [leaderboards](/en/VLN-Papers-Extended/#goal-nav-leaderboard).
 >
 > **Reading the tables:** **Trained** means trained or fine-tuned on navigation data, including navigation foundation models evaluated through cross-task zero-shot transfer. **Training-free** means no navigation model is trained: the system combines existing large models, detection or segmentation models, and rules or planners. Calling a pretrained low-level point-goal controller does not change this classification. The **Closed API** badge marks methods that call a closed model such as GPT, Gemini or Claude through an API at inference time. This is separate from the paradigm: a trained model can still call one at inference time, as NavGPT-3's planner does, while using a large model only to build training data or for offline preprocessing does not count. In the chart view, bar colors show whether a method calls a closed API. Gray rows use nonstandard protocols, such as validation subsets, and are excluded from best-value bolding. Bold values are the best among non-gray rows within the same benchmark. The filters select paradigm, inference, input configuration, and open-source availability, and can hide gray rows.
 
@@ -285,6 +285,45 @@ R2R instructions run in the GRUTopia / Isaac Sim physics engine and are executed
 Note: all rows except DualVLN come from Table 1 of the VLN-PE paper. The Training source column separates three settings: trained on VLN-CE (Habitat) and transferred zero-shot, trained on VLN-PE only, and trained on VLN-CE then fine-tuned on VLN-PE; Seq2Seq-Full / CMA-Full use about 175K augmented samples. DualVLN comes from Table 2 of its own paper and is zero-shot; the CMA / RDP re-runs in that table differ slightly from the original (e.g. RDP val-unseen SR 25.24), and this table keeps the original numbers. VLMaps is a training-free map-based method evaluated on 200 episodes only. VLN-PE also reports GRU-VLN10 and 3DGS-Lab-VLN scenes and quadruped / wheeled robots under different protocols, which are not merged here.
 
 <!-- /leaderboard:vln-pe -->
+
+## ⑫ Aerial navigation · OpenUAV (TravelUAV)
+{: id="lb-openuav"}
+
+<!-- leaderboard:openuav generated from _data/leaderboards/openuav.json by scripts/leaderboards.py; do not edit -->
+
+A UAV flies to a target object described in language in UE4 / AirSim urban and natural scenes; landing within 20 m of the target counts as success, and NE is in metres. All rows use the Full subset with the L1 assistant (frequent cruise / turn / land hints from the nearest ground-truth point); Test Unseen Object swaps in 13 unseen object classes and Test Unseen Map 2 unseen scenes
+
+| Model | Year | Evaluation setting | Paradigm | Base model | SR ↑ | SPL ↑ | NE ↓ | OSR ↑ | Open source |
+|:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
+| [FreqNav (front + down views)](https://arxiv.org/abs/2608.00970) | 2026 | Test Seen | Trained | Qwen2.5-VL-3B | **51.55** | 41.67 | 64.16 | 60.79 | – |
+| [ProtoVis-Nav (front + down views)](https://arxiv.org/abs/2611.17330) | 2026 | Test Seen | Trained | Qwen3-VL-2B | 50.78 | **44.68** | **51.77** | **66.50** | [Yes](https://github.com/ygs0002/protovis-nav) |
+| AeroVLA | 2026 | Test Seen | Trained | – | 47.96 | 38.54 | 65.88 | 57.69 | – |
+| [LongFly (five views)](https://arxiv.org/abs/2512.22010) | 2025 | Test Seen | Trained | Qwen2.5-3B | 36.39 | 31.07 | 60.02 | 65.87 | – |
+| [NavFoM (four views)](#navfom) | 2025 | Test Seen | Trained | Qwen2-7B | 29.17 | 25.03 | 93.05 | 49.24 | No |
+| [TravelUAV-DA](https://arxiv.org/abs/2410.07087) | 2024 | Test Seen | Trained | Vicuna-7B | 17.45 | 15.76 | 98.66 | 48.87 | – |
+| [TravelUAV](https://arxiv.org/abs/2410.07087) | 2024 | Test Seen | Trained | Vicuna-7B | 16.10 | 14.30 | 106.28 | 44.26 | – |
+| [CMA](https://arxiv.org/abs/2410.07087) | 2024 | Test Seen | Trained | – | 8.37 | 7.90 | 135.73 | 18.72 | – |
+| [FreqNav (front + down views)](https://arxiv.org/abs/2608.00970) | 2026 | Test Unseen Object | Trained | Qwen2.5-VL-3B | **57.23** | **47.00** | **58.39** | **70.75** | – |
+| AeroVLA | 2026 | Test Unseen Object | Trained | – | 56.60 | 46.61 | 61.45 | 64.86 | – |
+| [LongFly (five views)](https://arxiv.org/abs/2512.22010) | 2025 | Test Unseen Object | Trained | Qwen2.5-3B | 43.87 | 38.39 | 66.74 | 64.56 | – |
+| [NavFoM (four views)](#navfom) | 2025 | Test Unseen Object | Trained | Qwen2-7B | 29.83 | 27.20 | 108.04 | 47.99 | No |
+| [TravelUAV](https://arxiv.org/abs/2410.07087) | 2024 | Test Unseen Object | Trained | Vicuna-7B | 22.42 | 20.51 | 118.11 | 46.90 | – |
+| [CMA](https://arxiv.org/abs/2410.07087) | 2024 | Test Unseen Object | Trained | – | 9.06 | 8.68 | 155.79 | 16.06 | – |
+| [FreqNav (front + down views)](https://arxiv.org/abs/2608.00970) | 2026 | Test Unseen Map | Trained | Qwen2.5-VL-3B | **39.04** | **30.50** | 72.91 | **55.11** | – |
+| AeroVLA | 2026 | Test Unseen Map | Trained | – | 37.58 | 28.22 | **67.42** | 52.92 | – |
+| [LongFly (five views)](https://arxiv.org/abs/2512.22010) | 2025 | Test Unseen Map | Trained | Qwen2.5-3B | 11.27 | 9.32 | 108.32 | 30.27 | – |
+| [NavFoM (four views)](#navfom) | 2025 | Test Unseen Map | Trained | Qwen2-7B | 6.30 | 5.68 | 125.10 | 18.95 | No |
+| [TravelUAV](https://arxiv.org/abs/2410.07087) | 2024 | Test Unseen Map | Trained | Vicuna-7B | 4.18 | 3.84 | 138.80 | 20.77 | – |
+| [CMA](https://arxiv.org/abs/2410.07087) | 2024 | Test Unseen Map | Trained | – | 2.30 | 2.16 | 141.68 | 10.02 | – |
+| [ProtoVis-Nav (front + down views)](https://arxiv.org/abs/2611.17330) | 2026 | Test Unseen (UO + UM) | Trained | Qwen3-VL-2B | **30.12** | **27.53** | **90.85** | 41.52 | [Yes](https://github.com/ygs0002/protovis-nav) |
+| [LongFly (five views)](https://arxiv.org/abs/2512.22010) | 2025 | Test Unseen (UO + UM) | Trained | Qwen2.5-3B | 24.19 | 20.84 | 91.84 | **43.86** | – |
+| [NavFoM (four views)](#navfom) | 2025 | Test Unseen (UO + UM) | Trained | Qwen2-7B | 15.63 | 14.21 | 118.34 | 30.46 | No |
+| [TravelUAV](https://arxiv.org/abs/2410.07087) | 2024 | Test Unseen (UO + UM) | Trained | Vicuna-7B | 11.41 | 10.45 | 130.60 | 31.13 | – |
+| [CMA](https://arxiv.org/abs/2410.07087) | 2024 | Test Unseen (UO + UM) | Trained | – | 4.98 | 4.74 | 147.27 | 12.41 | – |
+
+Note: each row uses the numbers reported in its own paper; CMA is the baseline that the TravelUAV paper modified to output trajectories. Humans score SR 94.51 / SPL 77.84 / NE 14.15 on the Test Seen Full subset, an upper reference. Table 2 of the TravelUAV paper gives SPL 14.30, while its Table 4 and appendix give 39.66; this table follows Table 2. Test Unseen (UO + UM) pools the 1,587 trajectories of both unseen splits. LongFly introduced it and pooled the TravelUAV, NavFoM and CMA numbers from their original results; ProtoVis-Nav reports on the same basis. AeroVLA is quoted from the comparison table in FreqNav; its own paper was not found. [No Training, Better Flights](https://arxiv.org/abs/2607.19288) applies test-time scaling to TravelUAV (Test Seen SR 24.96) but compares against the authors' own TravelUAV replication (SR 22.94, above the original 16.10), so it is not merged here. Camera setups differ: TravelUAV and the other baselines use several cameras including a downward view, NavFoM uses four views without the downward camera, and LongFly uses five (front, back, left, right, down).
+
+<!-- /leaderboard:openuav -->
 
 > **Note**: The following papers are excluded from the rankings in this article and its extended companion because they are evaluated on real-world or self-built benchmarks or on non-standard benchmarks (such as Open-Nav, SparseVideoNav, CausalNav, and VL-Nav), because they address non-navigation metrics such as motion control, manipulation, or generation (Skill-Nav, RoboClaw, ABot-Claw, etc.), or because they are foundational work. See the respective sections for details.
 
