@@ -25,8 +25,7 @@
     color: var(--ink); font-size: 16px; line-height: 1.5;
     &:hover { color: var(--accent); }
   }
-  .home-tree-body { display: flex; flex-direction: column; min-width: 0; }
-  .home-tree-note { margin-top: 2px; color: var(--muted); font-size: 13px; line-height: 1.4; }  time, .weekly-period { flex-shrink: 0; color: var(--muted); font: 12px $code-font; }
+  time, .weekly-period { flex-shrink: 0; color: var(--muted); font: 12px $code-font; }
   .home-updates {
     margin-bottom: 56px;
     ol { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }

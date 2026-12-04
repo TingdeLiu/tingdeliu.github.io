@@ -24,10 +24,7 @@
             {% assign post_year = post.date | date: '%Y' %}
             {% if post_year == this_year %}{% assign post_day = post.date | date: '%m-%d' %}{% else %}{% assign post_day = post.date | date: '%Y-%m-%d' %}{% endif %}
             <li><a data-tree-article href="{{ post.url | relative_url }}">
-              <span class="home-tree-body">
-                <span class="home-tree-title">{{ post.title | escape }}</span>
-                {% if reading[label] %}<span class="home-tree-note">{{ reading[label] | escape }}</span>{% endif %}
-              </span>
+              {{ post.title | escape }}
               <time datetime="{{ post.date | date: '%Y-%m-%d' }}" title="{% if label == 'en' %}Last updated{% else %}最近更新{% endif %}">{{ post_day }}</time>
             </a></li>
           {% endif %}
