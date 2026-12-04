@@ -5,10 +5,10 @@ translation_id: vln-papers
 permalink: /en/VLN-Papers/
 source_path: _posts/research/2026-01-05-VLN-Papers-InstructionFollowing.md
 source_url: /VLN-Papers/
-source_revision_date: 2026-12-01
-translation_updated: 2026-12-01
+source_revision_date: 2026-12-04
+translation_updated: 2026-12-04
 title: "VLN Papers: Instruction Following"
-date: 2026-12-01
+date: 2026-12-04
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: false
@@ -49,9 +49,11 @@ Continuous environment · English commands · val-unseen (1839 items in total)
 
 | Model | Year | Paradigm | Base model | SR ↑ | SPL ↑ | NE ↓ | OSR ↑ | Open source |
 |:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
+| [ScoutNav (four views · Astra)](/en/Agentic-Navigation-Papers/#scoutnav) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">100-episode subset</span> | 2026 | Training-free | GPT-6-Astra + Qwen3.8-27B | 86.0 | 66.1 | 2.8 | 88.0 | [Yes](https://github.com/BBYL9413/ScoutNav) |
 | [Navigent (multi-view)](/en/Agentic-Navigation-Papers/#navigent) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | Training-free | GPT-6 | **84.0** | 72.9 | 2.22 | 86.1 | [Yes](https://github.com/MarsLab-Navigent/Navigent) |
 | [NavGPT-3 (four views · Astra)](/en/Agentic-Navigation-Papers/#navgpt-3) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | Trained | GPT-6-Astra/Qwen3-VL-8B | 81.51 | 70.42 | **2.18** | **86.99** | [Yes](https://github.com/metacognitionai/NavGPT-3) |
 | [GPT-6-Astra (monocular · ultra)](/en/Agentic-Navigation-Papers/#gpt-6-astra) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">100-episode subset</span> | 2026 | Training-free | GPT-6-Astra | 81.3 | 71.5 | 2.9 | 83.7 | No |
+| [ScoutNav (four views · Gemini)](/en/Agentic-Navigation-Papers/#scoutnav) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">100-episode subset</span> | 2026 | Training-free | Gemini-3.8-Flash + Qwen3.8-27B | 79.0 | 57.7 | 3.6 | 86.0 | [Yes](https://github.com/BBYL9413/ScoutNav) |
 | [Robostral Navigate (monocular)](#robostral-navigate) | 2026 | Trained | Mistral-8B | 77.4 | **74.2** | 3.20 | 81.3 | No |
 | [SimpleVLN (monocular)](#simplevln) | 2026 | Trained | Qwen3.5-9B | 76.7 | 72.6 | 2.63 | 84.1 | No |
 | [GPT-6-Astra (monocular · medium)](/en/Agentic-Navigation-Papers/#gpt-6-astra) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">100-episode subset</span> | 2026 | Training-free | GPT-6-Astra | 75.7 | 65.6 | 3.0 | 80.7 | No |
@@ -113,6 +115,8 @@ At an SR around 81%, the standard error is about 4 points (a 95% interval of rou
 These rows are placed in the table by SR and are not bolded. They are for reference against the full-split rows only.
 
 Supplement: the two NavGPT-3 rows are the full system (a GPT-6 Astra Planner + 8B VLA) and the standalone NavGPT VLA 8B; both use four views and the full Val-Unseen split. Their VLA is trained on navigation data, so both rows are classified as "Trained"; the Planner having no navigation fine-tuning does not make the system training-free. 81.51 is the full system's SR, while its SPL of 70.42 is still below Robostral Navigate's 74.2. The released code covers VLA inference, the Harness, and simulation evaluation; the real-robot deployment runtime is still to be released separately.
+
+The two ScoutNav rows are likewise single runs on R2R-CE-100: a local Qwen3.8-27B gathers evidence and the API model selects actions; the Astra row uses GPT-6-Astra at maximum reasoning effort and the Gemini row uses Gemini-3.8-Flash. The authors state that the SR gap to the API-only baseline with the same model (82.0 / 77.0) is not significant; the main contribution is cutting API cost roughly in half.
 
 <!-- /leaderboard:r2r-ce -->
 
@@ -7681,7 +7685,7 @@ The following table organizes papers with publication information tagged by conf
 | **ICCV** | [VLN-PE](#vln-pe) (2025) |
 | **ACL** | [MapNav](#mapnav) (2025) |
 | **RSS** | [NaVid](#navid) (2024) |
-| **IROS** | [ReflectVLN](/en/Agentic-Navigation-Papers/#reflectvln) (2026) |
+| **IROS** | [ReflectVLN](/en/Agentic-Navigation-Papers/#reflectvln) (2026), [Frontier-as-Token](/en/VLN-Papers-Extended/#frontier-as-token) (2026) |
 | **CoRL** | [X-NavDP](/en/VLN-Papers-Extended/#x-navdp) (2026) |
 | **RO-MAN** | [R2RIE-CE & IEDL](#r2rie-ce-iedl) (2024) |
 | **Journal** | [GaussNav](/en/VLN-Papers-Extended/#gaussnav) (IEEE TPAMI 2025), [CausalNav](/VLN-Papers-Outdoor/#causalnav) (IEEE RA-L), [HumanoidVLN](#humanoidvln) (IEEE RA-L), [Skill-Nav](/en/VLN-Papers-Extended/#skill-nav) (Vicinagearth / Springer 2025), [CA-VLN](/en/Agentic-Navigation-Papers/#ca-vln) (Sensors 2026), [ROAM](/en/VLN-Papers-Outdoor/#roam) (Science Robotics 2026) |
@@ -7849,6 +7853,7 @@ The following table organizes papers with publication information tagged by conf
     { n: "24. EgoPathBench (2026)", a: "egopathbench", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Datasets', 'Zero-shot', 'CoT', 'Continuous environments'] },
     { n: "25. VLingNav (2026)", a: "vlingnav", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Dual systems', 'Continuous environments', 'CoT'] },
     { n: "26. X-NavDP (2026)", a: "x-navdp", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Diffusion models', 'Reinforcement learning', 'Continuous environments', 'Real-robot deployment'] },
+    { n: "27. Frontier-as-Token (2026)", a: "frontier-as-token", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Zero-shot', 'BEV'] },
     { n: "1. PanoNav (2025)", a: "panonav", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Discrete environments'] },
     { n: "2. ODYSSEY (2025)", a: "odyssey", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Real-robot deployment'] },
     { n: "3. Agentic Embodied Control (2026)", a: "agentic-embodied-control", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Continuous environments', 'Real-robot deployment'] },
@@ -7878,6 +7883,7 @@ The following table organizes papers with publication information tagged by conf
     { n: "27. AgenticJevNav (2026)", a: "agenticjevnav", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Continuous environments', 'Real-robot deployment'] },
     { n: "28. SuperNav-1.5 (2026)", a: "supernav-1-5", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'SLAM', 'Zero-shot', 'Real-robot deployment'] },
     { n: "29. Navigent (2026)", a: "navigent", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Continuous environments', 'Real-robot deployment'] },
+    { n: "30. ScoutNav (2026)", a: "scoutnav", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Continuous environments', 'Inference optimization', 'Real-robot deployment'] },
   ];
 
   var ALL_TAGS = ['Dual systems', 'End-to-end', 'Agentic', 'CoT', 'Diffusion models', 'Topological maps', 'SLAM', 'Gaussian representations',

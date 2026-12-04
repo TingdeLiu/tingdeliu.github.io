@@ -5,24 +5,24 @@ translation_id: vln-papers-extended
 permalink: /en/VLN-Papers-Extended/
 source_path: _posts/research/2026-01-06-VLN-Papers-ObjectNav.md
 source_url: /VLN-Papers-Extended/
-source_revision_date: 2026-12-01
-translation_updated: 2026-12-01
+source_revision_date: 2026-12-04
+translation_updated: 2026-12-04
 title: "VLN Papers: Goal Navigation"
-date: 2026-12-01
+date: 2026-12-04
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: false
 author: Tingde Liu
 toc: true
 toc_expand: 2
-excerpt: "26 readings on goal navigation and supporting policies, with ObjectNav, image-goal, point-goal, and multimodal leaderboards."
+excerpt: "27 readings on goal navigation and supporting policies, with ObjectNav, image-goal, point-goal, and multimodal leaderboards."
 ---
 
 
 * Contents
 {:toc}
 
-> This collection covers 26 works on goal navigation and supporting research. Goal navigation asks a robot to find and reach a category, description, image, or coordinate goal. Goal-navigation methods come first, followed by related policies, world models, and evaluation work.
+> This collection covers 27 works on goal navigation and supporting research. Goal navigation asks a robot to find and reach a category, description, image, or coordinate goal. Goal-navigation methods come first, followed by related policies, world models, and evaluation work.
 >
 > Tool use, active interaction, persistent spatial memory, and continuing decisions are covered in [Agentic Navigation](/en/Agentic-Navigation-Papers/); see [Instruction Following](/en/VLN-Papers/) for instruction-following methods. Overlapping works are assigned by research focus. Goal-navigation leaderboards remain here and link to the collection containing each reading.
 
@@ -58,6 +58,7 @@ Closed-set object navigation: given an object category, find any instance in an 
 | [VLingNav (monocular)](#vlingnav) | 2026 | HM3D-v2 | Trained | LLaVA-Video-7B | 83.0 | 40.5 | No |
 | [SysNav (monocular)](/en/Agentic-Navigation-Papers/#sysnav) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | HM3D-v2 | Training-free | Gemini-2.5-Flash | 80.8 | 37.2 | [Yes](https://github.com/zwandering/SysNav) |
 | [SuperNav-Geo (four views)](/en/Agentic-Navigation-Papers/#supernav) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">0.2 m, protocol differences</span> | 2026 | HM3D-v2 | Training-free | GPT-5.6 Terra (high) | 80.30 | 33.38 | – |
+| [Frontier-as-Token (monocular)](#frontier-as-token) | 2026 | HM3D-v2 | Training-free | Qwen3-VL-8B | 79.1 | 40.1 | No |
 | [SuperNav-Learned (four views)](/en/Agentic-Navigation-Papers/#supernav) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">0.2 m, protocol differences</span> | 2026 | HM3D-v2 | Trained | GPT-5.6 Terra (high) | 79.00 | 12.88 | – |
 | [LightNav-0 (monocular)](/en/VLN-Papers/#lightnav-0) | 2026 | HM3D-v2 | Trained | Qwen3-VL-4B | 77.2 | 41.5 | [Yes](https://github.com/lightorigins/LightNav-0) |
 | [HarnessVLN (monocular)](/en/Agentic-Navigation-Papers/#harnessvln) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | HM3D-v2 | Training-free | GPT-5.6-luna | 76.0 | 37.9 | No |
@@ -69,6 +70,7 @@ Closed-set object navigation: given an object category, find any instance in an 
 | [3DGSNav (monocular)](#nav-3dgs) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | HM3D-v1 | Training-free | Gemini 3 Pro + GLM-4.5V | **80.0** | **51.8** | No |
 | [VLingNav (monocular)](#vlingnav) | 2026 | HM3D-v1 | Trained | LLaVA-Video-7B | 79.1 | 42.9 | No |
 | [SysNav (monocular)](/en/Agentic-Navigation-Papers/#sysnav) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | HM3D-v1 | Training-free | Gemini-2.5-Flash | 63.7 | 30.5 | [Yes](https://github.com/zwandering/SysNav) |
+| [Frontier-as-Token (monocular)](#frontier-as-token) | 2026 | HM3D-v1 | Training-free | Qwen3-VL-8B | 63.2 | 34.8 | No |
 | [EvoMemNav (monocular)](/en/Agentic-Navigation-Papers/#evomemnav) | 2026 | HM3D-v1 | Training-free | Qwen-8B | 59.2 | 33.6 | No |
 | [VLFM (monocular)](#vlfm) | 2023 | HM3D-v1 | Training-free | – | 52.5 | 30.4 | [Yes](https://github.com/rai-opensource/vlfm) |
 | [PanoNav (panoramic)](/en/Agentic-Navigation-Papers/#panonav) <span class="lb-flag">200-episode subset</span> | 2025 | HM3D (version unspecified) | Training-free | Qwen2.5-VL + DeepSeek-V3 | 43.5 | 23.7 | No |
@@ -80,6 +82,7 @@ Closed-set object navigation: given an object category, find any instance in an 
 | [SysNav (monocular)](/en/Agentic-Navigation-Papers/#sysnav) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | MP3D | Training-free | Gemini-2.5-Flash | 50.7 | 18.1 | [Yes](https://github.com/zwandering/SysNav) |
 | [Qwen-RobotNav (monocular)](/en/VLN-Papers/#qwen-robotnav) | 2026 | MP3D | Trained | Qwen3-VL-8B | 48.8 | 17.7 | No |
 | [3DGSNav (monocular)](#nav-3dgs) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | MP3D | Training-free | Gemini 3 Pro + GLM-4.5V | 43.6 | 21.3 | No |
+| [Frontier-as-Token (monocular)](#frontier-as-token) | 2026 | MP3D | Training-free | Qwen3-VL-8B | 41.8 | 19.6 | No |
 | [VLFM (monocular)](#vlfm) | 2023 | MP3D | Training-free | – | 36.4 | 17.5 | [Yes](https://github.com/rai-opensource/vlfm) |
 | [VLFM (monocular)](#vlfm) | 2023 | Gibson | Training-free | – | 84.0 | 52.2 | [Yes](https://github.com/rai-opensource/vlfm) |
 
@@ -3706,6 +3709,156 @@ Figure 4: Ablation of the exploration policy: the importance of goal-free pertur
 
 ---
 
+## 27. Frontier-as-Token (2026)
+{: id="frontier-as-token"}
+———Persistent IDs let the VLM compare frontiers; stopping accumulates evidence over frames, and false detections get a "quarantine zone"
+
+📄 **Paper**: [arXiv:2611.40343](https://arxiv.org/abs/2611.40343) · 🏛️ **IROS 2026**
+
+---
+
+### Key takeaways
+{: id="精华-34"}
+
+1. Do not collapse candidates into scalar scores and take the argmax. Give the VLM all frontiers together with the map, the image, and an attribute table so it compares candidates directly and keeps their spatial relations.
+2. Candidates need persistent identities. Frontiers merge, split, and vanish as the map updates; stable IDs let the VLM connect history such as "② was visited and yielded nothing" to the current decision.
+3. Stopping is a sequential decision. Converting detection confidence, depth consistency, and VLM verification into log-likelihoods and adding them up step by step, then stopping only above a threshold, is harder to fool with reflections and look-alike objects than a single-frame threshold.
+4. A rejected target should leave a trace in spatial belief. A negative energy field at the false detection lowers the belief automatically on later visits and prevents returning to the same false target better than hand-written escape rules.
+5. A structured decision interface matters more than a bigger model: with only the open-source Qwen3-VL-8B, FaT beats earlier frontier + VLM methods on HM3D-v2.
+
+---
+
+### 1. Background / problem
+{: id="1-研究背景问题-33"}
+
+Zero-shot ObjectNav asks a robot to find an object of a given category in an unseen indoor environment from RGB-D alone and to stop in time. The hard parts are two decisions: where to go next and when to stop. Frontier + VLM methods such as VLFM and ApexNav compress each frontier into one scalar score and choose greedily, losing relations between candidates such as connectivity and room layout. ESC, SG-Nav, and CogNav turn the map into text for LLM reasoning and lose geometric precision instead. Stopping usually relies on a single-frame confidence threshold, and open-vocabulary false detections on reflective surfaces or similar objects cause premature stops or deadlocks around the same false target.
+
+---
+
+### 2. Method / contributions
+{: id="2-主要方法创新点-31"}
+
+<div align="center">
+  <img src="/images/vln/Frontier-as-Token-architecture.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1421/986" />
+<figcaption>FaT closed-loop architecture: on the left, frontiers become persistent tokens packed into a Set-of-Marks input; in the middle, events trigger Qwen3-VL-8B to compare candidates, falling back to geometric UCB when confidence is low; on the right, a sequential belief decides when to stop and rejected hypotheses trigger belief reshaping</figcaption>
+</div>
+
+**Overall framework**
+
+FaT is an explore–commit loop with four parts: persistent frontier tokens (stable identities for candidates), Set-of-Marks structured candidate reasoning (which frontier to visit), spatial and semantic memory (history for reasoning), and Bayesian SPRT sequential stopping with instance-level quarantine (when to stop and how to avoid being fooled by the same false detection again). Each step first checks the stopping belief and explores only if it is below the threshold. There is no training stage: perception uses the YOLOE open-vocabulary detector and reasoning uses the open-source Qwen3-VL-8B.
+
+**Module 1: persistent frontier tokens**
+
+- **Input**: the frontiers extracted each step from a 5 cm/cell occupancy map (connected free–unknown boundary components) and the previous step's token set.
+- **Process**: a FrontierTracker matches new frontiers to existing tokens by spatial nearest neighbor; a match keeps the ID, otherwise a new ID is created, and tokens whose frontier is gone are deleted. Each token stores geometric distance, semantic prior, memory signals, and selection history.
+- **Output**: the current token set $\mathcal T_t$, the candidate interface for downstream VLM reasoning.
+- **Design rationale**: without persistent IDs the VLM treats frontiers as new objects at every step and cannot link current observations to past decisions, which leads to redundant exploration.
+
+<div align="center">
+  <img src="/images/vln/Frontier-as-Token-persistent-tokens.webp" width="80%" loading="lazy" decoding="async" style="aspect-ratio:697/462" />
+<figcaption>Persistent frontier tokens: at t=40 ① disappears, ③ appears, and ② keeps its ID; at t=85 ② disappears and ④⑤ appear, so the VLM can track the history of the same frontier</figcaption>
+</div>
+
+**Module 2: Set-of-Marks structured candidate reasoning**
+
+- **Input**: the token set and the current observation.
+- **Process**: FaT assembles a Set-of-Marks (SoM: numbered marks drawn on images so the VLM can answer by number) bundle with three parts: (i) the egocentric RGB with detection boxes; (ii) a bird's-eye occupancy map with numbered frontier tokens; (iii) an attribute table with one row per token (semantic score, distance, anti-loop score, co-occurrence score, and so on). Qwen3-VL-8B compares all candidates and outputs the chosen token and a confidence. The VLM is called only on discrete trigger events (about 52 calls per episode on average) and runs asynchronously, so the robot keeps exploring locally during inference.
+- **Output**: the selected frontier $f^*$. When the confidence is below a threshold or the VLM is unavailable, FaT falls back to a geometric UCB policy:
+
+$$f^* = \arg\max_{f_i \in F_t} \left[ \bar s_i + \beta \sqrt{\frac{\ln t}{n_i + 1}} \right]$$
+
+where $\bar s_i$ is the mean semantic score of frontier $f_i$, $n_i$ is the number of times it has been selected, $t$ is the current decision step, and $\beta = 1.4$ controls the exploration bonus.
+- **Design rationale**: scalar scores cannot see relations such as "② leads toward the kitchen while ① is a dead end", and pure text descriptions lose geometry. SoM lays out image, map, and table together, keeping both geometry and semantics.
+
+<div align="center">
+  <img src="/images/vln/Frontier-as-Token-som-bundle.webp" width="80%" loading="lazy" decoding="async" style="aspect-ratio:697/501" />
+<figcaption>SoM input bundle: detection boxes on the egocentric RGB, numbered frontiers on the bird's-eye map, and the attribute table go into Qwen3-VL-8B together, and the model selects ② (counter → kitchen direction)</figcaption>
+</div>
+
+> **Example**: searching for a "fridge", there are three frontiers. Under scalar scoring, ① has the highest semantic score (0.82, a chair ahead) and would be chosen directly. In the SoM table the VLM also sees that ② points toward a counter and cabinets, is 5.8 m away, has a co-occurrence score of 0.60, and leads to an open area on the bird's-eye map, so it chooses ②. Counters and cabinets are strong co-occurrence cues for a fridge, and this cross-candidate comparison is impossible when each frontier is scored alone.
+
+**Module 3: spatial and semantic memory**
+
+A SpatialMemoryBank indexes visited poses, producing repulsive signals for explored regions and attractive signals for unvisited ones; sliding-window matching detects short trajectory loops and injects local repulsion to break deadlocks. A SemanticMemoryBank stores observation embeddings in a FAISS index, and retrieved entries are injected into the VLM prompt so it remembers scenes it has already seen.
+
+**Module 4: sequential stopping (Bayesian SPRT) and instance-level quarantine**
+
+Stopping no longer looks at a single frame. FaT keeps an accumulated log-odds belief $\Lambda_t$ (the idea of the sequential probability ratio test, SPRT: add evidence bit by bit and decide only when it is enough):
+
+$$\Lambda_t = \max\left(0,\ \Lambda_{t-1} + \lambda_{det}(z_t) + \lambda_{geo}(d_t) + \lambda_{vlm}(v_t) + \lambda_{qua}(p_t)\right)$$
+
+- $z_t$ is the detection evidence (confidence, box), $d_t$ is depth-consistent distance information, and $v_t$ is the VLM's verification signal on a crop of the target; each is converted into a log-likelihood increment;
+- $\lambda_{qua}(p_t) \le 0$ is a negative correction from rejected hypotheses;
+- FaT stops when $\Lambda_t \ge \Lambda_{commit}$; the threshold rises adaptively when expected co-occurring objects are absent.
+
+When a target hypothesis at 3D location $A_k$ is rejected, a negative Gaussian energy field is added at its bird's-eye projection $A_k^{bev}$:
+
+$$E_k(p) = -\gamma \exp\left( -\frac{\lVert p - A_k^{bev} \rVert^2}{2 \sigma_q^2} \right), \quad \lambda_{qua}(p_t) = \sum_{k \in Q_t} E_k(p_t)$$
+
+$\gamma$ sets the suppression strength, $\sigma_q$ sets the quarantine radius, and $Q_t$ is the set of target anchors rejected so far.
+
+```mermaid
+graph TD
+    A["Current frame: suspected target detected"] --> B["Detection evidence + depth consistency + VLM verification"]
+    B --> C["Add to belief Lambda"]
+    D["Is this location in a quarantine zone?"] -- "Yes: add negative correction" --> C
+    C --> E{"Does Lambda exceed the threshold?"}
+    E -- "Yes" --> F["STOP"]
+    E -- "No" --> G["Keep exploring frontiers"]
+    B -- "Verification rejects the target" --> H["Add negative energy field at this location"]
+    H --> D
+```
+
+- **Design rationale**: facing a persistent ambiguity such as "a reflective surface that looks like a TV", a single-frame threshold either stops at first sight or, after rejection, circles back and triggers again. SPRT makes stopping depend on evidence from several frames, and the quarantine field keeps the same false target suppressed at the belief level while naturally steering exploration toward other frontier tokens, with no hand-written recovery actions.
+
+---
+
+### 3. Key results / findings
+{: id="3-核心结果发现-32"}
+
+**Setup**: HM3D-v1 (6 categories, 20 validation scenes, 2000 episodes), HM3D-v2 (6 categories, 36 validation scenes, 1000 episodes), and MP3D (21 categories, 11 validation scenes, 2195 episodes). An episode succeeds if the agent stops within 1.0 m of the target on HM3D and 0.2 m on MP3D, with a 500-step budget; all results are deterministic runs (seed=0, temperature=0).
+
+**Comparison with zero-shot ObjectNav methods**
+
+| Method | HM3D-v1 SR | HM3D-v1 SPL | HM3D-v2 SR | HM3D-v2 SPL | MP3D SR | MP3D SPL |
+|---|---|---|---|---|---|---|
+| ESC | 39.2 | 22.3 | — | — | 28.7 | 14.2 |
+| L3MVN | 50.4 | 23.1 | 36.3 | 15.7 | 34.9 | 14.5 |
+| VLFM | 52.5 | 30.4 | 63.6 | 32.5 | 36.4 | 17.5 |
+| SG-Nav | 54.0 | 24.9 | 49.6 | 25.5 | 40.2 | 16.0 |
+| ApexNav | 59.6 | 33.0 | 76.2 | 38.0 | 39.2 | 17.8 |
+| WMNav | 58.1 | 31.2 | — | — | **45.4** | 17.2 |
+| **FaT** | **63.2** | **34.8** | **79.1** | **40.1** | 41.8 | **19.6** |
+
+(The paper reports SPL as a decimal such as 0.348; it is converted to a percentage here.)
+
+- On both HM3D versions FaT has the highest SR and SPL in the table, 2.9 SR points above ApexNav on HM3D-v2.
+- On MP3D its SR of 41.8 is below WMNav's 45.4; only its SPL is the best.
+
+**Ablation (HM3D-v1)**
+
+| Variant | SR | SPL | DtG↓ | SoftSPL |
+|---|---|---|---|---|
+| UCB geometric policy only | 42.7 | 21.9 | 3.21 | 25.1 |
+| w/o semantic prior | 50.4 | 26.1 | 2.85 | 29.8 |
+| w/o memory | 54.2 | 28.9 | 2.63 | 32.3 |
+| w/o VLM frontier reasoning | 49.3 | 25.6 | 2.91 | 28.7 |
+| Single-frame stopping (w/o SPRT and quarantine) | 58.4 | 31.2 | 2.34 | 35.4 |
+| **Full FaT** | **63.2** | **34.8** | **2.07** | **38.9** |
+
+- Structured VLM frontier reasoning contributes the most (removing it costs 13.9 SR points), followed by the semantic prior (12.8) and memory (9.0); sequential stopping and quarantine contribute 4.8 points.
+- **Overhead**: about 52 VLM calls per episode and 231 s per episode on an A100, versus 148 s for the UCB-only baseline; the VLM runs asynchronously and YOLOE takes under 60 ms per frame.
+- **Failure modes**: in open-plan layouts the number of frontiers explodes and long-range priorities are hard to set, causing zigzag revisits and lower SPL; look-alike categories such as sofas and beds still occasionally cause wrong stops; for structurally complex or occluded targets the agent may get close but run out of steps before accumulating enough evidence.
+
+---
+
+### 4. Limitations
+{: id="4-局限性-32"}
+
+FaT depends on the open-vocabulary detector for semantic cues, so categories weakly represented in the detector's embedding space get little evidence, and open-plan layouts give frontiers few geometric signals, lowering path efficiency. There are no real-robot experiments, and the code is described as "to be released" with no link yet.
+
+---
+
 # References
 {: id="navigation-references"}
 
@@ -3738,6 +3891,7 @@ Figure 4: Ablation of the exploration policy: the importance of goal-free pertur
 24. **EgoPathBench** (2026). Press "navigation decision" into a series of numbers on the egocentric image, and leave it to the scene geometry to decide whether it is right or wrong. arXiv: [2609.16610](https://arxiv.org/abs/2609.16610)
 25. **VLingNav** (2026). Embodied Navigation with Adaptive Reasoning and Visual-Assisted Linguistic Memory. arXiv: [2601.08665](https://arxiv.org/abs/2601.08665) · Project Page: [wsakobe/VLingNav-web](https://github.com/wsakobe/VLingNav-web)
 26. **X-NavDP** (2026). Intra-group Q-value weighted Diffusion RL reinforcement learning fine-tuning framework for universal visual navigation of multi-configuration robots. arXiv: [2607.28560](https://arxiv.org/abs/2607.28560) · CoRL 2026 · Code: [InternRobotics/NavDP](https://github.com/InternRobotics/NavDP)
+27. **Frontier-as-Token** (2026). Frontier-as-Token: Structured Spatial Reasoning for Zero-shot Object Navigation. arXiv: [2611.40343](https://arxiv.org/abs/2611.40343) · IROS 2026
 
 # Moved Agent readings
 {: id="moved-agent-readings"}
@@ -3795,6 +3949,7 @@ Figure 4: Ablation of the exploration policy: the importance of goal-free pertur
     { m: "OccPlanner", t: ['Diffusion models', 'End-to-end', 'Data augmentation', 'Continuous environments'] },
     { m: "EgoPathBench", t: ['Datasets', 'Zero-shot', 'CoT', 'Continuous environments'] },
     { m: "VLingNav", t: ['Dual systems', 'Continuous environments', 'CoT'] },
+    { m: "Frontier-as-Token", t: ['Zero-shot', 'BEV'] },
   ];
 
 
@@ -3887,6 +4042,7 @@ Figure 4: Ablation of the exploration policy: the importance of goal-free pertur
     { n: "27. AgenticJevNav (2026)", a: "agenticjevnav", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Continuous environments', 'Real-robot deployment'] },
     { n: "28. SuperNav-1.5 (2026)", a: "supernav-1-5", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'SLAM', 'Zero-shot', 'Real-robot deployment'] },
     { n: "29. Navigent (2026)", a: "navigent", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Continuous environments', 'Real-robot deployment'] },
+    { n: "30. ScoutNav (2026)", a: "scoutnav", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Continuous environments', 'Inference optimization', 'Real-robot deployment'] },
   ];
 
   var ALL_TAGS = ['Dual systems', 'End-to-end', 'Agentic', 'CoT', 'Diffusion models', 'Topological maps', 'SLAM', 'Gaussian representations',

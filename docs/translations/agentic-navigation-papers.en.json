@@ -1,11 +1,11 @@
 {
   "source": "_posts/research/2026-11-07-VLN-Papers-AgenticNav.md",
   "translation": "_translations/en/research/Agentic-Navigation-Papers.md",
-  "reviewed_on": "2026-12-01",
-  "source_revision_date": "2026-12-01",
+  "reviewed_on": "2026-12-04",
+  "source_revision_date": "2026-12-04",
   "sections": {
-    "metadata": "2c2557e06bdd1c9c6b83ed40920cfa8be118816ec8b09e854b421d7617c502cc",
-    "introduction": "25580068cd574e23a9e98424f6c3736170fdfbd311affaf4d1cb9840c69ae447",
+    "metadata": "f8171f30a3c9ede895a7d057ee6dcaeefee05c0dcdb0934617ff9ac45d4a45d3",
+    "introduction": "991e721fae74dbc0f63a6cb4b8581aadf52b50b7ca3239a37449e4e35a61915a",
     "Agentic 导航论文精读": "ead9a0fa8143490ef5a25cbc149bd6bb5a372b6effbbac47a77aec4571b0ba2e",
     "paper:panonav / 1. PanoNav (2025)": "5e657dbccdf25628156d12dc7e97f4e0004e394c63aba6a888a5f65e345cfbf4",
     "paper:odyssey / 2. ODYSSEY (2025)": "2956aac02c125c6703ca106dd943086d1251a9b276f30b9ea0a7789e832a8f9e",
@@ -229,7 +229,13 @@
     "paper:navigent / 2. 主要方法/创新点": "be802214dcf9abd21e4c37078bf0d88992a9fe8a710994440b852330f91cad6d",
     "paper:navigent / 3. 核心结果/发现": "391729a966d07b7c8b6d8365c3b6fd3ccfc30ecb9482d922784446c092fa7768",
     "paper:navigent / 4. 局限性": "f855c20996f14cfb2c4a9461910466357fc05f571141bd7d7eebe6bea75629af",
+    "paper:scoutnav / 30. ScoutNav (2026)": "417ec17123ac1422223d39e8705fd292d3249daab717797842fe6cfa299a3e87",
+    "paper:scoutnav / 精华": "5560e2bf38e6674b6ceec1f1548e4498cb7613f6c2774595b0049c9e94c81fc0",
+    "paper:scoutnav / 1. 研究背景/问题": "c7321e544a7e0570efd49ddfe6a63b0250fb2db9437891bcace4dc693b84f861",
+    "paper:scoutnav / 2. 主要方法/创新点": "61e39e5488e0c4d9307bbdae7b532af86d1a595bd99aef5fba63fdd59373104c",
+    "paper:scoutnav / 3. 核心结果/发现": "e6cc6c47a19ba4626fda565733c082bbab62c495835fc069cb031550d7a28b87",
+    "paper:scoutnav / 4. 局限性": "65bba2ced0ffbea7933c02c1433da5d6e738676a2a7a9e5d955130ad02b5d459",
     "参考资料": "c6909a34733f06b163d2f52bf177742b01cc4b7963a27bbf7c699ec4da5e31d1",
-    "论文引用": "aaee74579e31c7e32f59b807766ff1f0d84b0a0d5f746f105bdc56a707f5f837"
+    "论文引用": "765afe074618fb117be5e72b4430ab5da431222226742b7dfe37f678398ac75a"
   }
 }

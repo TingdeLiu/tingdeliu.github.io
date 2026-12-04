@@ -5,22 +5,22 @@ translation_id: agentic-navigation-papers
 permalink: /en/Agentic-Navigation-Papers/
 source_path: _posts/research/2026-11-07-VLN-Papers-AgenticNav.md
 source_url: /Agentic-Navigation-Papers/
-source_revision_date: 2026-12-01
-translation_updated: 2026-12-01
+source_revision_date: 2026-12-04
+translation_updated: 2026-12-04
 title: "VLN Papers: Agentic Navigation"
-date: 2026-12-01
+date: 2026-12-04
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: false
 author: Tingde Liu
 toc: true
 toc_expand: 2
-excerpt: "29 readings on tool use, active interaction, spatial memory, and continuing navigation."
+excerpt: "30 readings on tool use, active interaction, spatial memory, and continuing navigation."
 ---
 
 
 
-> This collection covers 29 works on how LLM/VLM agents call perception and movement tools, request help, read and write spatial memory, and replan or resume tasks using execution feedback. It includes supporting work on mobile manipulation and spatial mapping; individual papers need not implement every mechanism.
+> This collection covers 30 works on how LLM/VLM agents call perception and movement tools, request help, read and write spatial memory, and replan or resume tasks using execution feedback. It includes supporting work on mobile manipulation and spatial mapping; individual papers need not implement every mechanism.
 >
 > Papers are grouped by research focus. Agent systems evaluated on goal navigation, such as SuperNav, NavHarness, and EvoLife, are read here. See [Goal Navigation](/en/VLN-Papers-Extended/) for goal-navigation methods and leaderboards, and [Instruction Following](/en/VLN-Papers/) for instruction-following methods and results. Results that papers here report on standard benchmarks appear in those leaderboards, and all leaderboards are collected on the [Embodied Navigation Leaderboard](/en/VLN-Leaderboard/).
 
@@ -3913,6 +3913,171 @@ The simulator supplies Habitat ground-truth pose. The real-world evaluation uses
 
 ---
 
+## 30. ScoutNav (2026)
+{: id="scoutnav"}
+———A local model gathers the evidence and the API model picks the action, halving the API cost of training-free agentic VLN
+
+📄 **Paper**: [arXiv:2611.41535](https://arxiv.org/abs/2611.41535) · [Code](https://github.com/BBYL9413/ScoutNav)
+
+---
+
+### Key takeaways
+{: id="精华-53"}
+
+1. Split tool calls by whether they change the trajectory. Depth queries and recalls of past frames are read-only, so a mistake wastes only one local round; moving and stopping change state, so only they deserve the strongest model.
+2. The handoff needs no confidence estimate or learned router. The first time the local model proposes to move or stop signals that the evidence suffices; its proposal is discarded and never shown to the API model.
+3. Hand over a compact evidence packet, not the local model's full conversation. Precomputing from depth the questions the API model asks most often (where is the floor, how far can I walk) and writing the answers as text removes many repeated queries.
+4. The saving comes mainly from the protocol itself: the API model only selects actions and has a capped read budget. The local model's evidence and waypoint repair bring the success rate back to the API-only level.
+5. The forced decision round offers moving but not stopping. An API model pushed to act tends to pick the terminal option, and allowing stop there drops SR from 79.0 to 46.0.
+
+---
+
+### 1. Background / problem
+{: id="1-研究背景问题-52"}
+
+Tool-calling navigation agents such as AgenticNav and HarnessVLN let a VLM query depth and look back at earlier views before acting. When one strong API model drives the whole loop, every intermediate query re-sends four views, the BEV map, and the step's full history, so a single move often costs several expensive inference rounds. The paper measures that 78.3% of an API-only agent's cost goes to rounds that only gather evidence. Efficient VLN methods such as COSMO and ProFocus cut the cost of each inference but still route every decision through one model. Model cascades such as FrugalGPT and RouteLLM send each whole query to one model and must predict from partial observations when the small model can be trusted.
+
+---
+
+### 2. Method / contributions
+{: id="2-主要方法创新点-50"}
+
+<div align="center">
+  <img src="/images/vln/ScoutNav-overview.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1323/835" />
+<figcaption>ScoutNav overview: the local Scout loops over the depth and recall tools to gather evidence; the Harness compresses it into an evidence packet with a scene sketch for the API Decider; the Decider selects the action, and the Scout repairs any waypoint rejected by the collision check near its original direction</figcaption>
+</div>
+
+**Overall framework**
+
+ScoutNav keeps AgenticNav's observation and tool interface and has three parts. A local open-source VLM, the **Scout**, looks (gathers evidence). An API VLM, the **Decider**, acts (selects actions). The **Harness** ties them together: it assembles the evidence packet, verifies every move, and repairs rejected waypoints. The system trains no navigation policy and no router.
+
+**Tool split**
+
+At each decision step the agent receives the instruction $L$, four RGB-D views, a BEV occupancy map built from the depth point clouds, and a text history of the last 6 steps. The four tools fall into two groups:
+
+$$T_{info} = \{\texttt{query\_depth}, \texttt{recall}\}, \quad T_{act} = \{\texttt{move\_to}, \texttt{stop}\}$$
+
+`query_depth` returns metric depth statistics at normalized pixels of a view, and `recall` returns a view from a past decision point; both are read-only. `move_to` back-projects a pixel to a 3D target, turns toward it, and walks straight for at most 3 m (only if a 0.1 m half-width corridor along the heading is free of obstacle points; otherwise it returns reselect). `stop` ends the episode. These two change state.
+
+**Cost model**
+
+The API cost of an episode is
+
+$$C = \sum_{j \in A} \left( c_{in} n_j^{in} + c_{out} (n_j^{out} + n_j^{think}) \right)$$
+
+where $A$ is the set of API calls in the episode and $n_j^{in}$, $n_j^{out}$, $n_j^{think}$ are the input, output, and reasoning tokens of call $j$. Every tool round re-sends the step context, so the input term dominates and a read-only round costs almost as much as an action round.
+
+**Module 1: intent-triggered handoff (look–act decoupling)**
+
+- **Input**: the step context $X_t$ (instruction, views, BEV, history).
+- **Process**: the Scout (Qwen3.8-27B, served locally with vLLM, no extended reasoning) issues tool calls round by round. As long as the calls all belong to $T_{info}$, they are executed and their results appended to the Scout's context. As soon as the Scout proposes `move_to` or `stop`, the step escalates to the Decider; the proposal is neither executed nor shown to the Decider. Exhausting the Scout's round budget also escalates, so every decision step hands off exactly once.
+- **Output**: control passes to the Decider, which may request at most $K=3$ more read-only calls. After that comes a forced round that offers only `move_to`.
+- **Design rationale**: a wrong Scout query wastes one local call and leaves the agent's state unchanged. Every state change is chosen by the Decider, or, after a rejected waypoint, constrained to the Decider's original direction. This asymmetry lets the system outsource evidence gathering safely without any confidence judgment.
+
+> **Example**: within one step, an API-only agent might run "query depth → recall step 2 → query depth again → move_to": 4 API calls, each re-sending the four views and the BEV. In ScoutNav the first three rounds run locally on the Scout, and as soon as the Scout says "time to move" the step goes to the Decider, which calls move_to directly from the evidence packet: 1 API call. With Gemini-3.8-Flash the paper reports API calls per episode falling from 53.5 to 33.2.
+
+```mermaid
+graph TD
+    A["Step context: instruction + four views + BEV + history"] --> B["Scout gathers evidence locally"]
+    B --> C{"Are all Scout calls read-only?"}
+    C -- "Yes: query_depth / recall" --> B
+    C -- "No: proposes move_to / stop" --> D["Discard proposal, assemble evidence packet"]
+    D --> E["Decider (API) decides, up to K=3 more reads"]
+    E --> F{"Decider chooses"}
+    F -- "stop" --> G["End episode"]
+    F -- "move_to executable" --> H["Execute move, next step"]
+    F -- "move_to rejected" --> I["Scout repairs within 45 degrees"]
+    I -- "Feasible waypoint found" --> H
+    I -- "None found" --> E
+```
+
+**Module 2: evidence packet and scene sketch**
+
+- **Input**: the depth readings and recalled past views the Scout gathered in this step, plus the current depth point cloud.
+- **Process**: the Scout's full tool conversation is replaced by a compact evidence packet containing (i) the step observation (four views, BEV, text history, given once); (ii) the Scout's depth readings as text; (iii) the past views the Scout recalled; and (iv) a geometric scene sketch the Harness computes from depth. The sketch has two parts: a **floor depth grid** of 3×3 pixels in the lower part of each view, and a **free-space profile** for headings from -150° to 180° every 30°, giving the distance to the nearest obstacle point inside a corridor of half-width $r_a$ along that heading, capped at 6 m.
+- **Output**: an evidence packet that adds about 350 tokens, e.g. "view 3 RIGHT: 1.1/4.1/1.0 ..." and "right 3.5 m, 60 deg right 1.1 m, ...".
+- **Design rationale**: with only (i)–(iii), about half of the escalated steps spent their whole read budget on `query_depth`, mostly at floor pixels: the Decider kept asking where the floor is and how far it can walk. Depth answers both exactly, so the Harness computes them in advance. The free-space profile uses the same corridor test as `move_to`, so it tells the Decider directly how far each heading allows it to move.
+
+**Module 3: intent-preserving waypoint repair**
+
+- **Input**: the rejected `move_to`, the Decider's reason, and the rejection message (including the free distance in that direction).
+- **Process**: rejections are usually geometric: the target pixel lies just behind a door frame or too close to an obstacle, while the direction itself is mostly right. The Harness passes them to the Scout, which looks for an executable move within 45° of the original heading. It either re-targets a nearer or more open floor point in the views (up to 3 rounds), or picks one of the collision-checked headings the Harness enumerates on the 15° turning grid.
+- **Output**: an executable waypoint; if none is found, the rejection goes back to the Decider.
+- **Design rationale**: it saves an API round. The Scout decides how to move but never where to go.
+
+**Inference notes**
+
+- All Deciders use the provider's default reasoning setting, except GPT-6-Astra, which runs at maximum reasoning effort because the authors found it decides almost without reasoning at the default.
+- The forced round does not offer `stop`. In a preliminary Harness that allowed stopping there, the Decider ended 63 of 100 episodes in the forced round (median at decision step 2, 5.6 m from the goal) and SR was only 46.0; offering only `move_to` gives 79.0.
+
+---
+
+### 3. Key results / findings
+{: id="3-核心结果发现-51"}
+
+**Setup**: the Rand100 protocol of R2R-CE val-unseen (100 fixed episodes sampled by Open-Nav, covering 10 scenes), four 90° views plus depth, single runs. There is no result on the full 1839 episodes and no RxR-CE result. The API-only baseline is the authors' reimplementation of AgenticNav from its paper (no code or prompts were released); the reproduction reaches 77.0 SR against 76.0 reported.
+
+**Main results (R2R-CE Rand100)**
+
+| Method | Backbone | NE↓ | OSR↑ | SR↑ | SPL↑ | nDTW↑ |
+|---|---|---|---|---|---|---|
+| HarnessVLN | GPT-5.5 | 4.2 | 77.0 | 58.0 | 35.8 | 46.7 |
+| AgenticNav | Gemini-3.7-Flash | 3.5 | 78.0 | 76.0 | **66.5** | 69.4 |
+| AgenticNav (reproduced) | Gemini-3.8-Flash | 3.8 | 81.0 | 77.0 | 61.0 | 69.9 |
+| ScoutNav | Gemini-3.8-Flash | 3.6 | 86.0 | 79.0 | 57.7 | 63.9 |
+| ScoutNav | GPT-5.5 | 5.1 | 59.0 | 54.0 | 45.6 | 59.0 |
+| ScoutNav | GPT-6-Astra (max reasoning) | **2.8** | **88.0** | **86.0** | 66.1 | **70.5** |
+
+<div align="center">
+  <img src="/images/vln/ScoutNav-sr-osr-cost.webp" width="70%" loading="lazy" decoding="async" style="aspect-ratio:669/894" />
+<figcaption>SR versus OSR on R2R-CE Rand100: marker size shows API tokens per episode; with all three API models ScoutNav uses fewer tokens and matches or exceeds the API-only success rate</figcaption>
+</div>
+
+**API cost (list prices, no cache discounts)**
+
+| Decider | Agent | SR | API calls/episode | Cost/episode (USD) | Relative cost |
+|---|---|---|---|---|---|
+| Gemini-3.8-Flash | API-only | 77.0 | 53.5 | 0.600 | 100% |
+| Gemini-3.8-Flash | ScoutNav | 79.0 | 33.2 | 0.328 | 54.7% |
+| GPT-5.5 | API-only | 52.0 | 16.7 | 0.565 | 100% |
+| GPT-5.5 | ScoutNav | 54.0 | 7.6 | 0.282 | 49.9% |
+| GPT-6-Astra | API-only | 82.0 | 20.7 | 1.873 | 100% |
+| GPT-6-Astra | ScoutNav | 86.0 | 11.0 | 0.871 | 46.5% |
+
+- **The SR gain is not significant; the saving is**: the authors state that neither paired SR difference is statistically significant. With all three Deciders, the API cost falls to 46.5%–54.7% of the API-only agent and API tokens fall by 48%–55%. ScoutNav also makes about 27.1 local Scout calls per episode.
+- **Where the money goes**: 78.3% of the API-only agent's cost comes from read-only rounds (recall 41.0%, depth queries 37.3%). In ScoutNav the API model's depth rounds fall from 22.2 to 6.9 per episode and recalls from 27.2 to 15.2; the remaining cost is dominated by the Decider's recalls after handoff (40.7%).
+- **Path quality is the price**: with Gemini, SPL falls from 61.0 to 57.7 and the path grows from 15.8 m to 19.8 m. The reason is that 70.9% of moves happen in the forced round after the read budget runs out, and 31.0% of those reverse the heading (12.3% for voluntary moves). Adding the start panorama and the previous front view to the evidence packet ($K=4$) cuts forced moves to 42.4% and brings SPL back to 60.9 at USD 0.401 per episode; asking the Decider to confirm a second consecutive reversal does not help (SPL 55.1). The authors conclude that the Decider lacks visual context rather than deliberation.
+
+**Ablation (Gemini-3.8-Flash as Decider)**
+
+| Variant | SR | SPL | nDTW | Decider calls/episode |
+|---|---|---|---|---|
+| ScoutNav (full) | 79.0 | 57.7 | 63.9 | 33.2 |
+| w/o scene sketch | 77.0 | 55.9 | 62.8 | 35.9 |
+| w/o waypoint repair | 69.0 | 51.3 | 60.5 | 33.5 |
+| w/o evidence packet (full conversation) | 73.0 | 47.7 | 51.4 | 44.1 |
+| w/o Scout evidence (protocol only) | 72.0 | 51.8 | — | 36.8 |
+
+The last row comes from Appendix C: keeping the handoff protocol, budget, and scene sketch but letting the Scout gather no evidence costs almost the same as ScoutNav (USD 0.329 per episode), yet SR drops to 72.0. The saving comes from the protocol, and success is held up by the Scout's evidence and repair. With smaller Scouts (Qwen3.5-9B / 4B), SR is 81.0 / 75.0 at 45.8% / 48.7% of the API-only cost, not significantly different from the 27B Scout (McNemar test p = 0.82 / 0.50).
+
+**Real robots**
+
+<div align="center">
+  <img src="/images/vln/ScoutNav-real-world.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1323/1809" />
+<figcaption>Zero-shot real-world navigation: four Unitree Go2 EDU rollouts and one Unitree G1 rollout follow spoken instructions in an office building and stop by a blue bin, the second elevator, a yellow sofa, a green plant, and a brown door</figcaption>
+</div>
+
+ScoutNav runs on a Unitree Go2 EDU and a G1. An Insta360 panoramic camera provides the four views and a RealSense D455 provides depth; the Scout and Harness run on a local A800 server, and only the Gemini-3.8-Flash Decider goes through a cloud API. The paper shows five qualitative examples and reports no real-world success rate.
+
+---
+
+### 4. Limitations
+{: id="4-局限性-51"}
+
+All numbers come from single runs on 100 episodes, where a 4-point SR gap equals 4 episodes, and the GPT-6-Astra result in the main table uses maximum reasoning effort. API models are updated and retired (Gemini-3.7-Flash, used by the original baseline, is no longer available), so results are hard to reproduce exactly. Every decision step still involves several model calls, and real-robot latency and depth and odometry noise have not been quantified.
+
+---
+
 # References
 {: id="navigation-references"}
 {: id="navigation-references"}
@@ -3950,6 +4115,7 @@ The simulator supplies Habitat ground-truth pose. The real-world evaluation uses
 27. **AgenticJevNav** (2026). Trigger review on execution anomalies and discard stale decisions. arXiv: [2611.19912v1](https://arxiv.org/abs/2611.19912v1)
 28. **SuperNav-1.5** (2026). Structured Spatial Memory For Agentic Navigation Systems. arXiv: [2611.29912v2](https://arxiv.org/abs/2611.29912v2)
 29. **Navigent** (2026). Navigent: A Geometry-Grounded Agentic Framework for Vision Language Navigation. arXiv: [2611.34249](https://arxiv.org/abs/2611.34249)
+30. **ScoutNav** (2026). ScoutNav: Look–Act Decoupling for Cost-Efficient Agentic Vision-and-Language Navigation. arXiv: [2611.41535](https://arxiv.org/abs/2611.41535) · Code: [BBYL9413/ScoutNav](https://github.com/BBYL9413/ScoutNav)
 
 <script>
 (function () {
@@ -3983,6 +4149,7 @@ The simulator supplies Habitat ground-truth pose. The real-world evaluation uses
     { m: "H2E", t: ['End-to-end', 'Continuous environments', 'Data augmentation'] },
     { m: "AgenticJevNav", t: ['Agentic', 'Zero-shot', 'Continuous environments', 'Real-robot deployment'] },
     { m: "Navigent", t: ['Agentic', 'Continuous environments', 'Real-robot deployment'] },
+    { m: "ScoutNav", t: ['Agentic', 'Zero-shot', 'Continuous environments', 'Inference optimization', 'Real-robot deployment'] },
   ];
 
 
@@ -4072,6 +4239,7 @@ The simulator supplies Habitat ground-truth pose. The real-world evaluation uses
     { n: "24. EgoPathBench (2026)", a: "egopathbench", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Datasets', 'Zero-shot', 'CoT', 'Continuous environments'] },
     { n: "25. VLingNav (2026)", a: "vlingnav", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Dual systems', 'Continuous environments', 'CoT'] },
     { n: "26. X-NavDP (2026)", a: "x-navdp", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Diffusion models', 'Reinforcement learning', 'Continuous environments', 'Real-robot deployment'] },
+    { n: "27. Frontier-as-Token (2026)", a: "frontier-as-token", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Zero-shot', 'BEV'] },
   ];
 
   var ALL_TAGS = ['Dual systems', 'End-to-end', 'Agentic', 'CoT', 'Diffusion models', 'Topological maps', 'SLAM', 'Gaussian representations',

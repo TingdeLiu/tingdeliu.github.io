@@ -1,13 +1,13 @@
 {
   "source": "_posts/research/2026-01-06-VLN-Papers-ObjectNav.md",
   "translation": "_translations/en/research/VLN-Papers-Extended.md",
-  "reviewed_on": "2026-12-01",
-  "source_revision_date": "2026-12-01",
+  "reviewed_on": "2026-12-04",
+  "source_revision_date": "2026-12-04",
   "sections": {
-    "metadata": "c529836a605bcc9aff7115643b31ee5496dd2635b8487e350dd5be108e6d062a",
-    "introduction": "bc47efad1827b0cbbbe1014593a834a04933b410983144c6c3774b5e07326cee",
+    "metadata": "8455e8173250e83925edf54b6f8deb25cf123ff3777d04f973780ff47589148b",
+    "introduction": "669a479f1367794e12d2c70add379d1f265831ad207bb9d75559011fabbefe53",
     "目标导航性能排行榜": "86451859b2afe949aa72380e68680c64d76f2a9e5ffe3e58bfe0b519fd047461",
-    "④ 封闭类别物体目标 · ObjectNav（HM3D · MP3D · Gibson）": "973fdd539e0dd66601dc36a9a8d678d01efcc6f9a3cca8d72bf59df4837d89f8",
+    "④ 封闭类别物体目标 · ObjectNav（HM3D · MP3D · Gibson）": "9a84337f6ccb2e9933e3e3626a5629381db24d5e5aa906e0e1faf0676168ba88",
     "⑤ 开放词汇物体目标 · HM3D-OVON": "513af7d3ce4feea1ce15151232f40cc7dfd742fa1be3a2e5067215d8ce3af0fb",
     "⑥ 图像目标 · HM3D-IIN / Image-Goal": "b9418d1bd99548d9e858b0c5323c123038caf3b13b1a4462d00132e1e413ebdd",
     "⑦ 点目标 · Point-Goal": "6bfbff8a6ff2daf0b880ab0a469e74f5b62f42b77b62adc9bb5702cf3049d542",
@@ -188,8 +188,14 @@
     "paper:x-navdp / ④ 构型 FiLM 调制与闭环时域引导": "4b4d0d784929292d3b6fe7532fbb463240ac18c38eb15e7bca4b16cfcbba65ad",
     "paper:x-navdp / 3. 核心结果/发现": "81ea7b062819e97a783ff5cc6642710c4c7c13301b4e3226ba1ff45d9d49bca2",
     "paper:x-navdp / 4. 局限性": "68004e962e8e18f8a6f3fff9738fdc2a99c109cece08676664c796690cd781a4",
+    "paper:frontier-as-token / 27. Frontier-as-Token (2026)": "1adeff76546158030b5a33c5de8285c54489669bb763258794f303730ac65ac8",
+    "paper:frontier-as-token / 精华": "65a6ab0ebc9480cbde6be1afaca97b414d644be2446df4f4e54f29d9272bb9ac",
+    "paper:frontier-as-token / 1. 研究背景/问题": "c889162668ece507c0972a6d19f90783a83c9a3e0fa28276ae66d735b17776d5",
+    "paper:frontier-as-token / 2. 主要方法/创新点": "0c2d92bdfd31db5261a34d43f8ca0a3846693f2d9fb69d5dffc37ed69080ac0c",
+    "paper:frontier-as-token / 3. 核心结果/发现": "5654d020f78463d75a431b9363fce8886867cbac8b4936c1008abd155724f036",
+    "paper:frontier-as-token / 4. 局限性": "667b65c6e876dbc047206c9f1819fdce120b00f3fbefb453efcc3d0f2d5ec3fc",
     "参考资料": "c6909a34733f06b163d2f52bf177742b01cc4b7963a27bbf7c699ec4da5e31d1",
-    "论文引用": "1ee1f25d4269aaa3f78e7e6096ab38363c24e6dc69ba5f604f754ee1f701961c",
-    "已迁移的 Agentic 导航精读": "73208d9c4cc62b5a6d6a89475a96eaa079cac1d055f9b4389a8156c276ab622b"
+    "论文引用": "42f674a2759cd7ccd6fc58a5d6c2677e0712a58ceb2f30e6f0fedc47bbf1dddc",
+    "已迁移的 Agentic 导航精读": "ee556351f4f02524d72b1a1b59e07e5eb2c41c522130ca6c5eb6f8a6a1863d3d"
   }
 }

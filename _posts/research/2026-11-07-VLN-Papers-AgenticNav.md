@@ -4,19 +4,19 @@ lang: zh-CN
 translation_id: agentic-navigation-papers
 permalink: /Agentic-Navigation-Papers/
 title: "VLN 论文精读：Agentic 导航"
-date: 2026-12-01
+date: 2026-12-04
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: true
 author: Tingde Liu
 toc: true
 toc_expand: 2
-excerpt: "29 篇 Agentic 导航论文精读，聚焦工具调用、主动交互、空间记忆与持续任务执行。"
+excerpt: "30 篇 Agentic 导航论文精读，聚焦工具调用、主动交互、空间记忆与持续任务执行。"
 ---
 
 
 
-> 本篇收录 29 篇工作，聚焦 LLM/VLM Agent 如何调用感知与运动工具、按需交互求助、读写空间记忆，并根据执行反馈重规划或恢复任务。包含移动操作、空间建图等支撑方向；这些机制不要求每篇论文全部具备。
+> 本篇收录 30 篇工作，聚焦 LLM/VLM Agent 如何调用感知与运动工具、按需交互求助、读写空间记忆，并根据执行反馈重规划或恢复任务。包含移动操作、空间建图等支撑方向；这些机制不要求每篇论文全部具备。
 >
 > 按论文的研究重点归类，目标导航中的 Agent 系统也收录于本篇，例如 SuperNav、NavHarness 与 EvoLife。目标导航方法与性能排行榜见[目标导航篇](/VLN-Papers-Extended/)；指令跟随方法与排行榜见[指令跟随篇](/VLN-Papers/)。本篇论文在标准基准上的成绩已列入对应榜单，全部榜单汇总在[具身导航排行榜](/VLN-Leaderboard/)。
 
@@ -3778,6 +3778,171 @@ $$
 
 ---
 
+## 30. ScoutNav (2026)
+{: id="scoutnav"}
+———取证交给本地模型，动作留给 API 模型，免训练 Agentic VLN 的 API 费用砍掉一半
+
+📄 **Paper**: [arXiv:2611.41535](https://arxiv.org/abs/2611.41535) · [Code](https://github.com/BBYL9413/ScoutNav)
+
+---
+
+### 精华
+{: id="精华-53"}
+
+1. 按"会不会改变轨迹"给工具调用分工：查深度、翻历史帧是只读操作，出错只浪费一轮本地计算；移动和停止改变状态，才值得交给最强的模型。
+2. 切换时机不需要置信度估计或学习式路由器：本地模型第一次提出移动或停止，就是"证据够了"的信号；它的提议直接丢弃，不给 API 模型看。
+3. 交接时只传压缩后的证据包，不传本地模型的完整对话；把 API 模型最常问的问题（地面在哪、能走多远）预先从深度算好写成文字，能省掉大量重复查询。
+4. 省钱主要来自"API 模型只负责选动作、读取次数有上限"的协议本身，本地模型的证据和航点修复则负责把成功率拉回 API-only 的水平。
+5. 强制决策轮只开放移动、不开放停止：被逼着出手的 API 模型倾向于选终止选项，放开停止会让 SR 从 79.0 掉到 46.0。
+
+---
+
+### 1. 研究背景/问题
+{: id="1-研究背景问题-52"}
+
+AgenticNav、HarnessVLN 这类工具调用式导航 Agent 让 VLM 在行动前查询深度、回看历史视图，但全程由一个强 API 模型驱动时，每一次中间查询都要重新发送四路视图、BEV 地图和本步全部历史，一次移动背后往往是多轮昂贵推理。论文统计，API-only Agent 有 78.3% 的费用花在只取证、不行动的轮次上。已有的高效 VLN 方法（COSMO、ProFocus）降低的是单次推理成本，仍然让每个决策走同一个模型；模型级联（FrugalGPT、RouteLLM）把整个查询路由给某一个模型，又需要从部分观测预测"什么时候能信任小模型"。
+
+---
+
+### 2. 主要方法/创新点
+{: id="2-主要方法创新点-50"}
+
+<div align="center">
+  <img src="/images/vln/ScoutNav-overview.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1323/835" />
+<figcaption>ScoutNav 总览：本地 Scout 循环调用深度与回看工具取证，Harness 把证据压缩成带场景草图的证据包交给 API Decider；Decider 选择动作，被碰撞检查拒绝的航点由 Scout 在原方向附近修复</figcaption>
+</div>
+
+**整体框架**
+
+ScoutNav 沿用 AgenticNav 的观测与工具接口，由三部分组成：本地开源 VLM **Scout** 负责"看"（取证），API VLM **Decider** 负责"做"（选动作），**Harness** 负责把两者串起来——组装证据包、校验每一次移动、修复被拒绝的航点。整个系统不训练任何导航策略，也不训练路由器。
+
+**工具划分**
+
+每个决策步，Agent 接收指令 $L$、四路 RGB-D 视图、由深度点云构建的 BEV 占据图和最近 6 步的文字历史。四个工具被分成两组：
+
+$$T_{info} = \{\texttt{query\_depth}, \texttt{recall}\}, \quad T_{act} = \{\texttt{move\_to}, \texttt{stop}\}$$
+
+`query_depth` 返回某视图归一化像素处的度量深度统计，`recall` 返回过去某个决策点的某路视图，二者只读；`move_to` 把像素反投影成 3D 目标、转向并直行至多 3 m（沿航向半宽 0.1 m 的走廊内无障碍点才执行，否则返回 reselect），`stop` 结束回合，二者改变状态。
+
+**费用模型**
+
+一回合的 API 费用为
+
+$$C = \sum_{j \in A} \left( c_{in} n_j^{in} + c_{out} (n_j^{out} + n_j^{think}) \right)$$
+
+其中 $A$ 是本回合的 API 调用集合，$n_j^{in}$、$n_j^{out}$、$n_j^{think}$ 分别是第 $j$ 次调用的输入、输出和推理 token。由于每一轮工具调用都要重发本步上下文，输入项占主导，只读轮次的费用和行动轮次几乎一样高。
+
+**模块一：意图触发的交接（Look–Act Decoupling）**
+
+- **输入**：本步上下文 $X_t$（指令、视图、BEV、历史）。
+- **处理**：Scout（Qwen3.8-27B，本地 vLLM 部署，不开扩展推理）逐轮发起工具调用；只要调用全属 $T_{info}$ 就执行并把结果追加到 Scout 上下文。一旦 Scout 提出 `move_to` 或 `stop`，本步立即升级给 Decider——这个提议既不执行，也不展示给 Decider。Scout 用完轮次预算同样触发升级，因此每个决策步恰好交接一次。
+- **输出**：交给 Decider 的控制权。Decider 至多再请求 $K=3$ 次只读调用，用完后进入强制轮，此时只提供 `move_to`。
+- **设计动机**：Scout 的错误取证只浪费一次本地调用，不会改变 Agent 状态；每一次状态改变都由 Decider 选择，或在航点被拒后限制在 Decider 的原方向内。这种不对称让系统不需要任何置信度判断就能安全地把取证外包出去。
+
+> **举个例子**：同一步里，API-only Agent 可能是"查深度 → 回看第 2 步 → 再查深度 → move_to"，4 次 API 调用、每次都重发四路视图和 BEV。ScoutNav 里前三轮由 Scout 在本地完成，Scout 刚说"该走了"就交给 Decider；Decider 拿着证据包直接 move_to，只花 1 次 API 调用。论文用 Gemini-3.8-Flash 统计，每回合 API 调用从 53.5 次降到 33.2 次。
+
+```mermaid
+graph TD
+    A["本步上下文: 指令 + 四路视图 + BEV + 历史"] --> B["Scout 本地取证"]
+    B --> C{"Scout 的调用是否全为只读?"}
+    C -- "是: query_depth / recall" --> B
+    C -- "否: 提出 move_to / stop" --> D["丢弃提议, 组装证据包"]
+    D --> E["Decider (API) 决策, 至多再读 K=3 次"]
+    E --> F{"Decider 选择"}
+    F -- "stop" --> G["结束回合"]
+    F -- "move_to 可执行" --> H["执行移动, 进入下一步"]
+    F -- "move_to 被拒" --> I["Scout 在原方向 45 度内修复"]
+    I -- "找到可行航点" --> H
+    I -- "找不到" --> E
+```
+
+**模块二：证据包与场景草图**
+
+- **输入**：Scout 本步取得的深度读数、回看的历史视图，以及当前深度点云。
+- **处理**：把 Scout 的完整工具对话替换成紧凑证据包，包括 (i) 本步观测（四路视图、BEV、文字历史，只给一次）；(ii) Scout 的深度读数，以文字呈现；(iii) Scout 回看的历史视图；(iv) Harness 从深度算出的几何场景草图。草图有两部分：每路视图下半部 3×3 网格像素的**地面深度网格**；以及从 -150° 到 180°、每 30° 一个航向的**可通行距离剖面**——沿该航向半宽 $r_a$ 的走廊内最近障碍点的距离，上限 6 m。
+- **输出**：一段约增加 350 token 的证据包，例如 "view 3 RIGHT: 1.1/4.1/1.0 ..."、"right 3.5 m, 60 deg right 1.1 m, ..."。
+- **设计动机**：只给 (i)–(iii) 时，大约一半的升级步把读取预算全花在 `query_depth` 上，而且查询点大多落在地面——Decider 主要在问"地面在哪、能走多远"。这两个问题都能由深度精确回答，于是由 Harness 提前算好。可通行距离剖面用的是和 `move_to` 相同的走廊检查，所以它直接告诉 Decider 哪些航向能走多远。
+
+**模块三：保持意图的航点修复**
+
+- **输入**：被碰撞检查拒绝的 `move_to`、Decider 给出的理由、拒绝信息（含该方向的可通行距离）。
+- **处理**：拒绝通常是几何原因——目标像素在门框后面一点，或离障碍太近——方向本身多半是对的。Harness 把这些交给 Scout，Scout 在与原航向偏差不超过 45° 的范围内找一个可执行的移动：要么在视图里重选更近或更靠开阔处的地面点（至多 3 轮），要么从 Harness 在 15° 转向网格上枚举出的、已通过碰撞检查的候选航向中选一个。
+- **输出**：可执行的航点；找不到时把拒绝信息退回给 Decider。
+- **设计动机**：省下一轮 API 调用。Scout 决定"怎么走"，但从不决定"去哪"。
+
+**推理流程要点**
+
+- 所有 Decider 用提供商默认推理设置；GPT-6-Astra 例外，用最高推理强度，因为作者发现它在默认设置下几乎不推理就直接决策。
+- 强制轮不提供 `stop`：初版 Harness 允许强制轮停止，Decider 在 100 个回合里有 63 个在强制轮直接停止（中位数在第 2 个决策步、离目标 5.6 m），SR 只有 46.0；改为只给 `move_to` 后 SR 为 79.0。
+
+---
+
+### 3. 核心结果/发现
+{: id="3-核心结果发现-51"}
+
+**评测设置**：R2R-CE val-unseen 的 Rand100 协议（Open-Nav 固定抽取的 100 条回合，覆盖 10 个场景），四路 90° 视图 + 深度，单次运行。没有全量 1839 条回合的结果，也没有 RxR-CE 结果。API-only 基线是作者按论文复现的 AgenticNav（原文未开源代码与提示词），复现 SR 77.0、原文报告 76.0。
+
+**主结果（R2R-CE Rand100）**
+
+| 方法 | 骨干 | NE↓ | OSR↑ | SR↑ | SPL↑ | nDTW↑ |
+|---|---|---|---|---|---|---|
+| HarnessVLN | GPT-5.5 | 4.2 | 77.0 | 58.0 | 35.8 | 46.7 |
+| AgenticNav | Gemini-3.7-Flash | 3.5 | 78.0 | 76.0 | **66.5** | 69.4 |
+| AgenticNav（复现） | Gemini-3.8-Flash | 3.8 | 81.0 | 77.0 | 61.0 | 69.9 |
+| ScoutNav | Gemini-3.8-Flash | 3.6 | 86.0 | 79.0 | 57.7 | 63.9 |
+| ScoutNav | GPT-5.5 | 5.1 | 59.0 | 54.0 | 45.6 | 59.0 |
+| ScoutNav | GPT-6-Astra（最高推理） | **2.8** | **88.0** | **86.0** | 66.1 | **70.5** |
+
+<div align="center">
+  <img src="/images/vln/ScoutNav-sr-osr-cost.webp" width="70%" loading="lazy" decoding="async" style="aspect-ratio:669/894" />
+<figcaption>R2R-CE Rand100 上的 SR 与 OSR：圆点大小表示每回合 API token 数，三种 API 模型下 ScoutNav 都用更少 token 取得不低于 API-only 的成功率</figcaption>
+</div>
+
+**API 费用（按官方标价、不计缓存折扣）**
+
+| Decider | 方案 | SR | API 调用/回合 | 费用/回合（美元） | 相对费用 |
+|---|---|---|---|---|---|
+| Gemini-3.8-Flash | API-only | 77.0 | 53.5 | 0.600 | 100% |
+| Gemini-3.8-Flash | ScoutNav | 79.0 | 33.2 | 0.328 | 54.7% |
+| GPT-5.5 | API-only | 52.0 | 16.7 | 0.565 | 100% |
+| GPT-5.5 | ScoutNav | 54.0 | 7.6 | 0.282 | 49.9% |
+| GPT-6-Astra | API-only | 82.0 | 20.7 | 1.873 | 100% |
+| GPT-6-Astra | ScoutNav | 86.0 | 11.0 | 0.871 | 46.5% |
+
+- **成功率提升不显著，省钱是确定的**：作者明确说两组配对 SR 差异都不具统计显著性；但三种 Decider 下 API 费用都降到 API-only 的 46.5%–54.7%，token 数少 48%–55%。ScoutNav 另外每回合发起约 27.1 次本地 Scout 调用。
+- **钱花在哪**：API-only Agent 的费用 78.3% 来自只读轮次（回看 41.0%、查深度 37.3%）。ScoutNav 里 API 模型的深度轮次从每回合 22.2 次降到 6.9 次，回看从 27.2 次降到 15.2 次；剩余费用主要是 Decider 交接后的回看（占 40.7%）。
+- **路径质量是代价**：Gemini 配置下 SPL 从 61.0 降到 57.7，路径从 15.8 m 变长到 19.8 m。原因是 70.9% 的移动发生在读取预算用完后的强制轮，这些移动有 31.0% 掉头（自愿移动只有 12.3%）。往证据包里补起点全景和上一步前视图（$K=4$）后，强制移动降到 42.4%，SPL 回到 60.9，费用升到每回合 0.401 美元；改为要求 Decider 确认连续第二次掉头则无效（SPL 55.1）——作者据此认为 Decider 缺的是视觉上下文，而不是思考。
+
+**消融（Gemini-3.8-Flash 作 Decider）**
+
+| 变体 | SR | SPL | nDTW | Decider 调用/回合 |
+|---|---|---|---|---|
+| ScoutNav（完整） | 79.0 | 57.7 | 63.9 | 33.2 |
+| 去掉场景草图 | 77.0 | 55.9 | 62.8 | 35.9 |
+| 去掉航点修复 | 69.0 | 51.3 | 60.5 | 33.5 |
+| 去掉证据包（传完整对话） | 73.0 | 47.7 | 51.4 | 44.1 |
+| 去掉 Scout 取证（只保留协议） | 72.0 | 51.8 | — | 36.8 |
+
+最后一行来自附录 C：保留交接协议、预算和场景草图，但不让 Scout 取证，费用与 ScoutNav 几乎相同（每回合 0.329 美元），SR 却降到 72.0。说明省钱来自协议，成功率靠 Scout 的证据和修复维持。换成更小的 Scout（Qwen3.5-9B / 4B）时 SR 为 81.0 / 75.0，费用仍为 API-only 的 45.8% / 48.7%，与 27B 的差异不显著（McNemar 检验 p = 0.82 / 0.50）。
+
+**真机**
+
+<div align="center">
+  <img src="/images/vln/ScoutNav-real-world.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1323/1809" />
+<figcaption>真机零样本导航：四段 Unitree Go2 EDU 与一段 Unitree G1 在办公楼按语音指令行走并在蓝色垃圾桶、第二部电梯、黄色沙发、绿植、棕色门旁停下</figcaption>
+</div>
+
+Unitree Go2 EDU 与 G1 上部署，Insta360 全景相机提供四路视图、RealSense D455 提供深度，Scout 与 Harness 跑在本地 A800 服务器，只有 Gemini-3.8-Flash Decider 走云端 API。论文只展示五段定性示例，没有真机成功率。
+
+---
+
+### 4. 局限性
+{: id="4-局限性-51"}
+
+全部数字来自 100 条回合的单次运行，4 个点的 SR 差距只相当于 4 个回合，主结果中的 GPT-6-Astra 还用了最高推理强度；API 模型会更新和下线（原文基线用的 Gemini-3.7-Flash 已停用），结果难以精确复现。每个决策步仍有多次模型调用，真机上的延迟与深度、里程计噪声尚未量化。
+
+---
+
 # 参考资料
 {: id="navigation-references"}
 
@@ -3813,6 +3978,7 @@ $$
 27. **AgenticJevNav** (2026). 让执行异常触发复核，让过期决策退出控制回路. arXiv: [2611.19912v1](https://arxiv.org/abs/2611.19912v1)
 28. **SuperNav-1.5** (2026). 把语义记忆绑到占据地图，让机器人能回到见过的地方. arXiv: [2611.29912v2](https://arxiv.org/abs/2611.29912v2)
 29. **Navigent** (2026). Navigent: A Geometry-Grounded Agentic Framework for Vision Language Navigation. arXiv: [2611.34249](https://arxiv.org/abs/2611.34249)
+30. **ScoutNav** (2026). 取证交给本地模型，动作留给 API 模型，免训练 Agentic VLN 的 API 费用砍掉一半. arXiv: [2611.41535](https://arxiv.org/abs/2611.41535) · Code: [BBYL9413/ScoutNav](https://github.com/BBYL9413/ScoutNav)
 
 <script>
 (function () {
@@ -3846,6 +4012,7 @@ $$
     { m: "H2E", t: ['端到端', '连续环境', '数据增强'] },
     { m: "AgenticJevNav", t: ['Agentic', '零样本', '连续环境', '实机部署'] },
     { m: "Navigent", t: ['Agentic', '连续环境', '实机部署'] },
+    { m: "ScoutNav", t: ['Agentic', '零样本', '连续环境', '加速优化', '实机部署'] },
   ];
 
   // 其余两篇文章的论文清单。各篇的 .paper-section 只在本页存在，
@@ -3936,6 +4103,7 @@ $$
     { n: "24. EgoPathBench (2026)", a: "egopathbench", url: "/VLN-Papers-Extended/", label: "目标导航篇", t: ['数据集', '零样本', 'CoT', '连续环境'] },
     { n: "25. VLingNav (2026)", a: "vlingnav", url: "/VLN-Papers-Extended/", label: "目标导航篇", t: ['双系统', '连续环境', 'CoT'] },
     { n: "26. X-NavDP (2026)", a: "x-navdp", url: "/VLN-Papers-Extended/", label: "目标导航篇", t: ['扩散模型', '强化学习', '连续环境', '实机部署'] },
+    { n: "27. Frontier-as-Token (2026)", a: "frontier-as-token", url: "/VLN-Papers-Extended/", label: "目标导航篇", t: ['零样本', 'BEV'] },
   ];
 
   var ALL_TAGS = ['双系统', '端到端', 'Agentic', 'CoT', '扩散模型', '拓扑图', 'SLAM', '高斯表示',

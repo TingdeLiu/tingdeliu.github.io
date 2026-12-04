@@ -1,13 +1,13 @@
 {
   "source": "_posts/research/2026-01-05-VLN-Papers-InstructionFollowing.md",
   "translation": "_translations/en/research/VLN-Papers.md",
-  "reviewed_on": "2026-12-01",
-  "source_revision_date": "2026-12-01",
+  "reviewed_on": "2026-12-04",
+  "source_revision_date": "2026-12-04",
   "sections": {
-    "metadata": "f07fcfd867442cb55ba59ed71e5fdc03b7b7a5794f24cd82a7f7e5837563695a",
+    "metadata": "8f5339a7a8fd1bf28aff2bfbaf11c84c7db174e906d2ea0e77079469c5b52a43",
     "introduction": "05837fdefdeb710af454a635dc9bc78e60583324966f080a985fd08714a6d8e2",
     "性能排行榜": "f3c2c6abb83a0c720a6b0bf842fca7c0bf564af2922ca8ff70e6c4ba0cd4afd3",
-    "① R2R-CE": "ce0445e065004f90af73e8c45e8ebaecc1237537c883f25d323acf45f92f0097",
+    "① R2R-CE": "0447f82f3b5f06c8216c9501c912eb52c05d27072d9f381e94bb4da6e7331179",
     "② RxR-CE": "ca6ad3493e6e36194db0d1a1008375ef4f5015a3450dbbe84c4191adae108162",
     "③ R2R · REVERIE · SOON": "a7fb991acc6e84060b296b792a64280b7cb426c2539a9e080b361edad2a6dad1",
     "⑨ LHPR-VLN · 长程多阶段导航": "119287e1ea0ce041fb2313aa02cf363eda79b70748c1b06b0b4338c16d019baa",
@@ -475,8 +475,8 @@
     "paper:efficient-vln / 3. 核心结果/发现": "a3bf6d4a5a1041cc7eaef477467a323fed57f3a1d20a50744ba80a1f2ce669cd",
     "paper:efficient-vln / 4. 局限性": "77aae7497f2a6b52ed206608e4c6e139c7db848984bde1314b9c303bba45d74c",
     "参考资料": "37b0f14294c325d590ec513f27a4d22572998634a6132090258473b1ca1b7f2b",
-    "已发表论文（会议 / 期刊）": "cd643459e93d5c2413889339a62ca1db3819bc3597308720d202cb5d09b05078",
+    "已发表论文（会议 / 期刊）": "309f9a4cdf8951de66684fd92c50c9d187b846d81b94b1fa94abb40edf5ce9da",
     "论文引用": "aca4897b609cd4d418457c872f8afe7921d9f0d208842b72828dd9fc07b46696",
-    "已迁移的论文精读": "dbf4f2734ef3baad8a54eb986622b19328ef115509879a936282a4523e7ec8e5"
+    "已迁移的论文精读": "d9efe821120da69f2d968ca33fe816eb17c7445a22d4e516b1e0ffd85d4855c0"
   }
 }

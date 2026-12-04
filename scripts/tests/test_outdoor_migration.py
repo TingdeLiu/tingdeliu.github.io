@@ -11,8 +11,8 @@ EN = ROOT / '_translations/en/research'
 class OutdoorMigrationTests(unittest.TestCase):
     def test_single_reading_and_contiguous_numbering(self):
         for path, count in [
-            (CN / '2026-01-06-VLN-Papers-ObjectNav.md', 26),
-            (EN / 'VLN-Papers-Extended.md', 26),
+            (CN / '2026-01-06-VLN-Papers-ObjectNav.md', 27),
+            (EN / 'VLN-Papers-Extended.md', 27),
             (CN / '2026-01-06-VLN-Papers-Outdoor.md', 9),
         ]:
             text = path.read_text(encoding='utf-8')
