@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "技术随笔：16G 显卡本地部署 Qwen4-35B-A3B，从安装到 100 万上下文"
+title: "Qwen4-35B-A3B：16G 显卡本地部署实测"
 date:   2026-12-06
 tags: [Local LLM, Qwen4, MoE, Quantization, Long-Context, Strata]
 categories: blog
