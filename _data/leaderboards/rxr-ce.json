@@ -48,7 +48,7 @@
     {"model": "LightNav-0 (单目)", "link": "lightnav-0", "year": 2026, "paradigm": "训练", "base": "Qwen3-VL-4B", "SR": "73.6", "SPL": "64.5", "NE": "3.66", "OSR": "–", "code": "https://github.com/lightorigins/LightNav-0"},
     {"model": "Qwen-RobotNav (单目)", "link": "qwen-robotnav", "year": 2026, "paradigm": "训练", "base": "Qwen3-VL-8B", "SR": "73.4", "SPL": "63.5", "NE": "4.16", "OSR": "–", "code": "否"},
     {"model": "AstraNav-World (多目)", "link": "astranav-world", "year": 2025, "paradigm": "训练", "base": "Qwen2.5-VL-3B", "SR": "72.9", "SPL": "61.5", "NE": "3.82", "OSR": "–", "code": "https://github.com/amap-cvlab/AstraNav-World"},
-    {"model": "RSI-Nav", "link": "rsi-nav", "year": 2026, "paradigm": "训练", "base": "Qwen3.5-9B", "SR": "72.4", "SPL": "56.5", "NE": "3.53", "OSR": "–", "code": "https://github.com/OpenGVLab/RSI-Nav"},
+    {"model": "RSI-Nav (单目)", "link": "rsi-nav", "year": 2026, "paradigm": "训练", "base": "Qwen3.5-9B", "SR": "72.4", "SPL": "56.5", "NE": "3.53", "OSR": "–", "code": "https://github.com/OpenGVLab/RSI-Nav"},
     {"model": "Image2Nav (180° FOV)", "link": "image2sim", "year": 2026, "paradigm": "训练", "base": "Qwen3-VL-4B", "SR": "70.7", "SPL": "59.1", "NE": "3.74", "OSR": "–", "code": "https://github.com/MrZihan/Image2Sim"},
     {"model": "AgentVLN (单目)", "link": "agentvln", "year": 2026, "paradigm": "训练", "base": "Qwen2.5-VL-3B", "SR": "69.5", "SPL": "61.3", "NE": "3.92", "OSR": "–", "code": "https://github.com/Allenxinn/AgentVLN"},
     {"model": "CorrectNav (单目)", "link": "correctnav", "year": 2025, "paradigm": "训练", "base": "–", "SR": "69.3", "SPL": "63.3", "NE": "4.09", "OSR": "–", "code": "https://github.com/owlet914/CorrectNav"},

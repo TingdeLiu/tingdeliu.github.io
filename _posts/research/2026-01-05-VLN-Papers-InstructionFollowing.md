@@ -4,7 +4,7 @@ lang: zh-CN
 translation_id: vln-papers
 permalink: /VLN-Papers/
 title: "VLN 论文精读：指令跟随篇"
-date: 2026-12-04
+date: 2026-12-06
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: true
@@ -59,7 +59,7 @@ excerpt: "本文系统梳理 VLN 指令跟随任务的论文，涵盖 DualVLN、
 | [Image2Nav (180° FOV)](#image2sim) | 2026 | 训练 | Qwen3-VL-4B | 70.3 | 65.6 | 3.71 | 76.1 | [是](https://github.com/MrZihan/Image2Sim) |
 | [GroundingVLN (三相机)](#groundingvln) | 2026 | 训练 | Qwen3.5-4B | 69.9 | 64.1 | 3.66 | 74.8 | 否 |
 | [OmniNav (多目)](#omninav) | 2026 | 训练 | Qwen2.5-VL-3B | 69.5 | 66.1 | 3.74 | 74.6 | [是](https://github.com/amap-cvlab/OmniNav) |
-| [RSI-Nav](#rsi-nav) | 2026 | 训练 | Qwen3.5-9B | 68.6 | 58.6 | 3.70 | 78.0 | [是](https://github.com/OpenGVLab/RSI-Nav) |
+| [RSI-Nav (单目)](#rsi-nav) | 2026 | 训练 | Qwen3.5-9B | 68.6 | 58.6 | 3.70 | 78.0 | [是](https://github.com/OpenGVLab/RSI-Nav) |
 | [LightNav-0 (单目)](#lightnav-0) | 2026 | 训练 | Qwen3-VL-4B | 68.5 | 62.8 | 3.91 | 73.7 | [是](https://github.com/lightorigins/LightNav-0) |
 | [AstraNav-World (多目)](#astranav-world) | 2025 | 训练 | Qwen2.5-VL-3B | 67.9 | 65.4 | 3.86 | 73.9 | [是](https://github.com/amap-cvlab/AstraNav-World) |
 | [SeekVLN (单目，按需三视角)](#seekvln) | 2026 | 训练 | Aux-Think / NVILA-lite-8B | 67.5 | 61.4 | 3.7 | 75.2 | 否 |
@@ -67,6 +67,7 @@ excerpt: "本文系统梳理 VLN 指令跟随任务的论文，涵盖 DualVLN、
 | [AgentVLN (单目)](/Agentic-Navigation-Papers/#agentvln) | 2026 | 训练 | Qwen2.5-VL-3B | 67.2 | 64.7 | 3.88 | 73.5 | [是](https://github.com/Allenxinn/AgentVLN) |
 | [Qwen-RobotNav (单目)](#qwen-robotnav) | 2026 | 训练 | Qwen3-VL-4B | 66.9 | 60.5 | 4.22 | 73.6 | 否 |
 | [TAMP-Nav (多目)](#tamp-nav) | 2026 | 训练 | Qwen2.5-VL-7B | 66.2 | 58.8 | 3.85 | 74.5 | [是](https://github.com/ZJU-OmniAI/Embodied-Omni) |
+| [Qwen-RobotNav (单目)](#qwen-robotnav) | 2026 | 训练 | Qwen3-VL-8B | 65.7 | 59.6 | 4.36 | 72.7 | 否 |
 | [Dual-Anchoring (单目)](#dual-anchoring) | 2026 | 训练 | LLaVA-Video-7B | 65.6 | 62.1 | – | – | 否 |
 | [AwareVLN (单目)](#awarevln) | 2026 | 训练 | Vicuna-7B | 65.4 | 55.1 | 4.02 | 73.5 | [是](https://github.com/GWxuan/AwareVLN) |
 | [CorrectNav (单目)](#correctnav) | 2025 | 训练 | – | 65.1 | 62.3 | 4.24 | 67.5 | [是](https://github.com/owlet914/CorrectNav) |
@@ -94,7 +95,7 @@ excerpt: "本文系统梳理 VLN 指令跟随任务的论文，涵盖 DualVLN、
 | [VLN-R1 (单目)](#vln-r1) | 2025 | 训练 | Qwen2-VL-2B | 25.6 | 20.5 | 10.2 | 37.5 | 否 |
 | [OneVLA (单目)](#onevla-a-unified-framework-for-embodied-tasks) | 2026 | 训练 | Qwen2.5-VL-3B | – | – | – | 68.6 | [是](https://github.com/linglingxiansen/OneVLA) |
 
-注：NavFoM 为四视角结果（单视角为 SR 56.2 / SPL 51.2）；DGNav 沿用 ETPNav 的全景 RGB-D 输入；DualVLN 与 StreamVLN 为同口径单视角对比；VLN-Cache 为对 DualVLN 的加速方案，几乎无损（基线 64.3 / 58.5）。 StreamVLN 取 arXiv v2（ICRA 2026 版）的 StreamVLN† 数字（用了 ScaleVLN 子集等额外数据），v1 为 56.9 / 51.9，其他论文作为基线引用的多是 v1 数字。 Qwen-RobotNav 取 arXiv v3：全景行是 8B（底座 Qwen3-VL-8B），单目行是 4B（单目下 4B 的 66.9 高于 8B 的 65.7；8B 单目为 65.7 / 59.6）。灰色的 GPT-6-Astra 与 AgenticNav 三行只在 R2R-CE-100 上评测：这是 Open-Nav 从 val-unseen 中固定抽取的 100 条 episode（覆盖 10 个场景），免训练方法为控制大模型调用成本普遍只报这一子集。1 条 episode 就是 1 个百分点，SR 在 81% 附近时标准误约 4 个点（95% 区间约 73–89），全量 1839 条时约 1 个点；GPT-6-Astra 取 arXiv v2 的三次运行均值（v1 为单次 79.0 / 76.0），三次运行的标准差仅 1.5–2.5 个点，只反映运行间波动，不含这 100 个任务本身的抽样误差。这几行按 SR 排在表里、不参与加粗，与全量行的高低只作参考。
+注：NavFoM 为四视角结果（单视角为 SR 56.2 / SPL 51.2）；DGNav 沿用 ETPNav 的全景 RGB-D 输入；DualVLN 与 StreamVLN 为同口径单视角对比；VLN-Cache 为对 DualVLN 的加速方案，几乎无损（基线 64.3 / 58.5）。 StreamVLN 取 arXiv v2（ICRA 2026 版）的 StreamVLN† 数字（用了 ScaleVLN 子集等额外数据），v1 为 56.9 / 51.9，其他论文作为基线引用的多是 v1 数字。 Qwen-RobotNav 取 arXiv v3：全景行是 8B，单目 4B 与 8B 分列（单目下 4B 的 66.9 反而高于 8B 的 65.7）。标「100 条子集」的灰色行（GPT-6-Astra、ScoutNav、Talk2Escape、AgenticNav）只在 R2R-CE-100 上评测：这是 Open-Nav 从 val-unseen 中固定抽取的 100 条 episode（覆盖 10 个场景），免训练方法为控制大模型调用成本普遍只报这一子集。1 条 episode 就是 1 个百分点，SR 在 81% 附近时标准误约 4 个点（95% 区间约 73–89），全量 1839 条时约 1 个点；GPT-6-Astra 取 arXiv v2 的三次运行均值（v1 为单次 79.0 / 76.0），三次运行的标准差仅 1.5–2.5 个点，只反映运行间波动，不含这 100 个任务本身的抽样误差。这几行按 SR 排在表里、不参与加粗，与全量行的高低只作参考。
 
 补充：NavGPT-3 两行分别为 GPT-6 Astra Planner + 8B VLA 的完整系统，以及独立的 NavGPT VLA 8B，均使用四视角与全量 Val-Unseen；其 VLA 经过导航数据训练，两行均归为“训练”，不能因 Planner 无导航微调就标为免训练。81.51 为完整系统的 SR，SPL 70.42 仍低于 Robostral Navigate 的 74.2；已公开代码包含 VLA 推理、Harness 与仿真评测，实机部署运行时代码仍待另行发布。
 
@@ -126,7 +127,7 @@ ScoutNav 两行同样只在 R2R-CE-100 上单次运行：本地 Qwen3.8-27B 负�
 | [LightNav-0 (单目)](#lightnav-0) | 2026 | 训练 | Qwen3-VL-4B | 73.6 | 64.5 | 3.66 | – | [是](https://github.com/lightorigins/LightNav-0) |
 | [Qwen-RobotNav (单目)](#qwen-robotnav) | 2026 | 训练 | Qwen3-VL-8B | 73.4 | 63.5 | 4.16 | – | 否 |
 | [AstraNav-World (多目)](#astranav-world) | 2025 | 训练 | Qwen2.5-VL-3B | 72.9 | 61.5 | 3.82 | – | [是](https://github.com/amap-cvlab/AstraNav-World) |
-| [RSI-Nav](#rsi-nav) | 2026 | 训练 | Qwen3.5-9B | 72.4 | 56.5 | 3.53 | – | [是](https://github.com/OpenGVLab/RSI-Nav) |
+| [RSI-Nav (单目)](#rsi-nav) | 2026 | 训练 | Qwen3.5-9B | 72.4 | 56.5 | 3.53 | – | [是](https://github.com/OpenGVLab/RSI-Nav) |
 | [Image2Nav (180° FOV)](#image2sim) | 2026 | 训练 | Qwen3-VL-4B | 70.7 | 59.1 | 3.74 | – | [是](https://github.com/MrZihan/Image2Sim) |
 | [AgentVLN (单目)](/Agentic-Navigation-Papers/#agentvln) | 2026 | 训练 | Qwen2.5-VL-3B | 69.5 | 61.3 | 3.92 | – | [是](https://github.com/Allenxinn/AgentVLN) |
 | [CorrectNav (单目)](#correctnav) | 2025 | 训练 | – | 69.3 | 63.3 | 4.09 | – | [是](https://github.com/owlet914/CorrectNav) |
@@ -183,14 +184,15 @@ ScoutNav 两行同样只在 R2R-CE-100 上单次运行：本地 Qwen3.8-27B 负�
 | GR-DUET (全景) | 2025 | GSA-R2R (ID) | 训练 | – | 69.3 | 64.3 | 3.1 | – | [是](https://github.com/honghd16/GSA-VLN) |
 | [Slow4fast-VLN (全景)](#slow4fast-vln) | 2026 | GSA-R2R (OOD) | 训练 | – | **58.4** | **52.9** | **4.2** | – | [是](https://github.com/yl6017339/Slow4Fast-VLN) |
 | GR-DUET (全景) | 2025 | GSA-R2R (OOD) | 训练 | – | 56.6 | 51.5 | 4.4 | – | [是](https://github.com/honghd16/GSA-VLN) |
-| [DUET (全景)](#duet) | 2022 | REVERIE | 训练 | – | **52.51** | **36.06** | – | **56.91** | [是](https://github.com/cshizhe/VLN-DUET) |
-| [CA-VLN (全景)](/Agentic-Navigation-Papers/#ca-vln) | 2026 | REVERIE | 训练 | LLaVA-7B | 51.0 | 35.5 | – | 56.3 | 否 |
+| [R³ (全景)](#r3) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | REVERIE | 训练 | GPT-4o | **53.76** | **42.14** | – | – | 否 |
+| [CA-VLN (全景)](/Agentic-Navigation-Papers/#ca-vln) | 2026 | REVERIE | 训练 | LLaVA-7B | 51.0 | 35.5 | – | **56.3** | 否 |
+| [DUET (全景)](#duet) | 2022 | REVERIE | 训练 | – | 46.98 | 33.73 | – | 51.07 | [是](https://github.com/cshizhe/VLN-DUET) |
 | [GridMM (全景)](https://arxiv.org/abs/2307.12907) | 2023 | SOON | 训练 | – | **37.46** | **24.81** | – | **53.39** | – |
 | [CA-VLN (全景)](/Agentic-Navigation-Papers/#ca-vln) | 2026 | SOON | 训练 | LLaVA-7B | 37.32 | – | – | – | 否 |
 | [DUET (全景)](#duet) | 2022 | SOON | 训练 | – | 36.28 | 22.58 | – | 50.91 | [是](https://github.com/cshizhe/VLN-DUET) |
 | [GBE (全景)](https://arxiv.org/abs/2103.17138) | 2021 | SOON | 训练 | – | 19.52 | 13.34 | – | 28.54 | – |
 
-注：SOON 组均取 val-unseen，RGSPL（物体定位）DUET 3.75、GridMM 3.91、GBE 1.16。R2R 与 REVERIE 两组里，DUET 与 R2R 基线取原文 Test-Unseen 划分的成绩，其余取 val-unseen，按同一基准合并比较。VLN-Imagine 为 DUET-Imagine 的 R2R val-unseen 结果（DUET 基线 71.52 / 60.41）。GSA-R2R 区分住宅（ID，Test-R-Basic）与非住宅（OOD，Test-N-Basic）场景，Slow4fast-VLN 相对 GR-DUET 性能有所提升。REVERIE 基准另用 RGS / RGSPL 指标：R³ 为 53.76 / 42.14 / 37.94 / 29.86（SR/SPL/RGS/RGSPL），Uncertainty-Aware Gaussian Map 的 RGS / RGSPL 为 37.65 / 27.01。 连续环境版 REVERIE-CE 目前有两篇报告，均为 val-unseen：Image2Nav（180° FOV）SR 53.7 / SPL 42.7 / NE 5.08 / OSR 59.5；[H2E](/Agentic-Navigation-Papers/#h2e)（四路 RGB，全部 3,189 个回合，VLA 须自行停止）SR 44.9 / SPL 38.4 / NE 6.90 / OSR 50.1。两者的观测与评测设置不同，动作空间也与离散 REVERIE 不同，因此不并入本表。
+注：SOON 组均取 val-unseen，RGSPL（物体定位）DUET 3.75、GridMM 3.91、GBE 1.16。R2R 组里，DUET 与 R2R 基线取原文 Test-Unseen 划分的成绩，其余取 val-unseen，按同一基准合并比较；REVERIE 组全部取 val-unseen（DUET 的 Test-Unseen 为 SR 52.51 / SPL 36.06 / OSR 56.91）。VLN-Imagine 为 DUET-Imagine 的 R2R val-unseen 结果（DUET 基线 71.52 / 60.41）。GSA-R2R 区分住宅（ID，Test-R-Basic）与非住宅（OOD，Test-N-Basic）场景，Slow4fast-VLN 相对 GR-DUET 性能有所提升。REVERIE 另用 RGS / RGSPL 衡量物体定位：R³ 为 37.94 / 29.86，DUET 为 32.15 / 23.03；Uncertainty-Aware Gaussian Map 只报告了 RGS / RGSPL（37.65 / 27.01），没有 SR，未列入 REVERIE 组。连续环境版 REVERIE-CE 目前有两篇报告，均为 val-unseen：Image2Nav（180° FOV）SR 53.7 / SPL 42.7 / NE 5.08 / OSR 59.5；[H2E](/Agentic-Navigation-Papers/#h2e)（四路 RGB，全部 3,189 个回合，VLA 须自行停止）SR 44.9 / SPL 38.4 / NE 6.90 / OSR 50.1。两者的观测与评测设置不同，动作空间也与离散 REVERIE 不同，因此不并入本表。
 
 <!-- /leaderboard:r2r-reverie -->
 
@@ -203,49 +205,43 @@ ScoutNav 两行同样只在 R2R-CE-100 上单次运行：本地 Qwen3.8-27B 负�
 
 **LH-VLN** 是任务名称，**LHPR-VLN**（Long-Horizon Planning and Reasoning in VLN）是对应的 benchmark，由 NavGen 平台生成，包含 216 个场景中的 3,260 个任务，平均 150.95 个动作步。来源：[论文（CVPR 2025）](https://arxiv.org/abs/2412.09082) · [项目与代码](https://github.com/HCPLab-SYSU/LH-VLN)。
 
-按 SR 降序、同分按 CGT 降序排列。灰色行为筛选子集或额外输入条件下的参考成绩；加粗仅表示相同评测设置内的非零最优成功率指标（或最低 NE），不含灰色行。年份指结果来源发表年份；– 表示未报告或未核实。
+按评测设置分组：先列 [B] 汇总结果，再列 [A] 的 3–4 与 2–3 子任务组，最后是 114 条子集 [D]；组内按 SR 降序，同分按 CGT 降序、再按 NE 升序，灰色行放在组末。灰色行为筛选子集或额外输入条件下的参考成绩；加粗仅表示相同评测设置内的非零最优成功率指标（或最低 NE），不含灰色行。年份指结果来源发表年份；– 表示未报告或未核实。
 
 | 模型 | 年份 | 范式 | 基模 | 评测设置 | SR ↑ | ISR ↑ | CSR ↑ | CGT ↑ | NE ↓ | 开源 |
 |:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
-| GPT-6-Astra Max + ICL (多目) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">114 条子集 · 10× 预算</span> [D] | 2026 | 免训练 | GPT-6-Astra | 114 条子集 · 5,000 步 | 28.95 | 62.87 | 52.97 | 52.58 | – | – |
-| GPT-6-Astra Max + ICL (多目) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">114 条子集 · 1× 预算</span> [D] | 2026 | 免训练 | GPT-6-Astra | 114 条子集 · 500 步 | 21.05 | 54.68 | 44.55 | 43.91 | – | – |
-| Claude Code Opus-5 <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">报告中的 Agent 对照</span> [D] | 2026 | 免训练 | Opus-5 | 114 条子集 · – 步 | 5.26 | 26.87 | 17.82 | 17.84 | – | – |
 | [FantasyVLN](https://github.com/Fantasy-AMAP/fantasy-vln) [B] | 2026 | 训练 | – | 汇总 | **2.44** | **11.01** | **9.64** | **8.99** | – | [是](https://github.com/Fantasy-AMAP/fantasy-vln) |
 | Aux-Think [B] | 2026 | 训练 | – | 汇总 | 0.65 | 3.16 | 2.04 | 1.47 | – | – |
+| MGDM [B] | 2026 | 训练 | Vicuna-7B v0 | 汇总 | 0.00 | 2.34 | 1.65 | 2.91 | – | [是](https://github.com/HCPLab-SYSU/LH-VLN) |
+| GPT-4 + NaviLLM <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> [B] | 2026 | 训练 | – | 汇总 | 0.00 | 2.19 | 1.45 | 2.61 | – | – |
+| CoT-VLA [B] | 2026 | 训练 | – | 汇总 | 0.00 | 0.00 | 0.00 | 0.00 | – | – |
+| WorldVLA [B] | 2026 | 训练 | – | 汇总 | 0.00 | 0.00 | 0.00 | 0.00 | – | – |
 | [MGDM (多目)](https://github.com/HCPLab-SYSU/LH-VLN) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> (Finetuned) [A] | 2025 | 训练 | Vicuna-7B v0 | 3–4 子任务 | 0.0 | **4.69** | **3.30** | **5.83** | **1.23** | [是](https://github.com/HCPLab-SYSU/LH-VLN) |
 | NaviLLM (多目) (Finetuned) [A] | 2025 | 训练 | – | 3–4 子任务 | 0.0 | 3.54 | 2.53 | 5.24 | 9.79 | – |
 | GPT-4 + NaviLLM (多目) (Pretrain) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> [A] | 2025 | 训练 | – | 3–4 子任务 | 0.0 | 4.37 | 2.91 | 5.23 | 10.00 | – |
-| MGDM [B] | 2026 | 训练 | Vicuna-7B v0 | 汇总 | 0.00 | 2.34 | 1.65 | 2.91 | – | [是](https://github.com/HCPLab-SYSU/LH-VLN) |
-| GPT-4 + NaviLLM <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> [B] | 2026 | 训练 | – | 汇总 | 0.00 | 2.19 | 1.45 | 2.61 | – | – |
+| NaviLLM (多目) (Pretrain) [A] | 2025 | 训练 | – | 3–4 子任务 | 0.0 | 0.0 | 0.0 | 0.0 | 10.04 | – |
+| Random [A] | 2025 | – | – | 3–4 子任务 | 0.0 | 0.0 | 0.0 | 0.0 | 10.91 | – |
+| GLM-4v prompt (多目) (Zero-shot) [A] | 2025 | 免训练 | GLM-4v | 3–4 子任务 | 0.0 | 0.0 | 0.0 | 0.0 | 10.97 | – |
+| [InstructNav](https://arxiv.org/abs/2406.04882) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">额外深度 / 地图 / 寻路接口</span> [C] | 2025 | 免训练 | – | 3–4 子任务 | 0.00 | 0.00 | 0.00 | 0.00 | 8.38 | – |
 | [MGDM (多目)](https://github.com/HCPLab-SYSU/LH-VLN) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> (Finetuned) [A] | 2025 | 训练 | Vicuna-7B v0 | 2–3 子任务 | 0.0 | 0.0 | 0.0 | 0.0 | **3.54** | [是](https://github.com/HCPLab-SYSU/LH-VLN) |
 | NaviLLM (多目) (Pretrain) [A] | 2025 | 训练 | – | 2–3 子任务 | 0.0 | 0.0 | 0.0 | 0.0 | 12.11 | – |
 | GPT-4 + NaviLLM (多目) (Pretrain) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> [A] | 2025 | 训练 | – | 2–3 子任务 | 0.0 | 0.0 | 0.0 | 0.0 | 12.23 | – |
 | NaviLLM (多目) (Finetuned) [A] | 2025 | 训练 | – | 2–3 子任务 | 0.0 | 0.0 | 0.0 | 0.0 | 12.24 | – |
 | Random [A] | 2025 | – | – | 2–3 子任务 | 0.0 | 0.0 | 0.0 | 0.0 | 14.09 | – |
 | GLM-4v prompt (多目) (Zero-shot) [A] | 2025 | 免训练 | GLM-4v | 2–3 子任务 | 0.0 | 0.0 | 0.0 | 0.0 | 15.63 | – |
-| NaviLLM (多目) (Pretrain) [A] | 2025 | 训练 | – | 3–4 子任务 | 0.0 | 0.0 | 0.0 | 0.0 | 10.04 | – |
-| Random [A] | 2025 | – | – | 3–4 子任务 | 0.0 | 0.0 | 0.0 | 0.0 | 10.91 | – |
-| GLM-4v prompt (多目) (Zero-shot) [A] | 2025 | 免训练 | GLM-4v | 3–4 子任务 | 0.0 | 0.0 | 0.0 | 0.0 | 10.97 | – |
-| CoT-VLA [B] | 2026 | 训练 | – | 汇总 | 0.00 | 0.00 | 0.00 | 0.00 | – | – |
-| WorldVLA [B] | 2026 | 训练 | – | 汇总 | 0.00 | 0.00 | 0.00 | 0.00 | – | – |
 | [InstructNav](https://arxiv.org/abs/2406.04882) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">额外深度 / 地图 / 寻路接口</span> [C] | 2025 | 免训练 | – | 2–3 子任务 | 0.00 | 0.00 | 0.00 | 0.00 | 10.80 | – |
-| [InstructNav](https://arxiv.org/abs/2406.04882) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">额外深度 / 地图 / 寻路接口</span> [C] | 2025 | 免训练 | – | 3–4 子任务 | 0.00 | 0.00 | 0.00 | 0.00 | 8.38 | – |
+| GPT-6-Astra Max + ICL (多目) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">114 条子集 · 10× 预算</span> [D] | 2026 | 免训练 | GPT-6-Astra | 114 条子集 · 5,000 步 | 28.95 | 62.87 | 52.97 | 52.58 | – | – |
+| GPT-6-Astra Max + ICL (多目) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">114 条子集 · 1× 预算</span> [D] | 2026 | 免训练 | GPT-6-Astra | 114 条子集 · 500 步 | 21.05 | 54.68 | 44.55 | 43.91 | – | – |
+| Claude Code Opus-5 <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">报告中的 Agent 对照</span> [D] | 2026 | 免训练 | Opus-5 | 114 条子集 · – 步 | 5.26 | 26.87 | 17.82 | 17.84 | – | – |
 
-[A] 收录[论文 v3 Table 2](https://arxiv.org/html/2412.09082v3#S5.T2) 的多阶段任务结果，保留原文的「2–3 / 3–4 Subtasks」分组，SR 要求按指令顺序完成全部子任务；ISR 衡量独立子任务成功率，CSR 考虑前后子任务的成功依赖，CGT 在 CSR 基础上引入真值路径长度权重。成功率类指标沿用原表百分数，NE 单位为米；子任务成功不等于整个任务成功。
+**[A] LH-VLN 原论文**：收录[论文 v3 Table 2](https://arxiv.org/html/2412.09082v3#S5.T2) 的多阶段任务结果，保留原文的「2–3 / 3–4 Subtasks」分组。SR 要求按指令顺序完成全部子任务；ISR 衡量独立子任务成功率，CSR 考虑前后子任务的成功依赖，CGT 在 CSR 基础上引入真值路径长度权重。成功率类指标沿用原表百分数，NE 单位为米。原表所有模型的完整任务 SR 均为 0；MGDM 的 4.69 / 3.30 / 5.83 是 3–4 子任务组的 ISR / CSR / CGT，不能当作完整任务 SR。适配方式保留原文标签：Pretrain 为预训练模型，Finetuned 为在该数据集上微调，Zero-shot 为零样本提示。MGDM 使用 Vicuna-7B v0，导航中调用 GPT-4 生成思维链反馈，并配合多粒度动态记忆，因此标闭源 API。论文 Table 3 的 step-by-step 结果属于另一种指令粒度，不混入本表。
 
-注：开源列的 – 表示未核实该基准适配代码的公开情况。适配方式保留原文标签，Pretrain 表示使用预训练模型，Finetuned 表示在该数据集上微调，Zero-shot 表示零样本提示。MGDM 使用 Vicuna-7B v0，并结合 GPT-4 的 CoT 反馈及多粒度动态记忆。原表所有模型的完整任务 SR 均为 0；MGDM 的 4.69 / 3.30 / 5.83 是 3–4 子任务组的 ISR / CSR / CGT，不能当作完整任务 SR。论文 Table 3 的 step-by-step 结果属于另一种指令粒度，不混入本表。
+**[B] FantasyVLN 汇总结果**：来源 [FantasyVLN（CVPR 2026）Table 2、§4.1](https://arxiv.org/html/2601.13976#S4.SS1) · [代码与模型入口](https://github.com/Fantasy-AMAP/fantasy-vln)。在任务与场景均未见的测试集上评测，为汇总结果，不能与 [A] 按任务长度拆分的成绩直接比较。Aux-Think、CoT-VLA 由 FantasyVLN 作者依据论文实现，WorldVLA 基于官方代码适配 LH-VLN，这些都不是各方法原论文自行报告的成绩。MGDM 的汇总值按此文原表保留；FantasyVLN 采用的 LH-VLN 公开实现没有 GPT-4 CoT 模块，因此 [B] 行的 MGDM 不标闭源 API。
 
-来源：[FantasyVLN（CVPR 2026）Table 2、§4.1](https://arxiv.org/html/2601.13976#S4.SS1) · [代码与模型入口](https://github.com/Fantasy-AMAP/fantasy-vln)。在任务与场景均未见的测试集上评测；[B] 为汇总结果，不能与按任务长度拆分的成绩直接比较。
+**[C] InstructNav**：来自 [LH-VLN 原论文附录 §9.3 / Table 8](https://arxiv.org/html/2412.09082v3#S9.SS3)。它额外使用深度图、俯视地图及部分 Habitat 贪婪寻路接口，输入条件不同，灰色保留作参考。
 
-注：Aux-Think、CoT-VLA 由 FantasyVLN 作者依据论文实现；WorldVLA 基于官方代码适配 LH-VLN，不能把这些结果归为各方法原论文自行报告的成绩。开源列仍指该基准适配实现，– 表示未核实。MGDM 的汇总值按此文原表保留；FantasyVLN 采用 LH-VLN 公开实现，其中没有 GPT-4 CoT 模块，因此 [B] 行的 MGDM 不标闭源 API，原论文 [A] 行在导航中调用 GPT-4 生成思维链，标闭源 API。
+**[D] GPT-6-Astra 报告**：来源 [Has GPT-6-Astra Achieved Embodied Intelligence? §9.7 / Table 9](https://arxiv.org/html/2610.22471#S9.SS7)。从 205 条 unseen 测试任务中按参考轨迹上的目标可见性筛选出 114 条、25 个场景；使用三视角 RGB，并允许同一指定房间内的匹配物体作为成功目标，与 [A]、[B] 口径不同，灰色保留。ICL 使用训练场景准备的冻结知识包，不更新模型权重。10× 设置保留 1× 成功结果，仅扩展未成功任务，较早得分更高时保留该分数。Claude 对照的独立预算配置未在此节明确，记为 –，不假定与 GPT 完全相同。报告引用的 FantasyVLN / Aux-Think 成绩不视作它们在此 114 条子集上重新评测的证据。
 
-[LH-VLN 原论文附录 §9.3 / Table 8](https://arxiv.org/html/2412.09082v3#S9.SS3) 还评测了 InstructNav。它额外使用深度图、俯视地图及部分 Habitat 贪婪寻路接口，以灰色标记为不同输入条件的参考 [C]。
-
-来源：[Has GPT-6-Astra Achieved Embodied Intelligence? §9.7 / Table 9](https://arxiv.org/html/2610.22471#S9.SS7)。从 205 条 unseen 测试任务中按参考轨迹上的目标可见性筛选出 114 条、25 个场景；使用三视角 RGB，并允许同一指定房间内匹配物体作为成功目标。与原论文及 FantasyVLN 的评测口径不同，对应成绩灰显保留 [D]。
-
-注：ICL 使用训练场景准备的冻结知识包，不更新模型权重。10× 设置保留 1× 成功结果，仅扩展未成功任务，较早得分更高时保留该分数。Claude 对照的独立预算配置未在此节明确，记为 –；不假定与 GPT 完全相同。报告引用的 FantasyVLN / Aux-Think 成绩不视作它们在此 114 条子集上重新评测的证据。
-
-检索补充（2026-10-20）：[MMSP 2025 官方挑战赛](https://hcplab-sysu.github.io/LH-VLN/contest/) 提供评测与提交说明，但公开静态页未列出可核验的参赛方法成绩；[EASI 数据适配](https://huggingface.co/datasets/oscarqjh/LHPR-VLN_easi) 提供数据划分，数据卡本身没有模型成绩，暂不作为新增模型条目。
+注：开源列指该基准的适配实现，– 表示未核实其公开情况。[MMSP 2025 官方挑战赛](https://hcplab-sysu.github.io/LH-VLN/contest/) 提供评测与提交说明，但截至 2026-10-20 的检索，公开页面未列出可核验的参赛成绩；[EASI 数据适配](https://huggingface.co/datasets/oscarqjh/LHPR-VLN_easi) 只提供数据划分、没有模型成绩，两者都未作为新增条目。
 
 <!-- /leaderboard:lhpr-vln -->
 
@@ -279,26 +275,26 @@ R2R 指令放进 GRUTopia / Isaac Sim 物理引擎，由 Unitree H1 人形机器
 
 <!-- leaderboard:openuav generated from _data/leaderboards/openuav.json by scripts/leaderboards.py; do not edit -->
 
-无人机在 UE4 / AirSim 城市与自然场景中按语言描述飞向目标物体，降落在目标 20 m 内算成功，NE 单位为米。统一取 L1 辅助（高频按最近真值点给出巡航、转向、降落提示）下的 Full 子集；Test Unseen Object 换 13 类未见物体，Test Unseen Map 换 2 个未见场景
+无人机在 UE4 / AirSim 城市与自然场景中按语言描述飞向目标物体，降落在目标 20 m 内算成功，NE 单位为米。除注明外均取 L1 辅助（高频按最近真值点给出巡航、转向、降落提示）下的 Full 子集；Test Unseen Object 换 13 类未见物体，Test Unseen Map 换 2 个未见场景
 
 | 模型 | 年份 | 评测设置 | 范式 | 基模 | SR ↑ | SPL ↑ | NE ↓ | OSR ↑ | 开源 |
 |:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
 | [FreqNav (前视 + 下视)](https://arxiv.org/abs/2608.00970) | 2026 | Test Seen | 训练 | Qwen2.5-VL-3B | **51.55** | 41.67 | 64.16 | 60.79 | – |
 | [ProtoVis-Nav (前视 + 下视)](https://arxiv.org/abs/2611.17330) | 2026 | Test Seen | 训练 | Qwen3-VL-2B | 50.78 | **44.68** | **51.77** | **66.50** | [是](https://github.com/ygs0002/protovis-nav) |
-| AeroVLA | 2026 | Test Seen | 训练 | – | 47.96 | 38.54 | 65.88 | 57.69 | – |
+| [AerialVLA (前视 + 下视)](https://arxiv.org/abs/2603.14363) <span class="lb-flag">无 L1 辅助</span> | 2026 | Test Seen | 训练 | OpenVLA-7B | 47.96 | 38.54 | 65.88 | 57.69 | [是](https://github.com/XuPeng23/AerialVLA) |
 | [LongFly (五视角)](https://arxiv.org/abs/2512.22010) | 2025 | Test Seen | 训练 | Qwen2.5-3B | 36.39 | 31.07 | 60.02 | 65.87 | – |
 | [NavFoM (四视角)](#navfom) | 2025 | Test Seen | 训练 | Qwen2-7B | 29.17 | 25.03 | 93.05 | 49.24 | 否 |
 | [TravelUAV-DA](https://arxiv.org/abs/2410.07087) | 2024 | Test Seen | 训练 | Vicuna-7B | 17.45 | 15.76 | 98.66 | 48.87 | – |
 | [TravelUAV](https://arxiv.org/abs/2410.07087) | 2024 | Test Seen | 训练 | Vicuna-7B | 16.10 | 14.30 | 106.28 | 44.26 | – |
 | [CMA](https://arxiv.org/abs/2410.07087) | 2024 | Test Seen | 训练 | – | 8.37 | 7.90 | 135.73 | 18.72 | – |
 | [FreqNav (前视 + 下视)](https://arxiv.org/abs/2608.00970) | 2026 | Test Unseen Object | 训练 | Qwen2.5-VL-3B | **57.23** | **47.00** | **58.39** | **70.75** | – |
-| AeroVLA | 2026 | Test Unseen Object | 训练 | – | 56.60 | 46.61 | 61.45 | 64.86 | – |
+| [AerialVLA (前视 + 下视)](https://arxiv.org/abs/2603.14363) <span class="lb-flag">无 L1 辅助</span> | 2026 | Test Unseen Object | 训练 | OpenVLA-7B | 56.60 | 46.61 | 61.45 | 64.86 | [是](https://github.com/XuPeng23/AerialVLA) |
 | [LongFly (五视角)](https://arxiv.org/abs/2512.22010) | 2025 | Test Unseen Object | 训练 | Qwen2.5-3B | 43.87 | 38.39 | 66.74 | 64.56 | – |
 | [NavFoM (四视角)](#navfom) | 2025 | Test Unseen Object | 训练 | Qwen2-7B | 29.83 | 27.20 | 108.04 | 47.99 | 否 |
 | [TravelUAV](https://arxiv.org/abs/2410.07087) | 2024 | Test Unseen Object | 训练 | Vicuna-7B | 22.42 | 20.51 | 118.11 | 46.90 | – |
 | [CMA](https://arxiv.org/abs/2410.07087) | 2024 | Test Unseen Object | 训练 | – | 9.06 | 8.68 | 155.79 | 16.06 | – |
-| [FreqNav (前视 + 下视)](https://arxiv.org/abs/2608.00970) | 2026 | Test Unseen Map | 训练 | Qwen2.5-VL-3B | **39.04** | **30.50** | 72.91 | **55.11** | – |
-| AeroVLA | 2026 | Test Unseen Map | 训练 | – | 37.58 | 28.22 | **67.42** | 52.92 | – |
+| [FreqNav (前视 + 下视)](https://arxiv.org/abs/2608.00970) | 2026 | Test Unseen Map | 训练 | Qwen2.5-VL-3B | **39.04** | **30.50** | **72.91** | **55.11** | – |
+| [AerialVLA (前视 + 下视)](https://arxiv.org/abs/2603.14363) <span class="lb-flag">无 L1 辅助</span> | 2026 | Test Unseen Map | 训练 | OpenVLA-7B | 37.58 | 28.22 | 67.42 | 52.92 | [是](https://github.com/XuPeng23/AerialVLA) |
 | [LongFly (五视角)](https://arxiv.org/abs/2512.22010) | 2025 | Test Unseen Map | 训练 | Qwen2.5-3B | 11.27 | 9.32 | 108.32 | 30.27 | – |
 | [NavFoM (四视角)](#navfom) | 2025 | Test Unseen Map | 训练 | Qwen2-7B | 6.30 | 5.68 | 125.10 | 18.95 | 否 |
 | [TravelUAV](https://arxiv.org/abs/2410.07087) | 2024 | Test Unseen Map | 训练 | Vicuna-7B | 4.18 | 3.84 | 138.80 | 20.77 | – |
@@ -309,7 +305,7 @@ R2R 指令放进 GRUTopia / Isaac Sim 物理引擎，由 Unitree H1 人形机器
 | [TravelUAV](https://arxiv.org/abs/2410.07087) | 2024 | Test Unseen (UO + UM) | 训练 | Vicuna-7B | 11.41 | 10.45 | 130.60 | 31.13 | – |
 | [CMA](https://arxiv.org/abs/2410.07087) | 2024 | Test Unseen (UO + UM) | 训练 | – | 4.98 | 4.74 | 147.27 | 12.41 | – |
 
-注：各行取各自论文的报告值，CMA 为 TravelUAV 原文改成输出轨迹的基线。人类在 Test Seen 的 Full 子集上 SR 94.51 / SPL 77.84 / NE 14.15，可作上限参考。TravelUAV 原文表 2 的 SPL 为 14.30，同文表 4 与附录记为 39.66，本表按表 2。Test Unseen (UO + UM) 把两个未见划分的 1,587 条轨迹合并统计，最早由 LongFly 给出，其中 TravelUAV、NavFoM、CMA 的数字由 LongFly 按原始结果合并，ProtoVis-Nav 沿用这一口径。AeroVLA 的数字转引自 FreqNav 的对照表，未找到其原文。[No Training, Better Flights](https://arxiv.org/abs/2607.19288) 在 TravelUAV 上做测试时扩展（Test Seen SR 24.96），但对照的是作者自己复现的 TravelUAV（SR 22.94，高于原文 16.10），未并入本表。各方法的相机配置不同：TravelUAV 等基线使用含下视在内的多路相机，NavFoM 为四视角、不用下视，LongFly 为前后左右加下视五路。
+注：各行取各自论文的报告值，CMA 为 TravelUAV 原文改成输出轨迹的基线。人类在 Test Seen 的 Full 子集上 SR 94.51 / SPL 77.84 / NE 14.15，可作上限参考。TravelUAV 原文表 2 的 SPL 为 14.30，同文表 4 与附录记为 39.66，本表按表 2。Test Unseen (UO + UM) 把两个未见划分的 1,587 条轨迹合并统计，最早由 LongFly 给出，其中 TravelUAV、NavFoM、CMA 的数字由 LongFly 按原始结果合并，ProtoVis-Nav 沿用这一口径。[AerialVLA](https://arxiv.org/abs/2603.14363)（FreqNav 对照表中记作 AeroVLA）不用 L1 辅助的真值提示，只用机载 IMU 推算的粗略方向提示（如“正前方”“在你右边”），并把前视与下视拼成一张图输入；口径与其他行不同，因此灰显。它的条件更严格，灰显不代表成绩更弱。[No Training, Better Flights](https://arxiv.org/abs/2607.19288) 在 TravelUAV 上做测试时扩展（Test Seen SR 24.96），但对照的是作者自己复现的 TravelUAV（SR 22.94，高于原文 16.10），未并入本表。各方法的相机配置不同：TravelUAV 等基线使用含下视在内的多路相机，NavFoM 为四视角、不用下视，LongFly 为前后左右加下视五路。
 
 <!-- /leaderboard:openuav -->
 

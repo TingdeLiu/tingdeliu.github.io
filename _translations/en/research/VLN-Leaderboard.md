@@ -5,10 +5,10 @@ translation_id: vln-leaderboard
 permalink: /en/VLN-Leaderboard/
 source_path: _posts/research/2026-12-01-VLN-Leaderboard.md
 source_url: /VLN-Leaderboard/
-source_revision_date: 2026-12-04
-translation_updated: 2026-12-04
+source_revision_date: 2026-12-06
+translation_updated: 2026-12-06
 title: "Embodied Navigation Leaderboard"
-date: 2026-12-04
+date: 2026-12-06
 translation_scope: complete
 tags: [VLN, Embodied Navigation, Benchmark, Robotics]
 categories: research
@@ -36,9 +36,9 @@ The highest SR considers only non-gray rows. For grouped tables it uses the firs
 
 | Leaderboard | Task | Entries | Highest SR (non-gray rows) | SR |
 |:-----|:-----|:----:|:-----|:----:|
-| [① R2R-CE](#r2r-ce) | Instruction following | 50 | [Navigent (multi-view)](/en/Agentic-Navigation-Papers/#navigent) | 84.0 |
+| [① R2R-CE](#r2r-ce) | Instruction following | 51 | [Navigent (multi-view)](/en/Agentic-Navigation-Papers/#navigent) | 84.0 |
 | [② RxR-CE](#rxr-ce) | Instruction following | 43 | [NavGPT-3 (four views · Astra)](/en/Agentic-Navigation-Papers/#navgpt-3) | 90.43 |
-| [③ R2R · REVERIE · SOON](#r2r-reverie) | Instruction following | 17 | [UAGM (panoramic)](/en/VLN-Papers/#uncertainty-aware-gaussian-map) · R2R | 78.3 |
+| [③ R2R · REVERIE · SOON](#r2r-reverie) | Instruction following | 18 | [UAGM (panoramic)](/en/VLN-Papers/#uncertainty-aware-gaussian-map) · R2R | 78.3 |
 | [④ Closed-set object goals · ObjectNav (HM3D · MP3D · Gibson)](#objectnav) | Goal navigation | 35 | [Hydra-Nav (monocular)](/en/VLN-Papers-Extended/#hydra-nav) · HM3D-v2 | 84.8 |
 | [⑤ Open-vocabulary object goals · HM3D-OVON](#hm3d-ovon) | Goal navigation | 23 | [Hydra-Nav (monocular)](/en/VLN-Papers-Extended/#hydra-nav) | 66.3 |
 | [⑥ Image goals · HM3D-IIN / Image-Goal](#image-goal) | Goal navigation | 4 | [GaussNav (monocular)](/en/VLN-Papers-Extended/#gaussnav) · HM3D-IIN | 72.5 |
@@ -89,7 +89,7 @@ Continuous environment · English commands · val-unseen (1839 items in total)
 | [Image2Nav (180° FOV)](/en/VLN-Papers/#image2sim) | 2026 | Trained | Qwen3-VL-4B | 70.3 | 65.6 | 3.71 | 76.1 | [Yes](https://github.com/MrZihan/Image2Sim) |
 | [GroundingVLN (three cameras)](/en/VLN-Papers/#groundingvln) | 2026 | Trained | Qwen3.5-4B | 69.9 | 64.1 | 3.66 | 74.8 | No |
 | [OmniNav (multi-view)](/en/VLN-Papers/#omninav) | 2026 | Trained | Qwen2.5-VL-3B | 69.5 | 66.1 | 3.74 | 74.6 | [Yes](https://github.com/amap-cvlab/OmniNav) |
-| [RSI-Nav](/en/VLN-Papers/#rsi-nav) | 2026 | Trained | Qwen3.5-9B | 68.6 | 58.6 | 3.70 | 78.0 | [Yes](https://github.com/OpenGVLab/RSI-Nav) |
+| [RSI-Nav (monocular)](/en/VLN-Papers/#rsi-nav) | 2026 | Trained | Qwen3.5-9B | 68.6 | 58.6 | 3.70 | 78.0 | [Yes](https://github.com/OpenGVLab/RSI-Nav) |
 | [LightNav-0 (monocular)](/en/VLN-Papers/#lightnav-0) | 2026 | Trained | Qwen3-VL-4B | 68.5 | 62.8 | 3.91 | 73.7 | [Yes](https://github.com/lightorigins/LightNav-0) |
 | [AstraNav-World (multi-view)](/en/VLN-Papers/#astranav-world) | 2025 | Trained | Qwen2.5-VL-3B | 67.9 | 65.4 | 3.86 | 73.9 | [Yes](https://github.com/amap-cvlab/AstraNav-World) |
 | [SeekVLN (monocular, three views on demand)](/en/VLN-Papers/#seekvln) | 2026 | Trained | Aux-Think / NVILA-lite-8B | 67.5 | 61.4 | 3.7 | 75.2 | No |
@@ -97,6 +97,7 @@ Continuous environment · English commands · val-unseen (1839 items in total)
 | [AgentVLN (monocular)](/en/Agentic-Navigation-Papers/#agentvln) | 2026 | Trained | Qwen2.5-VL-3B | 67.2 | 64.7 | 3.88 | 73.5 | [Yes](https://github.com/Allenxinn/AgentVLN) |
 | [Qwen-RobotNav (monocular)](/en/VLN-Papers/#qwen-robotnav) | 2026 | Trained | Qwen3-VL-4B | 66.9 | 60.5 | 4.22 | 73.6 | No |
 | [TAMP-Nav (multi-view)](/en/VLN-Papers/#tamp-nav) | 2026 | Trained | Qwen2.5-VL-7B | 66.2 | 58.8 | 3.85 | 74.5 | [Yes](https://github.com/ZJU-OmniAI/Embodied-Omni) |
+| [Qwen-RobotNav (monocular)](/en/VLN-Papers/#qwen-robotnav) | 2026 | Trained | Qwen3-VL-8B | 65.7 | 59.6 | 4.36 | 72.7 | No |
 | [Dual-Anchoring (monocular)](/en/VLN-Papers/#dual-anchoring) | 2026 | Trained | LLaVA-Video-7B | 65.6 | 62.1 | – | – | No |
 | [AwareVLN (monocular)](/en/VLN-Papers/#awarevln) | 2026 | Trained | Vicuna-7B | 65.4 | 55.1 | 4.02 | 73.5 | [Yes](https://github.com/GWxuan/AwareVLN) |
 | [CorrectNav (monocular)](/en/VLN-Papers/#correctnav) | 2025 | Trained | – | 65.1 | 62.3 | 4.24 | 67.5 | [Yes](https://github.com/owlet914/CorrectNav) |
@@ -128,9 +129,9 @@ Note: NavFoM uses four views (the single-view result is SR 56.2 / SPL 51.2); DGN
 
 StreamVLN uses the StreamVLN† numbers from arXiv v2 (the ICRA 2026 version), which rely on additional data such as a ScaleVLN subset; v1 reports 56.9 / 51.9, and most other papers quote the v1 numbers as their baseline.
 
-Qwen-RobotNav uses arXiv v3: the panoramic row is the 8B model (base Qwen3-VL-8B), and the monocular row is the 4B model (the monocular 4B result of 66.9 is higher than the 8B result of 65.7; the 8B monocular result is 65.7 / 59.6).
+Qwen-RobotNav uses arXiv v3: the panoramic row is the 8B model, and the monocular 4B and 8B models are listed separately (in the monocular setting the 4B result of 66.9 is actually higher than the 8B result of 65.7).
 
-The three gray GPT-6-Astra and AgenticNav rows are evaluated only on R2R-CE-100: 100 episodes (covering 10 scenes) drawn by Open-Nav from val-unseen. Training-free methods generally report only this subset to control the cost of large-model calls. One episode equals one percentage point.
+The gray rows tagged as 100-episode subsets (GPT-6-Astra, ScoutNav, Talk2Escape, AgenticNav) are evaluated only on R2R-CE-100: 100 episodes (covering 10 scenes) drawn by Open-Nav from val-unseen. Training-free methods generally report only this subset to control the cost of large-model calls. One episode equals one percentage point.
 
 Navigent runs a frozen GPT-6 and uses training routes to select prompt and execution-critic patches offline. Navigation model weights stay fixed, so the table classifies it as training-free. Its 84.0 SR comes from the full split, and its 82.0 SR comes from the Open-Nav100 ablation subset.
 
@@ -166,7 +167,7 @@ Continuous environment · Multilingual commands (English/Hindi/Telugu) · val-un
 | [LightNav-0 (monocular)](/en/VLN-Papers/#lightnav-0) | 2026 | Trained | Qwen3-VL-4B | 73.6 | 64.5 | 3.66 | – | [Yes](https://github.com/lightorigins/LightNav-0) |
 | [Qwen-RobotNav (monocular)](/en/VLN-Papers/#qwen-robotnav) | 2026 | Trained | Qwen3-VL-8B | 73.4 | 63.5 | 4.16 | – | No |
 | [AstraNav-World (multi-view)](/en/VLN-Papers/#astranav-world) | 2025 | Trained | Qwen2.5-VL-3B | 72.9 | 61.5 | 3.82 | – | [Yes](https://github.com/amap-cvlab/AstraNav-World) |
-| [RSI-Nav](/en/VLN-Papers/#rsi-nav) | 2026 | Trained | Qwen3.5-9B | 72.4 | 56.5 | 3.53 | – | [Yes](https://github.com/OpenGVLab/RSI-Nav) |
+| [RSI-Nav (monocular)](/en/VLN-Papers/#rsi-nav) | 2026 | Trained | Qwen3.5-9B | 72.4 | 56.5 | 3.53 | – | [Yes](https://github.com/OpenGVLab/RSI-Nav) |
 | [Image2Nav (180° FOV)](/en/VLN-Papers/#image2sim) | 2026 | Trained | Qwen3-VL-4B | 70.7 | 59.1 | 3.74 | – | [Yes](https://github.com/MrZihan/Image2Sim) |
 | [AgentVLN (monocular)](/en/Agentic-Navigation-Papers/#agentvln) | 2026 | Trained | Qwen2.5-VL-3B | 69.5 | 61.3 | 3.92 | – | [Yes](https://github.com/Allenxinn/AgentVLN) |
 | [CorrectNav (monocular)](/en/VLN-Papers/#correctnav) | 2025 | Trained | – | 69.3 | 63.3 | 4.09 | – | [Yes](https://github.com/owlet914/CorrectNav) |
@@ -223,14 +224,15 @@ Discrete navigation graph · panoramic observation; residential (ID) / non-resid
 | GR-DUET (panoramic) | 2025 | GSA-R2R (ID) | Trained | – | 69.3 | 64.3 | 3.1 | – | [Yes](https://github.com/honghd16/GSA-VLN) |
 | [Slow4fast-VLN (panoramic)](/en/VLN-Papers/#slow4fast-vln) | 2026 | GSA-R2R (OOD) | Trained | – | **58.4** | **52.9** | **4.2** | – | [Yes](https://github.com/yl6017339/Slow4Fast-VLN) |
 | GR-DUET (panoramic) | 2025 | GSA-R2R (OOD) | Trained | – | 56.6 | 51.5 | 4.4 | – | [Yes](https://github.com/honghd16/GSA-VLN) |
-| [DUET (panoramic)](/en/VLN-Papers/#duet) | 2022 | REVERIE | Trained | – | **52.51** | **36.06** | – | **56.91** | [Yes](https://github.com/cshizhe/VLN-DUET) |
-| [CA-VLN (panoramic)](/en/Agentic-Navigation-Papers/#ca-vln) | 2026 | REVERIE | Trained | LLaVA-7B | 51.0 | 35.5 | – | 56.3 | No |
+| [R³ (panoramic)](/en/VLN-Papers/#r3) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | REVERIE | Trained | GPT-4o | **53.76** | **42.14** | – | – | No |
+| [CA-VLN (panoramic)](/en/Agentic-Navigation-Papers/#ca-vln) | 2026 | REVERIE | Trained | LLaVA-7B | 51.0 | 35.5 | – | **56.3** | No |
+| [DUET (panoramic)](/en/VLN-Papers/#duet) | 2022 | REVERIE | Trained | – | 46.98 | 33.73 | – | 51.07 | [Yes](https://github.com/cshizhe/VLN-DUET) |
 | [GridMM (panoramic)](https://arxiv.org/abs/2307.12907) | 2023 | SOON | Trained | – | **37.46** | **24.81** | – | **53.39** | – |
 | [CA-VLN (panoramic)](/en/Agentic-Navigation-Papers/#ca-vln) | 2026 | SOON | Trained | LLaVA-7B | 37.32 | – | – | – | No |
 | [DUET (panoramic)](/en/VLN-Papers/#duet) | 2022 | SOON | Trained | – | 36.28 | 22.58 | – | 50.91 | [Yes](https://github.com/cshizhe/VLN-DUET) |
 | [GBE (panoramic)](https://arxiv.org/abs/2103.17138) | 2021 | SOON | Trained | – | 19.52 | 13.34 | – | 28.54 | – |
 
-Note: the SOON group uses val-unseen throughout; RGSPL (object grounding) is 3.75 for DUET, 3.91 for GridMM and 1.16 for GBE. In the R2R and REVERIE groups, DUET and the R2R baseline report the Test-Unseen split from their papers, while the other rows report val-unseen; they are merged and compared as one benchmark. VLN-Imagine is the R2R val-unseen result of DUET-Imagine (DUET baseline 71.52 / 60.41). GSA-R2R distinguishes between residential (ID, Test-R-Basic) and non-residential (OOD, Test-N-Basic) scenarios, and Slow4fast-VLN improves performance relative to GR-DUET. The REVERIE benchmark uses additional RGS/RGSPL indicators: R³ is 53.76/42.14/37.94/29.86 (SR/SPL/RGS/RGSPL), and the Uncertainty-Aware Gaussian Map has an RGS/RGSPL of 37.65/27.01. Two papers currently report the continuous-environment version REVERIE-CE, both on val-unseen: Image2Nav (180° FOV) SR 53.7 / SPL 42.7 / NE 5.08 / OSR 59.5; [H2E](/en/Agentic-Navigation-Papers/#h2e) (four RGB views, all 3,189 episodes, the VLA must stop on its own) SR 44.9 / SPL 38.4 / NE 6.90 / OSR 50.1. Their observation and evaluation settings differ, and the action space also differs from discrete REVERIE, so they are not merged into this table.
+Note: the SOON group uses val-unseen throughout; RGSPL (object grounding) is 3.75 for DUET, 3.91 for GridMM and 1.16 for GBE. In the R2R group, DUET and the R2R baseline report the Test-Unseen split from their papers, while the other rows report val-unseen; they are merged and compared as one benchmark. The REVERIE group uses val-unseen throughout (DUET on Test-Unseen: SR 52.51 / SPL 36.06 / OSR 56.91). VLN-Imagine is the R2R val-unseen result of DUET-Imagine (DUET baseline 71.52 / 60.41). GSA-R2R distinguishes between residential (ID, Test-R-Basic) and non-residential (OOD, Test-N-Basic) scenarios, and Slow4fast-VLN improves performance relative to GR-DUET. REVERIE also measures object grounding with RGS / RGSPL: 37.94 / 29.86 for R³ and 32.15 / 23.03 for DUET. Uncertainty-Aware Gaussian Map reports only RGS / RGSPL (37.65 / 27.01) and no SR, so it is not listed in the REVERIE group. Two papers currently report the continuous-environment version REVERIE-CE, both on val-unseen: Image2Nav (180° FOV) SR 53.7 / SPL 42.7 / NE 5.08 / OSR 59.5; [H2E](/en/Agentic-Navigation-Papers/#h2e) (four RGB views, all 3,189 episodes, the VLA must stop on its own) SR 44.9 / SPL 38.4 / NE 6.90 / OSR 50.1. Their observation and evaluation settings differ, and the action space also differs from discrete REVERIE, so they are not merged into this table.
 
 <!-- /leaderboard:r2r-reverie -->
 
@@ -422,49 +424,43 @@ Continuous environments · Habitat 3 / HM3D · multi-view RGB (forward and ±60�
 
 **LH-VLN** names the task; **LHPR-VLN** (Long-Horizon Planning and Reasoning in VLN) is its benchmark. Generated with NavGen, it contains 3,260 tasks across 216 scenes, averaging 150.95 action steps. Sources: [paper (CVPR 2025)](https://arxiv.org/abs/2412.09082) · [project and code](https://github.com/HCPLab-SYSU/LH-VLN).
 
-Rows are sorted by SR, then CGT, descending. Gray rows use a filtered subset or additional inputs and are reference-only; bold values mark nonzero best success scores (or lowest NE) within the same evaluation setting, excluding gray rows. Year refers to the result source; – means unreported or unverified.
+Rows are grouped by evaluation setting: the [B] aggregate results first, then the [A] 3–4 and 2–3 subtask groups, and finally the 114-episode subset [D]. Within a group, rows are sorted by SR, then CGT (descending), then NE (ascending), with gray rows last. Gray rows use a filtered subset or additional inputs and are reference-only; bold values mark nonzero best success scores (or lowest NE) within the same evaluation setting, excluding gray rows. Year refers to the result source; – means unreported or unverified.
 
 | Model | Year | Paradigm | Base model | Evaluation setting | SR ↑ | ISR ↑ | CSR ↑ | CGT ↑ | NE ↓ | Open source |
 |:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
-| GPT-6-Astra Max + ICL (multi-view) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">114-episode subset · 10× budget</span> [D] | 2026 | Training-free | GPT-6-Astra | 114-episode subset · 5,000 steps | 28.95 | 62.87 | 52.97 | 52.58 | – | – |
-| GPT-6-Astra Max + ICL (multi-view) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">114-episode subset · 1× budget</span> [D] | 2026 | Training-free | GPT-6-Astra | 114-episode subset · 500 steps | 21.05 | 54.68 | 44.55 | 43.91 | – | – |
-| Claude Code Opus-5 <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">agent comparison in the report</span> [D] | 2026 | Training-free | Opus-5 | 114-episode subset · – steps | 5.26 | 26.87 | 17.82 | 17.84 | – | – |
 | [FantasyVLN](https://github.com/Fantasy-AMAP/fantasy-vln) [B] | 2026 | Trained | – | Aggregate | **2.44** | **11.01** | **9.64** | **8.99** | – | [Yes](https://github.com/Fantasy-AMAP/fantasy-vln) |
 | Aux-Think [B] | 2026 | Trained | – | Aggregate | 0.65 | 3.16 | 2.04 | 1.47 | – | – |
+| MGDM [B] | 2026 | Trained | Vicuna-7B v0 | Aggregate | 0.00 | 2.34 | 1.65 | 2.91 | – | [Yes](https://github.com/HCPLab-SYSU/LH-VLN) |
+| GPT-4 + NaviLLM <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> [B] | 2026 | Trained | – | Aggregate | 0.00 | 2.19 | 1.45 | 2.61 | – | – |
+| CoT-VLA [B] | 2026 | Trained | – | Aggregate | 0.00 | 0.00 | 0.00 | 0.00 | – | – |
+| WorldVLA [B] | 2026 | Trained | – | Aggregate | 0.00 | 0.00 | 0.00 | 0.00 | – | – |
 | [MGDM (multi-view)](https://github.com/HCPLab-SYSU/LH-VLN) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> (Finetuned) [A] | 2025 | Trained | Vicuna-7B v0 | 3–4 subtasks | 0.0 | **4.69** | **3.30** | **5.83** | **1.23** | [Yes](https://github.com/HCPLab-SYSU/LH-VLN) |
 | NaviLLM (multi-view) (Finetuned) [A] | 2025 | Trained | – | 3–4 subtasks | 0.0 | 3.54 | 2.53 | 5.24 | 9.79 | – |
 | GPT-4 + NaviLLM (multi-view) (Pretrain) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> [A] | 2025 | Trained | – | 3–4 subtasks | 0.0 | 4.37 | 2.91 | 5.23 | 10.00 | – |
-| MGDM [B] | 2026 | Trained | Vicuna-7B v0 | Aggregate | 0.00 | 2.34 | 1.65 | 2.91 | – | [Yes](https://github.com/HCPLab-SYSU/LH-VLN) |
-| GPT-4 + NaviLLM <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> [B] | 2026 | Trained | – | Aggregate | 0.00 | 2.19 | 1.45 | 2.61 | – | – |
+| NaviLLM (multi-view) (Pretrain) [A] | 2025 | Trained | – | 3–4 subtasks | 0.0 | 0.0 | 0.0 | 0.0 | 10.04 | – |
+| Random [A] | 2025 | – | – | 3–4 subtasks | 0.0 | 0.0 | 0.0 | 0.0 | 10.91 | – |
+| GLM-4v prompt (multi-view) (Zero-shot) [A] | 2025 | Training-free | GLM-4v | 3–4 subtasks | 0.0 | 0.0 | 0.0 | 0.0 | 10.97 | – |
+| [InstructNav](https://arxiv.org/abs/2406.04882) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">extra depth / map / pathfinding interfaces</span> [C] | 2025 | Training-free | – | 3–4 subtasks | 0.00 | 0.00 | 0.00 | 0.00 | 8.38 | – |
 | [MGDM (multi-view)](https://github.com/HCPLab-SYSU/LH-VLN) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> (Finetuned) [A] | 2025 | Trained | Vicuna-7B v0 | 2–3 subtasks | 0.0 | 0.0 | 0.0 | 0.0 | **3.54** | [Yes](https://github.com/HCPLab-SYSU/LH-VLN) |
 | NaviLLM (multi-view) (Pretrain) [A] | 2025 | Trained | – | 2–3 subtasks | 0.0 | 0.0 | 0.0 | 0.0 | 12.11 | – |
 | GPT-4 + NaviLLM (multi-view) (Pretrain) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> [A] | 2025 | Trained | – | 2–3 subtasks | 0.0 | 0.0 | 0.0 | 0.0 | 12.23 | – |
 | NaviLLM (multi-view) (Finetuned) [A] | 2025 | Trained | – | 2–3 subtasks | 0.0 | 0.0 | 0.0 | 0.0 | 12.24 | – |
 | Random [A] | 2025 | – | – | 2–3 subtasks | 0.0 | 0.0 | 0.0 | 0.0 | 14.09 | – |
 | GLM-4v prompt (multi-view) (Zero-shot) [A] | 2025 | Training-free | GLM-4v | 2–3 subtasks | 0.0 | 0.0 | 0.0 | 0.0 | 15.63 | – |
-| NaviLLM (multi-view) (Pretrain) [A] | 2025 | Trained | – | 3–4 subtasks | 0.0 | 0.0 | 0.0 | 0.0 | 10.04 | – |
-| Random [A] | 2025 | – | – | 3–4 subtasks | 0.0 | 0.0 | 0.0 | 0.0 | 10.91 | – |
-| GLM-4v prompt (multi-view) (Zero-shot) [A] | 2025 | Training-free | GLM-4v | 3–4 subtasks | 0.0 | 0.0 | 0.0 | 0.0 | 10.97 | – |
-| CoT-VLA [B] | 2026 | Trained | – | Aggregate | 0.00 | 0.00 | 0.00 | 0.00 | – | – |
-| WorldVLA [B] | 2026 | Trained | – | Aggregate | 0.00 | 0.00 | 0.00 | 0.00 | – | – |
 | [InstructNav](https://arxiv.org/abs/2406.04882) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">extra depth / map / pathfinding interfaces</span> [C] | 2025 | Training-free | – | 2–3 subtasks | 0.00 | 0.00 | 0.00 | 0.00 | 10.80 | – |
-| [InstructNav](https://arxiv.org/abs/2406.04882) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">extra depth / map / pathfinding interfaces</span> [C] | 2025 | Training-free | – | 3–4 subtasks | 0.00 | 0.00 | 0.00 | 0.00 | 8.38 | – |
+| GPT-6-Astra Max + ICL (multi-view) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">114-episode subset · 10× budget</span> [D] | 2026 | Training-free | GPT-6-Astra | 114-episode subset · 5,000 steps | 28.95 | 62.87 | 52.97 | 52.58 | – | – |
+| GPT-6-Astra Max + ICL (multi-view) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">114-episode subset · 1× budget</span> [D] | 2026 | Training-free | GPT-6-Astra | 114-episode subset · 500 steps | 21.05 | 54.68 | 44.55 | 43.91 | – | – |
+| Claude Code Opus-5 <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">agent comparison in the report</span> [D] | 2026 | Training-free | Opus-5 | 114-episode subset · – steps | 5.26 | 26.87 | 17.82 | 17.84 | – | – |
 
-[A] reproduces the multi-stage results from [v3 Table 2](https://arxiv.org/html/2412.09082v3#S5.T2), preserving its “2–3 / 3–4 Subtasks” groups. SR requires completing every subtask in the instructed order; ISR measures independent subtask success, CSR accounts for dependencies between successive successes, and CGT adds ground-truth path-length weighting to CSR. Success metrics retain the paper's percentages; NE is in meters. Subtask success does not imply full-task success.
+**[A] Original LH-VLN paper**: reproduces the multi-stage results from [v3 Table 2](https://arxiv.org/html/2412.09082v3#S5.T2), preserving its “2–3 / 3–4 Subtasks” groups. SR requires completing every subtask in the instructed order; ISR measures independent subtask success, CSR accounts for dependencies between successive successes, and CGT adds ground-truth path-length weighting to CSR. Success metrics retain the paper's percentages; NE is in meters. All models in the original table have zero full-task SR; MGDM's 4.69 / 3.30 / 5.83 are ISR / CSR / CGT for the 3–4-subtask group, not full-task SR. Adaptation labels follow the paper: Pretrain uses a pretrained model, Finetuned adapts it to this dataset, and Zero-shot uses prompting. MGDM uses Vicuna-7B v0, calls GPT-4 for chain-of-thought feedback during navigation, and adds multi-granularity dynamic memory, so it carries the Closed API badge. The paper's Table 3 evaluates step-by-step instructions at a different granularity and is excluded here.
 
-Note: – in the Open column means that public availability of the benchmark-specific implementation has not been verified. Adaptation labels follow the paper: Pretrain uses a pretrained model, Finetuned adapts it to this dataset, and Zero-shot uses prompting. MGDM uses Vicuna-7B v0 with GPT-4 CoT feedback and multi-granularity dynamic memory. All models in the original table have zero full-task SR. MGDM's 4.69 / 3.30 / 5.83 are ISR / CSR / CGT for the 3–4-subtask group, not full-task SR. The paper's Table 3 evaluates step-by-step instructions at a different granularity and is excluded here.
+**[B] FantasyVLN aggregate results**: source [FantasyVLN (CVPR 2026), Table 2 and §4.1](https://arxiv.org/html/2601.13976#S4.SS1) · [code and model links](https://github.com/Fantasy-AMAP/fantasy-vln). Evaluation uses unseen tasks and scenes and reports aggregate results, which are not directly comparable to the task-length groups in [A]. The FantasyVLN authors reimplemented Aux-Think and CoT-VLA from their papers and adapted WorldVLA's official implementation to LH-VLN; these are not results reported by those methods' original authors. MGDM's aggregate scores are preserved as reported; FantasyVLN uses the public LH-VLN implementation, which has no GPT-4 CoT module, so the [B] MGDM row carries no Closed API badge.
 
-Sources: [FantasyVLN (CVPR 2026), Table 2 and §4.1](https://arxiv.org/html/2601.13976#S4.SS1) · [code and model links](https://github.com/Fantasy-AMAP/fantasy-vln). Evaluation uses unseen tasks and scenes. [B] reports aggregate results, which are not directly comparable to task-length groups.
+**[C] InstructNav**: from the [LH-VLN appendix, §9.3 / Table 8](https://arxiv.org/html/2412.09082v3#S9.SS3). It uses additional depth images, top-down maps, and parts of Habitat's greedy pathfinding interface, so its rows are gray reference entries.
 
-Note: The FantasyVLN authors reimplemented Aux-Think and CoT-VLA from their papers and adapted WorldVLA's official implementation to LH-VLN. These are not LH-VLN results reported by those methods' original authors. The Open column refers to the benchmark-specific implementation; – means unverified. MGDM's aggregate scores are preserved as reported in this comparison. FantasyVLN uses the public LH-VLN implementation, which has no GPT-4 CoT module, so the [B] MGDM row carries no Closed API badge; the original paper's [A] rows call GPT-4 for chain-of-thought during navigation and do.
+**[D] GPT-6-Astra report**: source [Has GPT-6-Astra Achieved Embodied Intelligence?, §9.7 / Table 9](https://arxiv.org/html/2610.22471#S9.SS7). The study filters 205 unseen test episodes by target visibility along reference trajectories, retaining 114 episodes across 25 scenes. It uses three RGB views and accepts a matching target object in the specified room, which differs from the [A] and [B] protocols, so these rows are gray. ICL uses a frozen knowledge package prepared from training scenes without updating model weights. The 10× setting retains successful 1× outcomes, extends only unsuccessful episodes, and preserves earlier scores when higher. This section does not specify Claude's separate action budget, so it is marked – rather than assumed identical to GPT's. The report's cited FantasyVLN / Aux-Think scores are not evidence of reevaluation on this 114-episode subset.
 
-The [LH-VLN appendix, §9.3 / Table 8](https://arxiv.org/html/2412.09082v3#S9.SS3), also evaluates InstructNav. It uses additional depth images, top-down maps, and parts of Habitat's greedy pathfinding interface, so its rows are gray reference entries [C].
-
-Source: [Has GPT-6-Astra Achieved Embodied Intelligence?, §9.7 / Table 9](https://arxiv.org/html/2610.22471#S9.SS7). The study filters 205 unseen test episodes by target visibility along reference trajectories, retaining 114 episodes across 25 scenes. It uses three RGB views and accepts a matching target object in the specified room. This differs from the original and FantasyVLN protocols; the corresponding rows are flagged as nonstandard [D].
-
-Note: ICL uses a frozen knowledge package prepared from training scenes without updating model weights. The 10× setting retains successful 1× outcomes, extends only unsuccessful episodes, and preserves earlier scores when higher. This section does not specify Claude's separate action budget, so it is marked – rather than assumed identical to GPT's. The report's cited FantasyVLN / Aux-Think scores are not evidence of reevaluation on this 114-episode subset.
-
-Search notes (2026-10-20): The [official MMSP 2025 challenge](https://hcplab-sysu.github.io/LH-VLN/contest/) provides evaluation and submission instructions, but its public static page does not list verifiable participant scores. The [EASI dataset adaptation](https://huggingface.co/datasets/oscarqjh/LHPR-VLN_easi) provides data splits but no model scores in its dataset card, so it is not added as a model entry.
+Note: the Open column refers to the benchmark-specific implementation; – means its public availability has not been verified. The [official MMSP 2025 challenge](https://hcplab-sysu.github.io/LH-VLN/contest/) provides evaluation and submission instructions, but as of a 2026-10-20 check its public page lists no verifiable participant scores; the [EASI dataset adaptation](https://huggingface.co/datasets/oscarqjh/LHPR-VLN_easi) provides data splits but no model scores. Neither is added as an entry.
 
 <!-- /leaderboard:lhpr-vln -->
 
@@ -573,26 +569,26 @@ A UAV flies through 3D urban and natural scenes following a language description
 
 <!-- leaderboard:openuav generated from _data/leaderboards/openuav.json by scripts/leaderboards.py; do not edit -->
 
-A UAV flies to a target object described in language in UE4 / AirSim urban and natural scenes; landing within 20 m of the target counts as success, and NE is in metres. All rows use the Full subset with the L1 assistant (frequent cruise / turn / land hints from the nearest ground-truth point); Test Unseen Object swaps in 13 unseen object classes and Test Unseen Map 2 unseen scenes
+A UAV flies to a target object described in language in UE4 / AirSim urban and natural scenes; landing within 20 m of the target counts as success, and NE is in metres. Unless noted, rows use the Full subset with the L1 assistant (frequent cruise / turn / land hints from the nearest ground-truth point); Test Unseen Object swaps in 13 unseen object classes and Test Unseen Map 2 unseen scenes
 
 | Model | Year | Evaluation setting | Paradigm | Base model | SR ↑ | SPL ↑ | NE ↓ | OSR ↑ | Open source |
 |:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
 | [FreqNav (front + down views)](https://arxiv.org/abs/2608.00970) | 2026 | Test Seen | Trained | Qwen2.5-VL-3B | **51.55** | 41.67 | 64.16 | 60.79 | – |
 | [ProtoVis-Nav (front + down views)](https://arxiv.org/abs/2611.17330) | 2026 | Test Seen | Trained | Qwen3-VL-2B | 50.78 | **44.68** | **51.77** | **66.50** | [Yes](https://github.com/ygs0002/protovis-nav) |
-| AeroVLA | 2026 | Test Seen | Trained | – | 47.96 | 38.54 | 65.88 | 57.69 | – |
+| [AerialVLA (front + down views)](https://arxiv.org/abs/2603.14363) <span class="lb-flag">no L1 assistant</span> | 2026 | Test Seen | Trained | OpenVLA-7B | 47.96 | 38.54 | 65.88 | 57.69 | [Yes](https://github.com/XuPeng23/AerialVLA) |
 | [LongFly (five views)](https://arxiv.org/abs/2512.22010) | 2025 | Test Seen | Trained | Qwen2.5-3B | 36.39 | 31.07 | 60.02 | 65.87 | – |
 | [NavFoM (four views)](/en/VLN-Papers/#navfom) | 2025 | Test Seen | Trained | Qwen2-7B | 29.17 | 25.03 | 93.05 | 49.24 | No |
 | [TravelUAV-DA](https://arxiv.org/abs/2410.07087) | 2024 | Test Seen | Trained | Vicuna-7B | 17.45 | 15.76 | 98.66 | 48.87 | – |
 | [TravelUAV](https://arxiv.org/abs/2410.07087) | 2024 | Test Seen | Trained | Vicuna-7B | 16.10 | 14.30 | 106.28 | 44.26 | – |
 | [CMA](https://arxiv.org/abs/2410.07087) | 2024 | Test Seen | Trained | – | 8.37 | 7.90 | 135.73 | 18.72 | – |
 | [FreqNav (front + down views)](https://arxiv.org/abs/2608.00970) | 2026 | Test Unseen Object | Trained | Qwen2.5-VL-3B | **57.23** | **47.00** | **58.39** | **70.75** | – |
-| AeroVLA | 2026 | Test Unseen Object | Trained | – | 56.60 | 46.61 | 61.45 | 64.86 | – |
+| [AerialVLA (front + down views)](https://arxiv.org/abs/2603.14363) <span class="lb-flag">no L1 assistant</span> | 2026 | Test Unseen Object | Trained | OpenVLA-7B | 56.60 | 46.61 | 61.45 | 64.86 | [Yes](https://github.com/XuPeng23/AerialVLA) |
 | [LongFly (five views)](https://arxiv.org/abs/2512.22010) | 2025 | Test Unseen Object | Trained | Qwen2.5-3B | 43.87 | 38.39 | 66.74 | 64.56 | – |
 | [NavFoM (four views)](/en/VLN-Papers/#navfom) | 2025 | Test Unseen Object | Trained | Qwen2-7B | 29.83 | 27.20 | 108.04 | 47.99 | No |
 | [TravelUAV](https://arxiv.org/abs/2410.07087) | 2024 | Test Unseen Object | Trained | Vicuna-7B | 22.42 | 20.51 | 118.11 | 46.90 | – |
 | [CMA](https://arxiv.org/abs/2410.07087) | 2024 | Test Unseen Object | Trained | – | 9.06 | 8.68 | 155.79 | 16.06 | – |
-| [FreqNav (front + down views)](https://arxiv.org/abs/2608.00970) | 2026 | Test Unseen Map | Trained | Qwen2.5-VL-3B | **39.04** | **30.50** | 72.91 | **55.11** | – |
-| AeroVLA | 2026 | Test Unseen Map | Trained | – | 37.58 | 28.22 | **67.42** | 52.92 | – |
+| [FreqNav (front + down views)](https://arxiv.org/abs/2608.00970) | 2026 | Test Unseen Map | Trained | Qwen2.5-VL-3B | **39.04** | **30.50** | **72.91** | **55.11** | – |
+| [AerialVLA (front + down views)](https://arxiv.org/abs/2603.14363) <span class="lb-flag">no L1 assistant</span> | 2026 | Test Unseen Map | Trained | OpenVLA-7B | 37.58 | 28.22 | 67.42 | 52.92 | [Yes](https://github.com/XuPeng23/AerialVLA) |
 | [LongFly (five views)](https://arxiv.org/abs/2512.22010) | 2025 | Test Unseen Map | Trained | Qwen2.5-3B | 11.27 | 9.32 | 108.32 | 30.27 | – |
 | [NavFoM (four views)](/en/VLN-Papers/#navfom) | 2025 | Test Unseen Map | Trained | Qwen2-7B | 6.30 | 5.68 | 125.10 | 18.95 | No |
 | [TravelUAV](https://arxiv.org/abs/2410.07087) | 2024 | Test Unseen Map | Trained | Vicuna-7B | 4.18 | 3.84 | 138.80 | 20.77 | – |
@@ -603,7 +599,7 @@ A UAV flies to a target object described in language in UE4 / AirSim urban and n
 | [TravelUAV](https://arxiv.org/abs/2410.07087) | 2024 | Test Unseen (UO + UM) | Trained | Vicuna-7B | 11.41 | 10.45 | 130.60 | 31.13 | – |
 | [CMA](https://arxiv.org/abs/2410.07087) | 2024 | Test Unseen (UO + UM) | Trained | – | 4.98 | 4.74 | 147.27 | 12.41 | – |
 
-Note: each row uses the numbers reported in its own paper; CMA is the baseline that the TravelUAV paper modified to output trajectories. Humans score SR 94.51 / SPL 77.84 / NE 14.15 on the Test Seen Full subset, an upper reference. Table 2 of the TravelUAV paper gives SPL 14.30, while its Table 4 and appendix give 39.66; this table follows Table 2. Test Unseen (UO + UM) pools the 1,587 trajectories of both unseen splits. LongFly introduced it and pooled the TravelUAV, NavFoM and CMA numbers from their original results; ProtoVis-Nav reports on the same basis. AeroVLA is quoted from the comparison table in FreqNav; its own paper was not found. [No Training, Better Flights](https://arxiv.org/abs/2607.19288) applies test-time scaling to TravelUAV (Test Seen SR 24.96) but compares against the authors' own TravelUAV replication (SR 22.94, above the original 16.10), so it is not merged here. Camera setups differ: TravelUAV and the other baselines use several cameras including a downward view, NavFoM uses four views without the downward camera, and LongFly uses five (front, back, left, right, down).
+Note: each row uses the numbers reported in its own paper; CMA is the baseline that the TravelUAV paper modified to output trajectories. Humans score SR 94.51 / SPL 77.84 / NE 14.15 on the Test Seen Full subset, an upper reference. Table 2 of the TravelUAV paper gives SPL 14.30, while its Table 4 and appendix give 39.66; this table follows Table 2. Test Unseen (UO + UM) pools the 1,587 trajectories of both unseen splits. LongFly introduced it and pooled the TravelUAV, NavFoM and CMA numbers from their original results; ProtoVis-Nav reports on the same basis. [AerialVLA](https://arxiv.org/abs/2603.14363) (listed as AeroVLA in FreqNav's comparison table) does not use the L1 assistant's ground-truth hints; it only receives coarse directional prompts derived from the onboard IMU (such as “straight ahead” or “to your right”) and stacks the front and downward views into one image. Its protocol differs from the other rows, so it is shown in gray; the stricter setting does not make it a weaker result. [No Training, Better Flights](https://arxiv.org/abs/2607.19288) applies test-time scaling to TravelUAV (Test Seen SR 24.96) but compares against the authors' own TravelUAV replication (SR 22.94, above the original 16.10), so it is not merged here. Camera setups differ: TravelUAV and the other baselines use several cameras including a downward view, NavFoM uses four views without the downward camera, and LongFly uses five (front, back, left, right, down).
 
 <!-- /leaderboard:openuav -->
 
@@ -648,9 +644,9 @@ SR of the same method on four common benchmarks. Only non-gray rows count; two r
 | Method | Base model | R2R-CE SR | RxR-CE SR | ObjectNav HM3D-v2 SR | HM3D-OVON SR |
 |:-----|:----:|:----:|:----:|:----:|:----:|
 | [LightNav-0 (monocular)](/en/VLN-Papers/#lightnav-0) | Qwen3-VL-4B | 68.5 | 73.6 | 77.2 | 47.0 |
+| [Qwen-RobotNav (monocular)](/en/VLN-Papers/#qwen-robotnav) | Qwen3-VL-8B | 65.7 | 73.4 | 71.2 | 51.2 |
 | [Qwen-RobotNav (monocular)](/en/VLN-Papers/#qwen-robotnav) | Qwen3-VL-4B | 66.9 | – | 75.6 | 53.1 |
 | [OmniNav (multi-view)](/en/VLN-Papers/#omninav) | Qwen2.5-VL-3B | 69.5 | 73.6 | – | 59.2 |
-| [Qwen-RobotNav (monocular)](/en/VLN-Papers/#qwen-robotnav) | Qwen3-VL-8B | – | 73.4 | 71.2 | 51.2 |
 | [AstraNav-World (multi-view)](/en/VLN-Papers/#astranav-world) | Qwen2.5-VL-3B | 67.9 | 72.9 | – | 45.7 |
 | [NavFoM (multi-view)](/en/VLN-Papers/#navfom) | Qwen2-7B | 61.7 | 64.4 | – | 45.2 |
 | [JanusVLN (monocular)](/en/VLN-Papers/#janusvln) | Janus-Pro-7B | 60.5 | 56.2 | – | 44.9 |
@@ -668,7 +664,7 @@ SR of the same method on four common benchmarks. Only non-gray rows count; two r
 | [Efficient-VLN (monocular)](/en/VLN-Papers/#efficient-vln) | Qwen3-VL-8B | 73.2 | 75.6 | – | – |
 | [GroundingVLN (three cameras)](/en/VLN-Papers/#groundingvln) | Qwen3.5-4B | 69.9 | 75.1 | – | – |
 | [ABot-N1 (three cameras)](/en/VLN-Papers/#abot-n1) | Qwen-3.5-4B + 2B | 70.9 | 73.9 | – | – |
-| [RSI-Nav](/en/VLN-Papers/#rsi-nav) | Qwen3.5-9B | 68.6 | 72.4 | – | – |
+| [RSI-Nav (monocular)](/en/VLN-Papers/#rsi-nav) | Qwen3.5-9B | 68.6 | 72.4 | – | – |
 | [Image2Nav (180° FOV)](/en/VLN-Papers/#image2sim) | Qwen3-VL-4B | 70.3 | 70.7 | – | – |
 | [AgentVLN (monocular)](/en/Agentic-Navigation-Papers/#agentvln) | Qwen2.5-VL-3B | 67.2 | 69.5 | – | – |
 | [CorrectNav (monocular)](/en/VLN-Papers/#correctnav) | – | 65.1 | 69.3 | – | – |
@@ -709,7 +705,7 @@ SR of the same method on four common benchmarks. Only non-gray rows count; two r
 {: id="not-included"}
 
 - **Real-world, custom, or nonstandard benchmarks**, such as Open-Nav, SparseVideoNav, CausalNav, and VL-Nav, are reported in their paper readings. The exception is custom benchmarks reported by a single paper, which are collected in table ⑧.
-- **Tasks without navigation metrics**: locomotion control, manipulation, and generation work (Skill-Nav, RoboClaw, ABot-Claw, etc.), as well as foundational work.
+- **Tasks without navigation metrics**: locomotion control, manipulation, and generation work (Skill-Nav, RoboClaw, ABot-Claw, etc.), as well as foundational work that reports no navigation metrics.
 - **Outdoor navigation**: street-view, sidewalk, and trail evaluations differ too much to merge into a leaderboard; they are recorded under their own protocols in [Outdoor Navigation](/en/VLN-Papers-Outdoor/).
 - **Papers focused on agent systems** are read in [Agentic Navigation](/en/Agentic-Navigation-Papers/); their results on standard benchmarks still appear in the tables above.
 
