@@ -15,7 +15,7 @@
     "id": "agent",
     "zh": "具身 Agent",
     "en": "Embodied Agents",
-    "slugs": ["AI-Agent-Survey", "Embodied-Agent-Harness-Survey", "Embodied-Agent-Papers"]
+    "slugs": ["AI-Agent-Survey", "Embodied-Agent-Harness-Survey", "Embodied-Agent-Papers", "RUA-Survey"]
   },
   {
     "id": "llm",

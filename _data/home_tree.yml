@@ -21,6 +21,7 @@
       readings:
         - {slug: Embodied-Agent-Harness-Survey}
         - {slug: Embodied-Agent-Papers}
+        - {slug: RUA-Survey}
 - zh: 模型与学习
   en: Models and learning
   branches:

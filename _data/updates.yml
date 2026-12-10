@@ -10,6 +10,11 @@
 #
 # 新条目加在最上面；同一篇文章只显示最新的一条，旧条目可以保留。
 
+- slug: RUA-Survey
+  date: "2026-12-09"
+  zh: 新综述：Robot-Use Agent，大模型像用电脑一样用机器人，梳理 Harness、后训练与评测
+  en: New survey on Robot-Use Agents, where large models operate robots like computers: harnesses, post-training and evaluation
+
 - slug: Agentic-Navigation-Papers
   date: "2026-12-04"
   zh: 新增 ScoutNav 精读：本地模型取证、API 模型选动作，API 费用降一半

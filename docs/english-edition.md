@@ -13,6 +13,16 @@ also contains complete Machine Learning, Deep Learning, and Reinforcement Learni
 surveys. The Large Models and Spatial Intelligence group now contains complete LLM Training, VLM, and Spatial Intelligence surveys, plus Spatial Intelligence Paper Readings. The Embodied Manipulation (VLA) group now has complete VLA Survey, VLA Paper Readings, and World Models Survey editions. The Engineering Practice group now contains complete Python Engineering and ROS 2 Core Architecture guides.
 
 
+## Robot-Use Agents survey (2026-12-09)
+
+`/RUA-Survey/` and `/en/RUA-Survey/` are a new survey in the Embodied Agents
+group, published in both languages on the same day. Both editions share 35
+explicit heading IDs, 77 external links, the Mermaid diagram, and identical table
+numbers. The 26 arXiv references were checked through the export API, and the
+RoboDojo leaderboard rows come from the official page on 2026-12-09. The snapshot
+is `docs/translations/rua-survey.en.json`. Ruby is unavailable locally, so the
+build and English-site checks run in CI only.
+
 ## Spatial intelligence collection split (2026-11-14)
 
 The 27 readings formerly in Section 6 of the Spatial Intelligence Survey have
