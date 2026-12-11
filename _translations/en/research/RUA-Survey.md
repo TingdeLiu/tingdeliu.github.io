@@ -5,23 +5,23 @@ translation_id: rua-survey
 permalink: /en/RUA-Survey/
 source_path: _posts/research/2026-12-09-RUA-Survey.md
 source_url: /RUA-Survey/
-source_revision_date: 2026-12-09
-translation_updated: 2026-12-09
+source_revision_date: 2026-12-11
+translation_updated: 2026-12-11
 title: "Robot-Use Agents: A Survey"
-date: 2026-12-09
-tags: [Robot-Use-Agent, Agent, Embodied-AI, Harness-Engineering, Robotics, VLA, Benchmark]
+date: 2026-12-11
+tags: [Robot-Use-Agent, Agent, Computer-Use, Embodied-AI, Harness-Engineering, Robotics, VLA, Benchmark]
 categories: research
 comments: false
 author: Tingde Liu
 toc: true
-excerpt: "Robot-use agents let general multimodal models operate robots the way they operate computers. This survey covers their definition, observation and action interfaces, the harness spectrum, design lessons from controlled studies, open-model post-training, benchmarks and leaderboard integrity, and open problems in latency, verification, and safety."
+excerpt: "Robot-use agents let general multimodal models operate robots the way they operate computers. This survey first traces their origin in a decade of computer use, then covers observation and action interfaces, the harness spectrum, design lessons, self-improvement, open-model post-training, real-time operation, benchmarks and leaderboard integrity, and closes with detailed readings of 15 representative papers."
 ---
 
 **A Robot-Use Agent (RUA) is a general multimodal model, with no robot-specific training, that reads cameras and robot state through a harness and either calls perception and motion tools or writes control code, operating a robot the way a Computer-Use Agent operates a computer.** In the second half of 2026 such systems quickly matched, and on several manipulation benchmarks surpassed, purpose-trained VLA and WAM policies, making them one of the most discussed directions in embodied AI.
 
-The survey follows the line "what it is → how it is built → which designs work → how to move beyond closed models → how to evaluate it → what is still missing", covering some twenty papers from July to December 2026 together with the official RoboDojo leaderboard.
+The survey follows the line "what it is → where it came from → how it is built → which designs work → how it improves itself → how to move beyond closed models → how to make it fast → how to evaluate it → what is still missing", and the last chapter reads 15 representative papers in detail. It covers more than forty papers, projects, and the official RoboDojo leaderboard from July to December 2026, plus representative computer-use work since 2017.
 
-> **Scope and evidence boundary**: Paper conclusions follow the linked originals, and all numbers are self-reported by the authors. Unless stated otherwise, numbers from different papers come from different task subsets, evaluation runs, and harnesses and cannot be compared directly. RoboDojo leaderboard numbers come from a snapshot of the official page taken on 2026-12-09. The taxonomy and the harness spectrum are this survey's own synthesis, not a field consensus.
+> **Scope and evidence boundary**: Paper conclusions follow the linked originals, and all numbers are self-reported by the authors. Unless stated otherwise, numbers from different papers come from different task subsets, evaluation runs, and harnesses and cannot be compared directly. RoboDojo leaderboard numbers come from a snapshot of the official page taken on 2026-12-09. The taxonomy and the harness spectrum are this survey's own synthesis, not a field consensus. A few details in the paper readings come from appendices; they were checked against the main text where possible, and the original papers take precedence in case of conflict.
 >
 > Companion reading: [AI Agents](/en/AI-Agent-Survey/) covers the prehistory such as Code as Policies, [Embodied Agents: Harness and Runtime Architecture](/en/Embodied-Agent-Harness-Survey/) covers the engineering of harnesses and robot runtimes, and [Embodied Agent Paper Readings](/en/Embodied-Agent-Papers/) contains detailed readings of RUA papers such as uni-robot-agent and GPT-6-Astra-JRT. This survey focuses on comparing these works on one map.
 
@@ -29,62 +29,185 @@ The survey follows the line "what it is → how it is built → which designs wo
 
 ## 1.1 From Computer Use to Robot Use {#from-cua-to-rua}
 
-A Computer-Use Agent (CUA) looks at screenshots and decides where to click and what to type. An RUA carries the same pattern over to robots: the model looks at camera images and joint states and decides where the gripper goes next, whether to close it, or writes a program for the robot to run.
+A Computer-Use Agent (CUA) looks at screenshots and decides where to click and what to type. An RUA carries the same pattern over to robots: the model looks at camera images and joint states and decides where the gripper should go next and whether to close it, or writes a program for the robot to run. Put simply, a CUA is an assistant operating your computer over remote desktop, and an RUA is an assistant operating a robot arm over a camera and a remote control: the brain is the same, only the "hands" and "eyes" change.
 
-The name spread with the essay [Robot-Use Agents](https://web.mit.edu/phillipi/www/writing/robot-use-agents.html) by MIT's Phillip Isola, published in September 2026. His core argument can be summarized in three points:
+```
+           Computer-Use Agent                         Robot-Use Agent
+   ┌──────────────────────────────┐         ┌──────────────────────────────┐
+   │ screenshot / a11y tree / DOM │  observe│ RGB(-D) / joints / gripper   │
+   │            │                 │         │            │                 │
+   │   multimodal model (same)    │  decide │   multimodal model (same)    │
+   │            │                 │         │            │                 │
+   │ click(x,y) / type / script   │  act    │ move_pose / grasp / program  │
+   │            │                 │         │            │                 │
+   │ OS, browser (mostly undoable)│  world  │ physical world (often not)   │
+   └──────────────────────────────┘         └──────────────────────────────┘
+```
 
-- **A robot is one more tool a large model can call**, alongside a calculator, web search, and a whole computer; a cloud model drives the robot body like a puppeteer.
-- **The robot itself need not change**: no new sensors, actuators, or onboard GPUs. A software update that exposes sensor and actuator interfaces is enough, and the intelligence is delivered from the cloud.
-- **The largest effect is the speed of diffusion**: robot intelligence today is mostly tuned per robot type and deployed slowly, while cloud model infrastructure is mature, so capabilities may spread through the whole robot ecosystem faster than expected.
+The name spread largely through the essay [Robot-Use Agents](https://web.mit.edu/phillipi/www/writing/robot-use-agents.html) published by MIT's Phillip Isola in September 2026. His core argument comes down to three points:
 
-He also acknowledges that LLM-driven robots still perform far below dedicated solutions, with high latency between commands, lower reliability than established robotic systems, and possible attacks once the interfaces are exposed.
+- **A robot is one more tool that a large model can call**, alongside calculators, web search, and whole computers; a cloud model drives the robot body like a puppeteer.
+- **The robot itself need not change**: no new sensors, actuators, or onboard GPU are required. A software update that exposes sensor and actuator interfaces is enough, and the intelligence is delivered from the cloud.
+- **The biggest effect is the speed of diffusion**: robot intelligence today is mostly tuned per platform and deployed slowly, while the infrastructure for cloud models is already mature, so capability may spread through the robot ecosystem faster than expected.
 
-Before the essay, Stanford's [VIA](https://arxiv.org/abs/2607.11119) (2026-07) had already recast robot control as an agentic task of "operating a visual interface": an off-the-shelf agent probes pixels with mouse-like tools in a virtual workspace and sets target end-effector poses, completing tabletop manipulation and real-world mobile manipulation zero-shot. The authors conclude that a coding agent or CUA is, in a sense, already a robot-control agent.
+He also acknowledges that LLM-driven robots still fall well short of purpose-built solutions, with high latency between commands, lower reliability than mature robot systems, and exposure to attacks once interfaces are opened.
+
+Before the essay, Stanford's [VIA](https://arxiv.org/abs/2607.11119) (2026-07) had already recast robot control as an agent task of operating a visual interface (see [Section 2.6](#via-bridge)). The claim that computer use is the origin of RUAs is more than an analogy, and Chapter 2 traces that line along a timeline.
 
 ## 1.2 Division of Labor with VLA and WAM {#rua-vs-vla}
 
-RUAs do not replace VLAs; their sources of capability and their weaknesses are mirror images. [Toward Agentic Robotics](https://arxiv.org/abs/2611.34778) summarizes the complementarity this way: VLMs understand scenes and can write policy code but predict 3D gripper poses poorly; VLA/WAM models execute fast and smoothly on trained tasks but fail under domain shift or when tasks need long-horizon memory or reasoning.
+RUAs and VLAs do not replace each other: their sources of capability and their weaknesses are mirror images. [Toward Agentic Robotics](https://arxiv.org/abs/2611.34778) sums up the complementarity this way: VLMs understand scenes and can write policy code but predict 3D gripper poses poorly, while VLAs/WAMs execute trained tasks quickly and smoothly but fail under domain shift, long-horizon memory, or reasoning demands.
 
 | Dimension | VLA / WAM | RUA |
 | :--- | :--- | :--- |
 | Source of capability | Trained or fine-tuned on robot demonstrations | General multimodal model, frozen weights, connected through a harness |
 | Output | High-frequency action chunks (joint or end-effector deltas) | Tool calls, control code, or the next end-effector target pose |
-| Strengths | Dexterous, smooth, fast execution within the training distribution | New instructions, new scenes, long-horizon reasoning, memory, and failure recovery |
-| Weaknesses | Poor generalization to new tasks and scenes | 3D localization accuracy, inference latency, token cost |
-| Adapting to a new robot | Usually needs new data and retraining | Write an adapter and a prompt (HexaShell needs 350 to 1,450 lines of adapter code per new platform) |
+| Strengths | Dexterous, smooth, fast execution within the training distribution | New instructions, new scenes, long-horizon reasoning, memory, failure recovery |
+| Weaknesses | Poor generalization to new tasks and scenes | 3D localization precision, inference latency, token cost |
+| Adapting to a new robot | Usually needs new data and retraining | Write an adapter and prompts (HexaShell needs 350 to 1,450 lines of adapter code per platform) |
 
-An intuitive example comes from [PEAR](https://arxiv.org/abs/2611.18562): on LIBERO-Pro, when a new task is assigned in a familiar scene, the demonstration-fine-tuned π0.5 succeeds in only 0.75% of episodes, while their RL-trained RUA reaches 57.4%.
+An intuitive example comes from [PEAR](https://arxiv.org/abs/2611.18562): on LIBERO-Pro, when a familiar scene is given a new task, a demonstration-fine-tuned π0.5 succeeds in only 0.75% of episodes, while their RL-trained RUA reaches 57.4%. Another comes from Apple's [AMP1](https://arxiv.org/abs/2611.09892): with vaguer instructions, the WAM baseline FLUX 3 Action drops from 42.9% to 28.4% and π0.5 from 28.0% to 15.2%, while AMP1 driven by Gemini 4 Argon only moves from 85.6% to 84.0%.
 
 ## 1.3 Why 2026 {#why-2026}
 
-Letting language models control robots is not new: SayCan (2022) had an LLM pick skills from a library, and Code as Policies (2022) had an LLM write robot control code. The consensus of that era was that LLMs suit high-level planning but not full control, because of latency, weak spatial intelligence, and limited understanding of physical causality.
+"Letting language models control robots" is not new: SayCan (2022) had an LLM choose skills from a library, and Code as Policies (2022) had an LLM write robot control code (see [Section 2.5](#robotics-lineage)). The consensus of that older line was that LLMs suit high-level planning but not full control, because of latency, weak spatial intelligence, and limited understanding of physical causality.
 
-What changed in 2026 is that frontier models' spatial reasoning and tool use crossed some threshold. Key points on the timeline:
+What changed in 2026 is that the spatial reasoning and tool use of frontier models crossed some threshold, and much of that capability was trained through computer-use and coding-agent work. Key points on the timeline:
 
-| Time | Event |
+| Date | Event |
 | :--- | :--- |
-| 2026-07 | RoboDojo benchmark and leaderboard launch with 30 learned policies |
+| 2026-07 | RoboDojo benchmark and leaderboard launch, initially listing 30 learned policies |
 | 2026-07 | VIA recasts robot control as an interface-operation task |
 | 2026-09-07 | Isola publishes the essay Robot-Use Agents |
 | 2026-09-16 | RoboDojo adds an official GPT-6 Astra direct-control baseline, Score 28.97 |
-| 2026-10 | OpenRUA, HexaShell, PyRUA-Lean, RobotWorld, and other papers appear in quick succession |
-| 2026-11-14 | RoboDojo publishes official Agent-track rules; non-conforming entries get an asterisk |
-| 2026-11 to 12 | Open-model post-training (PEAR, CaPtain, EmbodyAgent, Fast-RUA) becomes the new focus |
+| 2026-10 | OpenRUA, HexaShell, PyRUA-Lean, RobotWorld, the ORA preview and others appear in quick succession |
+| 2026-11 | Systems and controlled studies such as Auriga, AMP1, JustRUA, Harness2, RegHarness; ORA v0.1 is open-sourced |
+| 2026-11-14 | RoboDojo publishes formal Agent-track rules; non-compliant entries are marked with an asterisk |
+| 2026-11 to 12 | Open-model post-training (PEAR, CaPtain, Fast-RUA, RoboHarness-RL) and self-improving harnesses (Kinex, Robota-RSI, SnowBall) become the new focus |
+| 2026-12 | Real-time work appears: RoboLive uses latent grounding for 20 Hz control, RUAcc-3D co-designs a chip and a harness |
 
-[Envisioning Agentic Robotics](https://arxiv.org/abs/2611.18359) treats the release of GPT-6 Astra as the marker of a new paradigm, agentic robotics: within weeks, frontier models with harnesses matched or exceeded task-specific policies on many embodied benchmarks.
+[Envisioning Agentic Robotics](https://arxiv.org/abs/2611.18359) treats the release of GPT-6 Astra as the marker of a new "agentic robotics" paradigm: within weeks, frontier models with harnesses matched or beat task-specific policies on many embodied benchmarks.
 
-# 2. Anatomy {#anatomy}
+# 2. Origins: A Decade of Computer Use {#computer-use-origin}
 
-## 2.1 A Minimal Loop {#minimal-loop}
+Most of the "parts" of an RUA appeared first in computer use: the screenshot-and-action loop, harnesses that wrap complex operations as tools, pixel-level visual grounding, executable success checkers, public leaderboards, and finally "training harness capabilities into the model with reinforcement learning". This chapter walks through that line chronologically, then the parallel line inside robotics, and how the two met in 2026.
 
-Implementations differ widely, but all can be decomposed into the same loop: the model reads observations and chooses an action, the harness turns the action into commands the robot can execute, and the result returns to the model after execution.
+```
+ 2017        2022           2023-24               2024-10 ~ 2025          2026-07 ~ 12
+  │           │               │                        │                       │
+World of   WebShop       WebArena / Mind2Web      Claude Computer Use      VIA: robot = interface
+ Bits      SayCan         OSWorld / SeeAct        OpenAI CUA / Operator    OpenRUA / HexaShell
+MiniWoB    Code as        Set-of-Mark / SeeClick  UI-TARS / OpenCUA        PEAR: RL learns to
+           Policies       CogAgent                native CUA models + RL   "use robots" natively
+  └──── web / GUI agent line ─┘  └── grounding ─┘   └─ products & training ─┘  └─ merge into RUA ─┘
+           └──────────── robot LLM line (planning → code → value maps) ────────────┘
+```
+
+## 2.1 Before LLMs: World of Bits and MiniWoB {#world-of-bits}
+
+The first systematic attempt to treat "operating a computer" as an agent task was OpenAI's [World of Bits](https://proceedings.mlr.press/v70/shi17a.html) (Shi et al., ICML 2017). Agents completed web tasks from pixels and keyboard/mouse actions only, and the accompanying MiniWoB was a set of small synthetic web tasks (click a button, fill a form, pick a date). [MiniWoB++](https://arxiv.org/abs/1802.08802) (Liu et al., ICLR 2018) expanded the tasks and introduced workflow-guided exploration, using a few demonstrations to constrain RL exploration.
+
+Agents of this era learned from scratch through RL or behavior cloning, the tasks were tiny, and generalization was close to zero. But this work fixed the problem form that persists today: **the observation is the screen, the action is keyboard and mouse, and a program in the environment decides the reward.** The RUA formulation, "the observation is the camera, the action is a pose, the simulator decides success", is the same form.
+
+## 2.2 LLM Web Agents and Executable Benchmarks {#llm-web-agents}
+
+With large language models, web agents went from "learning to click buttons" to "understanding the task and then operating":
+
+- [WebShop](https://arxiv.org/abs/2207.01206) (Yao et al., 2022) built a simulated store with 1.18 million products, where agents search, compare, and buy according to a natural-language request.
+- [Mind2Web](https://arxiv.org/abs/2306.06070) (Deng et al., 2023) collected over two thousand tasks on 137 real websites, emphasizing cross-site generalization.
+- [WebArena](https://arxiv.org/abs/2307.13854) (Zhou et al., 2023) self-hosted e-commerce, forum, code hosting, and map sites as reproducible environments and judged completion with **executable functional checks**. At release a GPT-4 agent succeeded about 14% of the time and humans about 78%.
+- [OSWorld](https://arxiv.org/abs/2404.07972) (Xie et al., 2024) extended the scope from the browser to a whole operating system: 369 cross-application tasks, real virtual machines, and a check script per task. At release the best model scored about 12% and humans about 72%.
+
+These benchmarks became the "RoboDojo" of computer use. Two lessons from them reappear unchanged in RUAs: first, **executable checkers are more reliable than human grading, but the checkers themselves have bugs** (see RoboDojo's predicate issues in [Section 9.2](#leaderboard-integrity); 238 of OpenRUA's failed episodes trace to checkers or undocumented machine behavior); second, **scores rise fast and benchmarks saturate within a few years** (see [Section 9.4](#progress-rate)).
+
+## 2.3 Visual Grounding: From DOM to Pixels {#gui-grounding}
+
+Early web agents read HTML or accessibility trees, which limited them to structured interfaces. The key difficulty in moving to "screenshots only" was **visual grounding**: the model knows it should click "Submit" but cannot say which pixel it is on.
+
+- [Set-of-Mark](https://arxiv.org/abs/2310.11441) (Yang et al., 2023) first segmented the image into regions and labeled each with a number, so GPT-4V could answer "click number 7" instead of emitting coordinates.
+- [SeeAct](https://arxiv.org/abs/2401.01614) (Zheng et al., 2024) put the conclusion in its title: GPT-4V is a generalist web agent, **if grounded**. A correct plan with wrong grounding still fails.
+- [CogAgent](https://arxiv.org/abs/2312.08914) (Hong et al., 2023) and [SeeClick](https://arxiv.org/abs/2401.10935) (Cheng et al., 2024) trained GUI grounding directly; the latter introduced the ScreenSpot grounding benchmark.
+- [OmniParser](https://arxiv.org/abs/2408.00203) (Lu et al., 2024) parsed screenshots into lists of semantically labeled interactive elements as a "perception tool" for general models.
+
+Set against RUA work, the correspondence is almost one to one. The repeated RUA finding that "planning is mostly right; failures are mostly in 3D localization and execution" (Auriga's planning–execution gap, K1's spatial failures) is SeeAct's conclusion transposed into the 3D physical world. K1 and HexaShell segment with SAM 3 and then measure, a 3D version of Set-of-Mark and OmniParser. RoboLive trains a small probe to read target positions from the model's attention, matching the "train grounding specifically" approach of CogAgent and SeeClick.
+
+## 2.4 Commercial CUAs and Native Agent Models {#commercial-cua}
+
+On October 22, 2024, Anthropic released [computer use](https://www.anthropic.com/news/3-5-models-and-computer-use) as a beta with the new Claude 3.5 Sonnet: the model looks at screenshots and outputs mouse movements, clicks, and keystrokes, which developers execute in their own virtual machines. It scored 14.9% on OSWorld in the screenshot-only setting (22.0% with more steps), far below humans, but it was the first time a frontier model publicly offered "operating a whole computer" as a general capability. On January 23, 2025, OpenAI released the [Computer-Using Agent](https://openai.com/index/computer-using-agent/) and the Operator product, reporting 38.1% on OSWorld and 58.1% on WebArena. Scores then rose quickly; Claude Sonnet 4.5 (2025-09) reported 61.4% on OSWorld, steadily approaching human level.
+
+Two lines from the same period strongly shaped RUAs:
+
+- **Agent frameworks (harnesses)**: [Agent S](https://arxiv.org/abs/2410.08164) (Agashe et al., 2024) combined experience retrieval, hierarchical planning, and a dedicated grounding module, a representative of "using a harness to cover model weaknesses". It corresponds to the thick-harness side of RUAs, such as K1 and Auriga.
+- **Native agent models**: ByteDance's [UI-TARS](https://arxiv.org/abs/2501.12326) (Qin et al., 2025) trained perception, grounding, reasoning, and action into one model that maps screenshots to actions end to end, with later versions improved by multi-turn RL; [OpenCUA](https://arxiv.org/abs/2508.09123) (Wang et al., 2025) open-sourced data, tooling, and models. This line corresponds to PEAR, CaPtain, and Fast-RUA among RUAs.
+
+By the second half of 2025, frontier model training routinely included large amounts of computer-use and coding-agent data. A major reason RUAs could start "zero-shot" in 2026 is that the skills these models practiced on computers (reading images, grounding, calling tools, writing code, checking results, recovering from errors) carry over directly to robots. The PEAR paper says explicitly that it trains robot use "the way frontier models learned computer use" (see [Section 11.12](#read-pear)).
+
+## 2.5 The Robotics Line: From Skill Selection to Code {#robotics-lineage}
+
+Robotics had its own line of "language models controlling robots", developing in parallel with computer use for three years:
+
+| Work | Year | Role of the language model | Open issue it left |
+| :--- | :--- | :--- | :--- |
+| [SayCan](https://arxiv.org/abs/2204.01691) | 2022 | Picks the next skill from a pretrained library, with a value function judging feasibility | Capped by the skill library |
+| [Inner Monologue](https://arxiv.org/abs/2207.05608) | 2022 | Feeds success detection and scene descriptions back as text for closed-loop replanning | Feedback relies on external modules and is coarse |
+| [Code as Policies](https://arxiv.org/abs/2209.07753) | 2022 | Writes Python calling perception and control APIs; code is the policy | Code is written once and cannot see the scene during execution |
+| [ProgPrompt](https://arxiv.org/abs/2209.11302) | 2022 | Generates task plans from programmatic prompts | Relies on predefined actions |
+| [VoxPoser](https://arxiv.org/abs/2307.05973) | 2023 | Writes code that builds 3D value maps for a motion planner | Spatial reasoning not precise enough |
+
+The consensus of this line was "the LLM plans, specialized modules handle the low level". RUAs differ in two ways: the model stays in the control loop and decides after each new observation (AMP1 calls this an Agentic Manipulation Policy, distinct from "choosing skills" and "writing code once"), and the low-level tools are kept as general as possible rather than prewritten per task. Auriga's ablation illustrates the difference well: with the same model, switching from "programs in the loop with checked execution" to classic code-as-policy drops success from 30/30 to 20/30, because a program written once still exits normally when a motion exceeds tolerance (see [Section 11.3](#read-auriga)).
+
+## 2.6 Where the Two Lines Meet: VIA {#via-bridge}
+
+Stanford's [VIA](https://arxiv.org/abs/2607.11119) (Visual Interface Agent, 2026-07) is the paper that joins the two lines. It trains no model; it builds a "robot control interface" for off-the-shelf Claude Code and Codex: a virtual workspace that renders a translucent target gripper over the real scene. Like a user operating 3D software with a mouse, the agent adjusts the target gripper with MCP tools such as hover (show depth), click (move the target near the clicked point), translate, and rotate, and only when satisfied calls execute_waypoint to move the real arm.
+
+```
+Outer loop: observe ──► plan next waypoint ──► execute_waypoint ──► robot moves ──► observe ...
+                              │
+            Inner "virtual" loop (robot stays still):
+            hover / click / translate / rotate ──► re-render ──► adjust again
+```
+
+The point of the design is the inner loop: in the real world, the consequence of an action is known only after the robot moves, while in the virtual interface the model can preview and revise repeatedly, just as a CUA hovers before clicking. Codex driving GPT-6 Astra succeeded 100% on all six robosuite tasks, and 24/25 on five real tasks with a Stretch mobile manipulator; stronger models gain more, with Claude Code rising from 43.3% (Sonnet 5) to 85.0% (Fable 5) and Codex from 38.3% (Terra 5.6) to 100% (Astra 6). The authors conclude that coding or computer-use agents are, in a sense, "already robot-control agents"; what they lack is the right interface.
+
+Auriga's later trajectory preview, SnowBall's plan_motion preview, and ORA's dry_run and reach_check all turn VIA's "try it virtually, then do it physically" into a standard harness component.
+
+## 2.7 What RUAs Inherited, and What They Added {#cua-to-rua-mapping}
+
+Both sides in one table:
+
+| Stage | Computer Use | Robot Use | 2026 RUA practice |
+| :--- | :--- | :--- | :--- |
+| Observation | Screenshot, accessibility tree, DOM | RGB(-D), joints, gripper, force, touch | Raw files (OpenRUA), perception tools (K1), scene geometry (JustRUA) |
+| Grounding | Element coordinates, Set-of-Mark | 3D poses, grasp points | SAM 3 + depth measurement, multi-view triangulation, attention probes (RoboLive) |
+| Action | click / type / shortcuts / scripts | End-effector poses, gripper, motion primitives, ROS 2 programs | Tool calls, code cells, direct poses |
+| Preview | Hover, confirmation dialogs | Trajectory rehearsal, collision and reachability checks | VIA virtual gripper, Auriga preview, ORA dry_run |
+| Verification | Check scripts, page state | Partial observability, uncertain contact | Execution-time tolerance guards; task-level verification remains hard |
+| Reversibility | Most operations can be undone | Most actions cannot | Admission gateways, refusal before motion, guarded primitives |
+| Benchmarks | WebArena, OSWorld | LIBERO-PRO, RoboDojo, RoboLab | Both went through fast score inflation and checker bugs |
+| Going native | UI-TARS, OpenCUA, RL training | PEAR, CaPtain, Fast-RUA | Simulated RL teaches open models to use robots directly |
+
+[Multimodal Embodied Agents: From Computer-Use to Robot-Use](https://arxiv.org/abs/2610.30108) (Chen et al., 2026-10) abstracts this correspondence into a shared task loop, PAPAV: **Perceive, Anticipate, Plan, Act, Verify**. Its core argument: agents on computers can rely on structured state and direct software feedback, traditional robot systems rely on constraints fixed for a known setting, and open-ended physical interaction removes both supports, pushing more decisions into the interaction itself. It lists five extra constraints of the physical world:
+
+1. **Partial observability**: occlusion, reflections, and invisible contact states.
+2. **Limited simulatability**: consequences cannot be tried first in a copy, as they can for a web page.
+3. **Irreversibility**: a knocked-over cup has no "undo".
+4. **Real-time coupling**: the world keeps changing while the model thinks; the robot either waits or keeps moving toward a stale target.
+5. **Unverifiable outcomes**: success can often be judged only indirectly and with delay, and the verifier often shares sensors with the actor.
+
+The paper surveys 64 benchmarks and finds that almost all evaluate "Act" explicitly, but only 5 (8%) explicitly evaluate "Anticipate" and only 3 (5%) explicitly evaluate "Verify". This matches the "verification gap" observed by several RUA papers in Sections 3.4 and 10.2: RUAs inherited a mature perception–action interface from CUAs, but anticipation and verification in the physical world largely have to be built from scratch.
+
+# 3. Anatomy {#anatomy}
+
+## 3.1 A Minimal Loop {#minimal-loop}
+
+RUA implementations differ widely, but all can be broken down into the same loop: the model reads observations and chooses an action, the harness turns the action into commands the robot can execute, and the result is returned to the model after execution.
 
 ```mermaid
 flowchart LR
     Task["Task instruction"] --> Model["Multimodal model<br/>reasoning and decisions"]
-    Model -->|"tool call / code / target pose"| Harness["Harness<br/>parse, validate, schedule"]
-    Harness --> Exec["Motion planner and controller<br/>or VLA skill"]
-    Exec --> Robot["Robot<br/>simulated or real"]
+    Model -->|"tool call / code / target pose"| Harness["Harness<br/>parse, validate, dispatch"]
+    Harness --> Exec["Motion planning and controller<br/>or VLA skill"]
+    Exec --> Robot["Robot<br/>simulation or real"]
     Robot --> Obs["Camera images<br/>joint and gripper state"]
     Obs --> Perc["Perception tools<br/>segmentation, depth, geometry"]
     Perc -.->|"measurements and receipts"| Model
@@ -97,253 +220,1016 @@ flowchart LR
     class Exec,Robot,Obs robot
 ```
 
-Blue is the model side, yellow the interfaces and tools the harness provides, and green the robot side. Works differ mainly in three places: what the model can see (the observation interface), how the model expresses actions (the action interface), and who judges whether an action really succeeded (verification).
+Blue is the model side, yellow is the interfaces and tools provided by the harness, and green is the robot side. Works differ mainly in three places: what the model can see (observation interface), how the model expresses actions (action interface), and who decides whether an action actually succeeded (verification).
 
-## 2.2 Observation Interface {#observation-interface}
+## 3.2 Observation Interface {#observation-interface}
 
-The simplest observation is RGB images plus joint states. The problem is that the model must turn 2D images into 3D spatial relations, which is exactly where frontier models are weakest. Approaches fall into three tiers:
+The simplest observation is RGB images plus joint states. The problem is that the model has to convert 2D images into 3D spatial relations, which is exactly where frontier models are weakest. Approaches fall roughly into three tiers:
 
-- **Give raw data and let the model compute.** [OpenRUA](https://arxiv.org/abs/2610.02459) recasts perception as file I/O; in 96.80% of episodes the model spontaneously writes programs that process raw sensor data and derive metric measurements.
-- **Make perception a callable tool.** [Robo-Harness K1](https://arxiv.org/abs/2609.29389) offers region grounding, calibrated depth and geometry, persistent visual anchors, and projected grasp candidates; [HexaShell](https://arxiv.org/abs/2610.23479) segments objects with SAM 3 and uses NumPy and OpenCV to compute position, size, and grasp angle from multi-camera outlines or depth images; [Fast-RUA](https://arxiv.org/abs/2612.06021) finds that frontier models spend much of their reasoning on camera intrinsics, extrinsics, and geometry, and gives the model dedicated 3D perception tools instead.
-- **Have the harness provide scene geometry directly.** [JustRUA](https://arxiv.org/abs/2611.16009) finds scene geometry to be the single most helpful ingredient, even when depth is only predicted from RGB.
+- **Give raw data and let the model compute.** [OpenRUA](https://arxiv.org/abs/2610.02459) turns perception into file I/O; in 96.80% of episodes the model spontaneously writes programs to process raw sensor data and derive metric information.
+- **Make perception callable tools.** [Robo-Harness K1](https://arxiv.org/abs/2609.29389) provides region grounding, calibrated depth and geometry, persistent visual anchors, and projected grasp candidates; [HexaShell](https://arxiv.org/abs/2610.23479) segments objects with SAM 3 and then uses NumPy and OpenCV to compute position, size, and grasp angle from multi-camera silhouettes or depth maps; [Fast-RUA](https://arxiv.org/abs/2612.06021) finds that frontier models spend much of their reasoning on camera intrinsics, extrinsics, and geometry, and gives them dedicated 3D perception tools instead.
+- **Have the harness supply scene geometry directly.** [JustRUA](https://arxiv.org/abs/2611.16009) finds scene geometry to be the single largest gain, even when depth is only predicted from RGB.
 
-## 2.3 Action Interface {#action-interface}
+More observation is not always better. In [AMP1](https://arxiv.org/abs/2611.09892)'s sensor ablation, Opus 5.5 scores 75.8% on RoboLab-120 with RGB alone and 82.8% after adding camera parameters, depth, and touch, with model calls falling from 53.5 to 34.8; replacing images with text descriptions leaves only 36.8%. [Kinex](https://arxiv.org/abs/2612.12448) finds that RGB-D beats RGB at medium reasoning effort (65.5% vs 47.6%), but at maximum effort RGB alone is best (77.4%). One explanation: strong models compute geometry from multi-view images themselves, and an extra depth channel may add more noise than information.
 
-The action interface decides the "language" in which the model commands the robot. [RUIBench](https://arxiv.org/abs/2611.31115) calls this the Robot-Use Interface (RUI) and, under shared perception and control, crosses 6 action abstractions with 2 interaction forms to obtain 13 interfaces. This survey groups existing work into five kinds:
+Touch is a newly added observation. [TouchMem](https://arxiv.org/abs/2612.01109) compresses GelSight-style tactile signals into seven physical feature channels per fingertip. On its eight-task tactile benchmark, the physical-feature representation reaches 86.3%, raw sensor maps only 12.5%, and text descriptions 20.0%, showing that how touch is translated for a language model matters more than whether touch is present.
+
+## 3.3 Action Interface {#action-interface}
+
+The action interface decides what "language" the model uses to command the robot. [RUIBench](https://arxiv.org/abs/2611.31115) calls this the Robot-Use Interface (RUI) and, under shared perception and control, crosses 6 action abstractions with 2 interaction forms to obtain 13 interfaces. This survey groups existing work into five categories:
 
 | Action interface | Model output | Representative work |
 | :--- | :--- | :--- |
-| Visual interface | Clicks pixels and drags end-effector targets in a virtual workspace | VIA |
-| Tool calls | One motion or perception tool call per step | Robo-Harness K1, Auriga (direct-call mode) |
-| Code cells | A Python cell that composes several primitives and checks and retries locally | HexaShell, PyRUA-Lean, CaPtain, EmbodyAgent |
-| Native software stack | Programs written directly against ROS 2 in a terminal | OpenRUA |
-| Direct pose | The next end-effector pose after a chain of thought | JustRUA, PEAR |
+| Visual interface | Click pixels and drag end-effector targets in a virtual workspace | VIA |
+| Tool calls | One motion or perception tool per step | Robo-Harness K1, Auriga (direct-call mode), Robota-RSI native skills |
+| Code cells | A Python cell that composes several primitives and checks and retries locally | HexaShell, PyRUA-Lean, CaPtain, ORA code mode, Kinex exec |
+| Native software stack | Programs written directly against ROS 2 in a terminal | OpenRUA, Kinex (rclpy async interface) |
+| Direct poses | The next end-effector pose after chain-of-thought | JustRUA, PEAR, the GPT-6-Astra policy on RoboMME |
 
-A further hybrid interface treats a VLA as a callable skill: the model plans and checks while the VLA carries out the actual grasp; see [Section 3.4](#hybrid).
+Code cells are becoming the mainstream. [ORA](https://fastrua.ai/blog/2026-11-code-mode/) gives the most direct comparison: with the same open model, DeepSeek-V4.1-Flash, on 59 paired RoboDojo cases, tool-call mode solves 6 and code mode 20; code mode executes 3.62 robot actions per acting turn on average versus 1.10 for tool calls.
 
-## 2.4 Verification and Recovery {#verification}
+A further class of hybrid interfaces treats a VLA as a callable skill: the model plans and checks, and the VLA executes the actual grasps; see [Section 4.5](#hybrid).
 
-"The action finished" does not mean "the task is done". Several papers independently observe the same family of failures:
+## 3.4 Verification and Recovery {#verification}
 
-- [RobotWorld](https://arxiv.org/abs/2610.10409): agents reach commanded poses yet lose task-relevant object states, fail to correct ineffective actions, recover too late, or mistake unfinished tasks for completion.
-- [Embodied Agent Arena](https://arxiv.org/abs/2610.00854): agents achieve early subgoals yet lose object control, bind an action to the wrong receiving region, or stop before the required physical state holds; code repair can restore execution without completing the task, and self-review can even reverse correct judgments.
-- [RUIBench](https://arxiv.org/abs/2611.31115): agents often declare success in the face of observable failures. The authors call this the "verification gap" and argue for task-level verification beyond individual actions.
+"The action finished" does not mean "the task is done". Several papers independently observe the same class of failure:
 
-The engineering response is to let the harness take on part of the checking. [Auriga](https://arxiv.org/abs/2611.01112) has the model inspect a visual trajectory preview while simulation is paused before motion, checks declared stage tolerances and grasp bounds during execution, and on divergence stops the robot and returns the measured discrepancy to the model for in-place recovery; [CaPtain](https://arxiv.org/abs/2610.40799) returns a text receipt after every call and exposes only guarded motion primitives.
+- [RobotWorld](https://arxiv.org/abs/2610.10409): agents reach the commanded pose but lose track of object state, fail to correct ineffective actions, recover too late, or treat unfinished tasks as finished.
+- [Embodied Agent Arena](https://arxiv.org/abs/2610.00854): agents complete early subgoals but lose control of objects, bind actions to the wrong receiving region, or stop before the required physical state holds; code repair can resume execution without completing the task, and self-review can even overturn judgments that were originally correct.
+- [RUIBench](https://arxiv.org/abs/2611.31115): agents often declare success in the face of observable failure, which the authors call the "verification gap", arguing for task-level verification beyond individual actions.
+- [The GPT-6-Astra policy study on RoboMME](https://arxiv.org/abs/2610.17350): 25 of 63 failed episodes are "premature completion".
 
-# 3. The Harness Spectrum {#harness-spectrum}
+The corresponding engineering response is to let the harness take over part of the gatekeeping: [Auriga](https://arxiv.org/abs/2611.01112) has the model inspect a trajectory preview in a paused simulation before moving, checks declared stage tolerances and grasp ranges during execution, and on deviation stops and returns the measured error to the model for in-place recovery; [CaPtain](https://arxiv.org/abs/2610.40799) returns a short text receipt after every call and exposes only guarded motion primitives; [ORA](https://fastrua.ai/blog/2026-11-code-mode/) rejects unreachable or colliding targets with named error codes before any motion; [RoboMATCH](https://arxiv.org/abs/2611.40428) has the model write executable monitoring conditions itself (for example, "treat a change in object–gripper distance beyond a threshold as slip"), which a local monitor checks at every control step; [RegHarness](https://arxiv.org/abs/2611.33739) adds a read-only LLM auditor, and a step is committed only when "executed without error, verifier reports success, and auditor agrees" all hold.
 
-Ordering existing work by how much the harness does for the model yields a spectrum. "Thin" and "thick" here describe only the harness's scope of responsibility, not quality.
+# 4. The Harness Spectrum {#harness-spectrum}
+
+Existing work can be arranged on a spectrum by how much the harness does on the model's behalf. "Thin" and "thick" here describe only the scope of the harness's responsibilities, not quality.
 
 | Position | Representative work | What the harness does | What the model does |
 | :--- | :--- | :--- | :--- |
-| Thinnest | OpenRUA | Provides only a ROS 2 terminal and documentation | Writes its own perception, motion clients, and closed-loop control |
-| Thin | VIA, RoboHarness, HexaShell | A few general tools and a shared loop | Composes tools to complete the task |
-| Medium | PyRUA-Lean, JustRUA | A lean interaction loop that manages context and early stopping | Checks and retries inside code cells |
-| Thick | Robo-Harness K1, Auriga | Calibrated perception, trajectory preview, execution-time guards | Makes all task decisions from measurements |
-| Hybrid | X-Harness, GPT-6-Astra-JRT | Schedules VLA/WAM skills | Plans, checks, and handles fallbacks |
+| Very thin | OpenRUA, AMP1 (basic) | Only a ROS 2 terminal and docs, or only observations, code execution, and direct arm control | Writes its own perception, motion clients, and closed-loop control |
+| Thin | VIA, RoboHarness, HexaShell, Kinex | A few general tools, a unified loop, or a unified device layer | Composes tools to complete the task |
+| Medium | PyRUA-Lean, JustRUA, ORA | Lean interaction loop, collision-aware motion tools, context control and early stopping | Checks and retries inside code cells |
+| Thick | Robo-Harness K1, Auriga, RUAcc-3D tool layer | Calibrated perception, trajectory preview, execution guards, refusal before motion | Makes every task decision based on measurements |
+| Hybrid | X-Harness, GPT-6-Astra-JRT, Harness2, DynaHarness | Dispatches VLA/WAM skills or trained specialized tools | Plans, checks, and handles fallbacks |
 
-## 3.1 Thin Harnesses: Trust the Model to Organize Its Own Work {#thin-harness}
+## 4.1 Thin Harnesses: Trust the Model to Organize Its Own Work {#thin-harness}
 
-[OpenRUA](https://arxiv.org/abs/2610.02459) asks a direct question: since robots already have a software stack that engineers have used for decades, is extra harness engineering really necessary? Its answer is "zero abstraction": give an off-the-shelf coding agent only terminal access, ROS 2 documentation, and basic tools, without orchestrating any workflow. Claude Code powered by Claude Opus 5 reaches 99.0% success on CaP-Bench and 87.0% on LIBERO-PRO. In 95.87% of episodes the agent spontaneously builds motion-control clients (for example gripper control), and in 50.13% it writes closed-loop programs that adjust motion from sensor feedback.
+[OpenRUA](https://arxiv.org/abs/2610.02459) asks a direct question: since robots already have software stacks that engineers have used for decades, is extra harness engineering really necessary? Its answer is "zero abstraction": give an off-the-shelf coding agent terminal access, ROS 2 docs, and basic tools, and orchestrate no workflow. Claude Code driven by Claude Opus 5 reaches 99.0% on CaP-Bench and 87.0% on LIBERO-PRO. In 95.87% of episodes the agent spontaneously builds motion-control clients (for example, gripper control), and in 50.13% it writes closed-loop programs that adjust actions from sensor feedback.
 
-[RoboHarness](https://arxiv.org/abs/2610.14018) also argues for a "minimal coding harness", with the added benefit that trajectories from different embodiments and toolsets can be pooled for training and the harness can evolve together with the model.
+[RoboHarness](https://arxiv.org/abs/2610.14018) also argues for a "minimal coding harness", with the added benefit that trajectories from different embodiments and tool sets can be pooled for training and the harness can evolve with the model.
 
-[HexaShell](https://arxiv.org/abs/2610.23479) starts from a concern about benchmark-tuned systems: the strongest systems refine task-specific code over many rounds of trial and revision, which tends to overfit the benchmark, exploit its shortcuts, and transfer poorly. It designs only 14 basic tools (4 for motion, 5 for perception, 5 for state), called in one Python cell per turn; the same code runs on 3 simulators, 4 simulated benchmarks, and real robots. With GPT-6-Astra and no task-specific input, it reaches 69.9%, 59.3%, 78.3%, and 82.2% on RoboDojo, RoboCasa365, LIBERO-PRO, and RoboTwin 2.0; with about a page of task-skill guidance this rises to 85.0%, 85.6%, 96.7%, and 96.8%. On real dual-arm robots it succeeds in 76/90 episodes across 9 tasks.
+[HexaShell](https://arxiv.org/abs/2610.23479) starts from a concern about benchmark-grinding systems: the strongest systems refine task-specific code over many rounds of trial and error, which overfits benchmarks, exploits their loopholes, and transfers poorly. It designs only 14 basic tools (4 motion, 5 perception, 5 state), called from one Python cell per turn; the same code runs on 3 simulators, 4 simulated benchmarks, and real robots. With GPT-6-Astra and no task-specific input, success on RoboDojo, RoboCasa365, LIBERO-PRO, and RoboTwin 2.0 is 69.9%, 59.3%, 78.3%, and 82.2%; with about one page of task-skill notes it rises to 85.0%, 85.6%, 96.7%, and 96.8%. Nine real dual-arm tasks succeed 76/90.
 
-## 3.2 Thick Harnesses: Perception and Execution Guards to Cover the Model's Weaknesses {#thick-harness}
+Apple's [AMP1](https://arxiv.org/abs/2611.09892) pushes this camp to another extreme: the basic harness provides no grasp, push, or place primitives, and the model writes them with an SDK each episode; single-arm, bimanual, and mobile manipulation use the same harness with only the robot description and camera configuration changed. Driven by Gemini 4 Argon it reaches 85.6% on RoboLab-120 and 104/108 on 12 real tasks.
 
-[Robo-Harness K1](https://arxiv.org/abs/2609.29389) holds that the main difficulty for a VLM acting as an RUA is turning 2D observations into the 3D relations motion requires. K1 has the model call perception tools to measure the scene before choosing its next motion, and measure again after acting. On LIBERO-PRO, K1 raises Gemini 3.7 Flash from 16.7% to 71.7% and GPT-6 Astra from 63.3% to 93.3%, with the largest gains on spatial tasks; without fine-tuning, the Gemini agent also transfers to three RoboSuite arms, dual-arm RoboTwin tasks, and RoboCasa mobile manipulation.
+[Kinex](https://arxiv.org/abs/2612.12448) from Georgia Tech and Harvard turns "thin" into infrastructure: all hardware, neural models (SAM 3, VLAs), and ROS 2 packages are wrapped as typed devices, the agent has a single exec tool that orchestrates them in async Python, and simulators expose a unified clock through a world device, so the same program runs unchanged in simulation and on hardware. RoboDojo zero-shot: 77.4%.
 
-[Auriga](https://arxiv.org/abs/2611.01112) first quantifies the "planning-execution gap" on RoboDojo: removing arm execution raises GPT-6 Astra's success rate under the reference control interface from 22.5% to 76.2%, showing that high-level decisions are mostly right and failures come mainly from physical execution. Auriga has the model make all decisions over an explicit task belief, while the harness supplies calibrated 3D measurements, finger-referenced dual-arm control, and a single admission gateway to the robot, plus the trajectory preview and execution-time tolerance checks described in Section 2.4; zero-shot, it closes 68.3% of the gap. Frozen, Auriga reaches 57.7% success (Score 64.0) on RoboDojo, more than twice the reference harness on the same model, and remains first under scene randomization while learned policies drop by up to 33.9%.
+## 4.2 Thick Harnesses: Perception and Execution Guards to Cover the Model's Weaknesses {#thick-harness}
 
-## 3.3 Lean Interaction Loops: Fewer Model Calls, Fewer Useless Observations {#lean-loop}
+[Robo-Harness K1](https://arxiv.org/abs/2609.29389) holds that the main difficulty for a VLM acting as an RUA is turning 2D observations into the 3D relations motion needs. K1 has the model call perception tools to measure the scene before deciding on the next action, then measure again after execution. On LIBERO-PRO, K1 raises Gemini 3.7 Flash from 16.7% to 71.7% and GPT-6 Astra from 63.3% to 93.3%, with the largest gains on spatial tasks; without fine-tuning, the Gemini agent also transfers to three RoboSuite arms, RoboTwin bimanual tasks, and RoboCasa mobile manipulation.
 
-Every frontier-model call costs latency and tokens. [PyRUA-Lean](https://arxiv.org/abs/2610.01939) has the agent compose robot primitives (including VLA policies) into Python cells that check and retry locally and return only the images and state the agent requests. Across 700 simulated task instances from LIBERO-PRO, RoboTwin 2.0, and RoboCasa365, with the same GPT-6 Astra planner and primitives, success rises from 63.1% with tool calling to 71.7%, using 49% fewer LLM calls and 65% fewer input tokens on jointly solved instances.
+[Auriga](https://arxiv.org/abs/2611.01112) first quantifies the "planning–execution gap" on RoboDojo: removing arm execution raises GPT-6 Astra's success under the reference control interface from 22.5% to 76.2%, showing that high-level decisions are mostly right and failures lie mainly in physical execution. Auriga has the model make all decisions on an explicit task belief, while the harness provides calibrated 3D measurement, finger-referenced bimanual control, and a unified robot admission gateway, plus the trajectory preview and execution-time tolerance checks described in Section 3.4. Zero-shot, it closes 68.3% of the gap. Frozen, Auriga reaches 57.7% success on RoboDojo (Score 64.0), more than twice the same model under the reference harness; under scene randomization learned policies drop by up to 33.9 points while Auriga stays first.
 
-[JustRUA](https://arxiv.org/abs/2611.16009) starts from the official RoboDojo L3 harness and takes apart the roles of the harness, the action interface, experience reuse, and scene geometry. Its conclusions: a lean harness that keeps the full episode history and stops each motion early goes a long way; experience reuse changes model behavior but is not a free lunch; scene geometry helps most. Keeping only what matters most, with no learned policy, self-improvement loop, or task-specific tuning, raises the RoboDojo Score from 29.7 to 50.3.
+The tool layer of [RUAcc-3D](https://arxiv.org/abs/2612.11103) is another kind of "thick": on top of ORA it adds three classes of stateless tools that compute geometry directly (part segmentation and pull axes, constrained grasp candidates, bimanual reachability), refuse unsafe or unreachable commands before execution with a concrete correction, and keep execution stable at zero token cost (segmented transport, retreat after release, depth-aware lifts). Changing only the tool layer raises RoboDojo success from 11.1% to 29.4%; observationally, tool-computed grasps succeed 92% of the time (541 attempts) versus 71% for model-computed ones (322).
 
-## 3.4 Hybrid VLM and VLA {#hybrid}
+## 4.3 Lean Interaction Loops: Fewer Model Calls, Fewer Useless Observations {#lean-loop}
 
-[Toward Agentic Robotics](https://arxiv.org/abs/2611.34778) combines VLM reasoning and perception with precise VLA/WAM control in one policy harness. It notes that the harness design space spans thousands of configurations, that the same models can shift by tens of points across configurations, and that testing one design takes thousands of rollouts. The authors ran over 470,000 rollouts across 8 simulation benchmarks, 6 VLMs, and 15 VLA/WAM checkpoints in 7 controlled studies, concluding that effective harnesses must adapt to both VLM and VLA/WAM capabilities. The reference recipe X-Harness, with no weight updates, lifts base policies by up to 42.8 points on memory, reasoning, and domain-shift tasks.
+Each frontier-model call carries latency and token cost. [PyRUA-Lean](https://arxiv.org/abs/2610.01939) lets the agent compose robot primitives (including VLA policies) inside Python cells, check and retry locally, and return only the images and state it requests. On 700 simulated task instances from LIBERO-PRO, RoboTwin 2.0, and RoboCasa365, with the same GPT-6 Astra planner and primitives, success rises from 63.1% with tool calls to 71.7%, and on instances both solve, LLM calls fall by 49% and input tokens by 65%.
+
+[JustRUA](https://arxiv.org/abs/2611.16009) starts from RoboDojo's official L3 harness and takes apart the contributions of the harness, action interface, experience reuse, and scene geometry one by one. Its conclusions: a lean harness that keeps full episode history and stops each motion early goes a long way; experience reuse changes model behavior but is not free; scene geometry helps most. Keeping only the most important items, with no learned policy, self-improvement loop, or task-specific tuning, raises the RoboDojo Score from 29.7 to 50.3.
+
+## 4.4 An Open Harness: ORA {#ora}
+
+UCSD's [ORA](https://github.com/hao-ai-lab/ORA) (Open Robot-Use Agents) is currently the most complete open-source RUA harness, emphasizing open-weight models, zero-shot operation, no VLA, no robot training, and no task memory. Its design sits between medium and thick: each request rebuilds a 1 cm voxel collision world from depth cameras; all motion goes through a single move_pose tool, planned with cuRobo and time-parameterized with TOPP-RA and Ruckig; unreachable, colliding, or blocked targets are rejected before motion with named error codes; v0.1 adds a code mode that executes up to 12 robot motions per turn. Zero-shot with DeepSeek-V4.1-Flash: LIBERO-Pro 87.5%, RoboTwin 2.0 79.6%, RoboLab 79.2%, RoboDojo 39.9% (only 10.6% within the step limit).
+
+ORA's value lies more in becoming a shared base for later work: RUAcc-3D co-designs a chip on top of ORA, RoboHarness-RL runs RL on ORA's tools, and models trained by PEAR are evaluated inside ORA (Qwen3.8-27B scores 5.4% on RoboLab-120 alone, 52.5% inside ORA, and 61.9% after PEAR training).
+
+## 4.5 Hybrid VLM and VLA {#hybrid}
+
+[Toward Agentic Robotics](https://arxiv.org/abs/2611.34778) combines VLM reasoning and perception with the precise control of VLAs/WAMs inside a policy harness. It notes that the harness design space has thousands of configurations, the same model can differ by tens of points across configurations, and testing one design takes thousands of rollouts. Across 8 simulated benchmarks, 6 VLMs, and 15 VLA/WAM checkpoints, the authors ran over 470,000 rollouts in 7 controlled experiments and conclude that an effective harness must fit the capabilities of both the VLM and the VLA/WAM. The reference recipe, X-Harness, updates no weights and improves base policies by up to 42.8 points on memory, reasoning, and domain-shift tasks.
 
 The blog's reading of [GPT-6-Astra-JRT](/en/Embodied-Agent-Papers/#gpt-6-astra-jrt) contains a similar control-framework ablation: the slow, reasoning-strong GPT-6-Astra acts as System 2 and a RoboDojo-fine-tuned π0.5 as the executor, comparing different collaboration modes and action interfaces.
 
-# 4. Design Lessons {#design-lessons}
+After November, finer-grained hybrids appeared, and the question shifted from "VLA or not" to "which stage goes to whom":
 
-JustRUA, Embo-Harness, RUIBench, and X-Harness all run controlled "fix the model, change the harness" experiments. Read together, they show several fairly consistent lessons.
+- [Harness2](https://arxiv.org/abs/2611.41846) (Tsinghua, Peking University, Galbot and others) targets millimeter-level fine manipulation. A coding agent (the outer harness) automatically splits tasks into stages in simulation, uses a "takeover probe" to decide whether each stage is control-limited or perception-limited, and trains VLA skills or keypoint localizers accordingly; at deployment a frozen GPT-6 Astra still dispatches. On the eight hardest fine-grained RoboDojo tasks it averages 69.0%, against 38.5% for the best leaderboard entry at the time (see [Section 11.10](#read-harness2)).
+- [DynaHarness](https://arxiv.org/abs/2609.40306) (NTU) splits a slow and a fast brain: the slow brain, Qwen3-VL-4B, gives only a capability name and symbolic arguments and never names poses; the fast brain is a deterministic scheduler that decides at 22 Hz whether to continue, recover, switch capability (including calling a frozen π0.5), or request a replan. It averages 74.25% on four hard LIBERO-Pro cells, against 16.2% for frozen π0.5.
+- [Atomic Policy](https://arxiv.org/abs/2611.32813) (Purdue) has a VLM estimate symbolic state and a PDDL solver produce a phase plan; each phase goes to a skill policy steered by a 2D point or language, and the VLM checks completion. On an out-of-distribution real crossword task, separately fine-tuned MolmoBot and π0.5 both score 0, and with Atomic Policy they score 72.5 and 60.0.
 
-## 4.1 The Harness Matters as Much as the Model {#harness-matters}
+# 5. Design Lessons {#design-lessons}
 
-| Study | Change from altering only the harness or interface |
+JustRUA, Embo-Harness, RUIBench, and X-Harness all run "fixed model, varied harness" controlled experiments, and AMP1 and Kinex add the "fixed harness, varied model" side. Taken together, they show several fairly consistent lessons.
+
+## 5.1 The Harness Matters as Much as the Model {#harness-matters}
+
+| Study | Change from varying only the harness or interface |
 | :--- | :--- |
-| [RUIBench](https://arxiv.org/abs/2611.31115) | Changing only the RUI: frontier agent 45% → 81%, fine-tuned 4B model 13% → 47% |
+| [RUIBench](https://arxiv.org/abs/2611.31115) | Changing only the RUI: frontier agents 45% → 81%, a fine-tuned 4B model 13% → 47% |
 | [JustRUA](https://arxiv.org/abs/2611.16009) | RoboDojo Score 29.7 → 50.3 |
 | [Robo-Harness K1](https://arxiv.org/abs/2609.29389) | Gemini 3.7 Flash on LIBERO-PRO 16.7% → 71.7% |
-| [Auriga](https://arxiv.org/abs/2611.01112) | More than twice the reference harness's RoboDojo success rate on the same model |
-| [X-Harness](https://arxiv.org/abs/2611.34778) | Base policies improve by up to 42.8 points with no weight updates |
+| [Auriga](https://arxiv.org/abs/2611.01112) | More than twice the reference harness's RoboDojo success with the same model |
+| [X-Harness](https://arxiv.org/abs/2611.34778) | Up to 42.8 points over base policies without updating weights |
 | [uni-robot-agent](/en/Embodied-Agent-Papers/#uni-robot-agent) | The same open model scores 10.38 points above its strongest comparison harness |
+| [Robota-RSI](https://arxiv.org/abs/2612.13193) | Opus 5.5 on 27 RoboDojo tasks: 9.1% with no harness to 49.4% with the learned harness |
+| [SO-101 Bench](https://arxiv.org/abs/2610.36420) | GPT-6.1 Sol: direct tool calls 35% → PyRUA-Lean 67% → with VLA grasp hand-off 85% |
 
-The direct implication: when comparing "which model makes a better RUA", the harness must be held fixed; otherwise the comparison is really between harnesses.
+The direct implication: when comparing "which model is better suited to be an RUA", the harness must be fixed, or the comparison is really between harnesses.
 
-## 4.2 Spatial Targets Matter More than Low-Level Trajectories {#geometry}
+## 5.2 But the Model Gap Is Just as Large {#model-matters}
 
-[Embo-Harness](https://arxiv.org/abs/2611.31201) studies four components, namely prompting, planning, action execution, and tool use, and distills six empirical findings. It reaches 83.3% success on RoboLab-120, 26.2 percentage points above the strongest reported baseline, and succeeds in 15/20 zero-shot trials across four real-world tasks. Its controlled interventions show that the studied model depends more on accurate spatial target estimation than on explicitly generating low-level joints or trajectories.
+Fix the harness and vary the model, and the gap is just as striking. AMP1 tests 13 models under the same basic harness, with RoboLab-120 success ranging from 12.8% (Qwen3.6-35B-A3B) to 85.6% (Gemini 4 Argon); among Claude models, Opus 5.5 scores 82.8%, Haiku 5.5 51.6%, and Opus 4.5 35.2%; the best open model, Qwen3.8-Flash-Next, scores 64.9%. The [LIBERO-10 frontier-model benchmark](https://arxiv.org/abs/2610.30051) also finds that under the same minimal tool interface, GPT-6 Astra reaches 44% while GPT-6 Luna scores 0 at every reasoning effort.
 
-This agrees with JustRUA (scene geometry helps most), K1 (largest gains on spatial tasks), and Fast-RUA (3D perception tools to lighten the computation burden): the RUA bottleneck lies less in "how to move" than in "where the target is".
+Together: the harness determines how much of a model's capability is realized, and the model determines where the ceiling is.
 
-## 4.3 Fewer Unnecessary Decisions, Essential Feedback Preserved {#fewer-decisions}
+## 5.3 Spatial Targets Matter More than Low-Level Trajectories {#geometry}
 
-RUIBench's analysis finds that effective interfaces reduce unnecessary decisions while preserving essential feedback, with benefits shaped by agent behavior and physical uncertainty. Embo-Harness's recipe likewise prioritizes the model's native visual reasoning and tool use over handcrafted plans, skills, or action priors, and identifies effective choices for action representation, chunking, reasoning effort, visual observations, and short multi-action sequences.
+[Embo-Harness](https://arxiv.org/abs/2611.31201) studies four components (prompting, planning, action execution, and tool use) and distills six empirical findings, reaching 83.3% on RoboLab-120, 26.2 points above the strongest reported baseline, and 15/20 zero-shot on four real tasks. Its controlled interventions show that the models studied depend more on accurate spatial target estimates than on explicitly generating low-level joints or trajectories.
 
-PyRUA-Lean's code cells keep local checks and retries on the robot side, and JustRUA's early stopping splits a motion into interruptible segments; both cut the number of decisions without losing feedback.
+This agrees with JustRUA (scene geometry helps most), K1 (largest gains on spatial tasks), Fast-RUA (3D perception tools to lighten the model's computation), and Harness2 (a keypoint localizer lifts an insertion stage from 3/32 to 26/28): the RUA bottleneck lies mainly in "where the target is", not "how to move".
 
-## 4.4 Where the Studies Disagree {#open-disagreements}
+## 5.4 Stronger Models Need Less Assistance {#less-is-more}
+
+AMP1 runs an instructive comparison: on top of the basic harness, it adds "assistive routines" (the model requests ranked grasp and place poses, a motion planner executes them, and picks are checked and retried automatically). The four strongest models lose up to 7.5 points, the six weakest gain up to 17.6 points, and the three in the middle show no change. Kinex's observation ablation (RGB alone is best at high reasoning effort) points the same way.
+
+This gives a finer answer to "thick or thin": the value of assistive tools depends on model strength. For weak models a thick harness is a crutch; for strong models heavy wrapping limits their ability to organize their own work, like giving a skilled driver a navigator that only follows fixed routes. It also means that thick harnesses designed for today's open models may need to be dismantled step by step as models improve.
+
+## 5.5 Fewer Unnecessary Decisions, Essential Feedback Preserved {#fewer-decisions}
+
+RUIBench's analysis holds that effective interfaces reduce unnecessary decisions while keeping necessary feedback, and the size of the gain also depends on agent behavior and physical uncertainty. Embo-Harness's recipe likewise prioritizes the model's native visual reasoning and tool use over hand-designed plans, skills, or action priors; it also identifies effective choices for action representation, action chunking, reasoning effort, visual observation, and short multi-action sequences.
+
+PyRUA-Lean's code cells keep local checks and retries local, JustRUA's early stopping splits a motion into interruptible segments, and RoboMATCH switches adaptively between large and fine steps; all three compress the number of decisions without losing feedback.
+
+## 5.6 Where the Studies Disagree {#open-disagreements}
 
 The studies do not agree everywhere. At least three points deserve attention:
 
-- **Thick or thin harness?** OpenRUA and HexaShell argue that general tools plus a strong model suffice and that heavy custom layers tend to overfit; Auriga and K1 argue that calibrated perception and execution guards are the key to closing the planning-execution gap. The two groups use different benchmarks and models, and there is no head-to-head comparison under identical conditions yet.
-- **Should a VLA be involved?** X-Harness and GPT-6-Astra-JRT argue that VLMs and VLAs should divide the work; HexaShell, Auriga, and PyRUA-Lean reach high RoboDojo scores without any VLA. The answer may depend on how fine and how fast the required motions are.
-- **Is experience reuse worth it?** JustRUA finds that experience reuse changes model behavior but is not a free lunch; the RoboDojo leaderboard started marking entries with asterisks because task-specific guides had entered their prompts (see [Section 6.2](#leaderboard-integrity)). The line between "reusable experience" and "benchmark-specific cheating" still needs a clearer definition.
+- **Should the harness be thick or thin?** OpenRUA, HexaShell, and AMP1 argue that general tools plus a strong model suffice and that heavy custom layers tend to overfit; Auriga, K1, and RUAcc-3D argue that calibrated perception, execution guards, and refusal before motion are key to closing the planning–execution gap. AMP1's assistive-routine experiment suggests the answer may depend on model strength, but direct comparisons under the same conditions remain scarce.
+- **Should VLAs be brought in?** X-Harness, GPT-6-Astra-JRT, Harness2, and DynaHarness argue that VLMs and VLAs should divide the work; HexaShell, Auriga, Kinex, and PyRUA-Lean score highly on RoboDojo without any VLA. Harness2's results suggest that for control-limited stages such as millimeter-level insertion, trained skills cannot yet be replaced.
+- **Is experience reuse worth it?** JustRUA finds that experience reuse changes model behavior but is not a free lunch; AMP1, Kinex, and SnowBall report large gains (Chapter 6); and the RoboDojo leaderboard began marking entries with asterisks because task-specific walkthroughs crept into prompts (see [Section 9.2](#leaderboard-integrity)). The line between "reusable experience" and "benchmark-specific cheating" still needs a clearer definition.
 
-# 5. Open Models and Post-Training {#post-training}
+# 6. Self-Improvement and Accumulating Experience {#self-improvement}
 
-## 5.1 Why Move Beyond Closed Models {#why-open}
+By November, gains from zero-shot harnesses began to flatten, and attention turned to "letting the agent get better from experience without updating weights". This line also has a computer-use shadow (Agent S's experience retrieval, coding agents' skill libraries); the difference is that robot experience comes from physical interaction, which is costlier and more dependent on the specific situation.
 
-As of November 2026, strong RUAs depended almost entirely on closed frontier models such as GPT-6 Astra and Claude Fable 5.2. This creates three problems: the model itself cannot be improved through further training; inference latency is high, and [Fast-RUA](https://arxiv.org/abs/2612.06021) notes that a single task can stretch to tens of minutes; and local deployment is impossible.
+## 6.1 Four Forms of Experience {#experience-forms}
 
-Open models start from a low base. [Embodied Agent Arena](https://arxiv.org/abs/2610.00854) evaluates 10 VLM agents on 1,000 cases: closed-weight models lead all five domains of geometry, spatial reasoning, affordance, task planning, and manipulation, while open-weight models show useful spatial reasoning but substantially lower planning and manipulation success. [EmbodyAgent](https://arxiv.org/abs/2611.26196) likewise observes that out-of-the-box open VLMs fail completely at interactive tool contracts.
+Grouped by "what the experience is finally stored as":
 
-## 5.2 An Open Baseline Under a Unified Harness {#open-baselines}
+| Form | Representative work | What is stored | LLM needed at run time? |
+| :--- | :--- | :--- | :--- |
+| Notes and code library | AMP1+ | Markdown notes and a Python function library managed by the agent | Yes |
+| Skill and tool library | Kinex Code-as-Skill, Robota-RSI, TouchMem, RegHarness | Task-agnostic tool functions, SKILL.md files, skill chains with checks and recovery | Yes, with fewer calls |
+| Task program | Kinex Code-as-Policy | A standalone task program | No |
+| Conditional cases and knowledge | SnowBall | Three layers: raw evidence, cases with applicability conditions, reusable knowledge | Yes |
+| Trained tools | Harness2, DynaHarness | VLA skills, keypoint localizers, tuned capability parameters | Yes (as dispatcher) |
+
+## 6.2 Practice: AMP1+ and Kinex {#practice}
+
+AMP1+ adds a persistent memory folder with no imposed format. In few-shot mode, each round runs 4 practice layouts in parallel, a reflecting agent reads all episodes' rewards and transcripts and rewrites the next memory, up to 48 episodes; evaluation uses only the frozen final memory. On RoboDojo it rises from 26.4% zero-shot to 84.1%; in continual mode, one pass over 42 tasks in random order keeping only general lessons still reaches 57.6%.
+
+Kinex's self-improvement has an orchestrator launch waves of parallel practice, each trial running in an isolated container and producing a trace, images, and a pass/fail verdict; a distillation agent compares traces and produces the next version. It has two products: Code-as-Skill distills a task-agnostic tool library and skill guides that a coding agent still calls at run time; Code-as-Policy distills a standalone task program that runs with zero LLM calls. Ten waves of practice on RoboCasa raise zero-shot success from 41% to 82%; on real robots Code-as-Policy is about 3× faster than Kinex Basic.
+
+## 6.3 Pretraining a General Harness: Robota-RSI {#robota-rsi}
+
+NVIDIA's [Robota-RSI](https://arxiv.org/abs/2612.13193) maps "revising the harness" onto the three stages of model training: **pretraining** jointly revises one strategy document and executable library across 27 RoboDojo tasks; **consolidation** packages recurring tool sequences as native skills with checks and bounded recovery, minimizing execution cost without lowering success; **post-training** copies the harness for each target task and adjusts only the strategy. Opus 5.5 rises from 9.1% with no harness to 49.4%; the same harness transferred directly to GPT-6.2 Astra lifts it from 40.0% to 65.3%, and to a PEAR-trained open model from 2.1% to 24.4%. Consolidation cuts output tokens per decision from about 2,840 to 325 and end-to-end time by 1.49×.
+
+## 6.4 More Experience Is Not Always Better: SnowBall and RegHarness {#experience-governance}
+
+[SnowBall](https://arxiv.org/abs/2612.05284) from Ant Group and others (paper title "Robots Should Not Start Over") points out a key problem: a previously successful action can fail once grasp configuration, contact geometry, or task context changes, and naive memory reuse injects wrong actions. It stores experience in three layers (raw evidence, cases with applicability conditions, reusable knowledge), lets the model query actively during execution and cite experience IDs, and after execution compares actual outcomes with the cited experience, adding supporting or conflicting evidence and revising applicability conditions. The three-layer structure beats both dropping the case layer and append-only storage; on four real Franka tasks it succeeds 30/40, against 17/40 for native Codex with the same model.
+
+[RegHarness](https://arxiv.org/abs/2611.33739) addresses the other side of the same problem: Code-as-Policy agents rerun the whole program on each retry, and steps that already passed can be broken on the retry. Within a trial it adds stepwise testing that resets the scene and replays committed steps, with an auditor and six fixed rules deciding which step may be committed; between trials it has Claude Code read failure logs and propose fixes as default-off switches, and the authors choose which to enable. On LIBERO-PRO it rises from 39.4% for the RATs baseline to 87.8%. Notably, the authors are candid about their limits: the initial state used for development makes up a third of the paired trials, so the skill gain may be an upper estimate, and the between-trial loop still needs human gating.
+
+## 6.5 Using a Coding Agent to Build Tools: Harness2 {#tool-building}
+
+Harness2 takes the most radical approach: what fine manipulation lacks is precise perception and fast, reliable control, which cannot be supplied by rewriting prompts, code, or skill libraries and must be trained; yet hand-training per task is the old path. So it has a coding agent (Claude Opus 5.5) do that job in simulation: split stages, run takeover probes, train privileged teachers and distill π0.5 student skills, train keypoint localizers, and use paired comparisons to decide whether to accept a change. Building plug_in_charger from scratch reaches 94.5% in about 7.1 hours with a single human intervention.
+
+Taken together, the "object of learning" in self-improvement is extending from prompts and code to the weights of small models. These works still leave the main model untouched, but they increasingly resemble an automated robotics engineering team.
+
+# 7. Open Models and Post-Training {#post-training}
+
+## 7.1 Why Move Beyond Closed Models {#why-open}
+
+As of November 2026, strong RUAs depend almost entirely on closed frontier models such as GPT-6 Astra and Claude Fable 5.2. This creates three problems: the model itself cannot be improved through training; inference latency is high, with [Fast-RUA](https://arxiv.org/abs/2612.06021) noting that a single task can take tens of minutes; and local deployment is impossible.
+
+Open models start from a low base. [Embodied Agent Arena](https://arxiv.org/abs/2610.00854) evaluates 10 VLM agents on 1,000 cases; closed models lead in all five domains (geometry, spatial reasoning, affordance, task planning, and manipulation), and open models show some spatial reasoning but clearly lower planning and manipulation success. [EmbodyAgent](https://arxiv.org/abs/2611.26196) also observes that out-of-the-box open VLMs fail completely at interactive tool protocols. CaPtain reports that Qwen3.5-4B solves not a single LIBERO episode in its harness.
+
+## 7.2 Open Baselines Under a Unified Harness {#open-baselines}
 
 [uni-robot-agent](https://arxiv.org/abs/2611.01560) is the first systematic open-model RUA baseline: without privileged inputs, an out-of-the-box Qwen3.8-Flash-Next reaches a RoboDojo Score of 31.39, above the published GPT-6 Astra-RoboProbe result of 28.97 and many VLA/WAM baselines, and is competitive on 19 real-world tasks. Analysis across model generations, families, and sizes links effective robot use to four general capabilities, and the authors suggest that future RUA training develop them jointly. The blog's [reading](/en/Embodied-Agent-Papers/#uni-robot-agent) has more detail.
 
-## 5.3 SFT Plus Reinforcement Learning {#sft-rl}
+[ORA](#ora) pushes zero-shot open-model performance further: DeepSeek-V4.1-Flash reaches 39.9% on RoboDojo. It compares six open models on 39 RoboDojo tasks (code mode): DeepSeek-V4.1-Flash 48.7%, Qwen3.8-Flash-Next 35.9%, Inkling-2-Small 21.8%, Muse Spark Open 16.7%, Qwen3.8-27B 15.4%, Nemotron-3.5-Super-VL 5.1%.
 
-The mainstream route first uses successful frontier-model trajectories for supervised fine-tuning, teaching a small model the harness interface, and then runs multi-turn reinforcement learning in simulation. The works differ mainly in credit assignment and training objectives:
+## 7.3 SFT Plus Reinforcement Learning {#sft-rl}
 
-| Work | Base model | Key design | Main result (self-reported) |
+The mainstream route first fine-tunes on frontier models' successful trajectories to teach a small model the harness interface, then runs multi-turn RL in simulation. The works differ mainly in credit assignment and training objectives:
+
+| Work | Base model | Key design | Main results (self-reported) |
 | :--- | :--- | :--- | :--- |
-| [EmbodyAgent](https://arxiv.org/abs/2611.26196) | 9B open VLM | Black-box teacher data synthesis → SFT → online group-relative RL with a runtime-error penalty | LIBERO Spatial held-out states 0/100 → 14/100 (SFT) → 84/100 (RL) |
-| [CaPtain](https://arxiv.org/abs/2610.40799) | Qwen3.5-4B | A physics critic reading privileged simulator state credits each request by its change in predicted success; removed at test time | Held-out LIBERO 73.8% (55.4% after SFT), LIBERO-PRO 78.5% |
+| [EmbodyAgent](https://arxiv.org/abs/2611.26196) | 9B open VLM | Black-box teacher data synthesis → SFT → group-relative online RL with runtime-error penalties | LIBERO Spatial held-out states 0/100 → 14/100 (SFT) → 84/100 (RL) |
+| [CaPtain](https://arxiv.org/abs/2610.40799) | Qwen3.5-4B | Physics critic reading privileged simulator state assigns credit per request by change in success probability; removed at test time | Held-out LIBERO 73.8% (55.4% after SFT), LIBERO-PRO 78.5% |
 | [AgenticRoboRL](https://arxiv.org/abs/2610.28589) | 9B planner | Harness-specific adapters connect different execution mechanisms to one RL pipeline | LIBERO-PRO 18.1% → 71.0% |
-| [Fast-RUA](https://arxiv.org/abs/2612.06021) | Qwen | 3D perception tools + SFT on concise expert reasoning + simulated RL | Tool calls under 1 second; LIBERO 88.76% after 30 RL updates in about 10 hours |
+| [RoboHarness-RL](https://arxiv.org/abs/2611.32016) | Qwen3.5-9B | LiteHarness built on ORA's tools, hierarchical memory, multi-turn GRPO, adaptive task scheduling | LIBERO-PRO SFT 57.8% → RL 73.3%; randomized RoboTwin 26.4% → 38.0% |
+| [Fast-RUA](https://arxiv.org/abs/2612.06021) | Qwen3.8-27B | 3D perception tools + SFT on concise expert trajectories + simulated RL | Under one second per decision; LIBERO 88.76% after 30 RL updates in about 10 hours |
 | [PyRUA-Lean Coder](https://arxiv.org/abs/2610.01939) | 4B | GRPO on 45 LIBERO-PRO instances | Unseen instances 18.8% → 44.1%, above the Qwen3.5-27B base model |
-| [Robo-Harness K1](https://arxiv.org/abs/2609.29389) | Qwen3.5-9B | Distillation from 107 successful frontier-model episodes | 44.2% on new initial states, versus 30.2% for OpenVLA trained on the same data |
+| [Robo-Harness K1](https://arxiv.org/abs/2609.29389) | Qwen3.5-9B | Distilled from 107 successful frontier-model trajectories | New initial states 44.2%, vs 30.2% for OpenVLA trained on the same data |
 
-Two details are worth remembering. Removing CaPtain's critic credit costs 7.1 points, showing that credit assignment, knowing which step was right in a long interactive episode, is key. EmbodyAgent finds that outcome-based RL on executable code induces a self-reinforcing runtime-error mode, which requires failure-category monitoring and sampling-side data curation.
+Three details worth remembering: removing CaPtain's critic-based credit assignment costs 7.1 points, and switching to critic-free GRPO costs 22.9, showing that "which step was right" credit assignment is key in long interactive episodes; EmbodyAgent finds that outcome-based RL on executable code induces a self-reinforcing runtime-error pattern, requiring monitoring by failure category and filtering at the sampling end; RoboHarness-RL finds that memory design matters enormously for small models, with a LIBERO subset falling from 75.4% to 0 when history is removed, and keeping all raw history reaching only 54.2%.
 
-## 5.4 Simulated RL Without a Harness {#rurl}
+## 7.4 Simulated RL Without a Harness {#rurl}
 
-[PEAR](https://arxiv.org/abs/2611.18562) (Training Reasoning Models in Simulation to Natively Use Real Robots) goes further. Mirroring how frontier models acquire computer use, the model observes the environment, reasons in a chain of thought, and outputs the next end-effector pose, with no harness and no demonstrations. The authors build the Post-training Engine for Agentic Robotics (PEAR) and use robot-use reinforcement learning (RURL) to train a 27B open reasoning model at scale in simulation.
+[PEAR](https://arxiv.org/abs/2611.18562) (Training Reasoning Models in Simulation to Natively Use Real Robots) goes further: following the way frontier models learned computer use, the model observes the environment, reasons in its chain of thought, and outputs the next end-effector pose, with no harness and no demonstrations. The authors build the Post-training Engine for Agentic Robotics (PEAR) and use robot-use reinforcement learning (RURL) to train a 27B open reasoning model at scale in simulation.
 
-- After training on LIBERO and RoboDojo, it succeeds in 60% of trials on a real dual-arm robot, where the base model succeeds in none.
-- LIBERO success rises from 1.6% to 74.4%, approaching GPT-6 Astra and GPT-6.1 Sol at maximum reasoning effort.
-- The skills transfer to an unseen robot, to the real world, and to novel instructions.
+- After training on LIBERO and RoboDojo, it succeeds in 60% of trials on a real dual-arm robot, where the base model scores 0.
+- LIBERO success rises from 1.6% to 74.4%, close to GPT-6 Astra and GPT-6.1 Sol at maximum reasoning effort.
+- The skills transfer to unseen robots, the real world, and new instructions.
 - There is no measurable degradation on nine reasoning, coding, and vision benchmarks.
 
-The authors conclude that robot-use reinforcement learning can become a regular component of foundation-model post-training. If this route holds, the RUA turns from an "external harness" into a native capability of the foundation model, as computer use is today.
+The authors therefore argue that robot-use RL can become a routine part of foundation-model post-training. If this route holds, RUAs will move from "harness bolted on" to a native capability of foundation models, just as computer use moved from Agent S-style frameworks to UI-TARS-style native models. Fast-RUA's comparison suggests, however, that "no harness at all" may not be the cheapest path: the same Qwen3.8-27B starts at about 20% instead of 1.6% just by adding a harness, and with SFT and RL uses roughly one thirtieth of PEAR's compute.
 
-# 6. Benchmarks and Evaluation {#benchmarks}
+# 8. Real-Time Operation: Where Latency Comes From and How to Cut It {#real-time}
 
-## 6.1 Main Benchmarks {#benchmark-list}
+The most common criticism of RUAs is that they are slow. AMP1's authors say plainly that the robot waits for the model to think and that the approach is therefore "not yet practical"; RoboLive counts that earlier agent systems leave the arm idle for 47 to 345 seconds per success. December brought several works aimed squarely at this problem, attacking it at the model, harness, and hardware layers.
 
-RUA papers still mostly use manipulation benchmarks designed for VLAs (LIBERO, LIBERO-PRO, RoboTwin 2.0, RoboCasa365, SimplerEnv, CaP-Bench), but several agent-oriented benchmarks have appeared:
+## 8.1 Where the Time Goes {#where-time-goes}
+
+[RUAcc-3D](https://arxiv.org/abs/2612.11103) profiles more than 1,000 ORA trajectories on LIBERO-Pro and RoboDojo: single-stream token decoding takes 81% and 79% of episode time respectively, and the robot spends 96% and 91% of the time waiting for the model; the prefix cache serves over 92% of input tokens, so prefill is not the bottleneck. In other words, RUAs are slow mainly because the model "writes slowly", not because it "reads slowly".
+
+```
+Episode time breakdown (RUAcc-3D profiling of ORA, schematic)
+LIBERO-Pro  |████████████████████████████████████████░░░░░░░░░| decode 81%
+RoboDojo    |███████████████████████████████████████░░░░░░░░░░| decode 79%
+             ▲ the robot is essentially idle during this span   ▲ prefill, tools, execution
+```
+
+## 8.2 Three Layers of Solutions {#latency-solutions}
+
+| Layer | Work | Approach | Effect (self-reported) |
+| :--- | :--- | :--- | :--- |
+| Model | [Fast-RUA](https://arxiv.org/abs/2612.06021) | Non-thinking SFT, about 100 to 300 tokens per reply | Under one second per decision; 70% on five unseen real tasks |
+| Model | [CaPtain](https://arxiv.org/abs/2610.40799) | 4B model, quantization and speculative decoding | 1.2 s per request on two consumer GPUs |
+| Harness | [RoboMATCH](https://arxiv.org/abs/2611.40428) | Model writes action batches with monitoring conditions and switches between large and fine steps | 24.6% fewer action batches; 50.9% fewer input tokens in one instrumented run |
+| Harness | [RoboLive](https://arxiv.org/abs/2612.15093) | Three asynchronous loops: discrete reasoning, latent grounding, 20 Hz control | Median time to success on LIBERO-PRO 11.7 s vs 68.7 to 356.5 s for baselines |
+| Harness | [Kinex](https://arxiv.org/abs/2612.12448) | One exec runs a multi-step program; distilled task programs need no LLM calls | On real robots, 32% lower wall time and 49% lower API cost on average |
+| Hardware | [RUAcc-3D](https://arxiv.org/abs/2612.11103) | Dual-die 3D-stacked NPU optimized for decoding | About 19.5× less inference time per success (pre-silicon simulation) |
+
+RoboLive's idea deserves a closer look. It observes that "targets go stale while the model thinks": an object moving at 3 cm/s drifts 3 cm during a one-second query. So it separates "where to look" from text decoding: each motion block (such as "grasp the black bowl") yields a query sentence, a single prefill is run, a 0.22M-parameter probe reads the target pixel from the frozen VLM's attention maps, and depth lifts it to 3D, 4 to 5 times per second; the controller tracks the latest target at 20 Hz. The model only needs to replan when a motion block runs out or fails. On LIBERO-PRO with the simulator running in real time and never paused, RoboLive succeeds 82.3% within 100 seconds against 46.3% for CaPtain; on moving objects on a conveyor and carousel it is the only agent system that succeeds at all (32.3%).
+
+RoboLive also exposes an evaluation problem: in most RUA papers the simulator pauses while the model thinks (OpenRUA, HexaShell, and SO-101 Bench all do this), so "success rate" hides latency. OpenRUA (Gemini 4 Hydrogen) scores 0 within 100 seconds in the unpaused setting and 59.0% within 500 seconds. From now on, RUA results should state whether simulation was paused alongside the success rate.
+
+# 9. Benchmarks and Evaluation {#benchmarks}
+
+## 9.1 Main Benchmarks {#benchmark-list}
+
+RUA papers still mostly use manipulation benchmarks designed for VLAs (LIBERO, LIBERO-PRO, RoboTwin 2.0, RoboCasa365, SimplerEnv, CaP-Bench, RoboLab-120), but several agent-specific benchmarks have appeared:
 
 | Benchmark | Scale | Characteristics |
 | :--- | :--- | :--- |
-| [RoboDojo](https://arxiv.org/abs/2607.04434) | 42 simulation tasks, 18 real-world tasks | Five dimensions: generalization, memory, precision, long horizon, open vocabulary; a separate Agent track |
-| [RobotWorld](https://arxiv.org/abs/2610.10409) | 84 tasks | Manipulation, mobile manipulation, locomotion, driving, and aerial control, with interaction budgets and executable success checks |
-| [Embodied Playground](https://arxiv.org/abs/2610.27039) | 410 task environments, curated EP-100 | Long-horizon tasks with independent checks of goal completion, rule compliance, and physical validity |
-| [Embodied Agent Arena](https://arxiv.org/abs/2610.00854) | 1,000 cases | Five domains: geometry, spatial reasoning, affordance, task planning, manipulation; includes 168-case GeoProbe |
-| [RUIBench](https://arxiv.org/abs/2611.31115) | 30 manipulation tasks, 5 suites | Compares action interfaces: world knowledge, in-context learning, discovery, dynamic interaction, contact-rich manipulation |
+| [RoboDojo](https://arxiv.org/abs/2607.04434) | 42 simulated tasks, 18 real tasks | Five dimensions: generalization, memory, precision, long horizon, open vocabulary; a separate Agent track |
+| [RobotWorld](https://arxiv.org/abs/2610.10409) | 84 tasks | Manipulation, mobile manipulation, legged locomotion, driving, and flight control, with interaction budgets and executable success checks |
+| [Embodied Playground](https://arxiv.org/abs/2610.27039) | 410 task environments, curated EP-100 | Long-horizon tasks, separately checking goal completion, rule compliance, and physical validity |
+| [Embodied Agent Arena](https://arxiv.org/abs/2610.00854) | 1,000 cases | Five domains: geometry, spatial reasoning, affordance, task planning, manipulation; includes 168 GeoProbe cases |
+| [RUIBench](https://arxiv.org/abs/2611.31115) | 30 manipulation tasks, 5 suites | Compares action interfaces specifically: world knowledge, in-context learning, exploration, dynamic interaction, contact-rich manipulation |
+| [SO-101 Bench](https://arxiv.org/abs/2610.36420) | 4 tasks, 138 objects, 916 evaluation episodes | Isaac Lab digital twin of a low-cost SO-101 arm, validating that simulated rankings match real ones |
+| [LIBERO-10 frontier-model benchmark](https://arxiv.org/abs/2610.30051) | 6 models × 3 effort levels, 1,800 episodes | Closed-loop control through a minimal move_to interface, with a "hindsight" note per episode |
+| [TouchMem-Bench](https://arxiv.org/abs/2612.01109) | 8 Isaac Lab tasks | Contact-rich manipulation, evaluating tactile representation and tactile memory |
 
-RobotWorld also observes that models have different strengths: Astra succeeds more often on spatial and constrained-contact goals, while Opus 5.5 succeeds more often on continuous-balance and timed-interaction goals.
+A few findings from the new benchmarks are worth noting:
 
-## 6.2 Leaderboard Integrity and Evaluation Rules {#leaderboard-integrity}
+- RobotWorld observes that models have different strengths: Astra succeeds more on spatial and constrained-contact goals, and Opus 5.5 more on continuous balance and timed-interaction goals.
+- SO-101 Bench, using identical weights and no real data, finds that the simulated ranking of five policies matches the real ranking exactly (Spearman ρ=1.00), though simulation overestimates success by 9 to 31 points. On its PLAN subset no learned policy exceeds 17%, while an RUA reaches 75%.
+- The LIBERO-10 benchmark records a hindsight note for each failed episode and finds that move_to's actual displacement averages only 64% to 72% of the commanded amount; models notice "not reached" in their notes but rarely change strategy as a result, matching the "measures but doesn't revise its strategy" failure in the K1 reading.
+- Harvard's [RoboMME study](https://arxiv.org/abs/2610.17350) puts the whole episode into context and has a frozen GPT-6-Astra output waypoints directly, reaching 92.1% on 16 memory-dependent tasks and matching or exceeding the human reference on 13. The authors acknowledge that the evidence does not show which memory mechanism the model uses.
 
-RoboDojo is currently the main arena for RUAs, and the evolution of its leaderboard is telling. The official GPT-6 Astra direct-control baseline added on 2026-09-16 (submitted by the RoboDojo Team) scored only 28.97, and GPT-5.5 and DeepSeek V4.1 Flash were near zero. Agent submissions from other teams then climbed quickly, until an evaluation problem surfaced: some entries had added task-specific solution guides, checker tolerances, fixed target coordinates, and similar content to their prompts.
+## 9.2 Leaderboard Integrity and Evaluation Rules {#leaderboard-integrity}
+
+RoboDojo is currently the main arena for RUAs, and the evolution of its leaderboard is telling. The official GPT-6 Astra direct-control baseline added on 2026-09-16 (submitted by the RoboDojo Team) scored only 28.97, and GPT-5.5 and DeepSeek V4.1 Flash were both close to 0. Agent submissions from various teams then climbed rapidly, until evaluation problems surfaced: some entries had put task-specific walkthroughs, checker tolerances, and fixed target coordinates into their prompts.
 
 The organizers responded in two steps:
 
-- **2026-11-14**: official Agent-track rules and standardized task prompts were published; existing entries that deviate from the new rules are marked with an asterisk and an explanation.
-- **2026-11-28**: the many non-conforming submissions queued before the rules would still be evaluated, with more prominent asterisks; the Agent board offers "Separate" and "Mixed" views, only the Mixed view ranks starred entries, and these results are not fully compliant official Agent-track results.
+- **2026-11-14**: formal Agent-track rules and standardized task prompts were published, and existing non-compliant entries were marked with an asterisk and an explanatory note.
+- **2026-11-28**: the many non-compliant submissions queued before the rules would still be evaluated, but with more prominent asterisks; the Agent board was split into "separate" and "mixed" views, only the mixed view ranks asterisked entries, and those results do not count as fully compliant official Agent-track scores.
 
-Snapshot of the official page on 2026-12-09 (the Agent track is sorted by the average without the open-vocabulary dimension; Score / success rate):
+Snapshot of the official page on 2026-12-09 (Agent track sorted by the average excluding the open-vocabulary dimension; Score / success rate):
 
 | Category | Entry | Base model | Score / SR |
 | :--- | :--- | :--- | :--- |
-| Compliant Agent, 1st | WorldScape-R²SI (Agent + WAM) | GPT-6 Astra | 45.93 / 37.31% |
-| Compliant Agent, 2nd | GPT-6 Astra official baseline | GPT-6 Astra | 27.63 / 20.36% |
-| Highest starred | HexaShell* | GPT-6.2 Astra | 89.80 / 87.52% |
-| Starred, 2nd | Mibot-RUA* | GPT-6 Astra | 83.95 / 79.33% |
-| Starred, 3rd | PyRUA-REAL* | GPT-6 Astra | 81.42 / 76.75% |
-| Highest non-agent | GigaBrain-0.8-WAM-Preview (WAM) | — | 50.91 / 43.52% |
+| Compliant Agent #1 | WorldScape-R²SI (Agent + WAM) | GPT-6 Astra | 45.93 / 37.31% |
+| Compliant Agent #2 | Official GPT-6 Astra baseline | GPT-6 Astra | 27.63 / 20.36% |
+| Highest asterisked | HexaShell* | GPT-6.2 Astra | 89.80 / 87.52% |
+| Asterisked #2 | Mibot-RUA* | GPT-6 Astra | 83.95 / 79.33% |
+| Asterisked #3 | PyRUA-REAL* | GPT-6 Astra | 81.42 / 76.75% |
+| Highest non-Agent | GigaBrain-0.8-WAM-Preview (WAM) | — | 50.91 / 43.52% |
 
-The non-agent row uses the same "without open vocabulary" average as the Agent track; on the main board, averaged over all five dimensions, it scores 45.38 / 39.43%. The Fable 5.2 and Opus 5.5 agent results submitted by Anthropic on the main board (Scores 64.90 and 39.40) report only a total and are unranked.
+The non-Agent row uses the same "excluding open vocabulary" metric as the Agent track; averaged over all five dimensions on the main board it is 45.38 / 39.43%. The Fable 5.2 and Opus 5.5 Agent results submitted by Anthropic on the main board (Scores 64.90 and 39.40) are given as totals only and are not ranked.
 
-Two cautions apply to this table. First, the top compliant entry and the top starred entry differ by more than forty points; the gap cannot be attributed entirely to the rules, but it is enough to show that scores obtained under different prompt conventions cannot be compared. Second, RoboDojo numbers self-reported in papers (HexaShell 69.9%, Auriga 57.7%, PyRUA-Lean 51.6%, JustRUA Score 50.3) may differ from leaderboard entries in evaluation date, task subset, and rule compliance, and should be cited separately.
+Two points about this table: first, the compliant leader and the asterisked leader differ by more than forty points; the gap cannot be attributed entirely to the rules, but it is enough to show that scores under different prompt regimes cannot be compared. Second, RoboDojo numbers self-reported in papers (HexaShell 69.9%, Auriga 57.7%, PyRUA-Lean 51.6%, JustRUA Score 50.3, Kinex 77.4%, AMP1+ 84.1%, SnowBall 56.50%) may differ from leaderboard entries in evaluation date, task subset, and compliance, and should be cited separately. For example, Kinex uses 42 tasks × 2 layouts for 84 episodes, Robota-RSI keeps only 27 tasks after a physics review, Auriga uses 6,300 cases, and HexaShell runs 30 episodes per task.
 
-## 6.3 How Fast Is Progress {#progress-rate}
+## 9.3 What Evaluations Should Also Report {#reporting}
 
-[How Much Has Embodied AI Progressed?](https://arxiv.org/abs/2611.37509) borrows test linking from educational measurement to place 44 policies (VLAs, WAMs, and LLM agents) released between December 2022 and October 2026 on one Elo scale, using their results on LIBERO, SimplerEnv, RoboTwin 2.0, and RoboDojo: 212 test cases and 395,092 trials. Main findings:
+Drawing on this chapter and Chapter 8, a comparable RUA result should state at least:
 
-- Today's best policy is about 18 times as capable as RT-1; policy capability doubled every 8.5 months on average, and since June 2026 the best policy has improved about ten times as fast as before.
-- The difficulty of new benchmarks grows about 8.5-fold a year; the median RoboDojo task is about 1,200 times as difficult as LIBERO's.
-- Benchmarks that were hard at release saturate 7 to 21 months later, and every benchmark except RoboDojo is already saturated. At the pace since June 2026, the best policy will saturate RoboDojo around September 2027.
+1. **The harness and the model**, and the reasoning effort.
+2. **Whether simulation pauses while the model thinks**, plus wall-clock time, model calls, and token cost.
+3. **Whether prompts contain task-specific information** (skill notes, walkthroughs, coordinates), and whether the experience library has seen the test tasks.
+4. **The evaluation subset and episode count**, and how they differ from the official protocol.
+5. **Who the verifier is**: a simulator predicate, model self-assessment, or external review, and its false-positive rate (as the PAPAV paper recommends).
 
-"Since June 2026" covers exactly the period in which RUAs emerged. The authors suggest that the next benchmark focus on open-ended tasks in randomized scenes, which remain hard.
+## 9.4 How Fast Is Progress {#progress-rate}
 
-# 7. Open Problems {#open-problems}
+[How Much Has Embodied AI Progressed?](https://arxiv.org/abs/2611.37509) borrows test-linking methods from educational measurement to place 44 policies (VLA, WAM, and LLM agents) released between December 2022 and October 2026 on one Elo scale across LIBERO, SimplerEnv, RoboTwin 2.0, and RoboDojo: 212 test cases and 395,092 trials. Main findings:
 
-## 7.1 Latency and Cost {#latency-cost}
+- The best policy today is about 18 times as capable as RT-1; policy capability doubles every 8.5 months on average, and since June 2026 the best policy has improved about ten times faster than before.
+- New benchmarks grow about 8.5 times harder each year; RoboDojo's median task difficulty is about 1,200 times that of LIBERO.
+- Benchmarks that are hard at release saturate within 7 to 21 months, and every benchmark except RoboDojo has saturated. At the pace since June 2026, the best policy would saturate RoboDojo around September 2027.
 
-An RUA may call a large model at every step, taking seconds each time, and Fast-RUA notes that a single task can stretch to tens of minutes; [GPT-6-Astra-JRT](/en/Embodied-Agent-Papers/#gpt-6-astra-jrt) records long-horizon tasks costing over a million tokens per episode on average. PyRUA-Lean's code cells, JustRUA's early stopping, and Fast-RUA's concise reasoning all reduce this overhead, but real-time control is still some way off. A more realistic division of labor may be RUA decisions at the scale of seconds and VLA or classical controllers at the scale of milliseconds.
+"Since June 2026" covers exactly the period in which RUAs emerged. The authors recommend that the next generation of benchmarks focus on open-ended tasks in randomized scenes, which remain hard. This is the same path WebArena and OSWorld took in computer use: frontier capability jumps, old benchmarks saturate quickly, and the community moves to more open tasks that are harder to grade automatically.
 
-## 7.2 Reliability and Verification {#reliability}
+# 10. Open Problems {#open-problems}
 
-RobotWorld, Embodied Agent Arena, and RUIBench all point out that agents mistake unfinished tasks for completed ones. Most current harnesses verify whether an individual action finished, not whether the task was actually achieved. Task-level verification under partial observability and uncertain contact states may decide whether RUAs make it beyond benchmarks.
+## 10.1 Latency and Cost {#latency-cost}
 
-## 7.3 Safety and Permissions {#safety}
+An RUA may call a large model at every step, taking seconds each time; [GPT-6-Astra-JRT](/en/Embodied-Agent-Papers/#gpt-6-astra-jrt) records long-horizon tasks costing over a million tokens per episode on average, and Auriga's episodes average 5.63 million input tokens. The work in Chapter 8 advances each of the model, harness, and hardware layers by one step, but each has preconditions: RoboLive's probe is trained in simulation and covers only six motion-block types; RUAcc-3D's results come from pre-silicon simulation; whether Fast-RUA's concise reasoning holds up on complex tasks is not yet verified. A more realistic division of labor may still be RUA decisions at the scale of seconds and VLA or classical controllers at the scale of milliseconds.
 
-Isola notes in his essay that letting a cloud agent drive sensors and actuators requires user permission and may be vulnerable to attacks. Mistakes in software can be undone; actions in the physical world usually cannot. [Envisioning Agentic Robotics](https://arxiv.org/abs/2611.18359) lists limited reaction time, mechanical limits, unpredictable environment changes, and irreversible consequences as the core challenges of physical agents compared with digital ones. Engineering measures such as an admission gateway (Auriga) and guarded motion primitives (CaPtain) are only a starting point.
+## 10.2 Reliability and Verification {#reliability}
 
-## 7.4 From Single Tasks to Sustained Autonomy {#long-term-autonomy}
+RobotWorld, Embodied Agent Arena, RUIBench, and the RoboMME study all point out that agents treat unfinished tasks as finished. The PAPAV paper's survey shows that only 5% of benchmarks evaluate verification explicitly. Most current harnesses verify whether a single action completed, not whether the task was actually achieved. Task-level verification under partial observability and uncertain contact may be the deciding question for whether RUAs can move beyond benchmarks.
 
-Almost all current evaluation consists of single-episode tasks. [Envisioning Agentic Robotics](https://arxiv.org/abs/2611.18359) proposes "Embodied System 2" (a foundation model plus an embodied harness) as the decision-making core of agentic robots and lays out a roadmap toward sustained autonomy: from executing individual primitives to filling a standing role. [Self-Improving Embodied Agents](https://arxiv.org/abs/2611.39809) proposes the EVA framework, in which an agent recursively improves in environments that grow more complex and closer to reality, eventually entering the real world and continuing to improve. Both are position papers, and their concrete paths remain to be validated.
+## 10.3 Safety and Permissions {#safety}
 
-# 8. Conclusion {#conclusion}
+Isola notes in his essay that letting a cloud agent drive sensors and actuators directly requires user authorization and may invite attacks. Mistakes in software can be undone; actions in the physical world usually cannot. [Envisioning Agentic Robotics](https://arxiv.org/abs/2611.18359) lists limited reaction time, mechanical limits, unpredictable environmental change, and irreversible consequences as the core challenges of physical agents compared with digital ones. OpenRUA acknowledges that it has no built-in protection and that force thresholds and stop conditions written by the agent "are not guaranteed to be present or correct"; collisions with the table, bin walls, and the robot itself remain AMP1's main real-robot failure. Engineering measures such as admission gateways (Auriga), guarded motion primitives (CaPtain), refusal before motion (ORA, RUAcc-3D), and deterministic execution contracts (DynaHarness) are only a starting point.
 
-The core claim of RUAs is that most of what robot control requires (understanding instructions, spatial reasoning, writing code, recovering from failure) already exists in general large models, and what is missing is a suitable interface. Work in the second half of 2026 has largely confirmed the first half of that claim and shown the second half to be far more complicated than expected: the same model can shift by tens of points across harnesses, and on the same leaderboard compliant and non-compliant entries differ by more than forty points.
+## 10.4 From Single Tasks to Sustained Autonomy {#long-term-autonomy}
 
-Three lines are worth watching next: whether harness design converges from empirical recipes into reusable interface standards; whether simulated RL on open models turns "robot use" into a native capability of foundation models; and whether evaluation moves from single-episode success rates to task-level verification and long-term reliability.
+Almost all current evaluations are single-episode tasks. [Envisioning Agentic Robotics](https://arxiv.org/abs/2611.18359) proposes an "embodied System 2" (a foundation model plus an embodied harness) as the decision core of agentic robots and sketches a path toward sustained autonomy: from executing single primitives to holding a fixed job. [Self-Improving Embodied Agents](https://arxiv.org/abs/2611.39809) proposes the EVA framework, in which agents improve recursively in environments that progress from simple to complex and ever closer to reality, eventually entering the real world and continuing to improve. The Kinex, Robota-RSI, and SnowBall work in Chapter 6 already shows the beginnings of cross-task experience accumulation in simulation and on a few real robots, but cross-embodiment transfer remains limited (SnowBall's experience moved from Piper to UR and ARX goes only from 11/20 to 14/20 and from 7/20 to 9/20).
+
+# 11. Paper Readings {#paper-readings}
+
+This chapter reads 15 representative papers in detail, in the order "zero-shot harnesses → controlled studies → self-improvement → real-time and fine manipulation → post-training". Each reading covers takeaways, background, method, results, and limitations. uni-robot-agent and GPT-6-Astra-JRT, already covered in [Embodied Agent Paper Readings](/en/Embodied-Agent-Papers/), are not repeated.
+
+| No. | Paper | Category | One-line summary |
+| :--- | :--- | :--- | :--- |
+| 11.1 | [OpenRUA](#read-openrua) | Very thin harness | Only a ROS 2 terminal; the coding agent writes its own perception and control |
+| 11.2 | [HexaShell](#read-hexashell) | Thin harness | 14 general tools plus one page of skill notes, across four benchmarks and real robots |
+| 11.3 | [Auriga](#read-auriga) | Thick harness | Preview first, then execute, stop on deviation; closes the planning–execution gap |
+| 11.4 | [Robo-Harness K1](#read-k1) | Perception augmentation | Perception as tools: measure before acting |
+| 11.5 | [JustRUA](#read-justrua) | Controlled study | Takes harness design apart one item at a time along one path |
+| 11.6 | [AMP1](#read-amp1) | Very thin harness + memory | No primitives; practice memory lifts RoboDojo from 26% to 84% |
+| 11.7 | [Kinex](#read-kinex) | Unified device layer + self-improvement | One exec tool drives any ROS 2 robot; one program for sim and real |
+| 11.8 | [Robota-RSI](#read-robota-rsi) | Harness pretraining | Revises the harness in pretraining, consolidation, and post-training stages |
+| 11.9 | [SnowBall](#read-snowball) | Experience governance | A three-layer experience library with conditions checked before reuse |
+| 11.10 | [Harness2](#read-harness2) | Hybrid + tool building | A coding agent trains fine-manipulation tools in simulation |
+| 11.11 | [RoboLive](#read-robolive) | Real time | Reads targets from attention for 20 Hz control |
+| 11.12 | [PEAR](#read-pear) | RL without a harness | Learns robot use with RL, the way models learned computer use |
+| 11.13 | [CaPtain](#read-captain) | SFT + RL | A physics critic assigns credit to each request |
+| 11.14 | [Fast-RUA](#read-fast-rua) | Real-time post-training | Harness + non-thinking SFT + a little RL; sub-second decisions |
+| 11.15 | [ORA](#read-ora) | Open harness | The shared base behind open-model zero-shot RoboDojo 39.9% |
+
+## 11.1 OpenRUA (2026) {#read-openrua}
+
+📄 **Paper**: [arXiv:2610.02459](https://arxiv.org/abs/2610.02459) · [Code](https://github.com/terminalworld/OpenRUA) · UCL, CMU
+
+### Takeaways {#openrua-takeaways}
+
+1. **The workspace is the harness**: no prescribed workflow, perception pipeline, skill library, or verifier; only a ROS 2 terminal, a machine description file, and a few starter scripts that can be modified or ignored.
+2. **Emergent behavior can be quantified**: 96.80% of episodes spontaneously write metric programs, 95.87% build their own motion-control clients, 50.13% write feedback-driven closed-loop programs, and over 90% of Cartesian targets come from coordinates the agent computed itself.
+3. **Most failures are not the agent's fault**: of 413 failed episodes, 58% trace to unstated success criteria, predicates contradicting instructions, or undocumented machine behavior.
+
+### Background {#openrua-background}
+
+On LIBERO-PRO, OpenVLA and π0 score 0 under position and task perturbations despite high standard-LIBERO scores. Earlier coding-agent robot systems either add custom primitives or wrap learned policies as tools. The authors ask whether that extra harness engineering is necessary, and whether a capable coding agent needs only a workspace.
+
+### Method {#openrua-method}
+
+```
+openrua_workspace/
+├── README.md          # entry point: how to get to know this machine
+├── machine.yaml       # sensors, control interfaces, joint limits
+├── docs/              # robot documentation
+├── tools/             # starter scripts (readable, editable, optional)
+│   ├── cam_snap       # save one RGB (PNG) / depth (.npy) frame
+│   ├── px2world       # back-project a pixel to world coordinates
+│   ├── fjt_send       # FollowJointTrajectory
+│   ├── gripper_cmd    # GripperCommand
+│   ├── ik_move        # call the IK service
+│   └── base_goto      # RoboCasa365 only: odometry-based base control
+└── snaps/ scripts/ work/   # the agent's own observations, programs, logs (memory beyond the context window)
+```
+
+- **The opening prompt** only states the task and asks the agent to survey the machine, complete the task, and verify the result; it begins "You are working on a robot's onboard computer."
+- **Perception as file I/O**: subscribe to image, camera-info, joint-state, force, odometry, and tf2 topics, save to the workspace, then process.
+- **Manipulation as coding**: call trajectory, IK, gripper, and velocity interfaces through ros2cli or self-written rclpy clients.
+- **Budgets**: up to 500 turns or 240 minutes of active time; simulation pauses while the model thinks; the evaluator's verdict is not returned to the agent.
+
+### Results {#openrua-results}
+
+Claude Code + Claude Opus 5 (high), 2,000 episodes in total:
+
+| Benchmark | OpenRUA | Comparison |
+| :--- | :--- | :--- |
+| CaP-Bench (7 tasks) | 99.0% | Human expert 82.6%, ASPIRE 81.0%, CaP-Agent0 68.3% |
+| LIBERO-PRO eight-cell average | 87.0% | Harness VLA (CC) 82.4%, π0.5 12.8% (six cells), OpenVLA/π0 0.0% |
+| RoboCasa365 | 39.4% | Harness VLA (Codex) 57.1%, GR00T N1.5 post-trained on target-task data 51.1% |
+
+Swapping agents on LIBERO-10: Sonnet 5 24.0%, Opus 5 72.5%, Fable 5.1 75.0% (11.2 US dollars per success), GPT-6 Astra high 69.0%. Raising Opus 5's budget from 100 to 200 turns lifts success from 50% to 70%.
+
+### Limitations {#openrua-limitations}
+
+The authors list three: simulation pauses while the model thinks, so real latency is untested; simulated sensors lack real noise, missing depth, and calibration error; success does not mean safety, and some failed motions would hit the table on a real robot, so deployment needs independent safety controls. All experiments are in simulation. It trails hybrid approaches clearly on RoboCasa365, suggesting the zero-abstraction route still has a gap on mobile manipulation and composite tasks.
+
+## 11.2 HexaShell (2026) {#read-hexashell}
+
+📄 **Paper**: [arXiv:2610.23479](https://arxiv.org/abs/2610.23479)
+
+### Takeaways {#hexashell-takeaways}
+
+1. **General tools against overfitting**: the earlier HexaShell-TaskTools spent 769 optimization rounds writing about 78,000 lines of task-specific code, and once frozen passed only 36% of development episodes; 14 general tools without skills beat it.
+2. **Skill notes are prose, not code**: only 3 of 205 task skills contain code, with a median length of 39 to 61 lines, yet they lift RoboDojo success from 69.9% to 85.0%.
+3. **The main failure is slipping**: with skills, 153 of 1,020 episodes contain a slip, and only 46% of those succeed versus 91% of the rest.
+
+### Background {#hexashell-background}
+
+The strongest RUAs refine task-specific code over many rounds of trial and error; such code overfits benchmarks, may exploit loopholes, and is costly to transfer. The authors ask how far general tools alone can go and identify two difficulties: spatial grounding (VLMs judge centimeter distances poorly) and task knowledge (success conditions, parameters only revealed by contact, step order).
+
+### Method {#hexashell-method}
+
+One Python cell per turn, running in a sandbox restricted by Landlock and seccomp (no network, no new processes), with robot calls forwarded to a host process. The only tools are python(code) and finish(status, summary); the robot API has 14 calls:
+
+| Category | API | Notes |
+| :--- | :--- | :--- |
+| Motion (consumes steps) | goto, gripper, home, wait | goto supports dry_run and contact=True |
+| Perception (no steps) | look, find, measure, to_world, to_pixel | find uses SAM 3; measure returns 3D center, size, grasp yaw, and an error estimate |
+| State | task, state, things, image, camera | — |
+
+- **Geometry**: RoboDojo has no depth, so measure intersects visual hulls across cameras; benchmarks with depth back-project masks through depth. to_world uses a known height, a second view (a gap over about 5 mm flags a mismatch), or a plane sweep.
+- **Errors are exceptions with remedies**: for example, NotExecuted offers a reachable alternative pose, and Dropped means the object fell.
+- **Adapters**: RoboDojo 352 lines, LIBERO-PRO 694, RoboCasa365 1,373, RoboTwin 1,449, real robots 907.
+- **Task skills**: one Markdown page per task with five sections (judging, flow, verified parameters, common failures and fixes, typical step costs), drafted by an analysis agent from earlier runs and reviewed by a person.
+
+### Results {#hexashell-results}
+
+All with GPT-6-Astra:
+
+| Benchmark | No skills | With skills | Reference |
+| :--- | :--- | :--- | :--- |
+| RoboDojo (42 tasks, 30 episodes each) | 69.92% | 85.00% | Q0-Preview 68.87%, GO-3 Nano Preview 56.42% |
+| RoboCasa365 (50 tasks) | 59.3% | 85.6% | Best leaderboard entry 64.4% |
+| LIBERO-PRO (156 tasks) | 78.3% | 96.7% | Harness VLA (CC) eight cells 82.4% |
+| RoboTwin 2.0 randomized (50 tasks) | 82.2% | 96.8% | OmniBrain-0 90.4% |
+| 9 real tasks (3 dual-arm PiPER-X) | — | 76/90 | — |
+
+Paired comparison: of 1,020 RoboDojo episodes, 234 succeed only with skills and 37 only without (p<0.001); skills cut turns by 17% and reasoning tokens by 44%. In tool usage, goto accounts for 41% to 43% and find only 2% to 3%, and about one episode in ten writes its own image-processing code.
+
+### Limitations {#hexashell-limitations}
+
+The authors' own evaluations use fewer episodes than official protocols, so leaderboard comparisons are not exact; a new task needs a few prior runs before a skill can be written, and how many is unmeasured; SAM 3 and the geometry module are not ablated; real robots run without SAM 3 and with few episodes. Also, the skills version is asterisked on the leaderboard (see [Section 9.2](#leaderboard-integrity)): the line between "one page of skill notes" and "task-specific walkthroughs" is exactly what the rule change was about.
+
+## 11.3 Auriga (2026) {#read-auriga}
+
+📄 **Paper**: [arXiv:2611.01112](https://arxiv.org/abs/2611.01112) · [Code](https://github.com/lose4578/Auriga) · [Project](https://auriga.stelledge.com/)
+
+### Takeaways {#auriga-takeaways}
+
+1. **Measure the gap before designing**: with the same GPT-6 Astra, privileged actions that move objects directly succeed 76.2%, while driving the arm through the reference interface succeeds 22.5%; failures lie in execution, not planning.
+2. **Preview, verify, recover**: the whole action sequence is compiled into a trajectory for the model to inspect; during execution, deviations beyond 10 mm or 0.15 rad stop the arm and are reported, and completed motions are kept.
+3. **Nothing task-specific**: frozen after 13 iterations, with the RoboDojo Score rising from 21.5 to 64.0.
+
+### Background {#auriga-background}
+
+The authors define zero-shot single-episode manipulation: no trial runs on the target task, no demonstrations, no resets. They argue that step-wise interfaces hide the full motion route, while code-as-policy hands execution to scripts that cannot see the scene, so neither closes the planning–execution gap.
+
+### Method {#auriga-method}
+
+```mermaid
+flowchart TB
+    C["Cortex<br/>one persistent model session per episode<br/>task belief: plan / attention items / premise ledger"] --> T["Capability layer<br/>measure · act · compute · recall"]
+    T --> G["Admission gateway A<br/>the only path that moves the robot"]
+    G --> P["Preview: compile into a trajectory<br/>gripper paths, arm configurations, timing, clearance"]
+    P --> E["Execute + per-stage verification<br/>stop when tolerance is exceeded"]
+    E -->|"receipt: failed stage, miss, unexecuted stages, fresh view"| C
+```
+
+- **Task belief**: each premise in the ledger is pending, supported, contradicted, or unknown; no physical action is admitted before a belief is submitted.
+- **Information boundary**: no simulator depth, hidden object poses, contact state, or evaluator internals.
+- **Perception**: VGGT-Omega predicts per-pixel depth scaled to a known table height; SAM 3.1 segments; points are located by ray–plane intersection or two-view triangulation, with reliability reported.
+- **Action**: targets are set at finger contact points rather than the wrist flange; both arms share one timeline with declared waits, speeds, and gripper timing.
+- **Three nested loops**: a stage loop inside the gateway, an action loop in which the model diagnoses receipts, and a belief loop that revises premises on contradicting evidence.
+
+### Results {#auriga-results}
+
+RoboDojo (6,300 cases): 57.74% success, Score 64.00; GO-3 Nano Preview 56.42/61.90, PyRUA-Lean 50.35/55.26, RoboProbe 22.48/28.97. Memory-dimension success is 92.99% and precision 38.50% (GO-3 Nano Preview leads on precision at 76.00%). In ten unseen RoboCasa365 kitchens it reaches 73.2%, 19.4 points above RPent on composite tasks.
+
+Ablations (50 cases per cell, 30 for programs):
+
+| Component removed | Success (full → removed) | Notes |
+| :--- | :--- | :--- |
+| Geometry tools | 46/50 → 30/50 | First-grasp hold rate falls to 65.3% |
+| Trajectory preview | 42/50 → 36/50 | 4.31 unreviewed motions per episode |
+| Finger-referenced targets (wrist flange instead) | 39/50 → 37/50 | 3.42 planning failures per episode |
+| Programs in the loop (code-as-policy instead) | 30/30 → 20/30 | Programs exit with code 0 even when a motion exceeds tolerance |
+
+Cost: 47.5 model calls, 5.63 million input tokens (85.4% cached), and 18.8 minutes per episode on average; failed episodes average 27.5 minutes.
+
+### Limitations {#auriga-limitations}
+
+There is no dedicated limitations section in the main text. The conclusion names future work on continuous force-sensitive manipulation, lower deliberation latency, and automated cross-task tool synthesis. Failure cases show that locally completed motions often do not add up to overall progress before the budget runs out. All 13 iterations were done on RoboDojo; although nothing task-specific was added, whether the general guidance carries a benchmark bias deserves testing on other benchmarks (the RoboCasa365 result partly answers this).
+
+## 11.4 Robo-Harness K1 (2026) {#read-k1}
+
+📄 **Paper**: [arXiv:2609.29389](https://arxiv.org/abs/2609.29389)
+
+### Takeaways {#k1-takeaways}
+
+1. **Weak models fail spatially**: with the same RGB-only interface, Gemini 3.7 Flash scores only 5.0% on spatial tasks and wrongly declares completion in a third of failed episodes.
+2. **Perception and feedback are both required**: both off 10%, perception only 30%, feedback only 13.3%, both on 70%.
+3. **Tool traces can be distilled**: Qwen3.5-9B trained on 107 successful traces reaches 44.2% on new initial states, against 30.2% for OpenVLA trained on the same data.
+
+### Method {#k1-method}
+
+The model chooses one tool and its arguments at a time. Query tools return a receipt without moving the robot; physical commands return a receipt and a new observation after execution.
+
+| Tool family | Representative tools | Role |
+| :--- | :--- | :--- |
+| Region grounding | find_regions, inspect_region, check_region_view | SAM 3 masks with persistent IDs, cross-camera depth-consistency checks |
+| Depth and geometry | measure_depth, fit_geometry, region_relation | Back-project pixels to calibrated world points, fit planes and principal axes |
+| Anchor tracking | TAPNext++ | Track image points across frames as world-frame anchors |
+| Grasp candidates | GraspGen | Parallel-jaw poses from point clouds; the model selects and executes the approach itself |
+| Motion | move_relative (at most 3 cm per axis), move_to_pose, move_toward | Report achieved motion and residual error |
+| Memory | search_history, read_history | Default context keeps only the last 8 text exchanges and the previous images |
+
+### Results {#k1-results}
+
+60 matched LIBERO-PRO cases: Gemini 16.7% → 71.7%, Astra 63.3% → 93.3% (McNemar p of 2.1×10⁻⁹ and 1.2×10⁻⁴). Full 180-episode Gemini + K1 average: 77.2%. Frozen Gemini with only the adapter changed: RoboSuite Panda 90.0%, UR5e 88.8%, IIWA 86.2%; RoboTwin Easy 32.0%, Hard 28.0%. Three real Piper tasks: 1/9 to 8/9.
+
+Tool usage (6,282 responses): motion 67.5%, perception 25.5%; 64.6% of perception requests come after the initial frame, showing the model really does measure repeatedly during execution; tracking tools were never called.
+
+### Limitations {#k1-limitations}
+
+The authors note that fine contact, coordinated release, and recovery planning remain open, and that the agent does not turn measured errors into strategy changes. A typical failure: when placing on a plate, late corrections achieved only 26% and 10% of the requested motion, a 6.7 cm alignment error persisted until timeout, and the agent kept issuing local corrections. It depends on calibrated depth; ablations use 30 episodes per cell, so some differences are within noise; Astra + K1 averages 7.31 minutes per episode, slower than 4.47 minutes RGB-only.
+
+## 11.5 JustRUA (2026) {#read-justrua}
+
+📄 **Paper**: [arXiv:2611.16009](https://arxiv.org/abs/2611.16009) · [Code](https://github.com/ZefanW/JustRUA) · [Project](https://zefanw.github.io/JustRUA)
+
+### Takeaways {#justrua-takeaways}
+
+1. **Change one thing at a time**: starting from the official L3 harness, try designs along four axes (harness, action interface, experience reuse, scene geometry) and keep only those that help without touching scored tasks.
+2. **The cheapest changes help most**: keeping full history (29.7 → 34.7) and stopping each motion after 20 steps (→ 38.0).
+3. **Geometry is the last and biggest jump**: solving pixel-to-3D coordinates in code pushes the Score to 50.3, but raises cost to 12.53 US dollars per episode.
+
+### Method {#justrua-method}
+
+The starting point is RoboDojo's official L3 harness: three RGB views, grasp-point and joint state, actions move_eef or give_up, and images kept only from the last two observations. The testbed puts the same loop into a Codex session (medium reasoning effort) with built-in tools off, returning one JSON per decision. The evaluation set has 111 episodes: the 23 highest-variance tasks on 4 fixed layouts each, and the other 19 on 1 layout. GPT-6.1 Sol separately reviews each episode's logs and video, counting empty grasps, drops, view adjustments, collisions, and other behaviors.
+
+### Results {#justrua-results}
+
+| Design | Score | Success | Cost per episode (USD) |
+| :--- | :--- | :--- | :--- |
+| Official L3 harness | 29.7 | 22.5% | — |
+| Codex + full history | 34.7 | 27.1% | 3.76 |
+| + 20-step cap per motion | 38.0 | 31.0% | 4.94 |
+| Relative targets (not kept) | 33.9 | 27.1% | 4.60 |
+| Semantic operations (not kept) | 34.6 | 29.2% | 5.97 |
+| Visual demonstration reuse (not kept) | 39.9 | 35.8% | 5.11 |
+| Self-built skill library (not kept) | 37.0 | 26.3% | 5.43 |
+| Simulator depth (reference, not leaderboard-eligible) | 46.0 | 38.3% | 7.26 |
+| Predicted depth (RGB only) | 42.4 | 35.4% | 7.74 |
+| **JustRUA (code-based coordinate solving)** | **50.3** | **43.3%** | 12.53 |
+
+In the behavior counts, relative targets raise arm hits from 7 to 20, and semantic operations raise view adjustments from 59 to 211; depth images cut first-round empty grasps from 41 to 16.
+
+### Limitations {#justrua-limitations}
+
+Simulation only, one benchmark, one model; each configuration run once; designs explored along one path rather than a full factorial; experience-reuse runs used the scored tasks; the evaluation set is the authors' own, not a leaderboard score. The authors also acknowledge that remaining failures are mostly long-tail, and fixing them one by one would approach tuning on the test tasks.
+
+## 11.6 AMP1 (2026) {#read-amp1}
+
+📄 **Paper**: [arXiv:2611.09892](https://arxiv.org/abs/2611.09892) · Apple
+
+### Takeaways {#amp1-takeaways}
+
+1. **A third paradigm**: unlike skill orchestration and write-once code, an Agentic Manipulation Policy keeps a generalist model in the control loop, commanding the arm directly and revising actions as the task unfolds.
+2. **No primitives**: the basic harness has no grasp, push, or place skills; the model writes them each episode, and single-arm, bimanual, and mobile setups share one harness.
+3. **Assistance hurts strong models**: with assistive routines, the four strongest models lose up to 7.5 points and the six weakest gain up to 17.6.
+4. **Practice pays off enormously**: RoboDojo goes from 26.4% zero-shot to 84.1% after practice, with no weight updates.
+
+### Method {#amp1-method}
+
+- **Harness components**: an SDK called from a persistent Python interpreter, a robot server (returns images, depth, state; segments the point cloud into objects; checks and executes motion), and SDK docs appended to the system prompt.
+- **Observations**: instruction, remaining steps, joints, TCP pose, gripper, and per camera RGB, subsampled depth, intrinsics, and pose. The model sees an image only when its code displays one, and can project 3D elements onto images or render virtual viewpoints.
+- **Actions**: timed TCP waypoints. Position and orientation are interpolated separately with quintic time scaling, damped least-squares IK gives joint targets, and trajectories exceeding pose-error or joint-speed limits are refused with a reason. The basic version does no collision checking.
+- **Error recovery**: SDK calls can query arm state and clear Franka collision-reflex errors before replanning.
+- **AMP1+ memory**: a persistent folder with no imposed format; in practice the agent keeps a Markdown notes file and a Python code library. Few-shot mode runs 4 parallel practice episodes per round, a reflecting agent rewrites the memory, the budget is 48 episodes, and the only feedback is a binary reward.
+
+### Results {#amp1-results}
+
+| Benchmark | AMP1 | Comparison |
+| :--- | :--- | :--- |
+| RoboLab-120 | Gemini 4 Argon 85.6%, Opus 5.5 82.8% | SenseNova-RoboRSI 57.1%, BiMind v0.5 (VLA) 49.2%, FLUX 3 Action (WAM) 42.9% |
+| LIBERO-PRO | 95.2% | HarnessPAI 96.5%, π0.5 34.9%, CaP-Agent0 18.2% |
+| BEHAVIOR-1K | 96% (48/50) | CaP-Agent0 64%, human-written programs 54% |
+| RoboDojo (AMP1+ practice) | 26.4% → 84.1% | Q0-Preview 68.9% |
+| Real Franka, 12 tasks × 9 trials | 104/108 (94/108 without error recovery) | π0.5 27.8%, FLUX 45.4% |
+
+Failure analysis shows that many failures in the default RoboLab-120 setting come from the benchmark itself (object geometry or mass unsuited to a parallel-jaw gripper, flaky verifiers); on the 95 unaffected tasks, Gemini 4 Argon reaches 96.2%.
+
+### Limitations {#amp1-limitations}
+
+The robot waits for the model's reasoning, so the authors consider AMPs not yet practical; the model cannot revise a trajectory mid-execution, and evaluations are essentially quasi-static; not suited to mission-critical settings; the main real-robot failures are collisions with the table, bin walls, and the robot itself, since motion planning relies on calibration and simplified geometry.
+
+## 11.7 Kinex (2026) {#read-kinex}
+
+📄 **Paper**: [arXiv:2612.12448](https://arxiv.org/abs/2612.12448) · [Code](https://github.com/stacx-lab/kinex) · [Project](https://kinex-agent.org) · Georgia Tech, Harvard
+
+### Takeaways {#kinex-takeaways}
+
+1. **Wrap everything as a device**: hardware, neural models, and ROS 2 packages are unified into eleven typed device kinds that can live on different hosts.
+2. **One program for sim and real**: a world device exposes now, wait, and rate; simulators run in real-time or stepped mode, and async programs need no changes.
+3. **The agent chooses its own execution boundary**: from open-loop multi-step scripts to closed-loop routines, all in a single exec, much faster and cheaper than step-wise calls.
+4. **Two self-improvement products**: Code-as-Skill (a general tool library) and Code-as-Policy (task programs with zero LLM calls).
+
+### Background {#kinex-background}
+
+The authors argue that existing harnesses such as OpenRUA and ORA rely on task- or benchmark-specific wrappers that pre-bundle perception, kinematics, and actuation into fixed APIs; simulation benchmarks use synchronous step(action) loops that diverge from asynchronous hardware; static tool suites cap zero-shot performance, and self-improvement built on bespoke APIs gains little.
+
+### Method {#kinex-method}
+
+```
+┌──────────── Skill layer: .kinex/skills/*.md (progressive disclosure: name and description first) ────┐
+├──────────── Execution layer: a single exec tool ─────────────────────────────────────────────────┤
+│   inline Python or saved script → rclpy async interface (asyncio.gather, timeouts) → finish(JSON) │
+│   persistent runtime: devices live across turns, tf2 tree anchored to a shared world clock        │
+├──────────── Device layer: 11 device kinds, validated profile.yaml ───────────────────────────────┤
+│   service (one-shot) · topic (stream) · action (long-running with feedback)  e.g. SAM3 / VLA / MoveIt 2 │
+└───────────────────────────────────────────────────────────────────────────────────────────────────┘
+        Kinex-Sim: 8 public benchmarks, 14 embodiments, 892 base tasks (MuJoCo / SAPIEN / Isaac)
+```
+
+New robots are onboarded by an /onboarding skill that turns a workspace description and vendor URDFs into device definitions, and a /calibrate skill that performs intrinsic, hand-eye, mounting, and tool-center calibration.
+
+### Results {#kinex-results}
+
+RoboDojo zero-shot (42 tasks × 2 layouts):
+
+| Method | Effort | Success | API cost per episode (USD) |
+| :--- | :--- | :--- | :--- |
+| OpenRUA | xhigh | 75.00% | 2.72 |
+| uni-robot-agent | xhigh | 73.81% | 5.31 |
+| ORA | xhigh | 53.57% | 2.15 |
+| Kinex Basic | xhigh | 77.38% | 1.11 |
+| Kinex Code-as-Skill | xhigh | 79.76% | 1.55 |
+
+On the same bottle-transfer task, uni-robot-agent uses four move calls and Kinex one exec; mean wall time over 84 episodes is 6.6 minutes versus 22.1. Ten waves of practice on RoboCasa raise success from 41% to 82%, and the frozen tool library also helps other models (for example, DeepSeek V4.1 Flash from 4% to 34%). On two real bimanual YAM tasks everything succeeds 3/3; Kinex Basic is about 30% faster than OpenRUA at roughly half the API cost, and Code-as-Policy is another 3× faster.
+
+### Limitations {#kinex-limitations}
+
+No dedicated limitations section was found in the version read. From the experiments: only two real tasks with 3 layouts each, a very small sample; Code-as-Policy produces task-specific programs whose generalization differs from Code-as-Skill, suiting highly repetitive fixed jobs; RoboDojo uses only seed 0 and 84 episodes, a different protocol from other papers.
+
+## 11.8 Robota-RSI (2026) {#read-robota-rsi}
+
+📄 **Paper**: [arXiv:2612.13193](https://arxiv.org/abs/2612.13193) · [Project](https://robota-ai.github.io/robota-rsi/) · NVIDIA
+
+### Takeaways {#robota-rsi-takeaways}
+
+1. **Harness = strategy document + executable library**: revised by a coding agent from execution feedback with model weights fixed; episode memory resets each run, but learned instructions and code persist.
+2. **Three stages borrowed from training**: pretraining (joint revision across tasks), consolidation (packaging common tool sequences as skills with checks and recovery), post-training (only the strategy changes per target task).
+3. **Harnesses transfer across models**: a harness learned on Opus 5.5 gives large gains when handed directly to GPT-6.2 Astra and to a PEAR-trained open model.
+
+### Method {#robota-rsi-method}
+
+- **Pretraining**: starting from the no-harness baseline, one strategy and library are revised across 27 RoboDojo tasks; the reviser compares traces with stronger reference runs; strategies containing task names are rejected to keep task-specific information out.
+- **Consolidation**: a skill is a chain of "primitive → check → bounded recovery" stages; if recovery fails, execution stops and returns the failed stage and reason; skills are exposed as native tools with a JSON schema. The objective minimizes execution cost (weighting uncached input, cached input, and output tokens) without lowering success below the pretrained version.
+- **Five tool families**: perception and geometry, planning, manipulation, verification, local recovery; planning dry-runs IK and collision checks first and returns refused before any motion if infeasible.
+- **Platform adapter**: only five operations to implement: capture, state, move, grip, plan.
+
+### Results {#robota-rsi-results}
+
+27 tasks, 34 configurations, 10 episodes each, 340 episodes in total:
+
+| Setting | Success |
+| :--- | :--- |
+| Opus 5.5, no harness | 9.1% |
+| Opus 5.5, pretrained harness | 38.5% |
+| Opus 5.5, Robota-Harness (consolidated) | 49.4% |
+| GPT-6.2 Astra, no harness → Robota-Harness | 40.0% → 65.3% |
+| PEAR model, no harness → Robota-Harness | 2.1% → 24.4% |
+
+After consolidation, on 101 layouts solved by both, end-to-end time falls from 10.12 to 6.81 minutes, estimated cost by 45.5%, and output tokens per decision from about 2,840 to 325 (total tokens actually rise slightly). Shared skills take Make Kong from 0/10 to 10/10, but Build Tower regresses from 2/10 to 0/10. On ten real-world Mobile ALOHA tasks in RoboWild, 30 post-training steps from the Robota-Harness initialization reach higher mean progress than from scratch (0.488 vs 0.293), but full successes are only 6/40.
+
+### Limitations {#robota-rsi-limitations}
+
+No separate limitations section. From the results: only 27 tasks remain after physics review, not comparable to full RoboDojo; some tasks regress; real robots show qualitative demonstrations only; real success after post-training is still low.
+
+## 11.9 SnowBall (2026) {#read-snowball}
+
+📄 **Paper**: [arXiv:2612.05284](https://arxiv.org/abs/2612.05284) (Robots Should Not Start Over) · [Project](https://robbyant-research.github.io/Agentic-SnowBall/) · Nanjing University, Ant Group, Zhejiang University and others
+
+### Takeaways {#snowball-takeaways}
+
+1. **The value of experience lies in knowing when it applies**: the same successful action can fail once grasp configuration or contact geometry changes, so every piece of experience carries applicability conditions.
+2. **Three layers**: raw evidence, conditional cases, reusable knowledge, with links between them.
+3. **Citation enables accountability**: actions can cite experience IDs, and after execution outcomes are compared with the cited experience to add supporting or conflicting evidence.
+
+### Method {#snowball-method}
+
+```
+         ┌────────────── Experience library L = (E, C, K) ──────────────┐
+         │  E raw evidence: images, measurements, execution records       │
+         │  C conditional cases: conditions + action + response, link E   │
+         │  K reusable knowledge: relation or procedure + conditions, link C│
+         └────────────────────────────────────────────────────────────────┘
+   Before: a memory agent selects context    During: the VLM calls query_experience
+   After: compare outcome with citation → add evidence / revise conditions (source and consistency checks)
+```
+
+The execution interface is "action-native": the VLM outputs end-effector poses and gripper commands; a single move uses move_eef, and a staged motion uses plan_motion to get a preview and execute_plan to approve execution up to the next observation point; with calibrated RGB-D, it can query the 3D position of image points without moving the robot.
+
+### Results {#snowball-results}
+
+- RoboDojo (50 rounds, library reset each round): Score 62.91, success 56.50%.
+- Held-out layouts: empty library 27.3% → task library 35.5%.
+- Interface ablation: removing geometric tools drops 52.4% to 29.4%; single-step moves only drops to 48.4%.
+- Representation ablation: full three layers 34.7%, without the case layer 32.3%, append-only 31.3%.
+- Four real Franka tasks: 30/40, versus 17/40 for native Codex with the same model; from the 1st to the 10th success, decisions fall by about 40% and total tokens by 52% to 63%.
+- Cross-embodiment (read-only transfer of a Piper library): UR 11/20 → 14/20, ARX 7/20 → 9/20.
+
+### Limitations {#snowball-limitations}
+
+No dedicated limitations section was found in the version read. The representation ablation gaps are only 2 to 3 points; cross-embodiment gains are limited; in the RoboDojo table, GO-3 Nano Preview's Score (61.90) is close to SnowBall's, so the ranking depends on which metric is chosen.
+
+## 11.10 Harness2 (2026) {#read-harness2}
+
+📄 **Paper**: [arXiv:2611.41846](https://arxiv.org/abs/2611.41846) · [Project](https://galaxygeneralrobotics.github.io/Harness-2/) · Tsinghua, Peking University, Beihang, SJTU, Nankai, Galbot
+
+> Not to be confused with Google's similarly named [Harness² (arXiv:2610.14224)](/en/Embodied-Agent-Papers/#harness2), which targets configuration improvement for general agents.
+
+### Takeaways {#harness2-takeaways}
+
+1. **What fine manipulation lacks cannot be prompted in; it must be trained**: millimeter alignment and stable contact need precise perception and fast control.
+2. **Two harnesses**: the inner one is a frozen VLM with a router and tools, used at deployment; the outer one is a coding agent that builds those tools in simulation.
+3. **A takeover probe decides the split**: a student replaces the teacher on one stage; if the chain still succeeds the stage is control-limited (train a VLA skill), otherwise perception-limited (train a localizer).
+
+### Method {#harness2-method}
+
+A task is a chain of stages whose success probabilities multiply, so the weakest stage bounds the whole. The outer coding agent (Claude Opus 5.5) loops: estimate each stage's success → find the first stage below the gate → attribute the failure to coverage, program, interface, or allocation → change it → accept only if a paired comparison on identical layouts improves.
+
+- **VLA skills**: privileged state-based teachers (chunked TD3) → DAgger-style distillation into a π0.5 student, with three RGB views + proprioception and joint-space action chunks.
+- **Visual localizers**: KPNet (a ResNet-18 encoder-decoder of about 11.5M parameters) predicts keypoint heatmaps, and PnP against the CAD model recovers the pose; keypoints are preferred over masks because occlusion near contact shifts masks. Localizers return only a metric reading and a validity flag and never move the robot.
+- **Scripts**: a guarded visual servo that descends only inside a funnel.
+- **The VLM stays in charge at deployment**: tools return observations, not success judgments; skill cards list each tool's function, preconditions, cost, and measured reliability.
+
+### Results {#harness2-results}
+
+Eight fine-grained RoboDojo tasks (the five hardest on the leaderboard plus three insertion tasks):
+
+| Method | Overall | Hardest five | Three insertion |
+| :--- | :--- | :--- | :--- |
+| Best leaderboard entry (2026-11-02) | 38.5% | 22.8% | 64.7% |
+| Astra direct control | 0.0% | 0.0% | 0.0% |
+| Auriga | 13.2% | — | — |
+| PyRUA-Lean | 14.8% | — | — |
+| **Harness2** | **69.0%** | **52.8%** | **96.0%** |
+
+Tool ablation (Plug / Key / Tubes): full 96.4 / 95.2 / 95.2; without VLA skills 9.1 / 0.0; without localizers 20.0 / 3.6 / 0.0. KPNet is within 3 mm on 78.7% of near frames, versus 51.1% for PyRUA-Lean's wrist localization and 25.8% for Auriga's. On real robots with zero real demonstrations: plug in charger 9/10, insert key 9/10, fill egg holder 5/10, versus 2/10, 0/10, and 5/10 for π0.5 trained on 100 teleoperated demonstrations per task; 8.1 to 14.8× faster than direct VLM control.
+
+### Limitations {#harness2-limitations}
+
+It needs a task simulator and object CAD models to train object-specific localizers, which limits it to tasks with known geometry; asynchronous reasoning remains open; it is not yet validated across embodiments.
+
+## 11.11 RoboLive (2026) {#read-robolive}
+
+📄 **Paper**: [arXiv:2612.15093](https://arxiv.org/abs/2612.15093) · [Project](https://robolive-latent2target.github.io/) · UIUC
+
+### Takeaways {#robolive-takeaways}
+
+1. **The robot should not stop while the model thinks**: discrete task reasoning, continuous target grounding, and 20 Hz control run as three asynchronous loops.
+2. **Read targets from attention**: one prefill, no token decoding, no external detector; a 0.22M-parameter probe maps attention to a target pixel in 0.19 s.
+3. **Queries are conditioned on the action**: "move the gripper to the black bowl" and "place on the plate" need different locations, so the query sentence comes from the current motion block.
+
+### Method {#robolive-method}
+
+```
+Event-driven (on demand)  VLM ──► up to 5 motion blocks as JSON, e.g. [{"grasp":"black bowl"},{"place":"plate"}]
+                          (constrained decoding, ≤80 tokens; re-queried when blocks run out or fail)
+                                │ current block → query "Move the gripper to the black bowl"
+4~5 Hz           frozen VLM single prefill → attention of last 8 positions in 12 full-attention layers
+                 (2,304 maps of 16×16 per view) → probe g_θ → target pixel → depth → 3D target
+                                │ latest target
+20 Hz            controller: reference point approaches target and servoes; blocks check gripper gap and depth
+```
+
+The probe mixes the 2,304 maps into 64 channels with a 1×1 convolution, adds a view embedding and two residual 3×3 convolutions, and outputs a logit and an offset per cell; it is trained only on LIBERO simulator reads, with no real-robot data.
+
+### Results {#robolive-results}
+
+LIBERO-PRO, 300 episodes, simulator running at 20 Hz against the wall clock and never paused:
+
+| Method | 20 s | 100 s | 500 s | Median time to success |
+| :--- | :--- | :--- | :--- | :--- |
+| **RoboLive** | 69.0% | 82.3% | 84.1% | 11.7 s |
+| CaPtain | 0.0% | 46.3% | 78.0% | 68.7 s |
+| AgenticRoboRL | 0.0% | 5.3% | 52.3% | 202.6 s |
+| OpenRUA (Gemini 4 Hydrogen) | 0.0% | 0.0% | 59.0% | 356.5 s |
+
+Grounding accuracy (300 held-out frames): probe median error 21 mm, 90% within 4 cm, 0.19 s; VLM-decoded text boxes 36 mm and 3.3 s; VLM-assisted SAM 3 37 mm, with no mask found on 198 reads. Moving-object tasks average 32.3%, while all agent baselines and DynamicVLA score 0. Zero-shot transfer to eight RoboLab conjunction tasks: 6/8. Five real xArm6 tasks: 24/25, 2.7 to 8.0× faster than the fastest baseline.
+
+### Limitations {#robolive-limitations}
+
+No dedicated limitations section was found in the version read. From the method: only six motion-block types, limiting expressiveness for complex manipulation; the probe is tied to one VLM's attention structure and must be retrained for another model; moving-object success is still only about a third.
+
+## 11.12 PEAR (2026) {#read-pear}
+
+📄 **Paper**: [arXiv:2611.18562](https://arxiv.org/abs/2611.18562) (Training Reasoning Models in Simulation to Natively Use Real Robots) · [Code](https://github.com/mit-han-lab/pear) · MIT, UC Berkeley, NVIDIA and others
+
+### Takeaways {#pear-takeaways}
+
+1. **Learn robot use the way models learned computer use**: no harness, no demonstrations, no SFT, only RL on a binary success reward.
+2. **A curriculum is what gets learning started**: the base model succeeds on only about 2% of LIBERO episodes, so without a curriculum there is no learning signal.
+3. **General capability is preserved**: the mean change across nine general benchmarks is -0.15 points, and every paired confidence interval includes zero.
+
+### Method {#pear-method}
+
+- **Model**: Qwen3.8-27B reasoning model.
+- **Observation**: camera images + robot state as JSON; the system prompt describes the frame, cameras, and task, and earlier rounds stay in context.
+- **Action**: a JSON giving the change in each named quantity (end-effector pose in cm and radians), executed by IK and the controller; no perception tools, planners, or skill libraries.
+- **RL**: group-normalized advantage shared by every token of an episode; all-success or all-failure groups are dropped; a score-centering term corrects for one to two versions of policy lag; 128 groups × 8 rollouts per step, learning rate 1e-6, no KL or entropy term.
+- **Curriculum**: LIBERO Goal/Spatial/Object (steps 1–148) → add LIBERO-Long (149–225) → two RoboDojo tasks (115 more steps).
+- **Infrastructure**: built on verl and LMCache (prefix KV cache offloaded to CPU), sequences up to 256k; the current version is estimated at about 30,000 H100-equivalent GPU-hours.
+
+### Results {#pear-results}
+
+| Evaluation | Base model | PEAR | Reference |
+| :--- | :--- | :--- | :--- |
+| LIBERO | 1.6% | 74.4% | GPT-6 Astra medium 49.3% / max 80.6% |
+| LIBERO-Pro task perturbation | — | 57.4% | π0.5 0.75% |
+| RoboLab-120 zero-shot | 5.4% | 37.3% | π0.5 28.0%, Cosmos3-Nano-Policy 36.8% |
+| Real dual-arm YAM (30 trials) | 0% | 60% | LIBERO-only version 23% |
+
+### Limitations {#pear-limitations}
+
+Limited GPUs meant RoboDojo training covered only two tasks; on full RoboDojo only 21 of 540 episodes succeed, and 370 end on context exhaustion; only two simulators and one 27B model; chains of thought up to 32k tokens with no length penalty; LIBERO falls to 21.9% at low reasoning effort; pose-level actions mean many rounds. Fast-RUA was proposed to address exactly these issues.
+
+## 11.13 CaPtain (2026) {#read-captain}
+
+📄 **Paper**: [arXiv:2610.40799](https://arxiv.org/abs/2610.40799) · [Code](https://github.com/waltstephen/CaPtain) · [Project](https://waltstephen.github.io/captain/) · CUHK MMLab
+
+### Takeaways {#captain-takeaways}
+
+1. **The small model makes every decision**: the harness has no grasp, place, or VLA skills; every grasp pose, approach direction, and gripper command is computed by the 4B policy.
+2. **The physics critic exists only during training**: it reads 36 privileged simulator features and assigns credit by how much each request changed the predicted success.
+3. **Compare changes at the same request index**: so that merely "stalling" is not counted as progress.
+
+### Method {#captain-method}
+
+- **Harness**: a ReAct loop with actions as Python in a persistent sandbox; 22 capabilities plus finish(), covering perception (SAM 3, Molmo2 pointing), measurement (geometry only, never a grasp pose), motion (move_to, hold, recover, release), checks, and state queries; each call returns a text receipt of up to 300 characters.
+- **SFT**: about 26k synthetic trajectories from frontier models (mainly GPT-6 Astra), 0.86B tokens, a third visual QA; loss on agent tokens only, with turns showing repeated failures masked.
+- **RL**: streaming single-pass updates, 4 rollouts per start state, KL coefficient 0.002; reward 1 for success with finish(), 0.25 for success without, -0.3 for a false finish.
+- **Critic**: an ensemble of five MLPs that excludes counters of the policy's own behavior (such as perception-call counts), co-trained online with the policy; episodes stop early when predicted success stays below 0.02 for five consecutive requests.
+- **Compute**: about 1,290 H100-hours for RL and 120 for SFT.
+
+### Results {#captain-results}
+
+Held-out LIBERO: base 0%, SFT 55.4%, CaPtain-4B 73.8%; false finishes fall from 7.1% to 2.1%. LIBERO-PRO (3 suites) 78.5%, against 68.5% for GPT-6 Astra in the same harness. Trained only on LIBERO, zero-shot transfer reaches 83.3% on SimplerEnv WidowX and 75.0% on CaP-Bench, but only 0.8% on RoboDojo. Four real SO-101 tasks: 80% to 100%.
+
+Ablations (relative to 72.5% at round 128): without critic credit -7.1, without early stop -9.6, with the policy's own value head -72.5 (complete failure), critic-free GRPO -22.9.
+
+### Limitations {#captain-limitations}
+
+No dedicated section. The paper mentions late-RL "over-verification"; RoboDojo failures concentrate on bimanual motion and reach; RL used a single seed; a LIBERO task-5 predicate rejects correct flat placements. From the results, a small model trained only on single-arm LIBERO transfers poorly to bimanual long-horizon tasks.
+
+## 11.14 Fast-RUA (2026) {#read-fast-rua}
+
+📄 **Paper**: [arXiv:2612.06021](https://arxiv.org/abs/2612.06021) · [Code](https://github.com/roboterax/Fast-RUA) · [Project](https://roboterax.github.io/Fast-RUA) · RobotEra, Tsinghua and others
+
+### Takeaways {#fast-rua-takeaways}
+
+1. **The harness raises the starting point first**: the same Qwen3.8-27B starts at 1.6% with PEAR's original interface and about 20% with a 3D perception harness.
+2. **Good results without thinking**: non-thinking SFT, 100 to 300 tokens per reply, decisions in under a second.
+3. **Compute-efficient**: 30 RL updates take about 650 GPU-hours, roughly one thirtieth of PEAR.
+
+### Method {#fast-rua-method}
+
+- **Harness**: following CodeAct, the agent writes executable Python in a fresh session each episode; tools include goto, look, find (candidate masks), and measure (center and size from depth or RGB silhouettes), with 3D tools supporting triangulation and ray–plane intersection; old images can be replaced by text placeholders.
+- **Expert data**: GPT-6 Astra in the same harness on RoboDojo, LIBERO-PRO, RoboTwin 2.0, and RoboCasa; successful trajectories selected by the simulator verdict, with the verdict removed from history; 2,793 trajectories and 33,932 supervised decision steps.
+- **SFT**: co-trained with visual QA whose targets are the base model's own thinking-enabled answers, to preserve general capability.
+- **RL**: GRPO with binary terminal reward, groups of 8, only mixed-outcome groups kept, and always-successful initial states sampled less often. A chain-of-thought length penalty shortened replies but slowed convergence.
+
+### Results {#fast-rua-results}
+
+| Evaluation | Result | Reference |
+| :--- | :--- | :--- |
+| LIBERO (training curve) | 88.76% (30 updates, about 10 hours) | GPT-6 Astra 80.6%, PEAR 74.4% |
+| RoboLab-120 zero-shot | base 20.0% → SFT 42.1% → SFT+RL 50.8% | Direct RL without SFT 45.0% |
+| RoboDojo General Pickup | 90.0% (after SFT) | PEAR 71.2% |
+| Real Franka, five unseen tasks | 70% (35/50) | Base model + harness 18% |
+
+Model scale (RoboLab-120 after SFT): 4B 18.3%, 9B 30.8%, 27B 42.1%; the 9B model without RL already beats π0.5 (28.0%).
+
+### Limitations {#fast-rua-limitations}
+
+The authors mention the balance between thinking and response time (per-turn adaptive reasoning as future work), that discrete Python tool calls suit continuous force control and dexterous or deformable manipulation poorly, and that execution is sensitive to RGB-D noise. Note that 88.76% is a training-curve success rate, not a held-out evaluation, and that the general-capability table reports the SFT checkpoint, where ERQA drops 4.25 points, slightly more than the "under 3%" stated in the text.
+
+## 11.15 ORA (2026) {#read-ora}
+
+📄 **Project**: [GitHub](https://github.com/hao-ai-lab/ORA) · [Blog: ORA v0.1](https://fastrua.ai/blog/2026-11-code-mode/) · UC San Diego · Apache-2.0
+
+### Takeaways {#ora-takeaways}
+
+1. **A harness designed for open models**: zero-shot, no VLA, no training, no task memory.
+2. **Code mode is the key v0.1 upgrade**: RoboDojo rises from 5.2% in the preview to 39.9%.
+3. **Refuse before moving, report clearly**: unreachable, colliding, or blocked targets are rejected before motion with named error codes, and executed moves return reached or not reached with a reason.
+
+### Method {#ora-method}
+
+- **Loop**: one tool call per turn (tool mode) or one Python program (code mode); the robot sits behind a trust boundary, every motion passes a supervisor, and success is decided by the benchmark's own check; requests, actions, and receipts are sealed for replay.
+- **Perception**: each request rebuilds a 1 cm voxel collision world from depth cameras; SAM 3 segmentation and Contact-GraspNet grasps.
+- **Motion**: a single move_pose tool, planned with cuRobo and time-parameterized with TOPP-RA and Ruckig; optional interaction types (free space, precision, contact approach) and speed modes; helper tools dry_run, reach_check, expect_contact, recover_pose.
+- **Code mode**: the same tools called as functions in a persistent workspace, up to 12 robot motions per turn admitted one at a time, in a sandbox without network. Across 727 RoboDojo episodes, models wrote 34,327 helper functions.
+
+### Results {#ora-results}
+
+DeepSeek-V4.1-Flash, zero-shot, code mode: LIBERO-Pro 87.5%, RoboTwin 2.0 79.6%, RoboLab 79.2%, RoboDojo 39.9% (10.6% within the step limit). With the same model, the official RoboDojo leaderboard entry scores 1.9% and uni-robot-agent 27.8%. Code mode cuts collision-stopped moves on RoboDojo from 14.1% to 7.0%. Median model calls per episode are 58, versus 462 for uni-robot-agent.
+
+### Limitations {#ora-limitations}
+
+The README lists none. The blog mentions that light contact is unsolved, long-horizon RoboDojo tasks score 0, and open models lose many programs to errors. In addition, most of the 39.9% on RoboDojo comes from successes beyond the step limit, with only 10.6% under the strict step limit; RoboLab numbers differ slightly between sources (79.2% over 500 cases in the README, 78.3% over 300 in the blog).
+
+# 12. Conclusion {#conclusion}
+
+The core claim of RUAs is that most capabilities robot control needs (understanding instructions, spatial reasoning, writing code, recovering from failure) already exist in general large models, and what is missing is the right interface. In hindsight, this claim was validated once already in computer use: from World of Bits to OSWorld, and then Claude computer use, OpenAI CUA, and UI-TARS, "reading screenshots and clicking buttons" went from research toy to a routine capability of frontier models. The RUA work of late 2026 largely confirms the first half of the claim, and also shows the second half is far more complicated than it looks: the same model can differ by tens of points across harnesses, compliant and non-compliant entries on the same leaderboard differ by more than forty points, and the physical world's irreversibility, poor verifiability, and real-time demands have no "undo" key.
+
+Four lines are worth watching next: whether harness design converges from empirical recipes into reusable interface standards (Kinex and ORA are moving that way); whether self-improvement can accumulate experience across tasks and embodiments without overfitting benchmarks; whether simulated RL on open models can make "robot use" a native capability of foundation models, as computer use did; and whether evaluation can move from single-episode success rates to task-level verification, real time, and long-term reliability.
 
 # References {#references}
 
-1. Isola, P. "Robot-Use Agents." Blog post, 2026-09-07. [Link](https://web.mit.edu/phillipi/www/writing/robot-use-agents.html)
-2. Hu, H., et al. "VIA: Visual Interface Agent for Robot Control." arXiv:2607.11119, 2026. [Link](https://arxiv.org/abs/2607.11119)
-3. Chen, T., et al. "RoboDojo: A Unified Sim-and-Real Benchmark for Comprehensive Evaluation of Generalist Robot Manipulation Policies." arXiv:2607.04434, 2026. [Link](https://arxiv.org/abs/2607.04434)
-4. Li, Z., et al. "Robo-Harness K1: Harnessing Robot-Use Agents via Perception Augmentation." arXiv:2609.29389, 2026. [Link](https://arxiv.org/abs/2609.29389)
-5. Chu, Z., et al. "OpenRUA: Robot-Use Agents Are Zero-Shot Visuomotor Policies." arXiv:2610.02459, 2026. [Link](https://arxiv.org/abs/2610.02459)
-6. Si, R., et al. "Fewer Tokens, Better Action: GPT-6 Astra Robot Agents with 14% Higher Success Rate but 65% Fewer Tokens." arXiv:2610.01939, 2026. [Link](https://arxiv.org/abs/2610.01939)
-7. Huang, H., et al. "Are Frontier VLM Agents Ready to Be Robot Generalists? An Empirical Study with the Embodied Agent Arena." arXiv:2610.00854, 2026. [Link](https://arxiv.org/abs/2610.00854)
-8. Yang, Z., et al. "RobotWorld: Benchmarking Multimodal Agents for Robot Use Across Diverse Tasks and Embodiments." arXiv:2610.10409, 2026. [Link](https://arxiv.org/abs/2610.10409)
-9. Qu, B., et al. "RoboHarness: Minimal Coding Harness, General Robot Agents." arXiv:2610.14018, 2026. [Link](https://arxiv.org/abs/2610.14018)
-10. Qin, C., et al. "Towards Agentic Robots: Model, Data, Environment, and Harness." arXiv:2610.20442, 2026. [Link](https://arxiv.org/abs/2610.20442)
-11. Gao, H., et al. "HexaShell: A Universal Harness for Robot Coding Agents in Simulation and the Real World." arXiv:2610.23479, 2026. [Link](https://arxiv.org/abs/2610.23479)
-12. Chen, F., et al. "Embodied Playground: A Long-Horizon Agentic Robotics Benchmark for Physical, Strategic, and Spatial Reasoning." arXiv:2610.27039, 2026. [Link](https://arxiv.org/abs/2610.27039)
-13. Liu, X., et al. "AgenticRoboRL: Bringing Coding-Agent Post-Training to Agentic Robotics." arXiv:2610.28589, 2026. [Link](https://arxiv.org/abs/2610.28589)
-14. Fan, Y., et al. "CaPtain: Post-Training Open Robot-Use Agents with a Physics Critic." arXiv:2610.40799, 2026. [Link](https://arxiv.org/abs/2610.40799)
-15. Wang, C., et al. "Auriga Technical Report: A Task-Agnostic Agent Harness for Zero-Shot Embodied Manipulation." arXiv:2611.01112, 2026. [Link](https://arxiv.org/abs/2611.01112)
-16. Yuan, J., et al. "Democratizing Robot-Use Agents: A Unified Harness with Open Models." arXiv:2611.01560, 2026. [Link](https://arxiv.org/abs/2611.01560)
-17. Wang, Z., et al. "JustRUA: A Controlled Study of GPT-6 Robot-Use Agents." arXiv:2611.16009, 2026. [Link](https://arxiv.org/abs/2611.16009)
-18. Grid Robotics, et al. "Envisioning Agentic Robotics: A New Era of Robotic Systems." arXiv:2611.18359, 2026. [Link](https://arxiv.org/abs/2611.18359)
-19. Tang, J., et al. "Training Reasoning Models in Simulation to Natively Use Real Robots." arXiv:2611.18562, 2026. [Link](https://arxiv.org/abs/2611.18562)
-20. Dai, W., et al. "EmbodyAgent: Post-Training Embodied VLM Agents via Distillation, SFT, and RL." arXiv:2611.26196, 2026. [Link](https://arxiv.org/abs/2611.26196)
-21. Chen, Y., et al. "RUIBench: What Makes a Good Robot-Use Interface?" arXiv:2611.31115, 2026. [Link](https://arxiv.org/abs/2611.31115)
-22. Wu, X.-M., et al. "Embo-Harness: Towards Understanding Frontier-Model-as-Policy Harness." arXiv:2611.31201, 2026. [Link](https://arxiv.org/abs/2611.31201)
-23. Lai, Y., et al. "Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents." arXiv:2611.34778, 2026. [Link](https://arxiv.org/abs/2611.34778)
-24. Yang, G., et al. "How Much Has Embodied AI Progressed? A Meta-Analysis on Robot Manipulation Benchmarks vs. VLA, WAM, and LLM Agents." arXiv:2611.37509, 2026. [Link](https://arxiv.org/abs/2611.37509)
-25. Dong, C., et al. "Self-Improving Embodied Agents: Making the Leap from Virtual to Real Worlds." arXiv:2611.39809, 2026. [Link](https://arxiv.org/abs/2611.39809)
-26. Guo, Y., et al. "Fast-RUA: Post-Training a Real-Time Robot-Use Agent." arXiv:2612.06021, 2026. [Link](https://arxiv.org/abs/2612.06021)
-27. RoboDojo Team. RoboDojo Leaderboard, snapshot 2026-12-09. [Link](https://robodojo-benchmark.com/leaderboard)
+**Computer use and robot LLM prehistory**
+
+1. Shi, T., Karpathy, A., Fan, L., Hernandez, J., Liang, P. "World of Bits: An Open-Domain Platform for Web-Based Agents." ICML, 2017. [Link](https://proceedings.mlr.press/v70/shi17a.html)
+2. Liu, E. Z., et al. "Reinforcement Learning on Web Interfaces Using Workflow-Guided Exploration." ICLR, 2018. [Link](https://arxiv.org/abs/1802.08802)
+3. Ahn, M., et al. "Do As I Can, Not As I Say: Grounding Language in Robotic Affordances." arXiv:2204.01691, 2022. [Link](https://arxiv.org/abs/2204.01691)
+4. Yao, S., et al. "WebShop: Towards Scalable Real-World Web Interaction with Grounded Language Agents." NeurIPS, 2022. [Link](https://arxiv.org/abs/2207.01206)
+5. Huang, W., et al. "Inner Monologue: Embodied Reasoning through Planning with Language Models." CoRL, 2022. [Link](https://arxiv.org/abs/2207.05608)
+6. Liang, J., et al. "Code as Policies: Language Model Programs for Embodied Control." ICRA, 2023. [Link](https://arxiv.org/abs/2209.07753)
+7. Singh, I., et al. "ProgPrompt: Generating Situated Robot Task Plans using Large Language Models." ICRA, 2023. [Link](https://arxiv.org/abs/2209.11302)
+8. Deng, X., et al. "Mind2Web: Towards a Generalist Agent for the Web." NeurIPS, 2023. [Link](https://arxiv.org/abs/2306.06070)
+9. Huang, W., et al. "VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models." CoRL, 2023. [Link](https://arxiv.org/abs/2307.05973)
+10. Zhou, S., et al. "WebArena: A Realistic Web Environment for Building Autonomous Agents." ICLR, 2024. [Link](https://arxiv.org/abs/2307.13854)
+11. Yang, J., et al. "Set-of-Mark Prompting Unleashes Extraordinary Visual Grounding in GPT-4V." arXiv:2310.11441, 2023. [Link](https://arxiv.org/abs/2310.11441)
+12. Hong, W., et al. "CogAgent: A Visual Language Model for GUI Agents." CVPR, 2024. [Link](https://arxiv.org/abs/2312.08914)
+13. Zheng, B., et al. "GPT-4V(ision) is a Generalist Web Agent, if Grounded." ICML, 2024. [Link](https://arxiv.org/abs/2401.01614)
+14. Cheng, K., et al. "SeeClick: Harnessing GUI Grounding for Advanced Visual GUI Agents." ACL, 2024. [Link](https://arxiv.org/abs/2401.10935)
+15. Xie, T., et al. "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments." NeurIPS, 2024. [Link](https://arxiv.org/abs/2404.07972)
+16. Lu, Y., et al. "OmniParser for Pure Vision Based GUI Agent." arXiv:2408.00203, 2024. [Link](https://arxiv.org/abs/2408.00203)
+17. Agashe, S., et al. "Agent S: An Open Agentic Framework that Uses Computers Like a Human." arXiv:2410.08164, 2024. [Link](https://arxiv.org/abs/2410.08164)
+18. Anthropic. "Introducing computer use, a new Claude 3.5 Sonnet, and Claude 3.5 Haiku." 2024-10-22. [Link](https://www.anthropic.com/news/3-5-models-and-computer-use)
+19. OpenAI. "Computer-Using Agent." 2025-01-23. [Link](https://openai.com/index/computer-using-agent/)
+20. Qin, Y., et al. "UI-TARS: Pioneering Automated GUI Interaction with Native Agents." arXiv:2501.12326, 2025. [Link](https://arxiv.org/abs/2501.12326)
+21. Wang, X., et al. "OpenCUA: Open Foundations for Computer-Use Agents." arXiv:2508.09123, 2025. [Link](https://arxiv.org/abs/2508.09123)
+
+**Robot-use agents (2026)**
+
+22. Isola, P. "Robot-Use Agents." Blog post, 2026-09-07. [Link](https://web.mit.edu/phillipi/www/writing/robot-use-agents.html)
+23. Hu, H., et al. "VIA: Visual Interface Agent for Robot Control." arXiv:2607.11119, 2026. [Link](https://arxiv.org/abs/2607.11119)
+24. Chen, T., et al. "RoboDojo: A Unified Sim-and-Real Benchmark for Comprehensive Evaluation of Generalist Robot Manipulation Policies." arXiv:2607.04434, 2026. [Link](https://arxiv.org/abs/2607.04434)
+25. Li, Z., et al. "Robo-Harness K1: Harnessing Robot-Use Agents via Perception Augmentation." arXiv:2609.29389, 2026. [Link](https://arxiv.org/abs/2609.29389)
+26. Deng, H., et al. "DynaHarness: A Dynamic Physical Harness for Self-Evolving Robot Agents." arXiv:2609.40306, 2026. [Link](https://arxiv.org/abs/2609.40306)
+27. Chu, Z., et al. "OpenRUA: Robot-Use Agents Are Zero-Shot Visuomotor Policies." arXiv:2610.02459, 2026. [Link](https://arxiv.org/abs/2610.02459)
+28. Si, R., et al. "Fewer Tokens, Better Action: GPT-6 Astra Robot Agents with 14% Higher Success Rate but 65% Fewer Tokens." arXiv:2610.01939, 2026. [Link](https://arxiv.org/abs/2610.01939)
+29. Huang, H., et al. "Are Frontier VLM Agents Ready to Be Robot Generalists? An Empirical Study with the Embodied Agent Arena." arXiv:2610.00854, 2026. [Link](https://arxiv.org/abs/2610.00854)
+30. Yang, Z., et al. "RobotWorld: Benchmarking Multimodal Agents for Robot Use Across Diverse Tasks and Embodiments." arXiv:2610.10409, 2026. [Link](https://arxiv.org/abs/2610.10409)
+31. Qu, B., et al. "RoboHarness: Minimal Coding Harness, General Robot Agents." arXiv:2610.14018, 2026. [Link](https://arxiv.org/abs/2610.14018)
+32. Jedlicki, J. B., et al. "Can a Frontier VLM Serve as a Robot Policy for Memory-Dependent Manipulation?" arXiv:2610.17350, 2026. [Link](https://arxiv.org/abs/2610.17350)
+33. Qin, C., et al. "Towards Agentic Robots: Model, Data, Environment, and Harness." arXiv:2610.20442, 2026. [Link](https://arxiv.org/abs/2610.20442)
+34. Gao, H., et al. "HexaShell: A Universal Harness for Robot Coding Agents in Simulation and the Real World." arXiv:2610.23479, 2026. [Link](https://arxiv.org/abs/2610.23479)
+35. Chen, F., et al. "Embodied Playground: A Long-Horizon Agentic Robotics Benchmark for Physical, Strategic, and Spatial Reasoning." arXiv:2610.27039, 2026. [Link](https://arxiv.org/abs/2610.27039)
+36. Liu, X., et al. "AgenticRoboRL: Bringing Coding-Agent Post-Training to Agentic Robotics." arXiv:2610.28589, 2026. [Link](https://arxiv.org/abs/2610.28589)
+37. Espinola, M., Zhang, Q., Xiang, Y. "From Reasoning to Action: Benchmarking Frontier AI Models on LIBERO-10 Robot Manipulation Tasks." arXiv:2610.30051, 2026. [Link](https://arxiv.org/abs/2610.30051)
+38. Chen, Y., et al. "Multimodal Embodied Agents: A Unified Capability-centric Perspective from Computer-Use to Robot-Use." arXiv:2610.30108, 2026. [Link](https://arxiv.org/abs/2610.30108)
+39. Hickok, T. "SO-101 Bench: Accessible Spatial Manipulation." arXiv:2610.36420, 2026. [Link](https://arxiv.org/abs/2610.36420)
+40. Fan, Y., et al. "CaPtain: Post-Training Open Robot-Use Agents with a Physics Critic." arXiv:2610.40799, 2026. [Link](https://arxiv.org/abs/2610.40799)
+41. Wang, C., et al. "Auriga Technical Report: A Task-Agnostic Agent Harness for Zero-Shot Embodied Manipulation." arXiv:2611.01112, 2026. [Link](https://arxiv.org/abs/2611.01112)
+42. Yuan, J., et al. "Democratizing Robot-Use Agents: A Unified Harness with Open Models." arXiv:2611.01560, 2026. [Link](https://arxiv.org/abs/2611.01560)
+43. Chen, C., et al. "On Agentic Manipulation Policies." arXiv:2611.09892, 2026. [Link](https://arxiv.org/abs/2611.09892)
+44. Wang, Z., et al. "JustRUA: A Controlled Study of GPT-6 Robot-Use Agents." arXiv:2611.16009, 2026. [Link](https://arxiv.org/abs/2611.16009)
+45. Grid Robotics, et al. "Envisioning Agentic Robotics: A New Era of Robotic Systems." arXiv:2611.18359, 2026. [Link](https://arxiv.org/abs/2611.18359)
+46. Tang, J., et al. "Training Reasoning Models in Simulation to Natively Use Real Robots." arXiv:2611.18562, 2026. [Link](https://arxiv.org/abs/2611.18562)
+47. Dai, W., et al. "EmbodyAgent: Post-Training Embodied VLM Agents via Distillation, SFT, and RL." arXiv:2611.26196, 2026. [Link](https://arxiv.org/abs/2611.26196)
+48. Chen, Y., et al. "RUIBench: What Makes a Good Robot-Use Interface?" arXiv:2611.31115, 2026. [Link](https://arxiv.org/abs/2611.31115)
+49. Wu, X.-M., et al. "Embo-Harness: Towards Understanding Frontier-Model-as-Policy Harness." arXiv:2611.31201, 2026. [Link](https://arxiv.org/abs/2611.31201)
+50. Li, L., et al. "RoboHarness-RL: Agentic Reinforcement Learning for VLM-Based Robot Manipulation." arXiv:2611.32016, 2026. [Link](https://arxiv.org/abs/2611.32016)
+51. Zhang, K., et al. "Atomic Policy: Composing Atomic Manipulation Skills with Agentic Reasoning." arXiv:2611.32813, 2026. [Link](https://arxiv.org/abs/2611.32813)
+52. Liu, S., et al. "RegHarness: Regulating What Code-as-Policy Agents Keep from Steps to Skills." arXiv:2611.33739, 2026. [Link](https://arxiv.org/abs/2611.33739)
+53. Lai, Y., et al. "Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents." arXiv:2611.34778, 2026. [Link](https://arxiv.org/abs/2611.34778)
+54. Yang, G., et al. "How Much Has Embodied AI Progressed? A Meta-Analysis on Robot Manipulation Benchmarks vs. VLA, WAM, and LLM Agents." arXiv:2611.37509, 2026. [Link](https://arxiv.org/abs/2611.37509)
+55. Dong, C., et al. "Self-Improving Embodied Agents: Making the Leap from Virtual to Real Worlds." arXiv:2611.39809, 2026. [Link](https://arxiv.org/abs/2611.39809)
+56. Yang, Z., et al. "RoboMATCH: Monitoring-Augmented Task and Control Hierarchy for Adaptive Multi-Timescale Coordination in Generalist Robot Manipulation." arXiv:2611.40428, 2026. [Link](https://arxiv.org/abs/2611.40428)
+57. Li, Z., et al. "Harness2: Building Robotic Harnesses with a VLM Harness for Fine-Grained Manipulation." arXiv:2611.41846, 2026. [Link](https://arxiv.org/abs/2611.41846)
+58. Li, J., et al. "TouchMem: Improving Embodied Coding Agents with Tactile Memory." arXiv:2612.01109, 2026. [Link](https://arxiv.org/abs/2612.01109)
+59. Lou, Z., et al. "Robots Should Not Start Over." arXiv:2612.05284, 2026. [Link](https://arxiv.org/abs/2612.05284)
+60. Guo, Y., et al. "Fast-RUA: Post-Training a Real-Time Robot-Use Agent." arXiv:2612.06021, 2026. [Link](https://arxiv.org/abs/2612.06021)
+61. Zhou, D., et al. "RUAcc-3D: Toward Practical Robot-Use Agents via Chip and Harness Co-Design." arXiv:2612.11103, 2026. [Link](https://arxiv.org/abs/2612.11103)
+62. Gao, C., et al. "Kinex: One Self-Improving Agent for Every Robot." arXiv:2612.12448, 2026. [Link](https://arxiv.org/abs/2612.12448)
+63. Liu, Y., et al. "Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents." arXiv:2612.13193, 2026. [Link](https://arxiv.org/abs/2612.13193)
+64. Li, B., et al. "RoboLive: Real-Time Robot Manipulation with Vision Language Models through Latent Grounding." arXiv:2612.15093, 2026. [Link](https://arxiv.org/abs/2612.15093)
+65. Yang, Y., et al. "ORA v0.1: Robot-use agents now write code, move smoothly, and reach 40% on RoboDojo." Blog post, 2026-11. [Link](https://fastrua.ai/blog/2026-11-code-mode/) · [Code](https://github.com/hao-ai-lab/ORA)
+66. RoboDojo Team. RoboDojo Leaderboard, snapshot 2026-12-09. [Link](https://robodojo-benchmark.com/leaderboard)
