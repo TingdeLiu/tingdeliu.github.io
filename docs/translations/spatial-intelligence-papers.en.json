@@ -1,11 +1,11 @@
 {
   "source": "_posts/research/2026-11-14-Spatial-Intelligence-Papers.md",
   "translation": "_translations/en/research/Spatial-Intelligence-Papers.md",
-  "reviewed_on": "2026-11-19",
-  "source_revision_date": "2026-11-14",
+  "reviewed_on": "2026-12-11",
+  "source_revision_date": "2026-12-11",
   "sections": {
-    "metadata": "12ed0ad7ca0ac3de2e55fef6f1a074582f30a3ef8fc4e38941266f6c70f1ffdd",
-    "introduction": "9f7a4056dab7031b6de1d1f491a17c85a929b1fd13d781a7ef57cdcc608207cc",
+    "metadata": "aa8eaa47b99d8e5512c8b10712532db0d6e83e0521663d530f3b709be962f2ab",
+    "introduction": "1ba29360b79231505db895efadc8680b2bf1d55c4c5abec0ec9a87b7d29b94bb",
     "一、神经渲染与语言场": "957588c31b32e2a5eff01cea4649800364173bc63633c074575c396958912148",
     "paper:nerf / 1. NeRF (2020)": "a02157a604d2fd0ced5edadecb7b6ea5244b249a772afc1f9c7ccc3aaab9ffa0",
     "paper:nerf / 精华": "318e41e60c3e8b2649ed891b22f1b63c97ea712de9478366e97e748dbd85468e",
@@ -261,6 +261,14 @@
     "paper:sparseoccvla / 2. 主要方法/创新点": "89fc9f1713acd84f4ad23ee1abbb6c0620aa0e8a07e52cfb935567e83413696a",
     "paper:sparseoccvla / 3. 核心结果/发现": "d86d3625c0bc8eab4ed128d0c35778db96ef08e6a04761cf7d40d0d13ae0bc3f",
     "paper:sparseoccvla / 4. 局限性": "623f533dcd4edc5e1c3892ebbc513a8861e2856f0bc1e6c8b95575c9945dc5ed",
-    "paper:sparseoccvla / 参考": "255afb92f3fd5991ceaf0a334ee34dcce62afc43e1fcafe90cb125698afe7036"
+    "paper:sparseoccvla / 参考": "255afb92f3fd5991ceaf0a334ee34dcce62afc43e1fcafe90cb125698afe7036",
+    "六、空间数据与导航基础": "861a91adda459a51570814046bd216f271599c06e8a6b07a1e7d10e85cca6075",
+    "paper:journey / 27. Journey (2026)": "bdf9c14fa075b421022bbc0195b296a56b5c9f88e048ab4521650fd428649573",
+    "paper:journey / 精华": "3400264f586ad5542126df0f4ef7e06b46a1fc0dd9b68bc8bf4037dd779d9391",
+    "paper:journey / 1. 研究背景/问题": "0017b0a0a157c33280f7169e12f11ae4b3027b1628c82bf360c8b3362dcfcbad",
+    "paper:journey / 2. 主要方法/创新点": "d5fa40fb8e49159da7302251436c0d60372da7263d0800c03fb4471242afe373",
+    "paper:journey / 3. 核心结果/发现": "5846c18fcf4d4bdf5fb85d6109494082ff0d86945020a2c17f490c93c2259bd7",
+    "paper:journey / 4. 局限性": "72182c39ad02960811f2cfc26121e21e3cc365021da5ddda293b41b045742cef",
+    "paper:journey / 参考": "8c96bb1ea5a2476668dc101c876c2f3e145d7ca2be968d5f02a834425695eea6"
   }
 }

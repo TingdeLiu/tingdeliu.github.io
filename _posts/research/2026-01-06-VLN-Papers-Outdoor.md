@@ -18,6 +18,8 @@ excerpt: "户外具身导航论文精读，聚焦地图指引、城市街道与�
 > 本篇是 [VLN 综述](/VLN-Survey/)的配套户外导航阅读，关注机器人如何结合地图、语言与视觉，在城市街道、人行道和野外步道上完成长距离任务。当前收录 9 篇精读：WayTrace、CausalNav、DA-Nav、CityWalker、UrbanNav、MOSU2、LM-Nav、Compass 1 与 ROAM。内容从地图指引与语义检索，延伸到网络视频学习、语言地标落地、偏航恢复、交通交互、长历史回溯和四足机器人高山徒步。MOSU 作为 MOSU2 的前置方法介绍，不重复计篇。Compass 1 是覆盖室内外的通用导航方法，本篇重点关注其户外部署与持久记忆机制，不将其汇总成绩视为纯户外指标。
 >
 > 相关方向见[指令跟随篇](/VLN-Papers/)、[目标导航篇](/VLN-Papers-Extended/)与 [Agentic 导航篇](/Agentic-Navigation-Papers/)。户外评测单独记录路线、定位误差和人工干预条件。
+>
+> [Journey Dataset](/Spatial-Intelligence-Papers/#journey) 作为空间智能篇的数据与定位基础条目，提供户外长程定位、SLAM 和环境泛化的评测背景，但不计入本篇的导航策略篇数。
 
 # 户外导航评测记录
 {: id="outdoor-navigation-benchmarks"}
@@ -1086,6 +1088,7 @@ $$s_f(u,v)=\sum_\ell p_\ell(u,v)\,v_{\ell,f}$$
 - **[NoMaD](/VLN-Papers-Extended/#nomad)**：统一探索与图像目标导航，在室内外环境验证；作为户外导航可借鉴的基础扩散策略，而非户外专用方法。
 - **[SparseVideoNav](/VLN-Papers-Extended/#sparsevideonav)**：实机评测覆盖庭院、公园、夜间广场与山地，适合关注复杂光照和跨环境泛化的读者。
 - **[VL-Nav](/VLN-Papers-Extended/#vl-nav)**：包含 Outdoor 开放区域评测，主要定位仍是目标导航。
+- **[Journey Dataset](/Spatial-Intelligence-Papers/#journey)**：提供 430.2 km 步行路线的全景、视频、GNSS 与 IMU 对齐数据，覆盖道路外定位、长时序 SLAM 和跨视角地理定位。它是户外导航的数据与定位基础，不提供语言指令或闭环导航策略，详细精读放在空间智能篇。
 
 本篇目前聚焦地面机器人户外导航。航空导航与自动驾驶属于相关但不同的任务范围，暂不迁入 WorldVLN 与 Qwen-Drive；仅有户外演示的通用指令跟随方法也不据此迁移。
 

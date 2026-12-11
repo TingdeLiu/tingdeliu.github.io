@@ -9,18 +9,19 @@ categories: research
 comments: true
 author: Tingde Liu
 toc: true
-excerpt: "空间智能综述的配套论文精读，收录 26 篇代表性论文，按神经渲染与语言场、前馈几何基础模型、三维场景大模型、空间推理 VLM、具身操作与自动驾驶五组，逐篇梳理问题、方法、结果与局限。"
+excerpt: "空间智能综述的配套论文精读，收录 27 篇代表性论文，按神经渲染与语言场、前馈几何基础模型、三维场景大模型、空间推理 VLM、具身操作与自动驾驶、空间数据与导航基础六组，逐篇梳理问题、方法、结果与局限。"
 ---
 
 > 本文是 [空间智能综述](/Spatial-Intelligence-Survey/) 的配套论文精读。综述负责技术脉络、数据集与评测；这里逐篇拆解代表性论文的研究问题、方法、实验与局限。
 
-本文收录 26 篇精读，按五个主题分组，组内大致按技术演进排序。每篇依次给出精华、研究背景、主要方法、核心结果、局限性和参考文献。
+本文收录 27 篇精读，按六个主题分组，组内大致按技术演进排序。每篇依次给出精华、研究背景、主要方法、核心结果、局限性和参考文献。
 
 - **神经渲染与语言场**：[NeRF](#nerf)、[3DGS](#3dgs)、[SplatTalk](#splattalk)、[LangSplatV2](#langsplatv2)、[4D LangSplat](#4d-langsplat)、[OpenGaussian](#opengaussian)、[GaussianVLM](#gaussianvlm)
 - **前馈几何与视觉表征基础模型**：[VGGT](#vggt)、[MapAnything](#mapanything)、[Depth Anything 3](#depth-anything-3)、[MuM](#mum)、[MDM](#mdm)、[GenCeption](#genception)
 - **三维场景大模型**：[3D-LLM](#3d-llm)、[PointLLM-V2](#pointllm-v2)、[LLaVA-3D](#llava-3d)、[ROSS3D](#ross3d)、[Stream3D-VLM](#stream3d-vlm)、[Qwen-3D](#qwen-3d)
 - **空间推理 VLM**：[HiSpatial](#hispatial)、[VLM³](#vlm3)、[DepthLM](#depthlm)、[G2VLM](#g2vlm)、[S-Agent](#s-agent)
 - **具身操作与自动驾驶**：[RoboRefer](#roborefer)、[SparseOccVLA](#sparseoccvla)
+- **空间数据与导航基础**：[Journey](#journey)
 
 LLaVA-Video 属于通用视频理解，已移至 [VLM 综述 §8.14](/VLM-Survey/#814-llava-video2024)。
 
@@ -3179,4 +3180,61 @@ SparseOccVLA 包含三个核心组件：**稀疏占用编码器（Sparse Occupan
 {: id="sparseoccvla-参考"}
 
 - Paper: [SparseOccVLA: Bridging Occupancy and Vision-Language Models via Sparse Queries for Unified 4D Scene Understanding and Planning](https://arxiv.org/abs/2601.06474)（arXiv 2026）
+
+# 六、空间数据与导航基础
+{: id="group-navigation-data"}
+
+这一组关注把真实世界中的视野、运动和地理位置整理成可训练、可评测的空间数据。它们不一定直接输出导航动作，却决定了定位、长程记忆、世界模型和户外导航能否在真实环境中被可靠评估。
+
+## 27. Journey (2026)
+{: id="journey"}
+———把连续步行中的视野、运动与地理位置对齐
+
+📄 **Paper**: [arXiv:2612.12714v1](https://arxiv.org/abs/2612.12714v1) · [Project Page](https://www.journey.insait.ai/)
+
+### 精华
+{: id="journey-精华"}
+
+1. Journey 用一套轻量背负式设备记录了约 103 小时第一视角视频、37,250 张 360° 全景图和 430.2 km 步行轨迹，覆盖城市、乡村、森林、田野、海滩和越野路径。
+2. 数据处理把全景、视频、GNSS 与 IMU 放进同一个时空坐标系，并提供相机位姿、深度、定位不确定度、地形和采集质量标签。
+3. Journey-WorldBench、Journey-SlamBench 和 Journey-CVL 分别检验真实场景世界模型、长时序 SLAM 以及道路外跨视角地理定位。
+4. 这是一项数据集与 benchmark 工作，不是语言导航策略。它更适合作为户外导航的定位与环境泛化基础，不能把它的结果写成闭环导航成功率。
+
+---
+
+### 1. 研究背景/问题
+{: id="journey-1-研究背景问题"}
+
+户外导航系统需要同时知道自己看到了什么、走过了多远以及当前位于哪里。现有数据集往往只覆盖城市道路或短距离片段，缺少真实步行运动、自然环境和长时间地理对齐的组合，导致模型在越野定位、长程漂移和跨地形泛化上的问题难以单独测量。Journey 的目标是用同步的全景、第一视角视频、GNSS 和惯性测量，建立一条连续且可追溯的步行观测链。
+
+---
+
+### 2. 主要方法/创新点
+{: id="journey-2-主要方法创新点"}
+
+Journey 使用三类互补数据。360° 全景提供稀疏但完整的周边空间上下文，第一视角视频记录连续运动和动态变化，GNSS 与 IMU 为每个观测提供地理和运动参照。作者用背负式 rig 连续采集 15 天，再通过七阶段处理管线完成时间同步、GNSS 修正、视频与全景配准、深度估计、轨迹连接和隐私匿名化。
+
+处理后的数据包含 11,904 × 5,952 的全景图、稳定与非稳定视频、6-DoF 相机位姿、全景派生深度、GPS 不确定度以及 scene、path type 和 surface 标签。全景还被转换成八个带深度的透视视图，方便世界模型和跨视角定位模型直接使用。论文同时给出三个应用 benchmark：WorldBench 评估在真实地点沿指定相机轨迹生成视频，SlamBench 评估从分钟到日级时长的 SLAM 漂移，CVL 评估地面图像到航空图像的定位与朝向预测。
+
+---
+
+### 3. 核心结果/发现
+{: id="journey-3-核心结果发现"}
+
+- Journey-WorldBench 表明，真实全景能够为世界模型提供真实地点的空间锚点，并支持最长约 290 m 的长轨迹视频生成评测。
+- Journey-SlamBench 将路线长度从 5 分钟片段扩展到 21.9–36.0 km 的日级序列。以 OKVIS2-X 为例，日级 ATE 达到约 1.5–1.75 km，说明短时跟踪精度不能直接代表长程全局一致性。
+- Journey-CVL 显示道路数据偏置会在自然环境中放大。已知朝向并在 Journey 上微调后，Loc2 的位置误差中位数在道路上为 3.5 m，在越野路径上为 4.8 m；未知朝向时分别为 6.0 m 和 7.9 m。连续视频中的相机运动还能在不重新训练的情况下进一步降低误差。
+
+---
+
+### 4. 局限性
+{: id="journey-4-局限性"}
+
+数据由一名采集者在单一区域、单一季节和日间条件下完成，主体路线也是一条长距离步行路线。它没有语言指令、动作标签或机器人闭环到达率，因此不能替代户外导航策略数据集。论文写明将发布匿名化数据与代码，正式使用前仍需核对开放内容和许可范围。
+
+### 参考
+{: id="journey-参考"}
+
+- Paper: [Journey Dataset: Connecting Scenes and Motion Along a 400km Walk](https://arxiv.org/abs/2612.12714v1)
+- Project Page: [journey.insait.ai](https://www.journey.insait.ai/)
 

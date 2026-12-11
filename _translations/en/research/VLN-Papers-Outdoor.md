@@ -5,8 +5,8 @@ translation_id: vln-papers-outdoor
 permalink: /en/VLN-Papers-Outdoor/
 source_path: _posts/research/2026-01-06-VLN-Papers-Outdoor.md
 source_url: /VLN-Papers-Outdoor/
-source_revision_date: 2026-11-25
-translation_updated: 2026-11-25
+source_revision_date: 2026-12-11
+translation_updated: 2026-12-11
 title: "VLN Papers: Outdoor Navigation"
 date: 2026-11-25
 translation_scope: complete
@@ -21,6 +21,8 @@ excerpt: "Nine outdoor navigation readings covering map guidance, web-video lear
 > This companion to the [VLN survey](/en/VLN-Survey/) examines how robots combine maps, language, and vision to navigate city streets, sidewalks, and outdoor trails over long distances. It contains nine readings: WayTrace, CausalNav, DA-Nav, CityWalker, UrbanNav, MOSU2, LM-Nav, Compass 1, and ROAM. Topics extend from map guidance and semantic retrieval to web-video learning, landmark grounding, drift recovery, traffic interaction, long-history backtracking, and quadruped hiking in the Alps. MOSU is introduced as the predecessor of MOSU2, not counted separately. Compass 1 is a general indoor–outdoor navigation method; this collection emphasizes its outdoor deployment and persistent memory, without treating its aggregate score as an outdoor-only metric.
 >
 > Related collections cover [instruction following](/en/VLN-Papers/), [goal navigation](/en/VLN-Papers-Extended/), and [agentic navigation](/en/Agentic-Navigation-Papers/). Outdoor evaluations are recorded separately, including routes, localization errors, and human intervention conditions.
+>
+> [Journey Dataset](/en/Spatial-Intelligence-Papers/#journey) is listed in the Spatial Intelligence collection as a data and localization foundation for long-range outdoor navigation. It provides context for localization, SLAM, and environmental generalization, but is not counted among this page's navigation-policy readings.
 
 # Outdoor navigation evaluation records
 {: id="outdoor-navigation-benchmarks"}
@@ -1081,6 +1083,7 @@ The following works include outdoor evaluation or general navigation policies bu
 - **[NoMaD](/en/VLN-Papers-Extended/#nomad):** Unifies exploration and image-goal navigation indoors/outdoors; a useful foundational diffusion policy, not an outdoor-specific method.
 - **[SparseVideoNav](/en/VLN-Papers-Extended/#sparsevideonav):** Real tests span courtyards, parks, night plazas, and mountains, relevant to lighting and cross-environment generalization.
 - **[VL-Nav](/en/VLN-Papers-Extended/#vl-nav):** Includes an Outdoor open-area evaluation but remains primarily goal navigation.
+- **[Journey Dataset](/en/Spatial-Intelligence-Papers/#journey):** Provides aligned panoramas, video, GNSS, and IMU over a 430.2 km walking route, with off-road localization, long-horizon SLAM, and cross-view geolocation evaluations. It is a data and localization foundation for outdoor navigation rather than a language or closed-loop navigation policy, so the detailed reading remains in the Spatial Intelligence collection.
 
 This collection focuses on outdoor ground robots. Aerial navigation and autonomous driving are related but distinct; WorldVLN and Qwen-Drive are not moved here. General instruction-following methods are not relocated merely because they include an outdoor demonstration.
 

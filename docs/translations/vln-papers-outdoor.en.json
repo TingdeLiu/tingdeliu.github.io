@@ -1,11 +1,11 @@
 {
   "source": "_posts/research/2026-01-06-VLN-Papers-Outdoor.md",
   "translation": "_translations/en/research/VLN-Papers-Outdoor.md",
-  "reviewed_on": "2026-11-25",
-  "source_revision_date": "2026-11-25",
+  "reviewed_on": "2026-12-11",
+  "source_revision_date": "2026-12-11",
   "sections": {
     "metadata": "bb5903a695404a7c683652d36579fb760bc3b4d88738ae20340480d21329a698",
-    "introduction": "de8edb470fc837322fcd005eedb5056eecbf94eaa07b4286ea07da44b6086a5a",
+    "introduction": "9f4bad004f730a55e6a66cb5915e823bf05e2c8c82728580ac29af4a76ec2d04",
     "户外导航评测记录": "81457a29b57ed4080b5b7cc8a2cd9458211bfeb87c1a1b931e96d17d1024b1d7",
     "户外导航论文精读": "321bfe9855fb9299ed1512bbce15ce15e0544ccb34f0f87eadd04a531200a84f",
     "paper:waytrace / 1. WayTrace (2026)": "3634ca214ea2bc4ee557c4a28f7ce91006f590bb62051b06fab65865b01f1482",
@@ -62,7 +62,7 @@
     "paper:roam / 2. 主要方法/创新点": "5684e59d37aa801236100f0fe4b5cd79b0674cc2ca80068711c13a36641d56fd",
     "paper:roam / 3. 核心结果/发现": "f87a17504a41641720f21d9cded30c8ac09a5ac9da9e9e3d12d9cdc60fb88c32",
     "paper:roam / 4. 局限性": "6f9ebf5dcd5c61e79cd8386ccc3491df71e62f278ae24276a3e03d0242c4edc7",
-    "相关工作与跨篇阅读": "7e109f64b61f5ef32a2dce08c71de6680c2a354e77512510fb0281687e8eb472",
+    "相关工作与跨篇阅读": "e00611ba59c1cf5757a7086d5c6ae3ea60dab8c3d0c16508378a5d5b2a90d46f",
     "参考资料": "9b02b96398a0ecec9519f4402648095347400e58028bcf57f57e2194eee8f5e6",
     "论文引用": "36ebcdcd570de35089a4ecd795a9cce88935e9ba2aa857c066be625040984e66"
   }

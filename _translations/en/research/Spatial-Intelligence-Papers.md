@@ -5,8 +5,8 @@ translation_id: spatial-intelligence-papers
 permalink: /en/Spatial-Intelligence-Papers/
 source_path: _posts/research/2026-11-14-Spatial-Intelligence-Papers.md
 source_url: /Spatial-Intelligence-Papers/
-source_revision_date: 2026-11-14
-translation_updated: 2026-11-19
+source_revision_date: 2026-12-11
+translation_updated: 2026-12-11
 title: "Spatial Intelligence: Paper Readings"
 date: 2026-11-14
 tags: [Spatial Intelligence, 3D Vision, 3DGS, 3D-LLM, Spatial Reasoning]
@@ -14,18 +14,19 @@ categories: research
 comments: false
 author: Tingde Liu
 toc: true
-excerpt: "Companion readings for the spatial intelligence survey: 26 papers in five groups, covering neural rendering and language fields, feed-forward geometry models, 3D scene language models, spatial reasoning VLMs, and embodied manipulation and driving."
+excerpt: "Companion readings for the spatial intelligence survey: 27 papers in six groups, covering neural rendering and language fields, feed-forward geometry models, 3D scene language models, spatial reasoning VLMs, embodied manipulation and driving, and spatial data and navigation foundations."
 ---
 
 > This collection accompanies {% include content-link.html path='/Spatial-Intelligence-Survey/' fragment='' label='Spatial Intelligence: A Survey' %}. The survey covers the technical lineage, datasets, and evaluation; this page reads representative papers one by one: problem, method, experiments, and limitations.
 
-The collection contains 26 readings in five groups, ordered roughly by technical lineage within each group. Each reading gives key takeaways, background, method, results, limitations, and references.
+The collection contains 27 readings in six groups, ordered roughly by technical lineage within each group. Each reading gives key takeaways, background, method, results, limitations, and references.
 
 - **Neural rendering and language fields**: [NeRF](#nerf), [3DGS](#3dgs), [SplatTalk](#splattalk), [LangSplatV2](#langsplatv2), [4D LangSplat](#4d-langsplat), [OpenGaussian](#opengaussian), [GaussianVLM](#gaussianvlm)
 - **Feed-forward geometry and visual representation models**: [VGGT](#vggt), [MapAnything](#mapanything), [Depth Anything 3](#depth-anything-3), [MuM](#mum), [MDM](#mdm), [GenCeption](#genception)
 - **3D scene language models**: [3D-LLM](#3d-llm), [PointLLM-V2](#pointllm-v2), [LLaVA-3D](#llava-3d), [ROSS3D](#ross3d), [Stream3D-VLM](#stream3d-vlm), [Qwen-3D](#qwen-3d)
 - **Spatial reasoning VLMs**: [HiSpatial](#hispatial), [VLM³](#vlm3), [DepthLM](#depthlm), [G2VLM](#g2vlm), [S-Agent](#s-agent)
 - **Embodied manipulation and driving**: [RoboRefer](#roborefer), [SparseOccVLA](#sparseoccvla)
+- **Spatial data and navigation foundations**: [Journey](#journey)
 
 LLaVA-Video is general video understanding, so it now lives in {% include content-link.html path='/VLM-Survey/' fragment='#814-llava-video2024' label='VLM Survey §8.14' %}.
 
@@ -3182,4 +3183,61 @@ and the noisy anchors are sent to the diffusion decoder for denoising. The diffu
 {: id="sparseoccvla-参考"}
 
 - Paper: [SparseOccVLA: Bridging Occupancy and Vision-Language Models via Sparse Queries for Unified 4D Scene Understanding and Planning](https://arxiv.org/abs/2601.06474) (arXiv 2026)
+
+# VI. Spatial data and navigation foundations
+{: id="group-navigation-data"}
+
+This group focuses on turning real-world views, motion, and geographic position into spatial data that can be trained on and evaluated. These works do not necessarily output navigation actions, but they shape how reliably localization, long-horizon memory, world models, and outdoor navigation can be evaluated in the real world.
+
+## 27. Journey (2026)
+{: id="journey"}
+Connecting views, motion, and geographic position across a continuous walk
+
+📄 **Paper**: [arXiv:2612.12714v1](https://arxiv.org/abs/2612.12714v1) · [Project Page](https://www.journey.insait.ai/)
+
+### Key takeaways
+{: id="journey-精华"}
+
+1. Journey records about 103 hours of egocentric video, 37,250 360° panoramas, and 430.2 km of walking tracks with a lightweight backpack rig across urban, rural, forest, field, beach, and off-road paths.
+2. Its processing pipeline places panoramas, video, GNSS, and IMU in one spatiotemporal frame, with camera poses, depth, positioning uncertainty, terrain labels, and capture-quality annotations.
+3. Journey-WorldBench, Journey-SlamBench, and Journey-CVL evaluate grounded world models, long-horizon SLAM, and cross-view geolocation beyond roads.
+4. This is a dataset and benchmark contribution rather than a language-navigation policy. It is best treated as a localization and environmental-generalization foundation for outdoor navigation, and its results should not be written as closed-loop navigation success rates.
+
+---
+
+### 1. Background and problem
+{: id="journey-1-研究背景问题"}
+
+An outdoor navigation system needs to know what it sees, how far it has moved, and where it is geographically. Existing datasets often cover city roads or short clips, leaving the combination of real pedestrian motion, natural environments, and long-range geographic alignment underrepresented. That makes it difficult to isolate failures in off-road localization, long-horizon drift, and cross-terrain generalization. Journey addresses this gap by building a continuous walking record from synchronized panoramas, egocentric video, GNSS, and inertial measurements.
+
+---
+
+### 2. Methods and innovations
+{: id="journey-2-主要方法创新点"}
+
+Journey uses three complementary modalities. 360° panoramas provide sparse but complete spatial context, egocentric video records continuous motion and dynamic changes, and GNSS plus IMU provide geographic and motion references. The authors collect for 15 walking days with a backpack-mounted rig, then apply a seven-stage pipeline for time synchronization, GNSS correction, video-panorama registration, depth estimation, trajectory linking, and privacy anonymization.
+
+The processed data includes 11,904 × 5,952 panoramas, stabilized and unstabilized video, 6-DoF camera poses, panorama-derived depth, GPS uncertainty, and scene, path-type, and surface labels. Each panorama is also converted into eight perspective views with depth for direct use in world models and cross-view localization. The paper defines three application benchmarks. WorldBench evaluates video generation along camera paths in real places, SlamBench evaluates drift from minute-long clips to day-scale sequences, and CVL evaluates localization and heading prediction from ground images to aerial imagery.
+
+---
+
+### 3. Results and findings
+{: id="journey-3-核心结果发现"}
+
+- Journey-WorldBench shows that real panoramas can provide spatial anchors for world models and support long-trajectory video-generation evaluation over routes up to about 290 m.
+- Journey-SlamBench extends from five-minute clips to day-scale sequences covering 21.9–36.0 km. For OKVIS2-X, day-scale ATE reaches about 1.5–1.75 km, showing that short-term tracking accuracy does not imply long-horizon global consistency.
+- Journey-CVL exposes the bias of road-based training in natural environments. With known orientation and fine-tuning on Journey, Loc2 reaches a median position error of 3.5 m on roads and 4.8 m off-road. With unknown orientation, the corresponding errors are 6.0 m and 7.9 m. Camera motion from the synchronized video reduces the error further without retraining.
+
+---
+
+### 4. Limitations
+{: id="journey-4-局限性"}
+
+One person collected the data in one region, one season, and daylight conditions, and the main route is a single long walking trajectory. The dataset has no language instructions, action labels, or robot closed-loop success rate, so it does not replace outdoor navigation policy datasets. The paper says anonymized data and code will be released, so the public contents and license should be checked before reuse.
+
+### Reference
+{: id="journey-参考"}
+
+- Paper: [Journey Dataset: Connecting Scenes and Motion Along a 400km Walk](https://arxiv.org/abs/2612.12714v1)
+- Project Page: [journey.insait.ai](https://www.journey.insait.ai/)
 
