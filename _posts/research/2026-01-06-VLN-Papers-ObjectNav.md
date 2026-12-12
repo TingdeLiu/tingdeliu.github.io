@@ -3817,7 +3817,7 @@ FireWorld 使用轻量物理模型而非完整 CFD，火势预计算后也不受
 25. **VLingNav** (2026). Embodied Navigation with Adaptive Reasoning and Visual-Assisted Linguistic Memory. arXiv: [2601.08665](https://arxiv.org/abs/2601.08665) · Project Page: [wsakobe/VLingNav-web](https://github.com/wsakobe/VLingNav-web)
 26. **X-NavDP** (2026). 多构型机器人通用视觉导航的组内 Q值重加权 Diffusion RL 强化学习微调框架. arXiv: [2607.28560](https://arxiv.org/abs/2607.28560) · CoRL 2026 · Code: [InternRobotics/NavDP](https://github.com/InternRobotics/NavDP)
 27. **Frontier-as-Token** (2026). 给每个前沿一个持久编号，让 VLM 比较候选；停止靠多帧证据累积，误检处设"隔离区". arXiv: [2611.40343](https://arxiv.org/abs/2611.40343) · IROS 2026
-28. **FireNav** (2026). *FireNav: A Physics-Grounded Benchmark for Cooperative Multi-Agent Navigation in Dynamic Indoor Fire Environments*. arXiv: [2612.12106](https://arxiv.org/abs/2612.12106)
+28. **FireNav** (2026). *FireNav: A Physics-Grounded Benchmark for Cooperative Multi-Agent Navigation in Dynamic Indoor Fire Environments*. arXiv: [2612.12106](https://arxiv.org/abs/2612.12106) · Project: [firenav.github.io](https://firenav.github.io/)
 
 # 已迁移的 Agentic 导航精读
 {: id="moved-agent-readings"}
