@@ -121,6 +121,7 @@ excerpt: "CityLoop 把城市导航评测推进到请求到抵达的闭环，STEM
 {: id="also-worth"}
 
 ### 开放数据、基准与仿真环境
+{: id="open-data"}
 
 - **FireNav。** 室内火灾搜救基准提供 36 个场景、1,623 个 ObjectNav 与 PersonNav 回合，论文明确提供数据、代码和演示。[项目与下载入口](https://firenav.github.io/)
 - **CityLoop。** 城市级导航沙盒提供在线地图、2DGS 模拟与真机共用的策略接口，代码已公开；论文未明确说明完整地图/轨迹数据是否可下载。[代码库](https://github.com/lalayang123456-ctrl/cityloop)
@@ -128,6 +129,7 @@ excerpt: "CityLoop 把城市导航评测推进到请求到抵达的闭环，STEM
 - **Robot Daily Exam。** RUA 连续工作基准覆盖 6 种场所、每种连续 10 个工作日，测试跨日记忆与自我改进，代码仓库公开。[项目与基准](https://github.com/tapeo-ai/robot-daily-exam)
 
 ### Robot Use Agent 动向
+{: id="rua-developments"}
 
 - **低延迟与动作表示。** [PyRUA-Coder](https://arxiv.org/abs/2612.17172v1) 以代码表达动作并报告单轮约 1 秒推理，[Unified-RUA](https://arxiv.org/abs/2612.16356v1) 将连续轨迹与工具调用合并输出，[FlashRUA](https://arxiv.org/abs/2612.13580v3) 使用可抢占动作队列，[SpecRUA](https://arxiv.org/abs/2612.14929v1) 在推理与机器人执行期间并行准备工具调用。
 - **RUAcc-3D。** 芯片与 harness 协同设计聚焦解码瓶颈，摘要报告 RoboDojo 与 LIBERO-Pro 的任务时延改善。[论文](https://arxiv.org/abs/2612.11103v1)

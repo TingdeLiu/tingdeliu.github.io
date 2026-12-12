@@ -152,7 +152,7 @@ Robotics had its own line of "language models controlling robots", developing in
 | [Inner Monologue](https://arxiv.org/abs/2207.05608) | 2022 | Feeds success detection and scene descriptions back as text for closed-loop replanning | Feedback relies on external modules and is coarse |
 | [Code as Policies](https://arxiv.org/abs/2209.07753) | 2022 | Writes Python calling perception and control APIs; code is the policy | Code is written once and cannot see the scene during execution |
 | [ProgPrompt](https://arxiv.org/abs/2209.11302) | 2022 | Generates task plans from programmatic prompts | Relies on predefined actions |
-| [VoxPoser](https://arxiv.org/abs/2307.05973) | 2023 | Writes code that builds 3D value maps for a motion planner | Spatial reasoning not precise enough |
+| [VoxPoser](https://arxiv.org/abs/2307.05973) | 2023 | Writes code that builds spatial value maps for a motion planner | Spatial reasoning not precise enough |
 
 The consensus of this line was "the LLM plans, specialized modules handle the low level". RUAs differ in two ways: the model stays in the control loop and decides after each new observation (AMP1 calls this an Agentic Manipulation Policy, distinct from "choosing skills" and "writing code once"), and the low-level tools are kept as general as possible rather than prewritten per task. Auriga's ablation illustrates the difference well: with the same model, switching from "programs in the loop with checked execution" to classic code-as-policy drops success from 30/30 to 20/30, because a program written once still exits normally when a motion exceeds tolerance (see [Section 11.3](#read-auriga)).
 
@@ -430,7 +430,7 @@ The mainstream route first fine-tunes on frontier models' successful trajectorie
 | [CaPtain](https://arxiv.org/abs/2610.40799) | Qwen3.5-4B | Physics critic reading privileged simulator state assigns credit per request by change in success probability; removed at test time | Held-out LIBERO 73.8% (55.4% after SFT), LIBERO-PRO 78.5% |
 | [AgenticRoboRL](https://arxiv.org/abs/2610.28589) | 9B planner | Harness-specific adapters connect different execution mechanisms to one RL pipeline | LIBERO-PRO 18.1% → 71.0% |
 | [RoboHarness-RL](https://arxiv.org/abs/2611.32016) | Qwen3.5-9B | LiteHarness built on ORA's tools, hierarchical memory, multi-turn GRPO, adaptive task scheduling | LIBERO-PRO SFT 57.8% → RL 73.3%; randomized RoboTwin 26.4% → 38.0% |
-| [Fast-RUA](https://arxiv.org/abs/2612.06021) | Qwen3.8-27B | 3D perception tools + SFT on concise expert trajectories + simulated RL | Under one second per decision; LIBERO 88.76% after 30 RL updates in about 10 hours |
+| [Fast-RUA](https://arxiv.org/abs/2612.06021) | Qwen3.8-27B | 3D perception tools + SFT on concise expert trajectories + simulated RL | Under 1 second per decision; LIBERO 88.76% after 30 RL updates in about 10 hours |
 | [PyRUA-Lean Coder](https://arxiv.org/abs/2610.01939) | 4B | GRPO on 45 LIBERO-PRO instances | Unseen instances 18.8% → 44.1%, above the Qwen3.5-27B base model |
 | [Robo-Harness K1](https://arxiv.org/abs/2609.29389) | Qwen3.5-9B | Distilled from 107 successful frontier-model trajectories | New initial states 44.2%, vs 30.2% for OpenVLA trained on the same data |
 
@@ -466,7 +466,7 @@ RoboDojo    |██████████████████████�
 
 | Layer | Work | Approach | Effect (self-reported) |
 | :--- | :--- | :--- | :--- |
-| Model | [Fast-RUA](https://arxiv.org/abs/2612.06021) | Non-thinking SFT, about 100 to 300 tokens per reply | Under one second per decision; 70% on five unseen real tasks |
+| Model | [Fast-RUA](https://arxiv.org/abs/2612.06021) | Non-thinking SFT, about 100 to 300 tokens per reply | Under 1 second per decision; 70% on five unseen real tasks |
 | Model | [CaPtain](https://arxiv.org/abs/2610.40799) | 4B model, quantization and speculative decoding | 1.2 s per request on two consumer GPUs |
 | Harness | [RoboMATCH](https://arxiv.org/abs/2611.40428) | Model writes action batches with monitoring conditions and switches between large and fine steps | 24.6% fewer action batches; 50.9% fewer input tokens in one instrumented run |
 | Harness | [RoboLive](https://arxiv.org/abs/2612.15093) | Three asynchronous loops: discrete reasoning, latent grounding, 20 Hz control | Median time to success on LIBERO-PRO 11.7 s vs 68.7 to 356.5 s for baselines |

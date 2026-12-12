@@ -125,6 +125,7 @@ excerpt: "CityLoop evaluates urban navigation from request to arrival, while STE
 {: id="also-worth"}
 
 ### Open data, benchmarks, and simulation environments
+{: id="open-data"}
 
 - **FireNav.** An indoor-fire search-and-rescue benchmark with 36 scenes and 1,623 ObjectNav and PersonNav episodes. The paper provides data, code, and demonstrations. [Project and downloads](https://firenav.github.io/)
 - **CityLoop.** A city-scale navigation sandbox connects online maps, 2DGS simulation, and physical robots through a shared policy interface. Code is public. The paper does not confirm whether complete map and route data are downloadable. [Code repository](https://github.com/lalayang123456-ctrl/cityloop)
@@ -132,6 +133,7 @@ excerpt: "CityLoop evaluates urban navigation from request to arrival, while STE
 - **Robot Daily Exam.** A continuous-work benchmark for RUAs covers 6 workplace types over 10 consecutive workdays each, testing cross-day memory and self-improvement. The code repository is public. [Project and benchmark](https://github.com/tapeo-ai/robot-daily-exam)
 
 ### Robot-use agent developments
+{: id="rua-developments"}
 
 - **Lower latency and action representations.** [PyRUA-Coder](https://arxiv.org/abs/2612.17172v1) uses code-based actions and reports about 1 second per inference turn. [Unified-RUA](https://arxiv.org/abs/2612.16356v1) combines continuous trajectories with tool calls, [FlashRUA](https://arxiv.org/abs/2612.13580v3) uses preemptible action queues, and [SpecRUA](https://arxiv.org/abs/2612.14929v1) prepares tool calls in parallel with reasoning and robot execution.
 - **RUAcc-3D.** Chip and harness co-design targets decode bottlenecks and reports lower task latency on RoboDojo and LIBERO-Pro. [Paper](https://arxiv.org/abs/2612.11103v1)
