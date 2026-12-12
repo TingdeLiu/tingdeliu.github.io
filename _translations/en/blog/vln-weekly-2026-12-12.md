@@ -9,6 +9,7 @@ source_revision_date: 2026-12-12
 translation_updated: 2026-12-12
 title: "Embodied Navigation Weekly · Issue 17"
 date: 2026-12-12
+last_modified_at: 2026-12-12
 period_start: 2026-12-04
 period_end: 2026-12-11
 issue_number: 17
@@ -27,7 +28,7 @@ excerpt: "CityLoop evaluates urban navigation from request to arrival, while STE
 
 - **Urban navigation is moving from isolated capabilities to full-route evaluation.** CityLoop connects navigation guidance, egocentric vision, continuous actions, and arrival verification, with measurable results under localization errors. [CityLoop](#cityloop)
 - **Outdoor UAV-VLN now covers kilometer-scale instructions.** STEMFly improves success and path efficiency on the unseen-object test of OpenUAV and releases a revised evaluation protocol. [STEMFly](#stemfly)
-- **Navigation-agent execution loops are becoming measurable.** LoopVLN reports success and high-level model calls on R2R-CE, while PRUDENT-Nav feeds failed arrival verification back into later search. [LoopVLN](#loopvln) · [PRUDENT-Nav](#prudent-nav)
+- **Navigation-agent execution loops are becoming measurable.** LoopVLN reports success and high-level model calls on R2R-CE, while PRUDENT-Nav feeds failed arrival verification back into later search. [LoopVLN](#loopvln) · [PRUDENT-Nav](#prudent-nav) · From Issue 16 [When NavBrain-VLN asks for help](/en/vln-weekly-2026-12-04/#navbrain-vln)
 - **Robot-use agents explored several ways to reduce latency this week.** Code-based action representations, continuous trajectory generation, speculative execution, and action queues target end-to-end delay during physical interaction. Their runtime mechanisms merit follow-up for navigation agents.
 
 ## Deep reads

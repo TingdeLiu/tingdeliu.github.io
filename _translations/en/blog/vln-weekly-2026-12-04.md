@@ -5,10 +5,11 @@ translation_id: vln-weekly-2026-12-04
 permalink: /en/vln-weekly-2026-12-04/
 source_path: _posts/weekly-reports/2026-12-04-VLN-Weekly.md
 source_url: /vln-weekly-2026-12-04/
-source_revision_date: 2026-12-04
-translation_updated: 2026-12-04
+source_revision_date: 2026-12-12
+translation_updated: 2026-12-12
 title: "Embodied Navigation Weekly · Issue 16"
 date: 2026-12-04
+last_modified_at: 2026-12-12
 period_start: 2026-11-28
 period_end: 2026-12-03
 issue_number: 16
@@ -28,6 +29,7 @@ excerpt: "With the same planner backbone, ANCHOR improves arrival rates while ro
 - **Where should a fixed-size map keep its detail?** Comparing a coverage-aware map with a single-scale map shows what adaptive resolution contributes. [CoReMem](#coremem)
 - **Navigation decisions have two distinct costs.** Depth queries and history lookups incur API charges, while route deviations require a trajectory measure beyond reaching the goal. [ScoutNav](#scoutnav) · [ANCHOR](#anchor)
 - **What remains after the robot reaches the door?** A separate interactive-task success rate brings actions such as opening a door or retrieving an object into the completion criterion. [HarnessNav-0](#harnessnav)
+- **When should a robot ask for help?** On R2R-CE, the same external model yields higher success with learned requests than with random requests. [NavBrain-VLN](#navbrain-vln)
 
 ## Deep reads
 {: id="deep-reads"}
@@ -120,6 +122,28 @@ excerpt: "With the same planner backbone, ANCHOR improves arrival rates while ro
 
 **Next step.** Track arrival, interaction success and final completion separately on a matched set of doorway tasks.
 
+### 5. NavBrain-VLN
+{: id="navbrain-vln"}
+
+**A navigation policy can learn when to ask a general-purpose vision-language model to check a turn.**
+
+**[Paper](https://arxiv.org/abs/2612.05398v1)** · Embodied agentic navigation · Continuous instruction following · R2R-CE / RxR-CE
+
+**Problem.** Two pixel goals can lead down the same corridor or into different branches of a junction. Which disagreements warrant a second opinion?
+
+**Method.** The policy learns from demonstrations weighted by difficulty, then corrects errors uncovered in simulation. Online reinforcement learning groups candidate goals by physical route and emphasizes decisions where plausible routes differ in quality. At inference, the policy can issue CALL to ask a general-purpose model to approve its proposal or take over for up to three high-level decisions.
+
+<div align="center">
+<img src="/images/vln/weekly-20261204-navbrain-vln.webp" alt="NavBrain-VLN training stages, selective assistance and a real robot rollout" width="100%" loading="lazy" decoding="async" />
+<figcaption>Figure 1. Training and simulation results appear above. Red dots below mark the goals the robot policy selects in its front view. <a href="https://arxiv.org/pdf/2612.05398v1#page=1">Original figure</a></figcaption>
+</div>
+
+**Evidence.** Tables 6 and 7 report 79.3% success for the panoramic policy alone on R2R-CE val-unseen, 78.8% with random requests to Astra high and 82.5% with learned requests. On RxR-CE val-unseen, collaboration raises success from 83.8% to 87.7% while path-weighted success falls from 75.9% to 74.7%.
+
+**Assessment.** Request timing deserves a separate evaluation. The authors tested collaboration only in simulation. On one quadruped, a single-front-view policy running offline without external assistance succeeded in 26 of 30 trials across six tasks.
+
+**Next step.** Reproduce with matched routes and request counts. Compare random and learned requests on recovery rate, extra distance and waiting time.
+
 ## Also worth reading
 {: id="also-worth"}
 
@@ -184,7 +208,7 @@ Browse the two navigation tracks (A), transferable methods (B) and adjacent rese
 - [NavCWM](https://arxiv.org/abs/2611.41729v3) · Verifies a 3D scene program from observations before planning to a semantic goal.
 - [HarnessNav-0](#harnessnav) · See deep read.
 - [ANCHOR](#anchor) · See deep read.
-- [NavBrain-VLN](https://arxiv.org/abs/2612.05398v1) · Lets the navigation policy call a second model to verify a proposal.
+- [NavBrain-VLN](#navbrain-vln) · See deep read.
 - [3DWorld-Nav](#note-2612-05553) · See reading note.
 
 </details>

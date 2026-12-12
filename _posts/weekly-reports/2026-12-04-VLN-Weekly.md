@@ -4,6 +4,7 @@ lang: zh-CN
 translation_id: vln-weekly-2026-12-04
 title: "具身导航周报 · 第 16 期"
 date: 2026-12-04
+last_modified_at: 2026-12-12
 issue_number: 16
 period_start: 2026-11-28
 period_end: 2026-12-03
@@ -24,6 +25,7 @@ excerpt: "同一骨干下，ANCHOR 的到达率上升，路线吻合度却下降
 - **同一份地图该把细节留在哪里？** 固定节点数时，覆盖全局和细化局部可以同时做。对照单尺度地图，能看出分辨率分配的作用。[CoReMem](#coremem)
 - **一次导航决策有两笔账。** 查深度、翻历史的远端调用可以单独计费；动作是否符合指令，则要看终点之外的整段轨迹。[ScoutNav](#scoutnav) · [ANCHOR](#anchor)
 - **走到门口之后，任务还剩多少？** 交互导航单列成功率，能让开门、取物等要求进入最终完成条件。[HarnessNav-0](#harnessnav)
+- **机器人何时该求助？** 在 R2R-CE 上，同一个外部模型按策略请求介入时，导航成功率高于随机求助。[NavBrain-VLN](#navbrain-vln)
 
 ## 二、精读
 {: id="deep-reads"}
@@ -116,6 +118,28 @@ excerpt: "同一骨干下，ANCHOR 的到达率上升，路线吻合度却下降
 
 **下一步。** 跟踪。在同一组门口任务记录抵达、交互成功和最终完成三个事件。
 
+### 5. NavBrain-VLN
+{: id="navbrain-vln"}
+
+**在岔路口，导航策略能学会何时请通用视觉语言模型复核。**
+
+**[论文](https://arxiv.org/abs/2612.05398v1)** · 主线：具身 Agentic 导航 · 连续环境指令跟随 · R2R-CE / RxR-CE
+
+**问题。** 两个候选落点可能通向同一条走廊，也可能分属不同岔路。哪些分歧值得停下来求助？
+
+**方法。** 策略先按难度学习示范，再从仿真执行中找出偏航点并纠错。在线强化学习按实际路径给候选落点分组，重点训练路线分歧大且优劣明显的决策。推理时，策略可发出 CALL，请通用模型确认原提议，或最多接管三次高层决策。
+
+<div align="center">
+<img src="/images/vln/weekly-20261204-navbrain-vln.webp" alt="NavBrain-VLN 的三阶段训练、按需复核和真机导航序列" width="100%" loading="lazy" decoding="async" />
+<figcaption>图 1。上方展示训练流程及仿真结果，下方红点标出真机策略在前视图中选择的目标。 <a href="https://arxiv.org/pdf/2612.05398v1#page=1">论文原图</a></figcaption>
+</div>
+
+**证据。** 论文表 6、7 显示，在 R2R-CE 未见场景验证集上，全景策略独立运行的成功率为 79.3%，随机请求 Astra high 复核时为 78.8%，自主选择求助时机时为 82.5%。在 RxR-CE 未见场景验证集上，协同推理将成功率从 83.8% 提至 87.7%，路径长度加权成功率却从 75.9% 降至 74.7%。
+
+**判断。** 求助时机值得单独评测。协同推理仅在仿真中验证。真机采用单前视策略，在一台四足机器人上离线执行六项任务，30 次试验成功 26 次，全程未调用外部模型。
+
+**下一步。** 复现。固定路线与求助次数，对比随机和自主求助，记录纠错成功率、额外路程和等待时间。
+
 ## 三、也值得一看
 {: id="also-worth"}
 
@@ -180,7 +204,7 @@ excerpt: "同一骨干下，ANCHOR 的到达率上升，路线吻合度却下降
 - [NavCWM](https://arxiv.org/abs/2611.41729v3) · 用观测核验三维场景程序，再向语义目标规划路径。
 - [HarnessNav-0](#harnessnav) · 见精读。
 - [ANCHOR](#anchor) · 见精读。
-- [NavBrain-VLN](https://arxiv.org/abs/2612.05398v1) · 策略遇到难以判定的动作时可请第二个模型复核。
+- [NavBrain-VLN](#navbrain-vln) · 见精读。
 - [3DWorld-Nav](#note-2612-05553) · 见短评。
 
 </details>

@@ -4,6 +4,7 @@ lang: zh-CN
 translation_id: vln-weekly-2026-12-12
 title: "具身导航周报 · 第 17 期"
 date: 2026-12-12
+last_modified_at: 2026-12-12
 issue_number: 17
 period_start: 2026-12-04
 period_end: 2026-12-11
@@ -23,7 +24,7 @@ excerpt: "CityLoop 把城市导航评测推进到请求到抵达的闭环，STEM
 
 - **城市级导航开始从单点能力走向完整路线评测。** CityLoop 把导航指引、第一视角视觉、连续动作与抵达核验放进同一闭环，定位误差下仍保留了可量化的对照。[CityLoop](#cityloop)
 - **室外 UAV-VLN 开始覆盖公里级长指令。** STEMFly 在 OpenUAV 的未见目标测试中提升成功率与路径效率，并发布了修订后的评测协议。[STEMFly](#stemfly)
-- **导航 Agent 的执行回路正在变得可测。** LoopVLN 在 R2R-CE 报告成功率与高层模型调用数，PRUDENT-Nav 则把到达核验失败反馈回后续搜索。[LoopVLN](#loopvln) · [PRUDENT-Nav](#prudent-nav)
+- **导航 Agent 的执行回路正在变得可测。** LoopVLN 在 R2R-CE 报告成功率与高层模型调用数，PRUDENT-Nav 则把到达核验失败反馈回后续搜索。[LoopVLN](#loopvln) · [PRUDENT-Nav](#prudent-nav) · 上期补读 [NavBrain-VLN 的按需求助](/vln-weekly-2026-12-04/#navbrain-vln)
 - **RUA 本周出现多种提速路径。** 代码动作表示、连续轨迹生成、投机执行与动作队列都在尝试降低实体交互的端到端延迟，适合继续跟踪其可迁移到导航 Agent 的运行时机制。
 
 ## 二、精读
