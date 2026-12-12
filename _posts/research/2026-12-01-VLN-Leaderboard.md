@@ -4,7 +4,7 @@ lang: zh-CN
 translation_id: vln-leaderboard
 permalink: /VLN-Leaderboard/
 title: "具身导航排行榜"
-date: 2026-12-06
+date: 2026-12-12
 tags: [VLN, Embodied Navigation, Benchmark, Robotics]
 categories: research
 comments: true
@@ -31,8 +31,8 @@ excerpt: "具身导航排行榜汇总：R2R-CE、RxR-CE、R2R / REVERIE / SOON�
 
 | 榜单 | 任务 | 收录 | 当前最高 SR（非灰色行） | SR |
 |:-----|:-----|:----:|:-----|:----:|
-| [① R2R-CE](#r2r-ce) | 指令跟随 | 51 | [Navigent (多目)](/Agentic-Navigation-Papers/#navigent) | 84.0 |
-| [② RxR-CE](#rxr-ce) | 指令跟随 | 43 | [NavGPT-3 (四视角 · Astra)](/Agentic-Navigation-Papers/#navgpt-3) | 90.43 |
+| [① R2R-CE](#r2r-ce) | 指令跟随 | 55 | [Navigent (多目)](/Agentic-Navigation-Papers/#navigent) | 84.0 |
+| [② RxR-CE](#rxr-ce) | 指令跟随 | 47 | [NavGPT-3 (四视角 · Astra)](/Agentic-Navigation-Papers/#navgpt-3) | 90.43 |
 | [③ R2R · REVERIE · SOON](#r2r-reverie) | 指令跟随 | 18 | [UAGM (全景)](/VLN-Papers/#uncertainty-aware-gaussian-map) · R2R | 78.3 |
 | [④ 封闭类别物体目标 · ObjectNav（HM3D · MP3D · Gibson）](#objectnav) | 目标导航 | 35 | [Hydra-Nav (单目)](/VLN-Papers-Extended/#hydra-nav) · HM3D-v2 | 84.8 |
 | [⑤ 开放词汇物体目标 · HM3D-OVON](#hm3d-ovon) | 目标导航 | 23 | [Hydra-Nav (单目)](/VLN-Papers-Extended/#hydra-nav) | 66.3 |
@@ -70,11 +70,15 @@ excerpt: "具身导航排行榜汇总：R2R-CE、RxR-CE、R2R / REVERIE / SOON�
 |:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
 | [ScoutNav (四视角 · Astra)](/Agentic-Navigation-Papers/#scoutnav) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">100 条子集</span> | 2026 | 免训练 | GPT-6-Astra + Qwen3.8-27B | 86.0 | 66.1 | 2.8 | 88.0 | [是](https://github.com/BBYL9413/ScoutNav) |
 | [Navigent (多目)](/Agentic-Navigation-Papers/#navigent) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | 免训练 | GPT-6 | **84.0** | 72.9 | 2.22 | 86.1 | [是](https://github.com/MarsLab-Navigent/Navigent) |
-| [NavGPT-3 (四视角 · Astra)](/Agentic-Navigation-Papers/#navgpt-3) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | 训练 | GPT-6-Astra/Qwen3-VL-8B | 81.51 | 70.42 | **2.18** | **86.99** | [是](https://github.com/metacognitionai/NavGPT-3) |
+| [NavBrain-VLN (全景)](/VLN-Papers/#navbrain-vln) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span><sup>†</sup> | 2026 | 训练 | Qwen3.5-9B | 82.5 | **75.9** | **1.55** | 86.4 | 否 |
+| [NavGPT-3 (四视角 · Astra)](/Agentic-Navigation-Papers/#navgpt-3) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | 训练 | GPT-6-Astra/Qwen3-VL-8B | 81.51 | 70.42 | 2.18 | **86.99** | [是](https://github.com/metacognitionai/NavGPT-3) |
 | [GPT-6-Astra (单目 · ultra)](/Agentic-Navigation-Papers/#gpt-6-astra) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">100 条子集</span> | 2026 | 免训练 | GPT-6-Astra | 81.3 | 71.5 | 2.9 | 83.7 | 否 |
+| [NavBrain-VLN (单目)](/VLN-Papers/#navbrain-vln) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span><sup>†</sup> | 2026 | 训练 | Qwen3.5-9B | 79.5 | 69.8 | 1.94 | 85.1 | 否 |
+| [NavBrain-VLN (全景)](/VLN-Papers/#navbrain-vln) | 2026 | 训练 | Qwen3.5-9B | 79.3 | 73.1 | 2.50 | 83.9 | 否 |
 | [ScoutNav (四视角 · Gemini)](/Agentic-Navigation-Papers/#scoutnav) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">100 条子集</span> | 2026 | 免训练 | Gemini-3.8-Flash + Qwen3.8-27B | 79.0 | 57.7 | 3.6 | 86.0 | [是](https://github.com/BBYL9413/ScoutNav) |
-| [Robostral Navigate (单目)](/VLN-Papers/#robostral-navigate) | 2026 | 训练 | Mistral-8B | 77.4 | **74.2** | 3.20 | 81.3 | 否 |
+| [Robostral Navigate (单目)](/VLN-Papers/#robostral-navigate) | 2026 | 训练 | Mistral-8B | 77.4 | 74.2 | 3.20 | 81.3 | 否 |
 | [SimpleVLN (单目)](/VLN-Papers/#simplevln) | 2026 | 训练 | Qwen3.5-9B | 76.7 | 72.6 | 2.63 | 84.1 | 否 |
+| [NavBrain-VLN (单目)](/VLN-Papers/#navbrain-vln) | 2026 | 训练 | Qwen3.5-9B | 76.5 | 67.0 | 2.82 | 83.0 | 否 |
 | [GPT-6-Astra (单目 · medium)](/Agentic-Navigation-Papers/#gpt-6-astra) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">100 条子集</span> | 2026 | 免训练 | GPT-6-Astra | 75.7 | 65.6 | 3.0 | 80.7 | 否 |
 | [NavGPT VLA 8B (四视角)](/Agentic-Navigation-Papers/#navgpt-3) | 2026 | 训练 | Qwen3-VL-8B | 74.51 | 68.54 | 3.29 | 80.19 | [是](https://github.com/metacognitionai/NavGPT-3) |
 | [Efficient-VLN (单目)](/VLN-Papers/#efficient-vln) | 2025 | 训练 | Qwen3-VL-8B | 73.2 | 65.0 | 3.29 | 78.2 | 否 |
@@ -139,9 +143,13 @@ ScoutNav 两行同样只在 R2R-CE-100 上单次运行：本地 Qwen3.8-27B 负�
 
 | 模型 | 年份 | 范式 | 基模 | SR ↑ | SPL ↑ | NE ↓ | OSR ↑ | 开源 |
 |:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
-| [NavGPT-3 (四视角 · Astra)](/Agentic-Navigation-Papers/#navgpt-3) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | 训练 | GPT-6-Astra/Qwen3-VL-8B | **90.43** | **74.31** | **1.56** | – | [是](https://github.com/metacognitionai/NavGPT-3) |
+| [NavGPT-3 (四视角 · Astra)](/Agentic-Navigation-Papers/#navgpt-3) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | 训练 | GPT-6-Astra/Qwen3-VL-8B | **90.43** | 74.31 | **1.56** | – | [是](https://github.com/metacognitionai/NavGPT-3) |
+| [NavBrain-VLN (全景)](/VLN-Papers/#navbrain-vln) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span><sup>†</sup> | 2026 | 训练 | Qwen3.5-9B | 87.7 | 74.7 | 1.65 | – | 否 |
 | [Navigent (多目)](/Agentic-Navigation-Papers/#navigent) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | 免训练 | GPT-6 | 86.0 | 69.1 | 1.92 | – | [是](https://github.com/MarsLab-Navigent/Navigent) |
+| [NavBrain-VLN (全景)](/VLN-Papers/#navbrain-vln) | 2026 | 训练 | Qwen3.5-9B | 83.8 | **75.9** | 2.08 | – | 否 |
+| [NavBrain-VLN (单目)](/VLN-Papers/#navbrain-vln) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span><sup>†</sup> | 2026 | 训练 | Qwen3.5-9B | 82.2 | 63.5 | 2.14 | – | 否 |
 | [SimpleVLN (单目)](/VLN-Papers/#simplevln) | 2026 | 训练 | Qwen3.5-9B | 80.1 | 69.9 | 2.51 | – | 否 |
+| [NavBrain-VLN (单目)](/VLN-Papers/#navbrain-vln) | 2026 | 训练 | Qwen3.5-9B | 78.7 | 61.0 | 2.60 | – | 否 |
 | [NavGPT VLA 8B (四视角)](/Agentic-Navigation-Papers/#navgpt-3) | 2026 | 训练 | Qwen3-VL-8B | 78.19 | 68.98 | 3.05 | – | [是](https://github.com/metacognitionai/NavGPT-3) |
 | [Qwen-RobotNav (全景)](/VLN-Papers/#qwen-robotnav) | 2026 | 训练 | Qwen3-VL-8B | 76.5 | 65.7 | 3.58 | – | 否 |
 | [Efficient-VLN (单目)](/VLN-Papers/#efficient-vln) | 2025 | 训练 | Qwen3-VL-8B | 75.6 | 60.0 | 3.18 | – | 否 |
@@ -636,10 +644,12 @@ Habitat 3.0 里最多 6 名行人在场景中走动，机器人只用深度图�
 | [NavFoM (多目)](/VLN-Papers/#navfom) | Qwen2-7B | 61.7 | 64.4 | – | 45.2 |
 | [JanusVLN (单目)](/VLN-Papers/#janusvln) | Janus-Pro-7B | 60.5 | 56.2 | – | 44.9 |
 | [NavGPT-3 (四视角 · Astra)](/Agentic-Navigation-Papers/#navgpt-3) | GPT-6-Astra/Qwen3-VL-8B | 81.51 | 90.43 | – | – |
+| [NavBrain-VLN (全景)](/VLN-Papers/#navbrain-vln) | Qwen3.5-9B | 82.5 | 87.7 | – | – |
 | [Navigent (多目)](/Agentic-Navigation-Papers/#navigent) | GPT-6 | 84.0 | 86.0 | – | – |
 | [Hydra-Nav (单目)](/VLN-Papers-Extended/#hydra-nav) | Qwen2.5-VL-7B | – | – | 84.8 | 66.3 |
 | [AECNav (单目)](/VLN-Papers-Extended/#aecnav) | DeepSeek-V4-Flash | – | – | 84.7 | 57.3 |
 | [VLingNav (单目)](/VLN-Papers-Extended/#vlingnav) | LLaVA-Video-7B | – | – | 83.0 | 50.1 |
+| [NavBrain-VLN (单目)](/VLN-Papers/#navbrain-vln) | Qwen3.5-9B | 79.5 | 82.2 | – | – |
 | [SysNav (单目)](/Agentic-Navigation-Papers/#sysnav) | Gemini-2.5-Flash | – | – | 80.8 | 54.9 |
 | [SimpleVLN (单目)](/VLN-Papers/#simplevln) | Qwen3.5-9B | 76.7 | 80.1 | – | – |
 | [NavGPT VLA 8B (四视角)](/Agentic-Navigation-Papers/#navgpt-3) | Qwen3-VL-8B | 74.51 | 78.19 | – | – |

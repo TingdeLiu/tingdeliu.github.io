@@ -17,7 +17,7 @@ excerpt: "本文系统梳理 VLN 指令跟随任务的论文，涵盖 DualVLN、
 
 > 本文是 [VLN综述：基于视觉语言的导航](/VLN-Survey/) 的配套论文精读，聚焦 VLN 指令跟随任务与其依赖的基础工作。
 >
-> 本篇精选 50 篇工作，以指令跟随 VLN 的代表性方法、评测基准与相关基础工作为主；目标导航、Agentic 导航及其运动控制、移动操作等支撑研究见 [VLN 论文精读：目标导航](/VLN-Papers-Extended/)与 [Agentic 导航](/Agentic-Navigation-Papers/)。各篇按研究重点与阅读脉络安排，不以是否发表作为唯一分篇依据。
+> 本篇精选 51 篇工作，以指令跟随 VLN 的代表性方法、评测基准与相关基础工作为主；目标导航、Agentic 导航及其运动控制、移动操作等支撑研究见 [VLN 论文精读：目标导航](/VLN-Papers-Extended/)与 [Agentic 导航](/Agentic-Navigation-Papers/)。各篇按研究重点与阅读脉络安排，不以是否发表作为唯一分篇依据。
 
 > 本篇按评测任务保留指令跟随排行榜和跨方法比较；以 Agent 系统或目标导航为重点的论文，精读正文分别收录于对应篇目，榜单中的论文名可直接跳转。
 
@@ -45,11 +45,15 @@ excerpt: "本文系统梳理 VLN 指令跟随任务的论文，涵盖 DualVLN、
 |:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
 | [ScoutNav (四视角 · Astra)](/Agentic-Navigation-Papers/#scoutnav) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">100 条子集</span> | 2026 | 免训练 | GPT-6-Astra + Qwen3.8-27B | 86.0 | 66.1 | 2.8 | 88.0 | [是](https://github.com/BBYL9413/ScoutNav) |
 | [Navigent (多目)](/Agentic-Navigation-Papers/#navigent) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | 免训练 | GPT-6 | **84.0** | 72.9 | 2.22 | 86.1 | [是](https://github.com/MarsLab-Navigent/Navigent) |
-| [NavGPT-3 (四视角 · Astra)](/Agentic-Navigation-Papers/#navgpt-3) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | 训练 | GPT-6-Astra/Qwen3-VL-8B | 81.51 | 70.42 | **2.18** | **86.99** | [是](https://github.com/metacognitionai/NavGPT-3) |
+| [NavBrain-VLN (全景)](#navbrain-vln) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span><sup>†</sup> | 2026 | 训练 | Qwen3.5-9B | 82.5 | **75.9** | **1.55** | 86.4 | 否 |
+| [NavGPT-3 (四视角 · Astra)](/Agentic-Navigation-Papers/#navgpt-3) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | 训练 | GPT-6-Astra/Qwen3-VL-8B | 81.51 | 70.42 | 2.18 | **86.99** | [是](https://github.com/metacognitionai/NavGPT-3) |
 | [GPT-6-Astra (单目 · ultra)](/Agentic-Navigation-Papers/#gpt-6-astra) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">100 条子集</span> | 2026 | 免训练 | GPT-6-Astra | 81.3 | 71.5 | 2.9 | 83.7 | 否 |
+| [NavBrain-VLN (单目)](#navbrain-vln) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span><sup>†</sup> | 2026 | 训练 | Qwen3.5-9B | 79.5 | 69.8 | 1.94 | 85.1 | 否 |
+| [NavBrain-VLN (全景)](#navbrain-vln) | 2026 | 训练 | Qwen3.5-9B | 79.3 | 73.1 | 2.50 | 83.9 | 否 |
 | [ScoutNav (四视角 · Gemini)](/Agentic-Navigation-Papers/#scoutnav) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">100 条子集</span> | 2026 | 免训练 | Gemini-3.8-Flash + Qwen3.8-27B | 79.0 | 57.7 | 3.6 | 86.0 | [是](https://github.com/BBYL9413/ScoutNav) |
-| [Robostral Navigate (单目)](#robostral-navigate) | 2026 | 训练 | Mistral-8B | 77.4 | **74.2** | 3.20 | 81.3 | 否 |
+| [Robostral Navigate (单目)](#robostral-navigate) | 2026 | 训练 | Mistral-8B | 77.4 | 74.2 | 3.20 | 81.3 | 否 |
 | [SimpleVLN (单目)](#simplevln) | 2026 | 训练 | Qwen3.5-9B | 76.7 | 72.6 | 2.63 | 84.1 | 否 |
+| [NavBrain-VLN (单目)](#navbrain-vln) | 2026 | 训练 | Qwen3.5-9B | 76.5 | 67.0 | 2.82 | 83.0 | 否 |
 | [GPT-6-Astra (单目 · medium)](/Agentic-Navigation-Papers/#gpt-6-astra) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">100 条子集</span> | 2026 | 免训练 | GPT-6-Astra | 75.7 | 65.6 | 3.0 | 80.7 | 否 |
 | [NavGPT VLA 8B (四视角)](/Agentic-Navigation-Papers/#navgpt-3) | 2026 | 训练 | Qwen3-VL-8B | 74.51 | 68.54 | 3.29 | 80.19 | [是](https://github.com/metacognitionai/NavGPT-3) |
 | [Efficient-VLN (单目)](#efficient-vln) | 2025 | 训练 | Qwen3-VL-8B | 73.2 | 65.0 | 3.29 | 78.2 | 否 |
@@ -114,9 +118,13 @@ ScoutNav 两行同样只在 R2R-CE-100 上单次运行：本地 Qwen3.8-27B 负�
 
 | 模型 | 年份 | 范式 | 基模 | SR ↑ | SPL ↑ | NE ↓ | OSR ↑ | 开源 |
 |:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
-| [NavGPT-3 (四视角 · Astra)](/Agentic-Navigation-Papers/#navgpt-3) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | 训练 | GPT-6-Astra/Qwen3-VL-8B | **90.43** | **74.31** | **1.56** | – | [是](https://github.com/metacognitionai/NavGPT-3) |
+| [NavGPT-3 (四视角 · Astra)](/Agentic-Navigation-Papers/#navgpt-3) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | 训练 | GPT-6-Astra/Qwen3-VL-8B | **90.43** | 74.31 | **1.56** | – | [是](https://github.com/metacognitionai/NavGPT-3) |
+| [NavBrain-VLN (全景)](#navbrain-vln) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span><sup>†</sup> | 2026 | 训练 | Qwen3.5-9B | 87.7 | 74.7 | 1.65 | – | 否 |
 | [Navigent (多目)](/Agentic-Navigation-Papers/#navigent) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | 免训练 | GPT-6 | 86.0 | 69.1 | 1.92 | – | [是](https://github.com/MarsLab-Navigent/Navigent) |
+| [NavBrain-VLN (全景)](#navbrain-vln) | 2026 | 训练 | Qwen3.5-9B | 83.8 | **75.9** | 2.08 | – | 否 |
+| [NavBrain-VLN (单目)](#navbrain-vln) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span><sup>†</sup> | 2026 | 训练 | Qwen3.5-9B | 82.2 | 63.5 | 2.14 | – | 否 |
 | [SimpleVLN (单目)](#simplevln) | 2026 | 训练 | Qwen3.5-9B | 80.1 | 69.9 | 2.51 | – | 否 |
+| [NavBrain-VLN (单目)](#navbrain-vln) | 2026 | 训练 | Qwen3.5-9B | 78.7 | 61.0 | 2.60 | – | 否 |
 | [NavGPT VLA 8B (四视角)](/Agentic-Navigation-Papers/#navgpt-3) | 2026 | 训练 | Qwen3-VL-8B | 78.19 | 68.98 | 3.05 | – | [是](https://github.com/metacognitionai/NavGPT-3) |
 | [Qwen-RobotNav (全景)](#qwen-robotnav) | 2026 | 训练 | Qwen3-VL-8B | 76.5 | 65.7 | 3.58 | – | 否 |
 | [Efficient-VLN (单目)](#efficient-vln) | 2025 | 训练 | Qwen3-VL-8B | 75.6 | 60.0 | 3.18 | – | 否 |
@@ -317,7 +325,7 @@ R2R 指令放进 GRUTopia / Isaac Sim 物理引擎，由 Unitree H1 人形机器
 ## 要素打勾矩阵
 {: id="要素打勾矩阵"}
 
-为了清晰揭示 **R2R-CE SR ≥ 60% 前列模型的技术 Recipe（解法组合）**，下表对排行榜 ① 中 SR ≥ 60% 的全部 29 个条目逐篇核对原文后打勾（✓）；Qwen-RobotNav 的全景 / 单目配置、NavGPT-3 的完整系统 / 独立 VLA 8B 分别列行，SR 统一显示一位小数。排行榜里灰显的子集成绩（如 R2R-CE-100）样本太少、口径不同，不计入矩阵，见表下说明。
+为了清晰揭示 **R2R-CE SR ≥ 60% 前列模型的技术 Recipe（解法组合）**，下表对排行榜 ① 中 SR ≥ 60% 的全部 34 个条目逐篇核对原文后打勾（✓）；Qwen-RobotNav 的全景与不同规模单目配置、NavGPT-3 的完整系统与独立 VLA 8B、NavBrain-VLN 的单目 / 全景及策略独行 / 协作推理配置分别列行，SR 统一显示一位小数。排行榜里灰显的子集成绩（如 R2R-CE-100）样本太少、口径不同，不计入矩阵，见表下说明。
 
 **打勾口径**：按取得该 R2R-CE 成绩的那套配置判定，论文未披露的一律记为 –。
 
@@ -338,38 +346,43 @@ R2R 指令放进 GRUTopia / Isaac Sim 物理引擎，由 Unitree H1 人形机器
 | 排名 | 模型 | R2R-CE SR ↑ | 堆数据 | 堆相机 | 快慢双系统 | Agentic | 像素 Grounding | 连续动作头 | 强化学习 | DAgger / 纠偏数据 | 上下文压缩 | 开源 |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | [**Navigent**](/Agentic-Navigation-Papers/#navigent) (多目) | **84.0%** | – | ✓ | – | ✓ | ✓ | – | – | – | – | ✓ |
-| 2 | [**NavGPT-3**](/Agentic-Navigation-Papers/#navgpt-3) (四视角 · Astra) | **81.5%** | ✓ | ✓ | ✓ | ✓ | – | ✓ | – | ✓ | ✓ | ✓ |
-| 3 | [**Robostral Navigate**](#robostral-navigate) (单目) | **77.4%** | ✓ | – | ✓ | – | ✓ | ✓ | ✓ | – | ✓ | – |
-| 4 | [**SimpleVLN**](#simplevln) (单目) | **76.7%** | ✓ | – | – | – | – | – | ✓ | ✓ | – | – |
-| 5 | [**NavGPT VLA 8B**](/Agentic-Navigation-Papers/#navgpt-3) (四视角) | **74.5%** | ✓ | ✓ | – | – | – | ✓ | – | ✓ | ✓ | ✓ |
-| 6 | [**Efficient-VLN**](#efficient-vln) (单目) | **73.2%** | – | – | – | – | – | – | – | ✓ | ✓ | – |
-| 7 | [**Qwen-RobotNav**](#qwen-robotnav) (全景) | **72.1%** | ✓ | ✓ | – | – | – | ✓ | – | – | ✓ | – |
-| 8 | [**ABot-N1**](#abot-n1) (三相机) | **70.9%** | ✓ | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ | – | – |
-| 9 | [**Image2Nav**](#image2sim) (180° FOV) | **70.3%** | ✓ | ✓ | – | – | – | – | – | ✓ | ✓ | ✓ |
-| 10 | [**GroundingVLN**](#groundingvln) (三相机) | **69.9%** | – | ✓ | ✓ | – | ✓ | – | ✓ | – | – | – |
-| 11 | [**OmniNav**](#omninav) (多目) | **69.5%** | ✓ | ✓ | – | – | – | ✓ | – | – | ✓ | ✓ |
-| 12 | [**RSI-Nav**](#rsi-nav) (单目) | **68.6%** | ✓ | – | – | – | – | – | – | – | – | ✓ |
-| 13 | [**LightNav-0**](#lightnav-0) (单目) | **68.5%** | ✓ | – | – | – | ✓ | – | ✓ | ✓ | ✓ | ✓ |
-| 14 | [**AstraNav-World**](#astranav-world) (多目) | **67.9%** | – | ✓ | – | – | – | ✓ | – | – | – | ✓ |
-| 15 | [**SeekVLN**](#seekvln) (单目，按需三视角) | **67.5%** | ✓ | – | – | – | – | – | ✓ | ✓ | – | – |
-| 16 | [**SEDualVLN**](#sedualvln) (单目) | **67.3%** | – | – | ✓ | ✓ | – | – | – | ✓ | ✓ | – |
-| 17 | [**AgentVLN**](/Agentic-Navigation-Papers/#agentvln) (单目) | **67.2%** | – | – | ✓ | ✓ | ✓ | – | – | – | – | ✓ |
-| 18 | [**Qwen-RobotNav**](#qwen-robotnav) (单目) | **66.9%** | ✓ | – | – | – | – | ✓ | – | – | ✓ | – |
-| 19 | [**TAMP-Nav**](#tamp-nav) (多目) | **66.2%** | – | ✓ | ✓ | – | ✓ | – | ✓ | – | ✓ | ✓ |
-| 20 | [**Dual-Anchoring**](#dual-anchoring) (单目) | **65.6%** | ✓ | – | – | – | – | – | – | ✓ | ✓ | – |
-| 21 | [**AwareVLN**](#awarevln) (单目) | **65.4%** | – | – | – | – | – | – | – | ✓ | – | ✓ |
-| 22 | [**CorrectNav**](#correctnav) (单目) | **65.1%** | ✓ | – | – | – | – | – | – | ✓ | – | ✓ |
-| 23 | [**DualVLN**](#dualvln) (单目) | **64.3%** | ✓ | – | ✓ | – | ✓ | ✓ | – | ✓ | ✓ | ✓ |
-| 24 | [**VLN-Cache**](#vln-cache) (单目) | **63.1%** | ✓ | – | ✓ | – | ✓ | ✓ | – | ✓ | ✓ | – |
-| 25 | [**ReflectVLN**](/Agentic-Navigation-Papers/#reflectvln) (单目) | **62.8%** | ✓ | – | ✓ | – | – | ✓ | – | ✓ | – | – |
-| 26 | [**NavFoM**](#navfom) (多目) | **61.7%** | ✓ | ✓ | – | – | – | ✓ | – | – | ✓ | – |
-| 27 | [**GA-VLN**](#ga-vln) (单目) | **61.0%** | – | – | – | – | – | – | – | – | ✓ | ✓ |
-| 28 | [**HarnessVLN**](/Agentic-Navigation-Papers/#harnessvln) (单目 RGB-D) | **60.8%** | – | – | ✓ | ✓ | ✓ | – | – | – | ✓ | – |
-| 29 | [**JanusVLN**](#janusvln) (单目) | **60.5%** | ✓ | – | – | – | – | – | – | ✓ | ✓ | ✓ |
-| **统计** | **各要素采纳频次** | **最高 84.0%** | **19/29 (66%)** | **11/29 (38%)** | **11/29 (38%)** | **5/29 (17%)** | **10/29 (34%)** | **12/29 (41%)** | **7/29 (24%)** | **16/29 (55%)** | **18/29 (62%)** | **15/29 (52%)** |
+| 2 | [**NavBrain-VLN**](#navbrain-vln) (全景 + VLM协作) | **82.5%** | – | ✓ | ✓ | – | ✓ | – | ✓ | ✓ | – | – |
+| 3 | [**NavGPT-3**](/Agentic-Navigation-Papers/#navgpt-3) (四视角 · Astra) | **81.5%** | ✓ | ✓ | ✓ | ✓ | – | ✓ | – | ✓ | ✓ | ✓ |
+| 4 | [**NavBrain-VLN**](#navbrain-vln) (单目 + VLM协作) | **79.5%** | – | – | ✓ | – | ✓ | – | ✓ | ✓ | – | – |
+| 5 | [**NavBrain-VLN**](#navbrain-vln) (全景) | **79.3%** | – | ✓ | – | – | ✓ | – | ✓ | ✓ | – | – |
+| 6 | [**Robostral Navigate**](#robostral-navigate) (单目) | **77.4%** | ✓ | – | ✓ | – | ✓ | ✓ | ✓ | – | ✓ | – |
+| 7 | [**SimpleVLN**](#simplevln) (单目) | **76.7%** | ✓ | – | – | – | – | – | ✓ | ✓ | – | – |
+| 8 | [**NavBrain-VLN**](#navbrain-vln) (单目) | **76.5%** | – | – | – | – | ✓ | – | ✓ | ✓ | – | – |
+| 9 | [**NavGPT VLA 8B**](/Agentic-Navigation-Papers/#navgpt-3) (四视角) | **74.5%** | ✓ | ✓ | – | – | – | ✓ | – | ✓ | ✓ | ✓ |
+| 10 | [**Efficient-VLN**](#efficient-vln) (单目) | **73.2%** | – | – | – | – | – | – | – | ✓ | ✓ | – |
+| 11 | [**Qwen-RobotNav**](#qwen-robotnav) (全景) | **72.1%** | ✓ | ✓ | – | – | – | ✓ | – | – | ✓ | – |
+| 12 | [**ABot-N1**](#abot-n1) (三相机) | **70.9%** | ✓ | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ | – | – |
+| 13 | [**Image2Nav**](#image2sim) (180° FOV) | **70.3%** | ✓ | ✓ | – | – | – | – | – | ✓ | ✓ | ✓ |
+| 14 | [**GroundingVLN**](#groundingvln) (三相机) | **69.9%** | – | ✓ | ✓ | – | ✓ | – | ✓ | – | – | – |
+| 15 | [**OmniNav**](#omninav) (多目) | **69.5%** | ✓ | ✓ | – | – | – | ✓ | – | – | ✓ | ✓ |
+| 16 | [**RSI-Nav**](#rsi-nav) (单目) | **68.6%** | ✓ | – | – | – | – | – | – | – | – | ✓ |
+| 17 | [**LightNav-0**](#lightnav-0) (单目) | **68.5%** | ✓ | – | – | – | ✓ | – | ✓ | ✓ | ✓ | ✓ |
+| 18 | [**AstraNav-World**](#astranav-world) (多目) | **67.9%** | – | ✓ | – | – | – | ✓ | – | – | – | ✓ |
+| 19 | [**SeekVLN**](#seekvln) (单目，按需三视角) | **67.5%** | ✓ | – | – | – | – | – | ✓ | ✓ | – | – |
+| 20 | [**SEDualVLN**](#sedualvln) (单目) | **67.3%** | – | – | ✓ | ✓ | – | – | – | ✓ | ✓ | – |
+| 21 | [**AgentVLN**](/Agentic-Navigation-Papers/#agentvln) (单目) | **67.2%** | – | – | ✓ | ✓ | ✓ | – | – | – | – | ✓ |
+| 22 | [**Qwen-RobotNav**](#qwen-robotnav) (单目) | **66.9%** | ✓ | – | – | – | – | ✓ | – | – | ✓ | – |
+| 23 | [**TAMP-Nav**](#tamp-nav) (多目) | **66.2%** | – | ✓ | ✓ | – | ✓ | – | ✓ | – | ✓ | ✓ |
+| 24 | [**Qwen-RobotNav 8B**](#qwen-robotnav) (单目) | **65.7%** | ✓ | – | – | – | – | ✓ | – | – | ✓ | – |
+| 25 | [**Dual-Anchoring**](#dual-anchoring) (单目) | **65.6%** | ✓ | – | – | – | – | – | – | ✓ | ✓ | – |
+| 26 | [**AwareVLN**](#awarevln) (单目) | **65.4%** | – | – | – | – | – | – | – | ✓ | – | ✓ |
+| 27 | [**CorrectNav**](#correctnav) (单目) | **65.1%** | ✓ | – | – | – | – | – | – | ✓ | – | ✓ |
+| 28 | [**DualVLN**](#dualvln) (单目) | **64.3%** | ✓ | – | ✓ | – | ✓ | ✓ | – | ✓ | ✓ | ✓ |
+| 29 | [**VLN-Cache**](#vln-cache) (单目) | **63.1%** | ✓ | – | ✓ | – | ✓ | ✓ | – | ✓ | ✓ | – |
+| 30 | [**ReflectVLN**](/Agentic-Navigation-Papers/#reflectvln) (单目) | **62.8%** | ✓ | – | ✓ | – | – | ✓ | – | ✓ | – | – |
+| 31 | [**NavFoM**](#navfom) (多目) | **61.7%** | ✓ | ✓ | – | – | – | ✓ | – | – | ✓ | – |
+| 32 | [**GA-VLN**](#ga-vln) (单目) | **61.0%** | – | – | – | – | – | – | – | – | ✓ | ✓ |
+| 33 | [**HarnessVLN**](/Agentic-Navigation-Papers/#harnessvln) (单目 RGB-D) | **60.8%** | – | – | ✓ | ✓ | ✓ | – | – | – | ✓ | – |
+| 34 | [**JanusVLN**](#janusvln) (单目) | **60.5%** | ✓ | – | – | – | – | – | – | ✓ | ✓ | ✓ |
+| **统计** | **各要素采纳频次** | **最高 84.0%** | **20/34 (59%)** | **13/34 (38%)** | **13/34 (38%)** | **5/34 (15%)** | **14/34 (41%)** | **13/34 (38%)** | **11/34 (32%)** | **20/34 (59%)** | **19/34 (56%)** | **15/34 (44%)** |
 {: .vln-component-matrix}
 
-注：VLN-Cache 是套在 DualVLN 上的免训练 Token 缓存层，其余要素随 DualVLN 继承；OmniNav 的 R2R / RxR 评测只走快系统（VLM + 航点回归头），慢系统的前沿探索只用于 OVON，故双系统记 –；Qwen-RobotNav 与上层规划 Agent 的协作只用于 EQA 等长程任务，R2R-CE 成绩来自模型本体；Dual-Anchoring 与 SEDualVLN 的系统 1 均以 StreamVLN 为骨干，继承其滑动窗口 KV 与体素剪枝；HarnessVLN 的像素 Grounding 指 `ground_target` 工具把子目标落到图像区域后再查深度。ABot-N1 的 30M 预训练样本与 DAgger rollout、Image2Nav 的离散动作输出与在线 DAgger，均依据各自 arXiv 原文补充。
+注：NavBrain-VLN 的四行共享同一训练策略，均采用在线 RL 与执行纠偏；只有全景配置记堆相机，只有协作推理配置记快慢双系统，因为冻结的通用 VLM 按需选择像素子目标、再由执行器闭环落地。该 VLM 只返回 KEEP / INTERVENE，不负责调度外部工具，因此 Agentic 记 –。其 970,209 个决策样本低于堆数据的 1M 门槛，最多八张历史图像属于固定历史输入，不是本表定义的 Token / KV 压缩；论文未附代码或权重。Qwen-RobotNav 与上层规划 Agent 的协作只用于 EQA 等长程任务，R2R-CE 成绩来自模型本体；其中 8B 单目 65.7% 一行和 4B 单目 66.9% 分列。其余注释：VLN-Cache 是套在 DualVLN 上的免训练 Token 缓存层，其余要素随 DualVLN 继承；OmniNav 的 R2R / RxR 评测只走快系统（VLM + 航点回归头），慢系统的前沿探索只用于 OVON，故双系统记 –；Dual-Anchoring 与 SEDualVLN 的系统 1 均以 StreamVLN 为骨干，继承其滑动窗口 KV 与体素剪枝；HarnessVLN 的像素 Grounding 指 `ground_target` 工具把子目标落到图像区域后再查深度。ABot-N1 的 30M 预训练样本与 DAgger rollout、Image2Nav 的离散动作输出与在线 DAgger，均依据各自 arXiv 原文补充。
 
 SeekVLN 的判定依据：C2PO 为 PPO 后训练，强化学习记 ✓；模型直接输出离散文本动作，模式 token 控制补充观察，不构成本表定义的快慢双系统、Agentic 或连续动作头。它使用单目相机，仅在 SEEK 时追加左、前、右视角，按“每步输入多目或全景”的口径，堆相机记 –，但这不代表没有额外感知开销。其基线四项 R2R 数字与 [Aux-Think 原文表1](https://arxiv.org/html/2505.11886v4) 的 1.6M 额外数据配置一致，故按指标对应关系**推断**堆数据与 DAgger 数据随底座继承，分别记 ✓；SeekVLN 未单列基础 checkpoint 标识。历史帧采样未披露专门的 Token / KV 压缩机制，上下文压缩记 –；论文未附代码或权重链接，开源暂记 –。
 
@@ -388,54 +401,54 @@ Navigent 每步输入带方向标签的多视角拼图，GPT-6 调度位姿与�
 ## 统计研判
 {: id="统计研判"}
 
-以 68% 为界把 29 个条目分成两档，比较各要素的采纳率：
+以 68% 为界把 34 个条目分成两档，比较各要素的采纳率：
 
-| 要素 | 第一梯队（SR ≥ 68%，13 个） | 第二梯队（60%–68%，16 个） | 合计（29 个） |
+| 要素 | 第一梯队（SR ≥ 68%，17 个） | 第二梯队（60%–68%，17 个） | 合计（34 个） |
 |:--|:--:|:--:|:--:|
-| 堆数据 | 10/13 (77%) | 9/16 (56%) | 19/29 (66%) |
-| 堆相机 | 8/13 (62%) | 3/16 (19%) | 11/29 (38%) |
-| 快慢双系统 | 4/13 (31%) | 7/16 (44%) | 11/29 (38%) |
-| Agentic | 2/13 (15%) | 3/16 (19%) | 5/29 (17%) |
-| 像素 Grounding | 5/13 (38%) | 5/16 (31%) | 10/29 (34%) |
-| 连续动作头 | 6/13 (46%) | 6/16 (38%) | 12/29 (41%) |
-| **强化学习** | **5/13 (38%)** | **2/16 (12%)** | 7/29 (24%) |
-| DAgger / 纠偏数据 | 7/13 (54%) | 9/16 (56%) | 16/29 (55%) |
-| 上下文压缩 | 8/13 (62%) | 10/16 (62%) | 18/29 (62%) |
-| 开源 | 7/13 (54%) | 8/16 (50%) | 15/29 (52%) |
+| 堆数据 | 10/17 (59%) | 10/17 (59%) | 20/34 (59%) |
+| 堆相机 | 10/17 (59%) | 3/17 (18%) | 13/34 (38%) |
+| 快慢双系统 | 6/17 (35%) | 7/17 (41%) | 13/34 (38%) |
+| Agentic | 2/17 (12%) | 3/17 (18%) | 5/34 (15%) |
+| 像素 Grounding | 9/17 (53%) | 5/17 (29%) | 14/34 (41%) |
+| 连续动作头 | 6/17 (35%) | 7/17 (41%) | 13/34 (38%) |
+| **强化学习** | **9/17 (53%)** | **2/17 (12%)** | 11/34 (32%) |
+| DAgger / 纠偏数据 | 11/17 (65%) | 9/17 (53%) | 20/34 (59%) |
+| 上下文压缩 | 8/17 (47%) | 11/17 (65%) | 19/34 (56%) |
+| 开源 | 7/17 (41%) | 8/17 (47%) | 15/34 (44%) |
 
 > 以下是前列模型内部的采纳率对比，只能说明相关性；某个要素能带来多少增益，要以各论文的消融为准。
 
-1. **强化学习的采纳率仍有差异，但不是进入第一梯队的必要条件（38% vs 12%）**：
-   - 第一梯队 13 个条目里有 5 个做了导航 RL 后训练：Robostral 的 CISPO、SimpleVLN 的 DAPO、ABot-N1 的 GRPO、GroundingVLN 的 GEAR、LightNav-0 的 GRPO；第二梯队 16 个里为 SeekVLN 与 TAMP-Nav 两个。NavGPT-3、独立 NavGPT VLA 8B、Efficient-VLN 与 RSI-Nav 均未进行导航 RL 后训练，分别以 81.51%、74.51%、73.2% 和 68.6% 进入第一梯队；完整系统调用的通用 Planner 不能按这一列算作导航 RL。
+1. **强化学习在两档的采纳率仍有差异，但不是进入第一梯队的必要条件（53% vs 12%）**：
+   - 第一梯队 17 个条目里有 9 个做了导航 RL 后训练，包括 Robostral 的 CISPO、SimpleVLN 的 DAPO、ABot-N1 的 GRPO、GroundingVLN 的 GEAR、LightNav-0 的 GRPO，以及 NavBrain-VLN 的四种评测配置；第二梯队 17 个里仍为 SeekVLN 与 TAMP-Nav 两个。NavGPT-3、独立 NavGPT VLA 8B、Efficient-VLN 与 RSI-Nav 均未进行导航 RL 后训练，分别以 81.51%、74.51%、73.2% 和 68.6% 进入第一梯队；完整系统调用的通用 Planner 不能按这一列算作导航 RL。
    - 更直接的证据仍来自配置内消融：GroundingVLN 去掉 GEAR，SR 从 69.9% 降到 57.2%；改用朴素 2D 像素距离奖励则降到 66.2%。SimpleVLN 在合成任务上做 40 步 DAPO，Qwen3-VL-4B 的 R2R-CE SR 从 65.4% 升到 73.8%，且二值成功奖励优于 SPL 奖励（GRPO 下 70.1% 对 68.9%）。SeekVLN 在 613 条去重路线子集上移除反事实奖励，SR 从 68.5% 降到 65.1%，这些子集数字不能与全量榜直接混比。
    - 几何奖励既能监督像素目标、连续航点，也能用离散动作后的测地距离变化训练主动观察；矩阵中的 RL 勾选只记录采用与否，不衡量奖励设计或训练质量。
 2. **空间目标输出在第一梯队更常见，独立策略与完整系统仍需分开看**：
-   - 第一梯队 13 个条目中有 9 个使用像素目标或连续航点，其中 Navigent 用像素锚点检查执行、用离散原语控制运动。其余四个直接输出离散动作：SimpleVLN 以单目 RGB 和离散动作块达到 76.7%，Efficient-VLN 同样以单目离散动作块达到 73.2%，Image2Nav 使用 10M 合成轨迹与 180° 视场，RSI-Nav 则用单目 RGB 与策略同步的合成监督达到 68.6%；第二梯队这一比例为 9/16，其余 7 个是离散动作模型，最高为 SeekVLN 的 67.5%。
-   - 连续动作头采纳率为 6/13（46%）对 6/16（38%），像素 Grounding 为 5/13（38%）对 5/16（31%）。NavGPT-3 的连续航点来自 VLA，Planner 本身选择工具和语言指令；训练中的 LocateAnything 定位数据不能据此算作导航时的像素目标接口。
+   - 第一梯队 17 个条目中有 13 个使用像素目标或连续航点，其中 Navigent 用像素锚点检查执行、用离散原语控制运动，NavBrain-VLN 的四种配置都直接预测像素目标。其余四个直接输出离散动作：SimpleVLN 以单目 RGB 和离散动作块达到 76.7%，Efficient-VLN 同样以单目离散动作块达到 73.2%，Image2Nav 使用 10M 合成轨迹与 180° 视场，RSI-Nav 则用单目 RGB 与策略同步的合成监督达到 68.6%；第二梯队有 10/17 使用空间目标或连续航点，其余 7 个是离散动作模型，最高为 SeekVLN 的 67.5%。
+   - 连续动作头采纳率为 6/17（35%）对 7/17（41%），像素 Grounding 为 9/17（53%）对 5/17（29%）。NavBrain-VLN 将图像坐标目标经深度投影交给环境专用执行器；NavGPT-3 的连续航点来自 VLA，Planner 本身选择工具和语言指令；训练中的 LocateAnything 定位数据不能据此算作导航时的像素目标接口。
    - 可度量的输出接口便于使用空间奖励，但 SeekVLN 表明离散文本动作也可通过后续环境变化学习，SimpleVLN 则只用任务成功与否的二值奖励就让离散动作块策略跨过 76%，接口与 RL 的关系不能只靠跨论文采纳率解释。
 3. **大规模数据覆盖是高分的常见条件，数据质量与来源组成也会改变结果**：
-   - 第一梯队 10/13（77%）使用了至少 1M 训练样本或轨迹：NavGPT-3 两行共享约 19.28M 有效记录，SimpleVLN 汇聚 R2R、RxR 与 ScaleVLN 的专家示范，其他包括 ABot-N1 的 30M、Qwen-RobotNav 的 15.6M、Image2Nav 的 10M、OmniNav 的 9.2M、Robostral 的 2.4M，以及 LightNav-0 的 4K+ 小时仿真数据；RSI-Nav 的递归阶段产生约 2.5M 指令跟随样本与 1.1M 指令生成样本，两者不能相加当作独立轨迹数。
+   - 第一梯队 10/17（59%）使用了至少 1M 训练样本或轨迹：NavGPT-3 两行共享约 19.28M 有效记录，SimpleVLN 汇聚 R2R、RxR 与 ScaleVLN 的专家示范，其他包括 ABot-N1 的 30M、Qwen-RobotNav 的 15.6M、Image2Nav 的 10M、OmniNav 的 9.2M、Robostral 的 2.4M，以及 LightNav-0 的 4K+ 小时仿真数据；RSI-Nav 的递归阶段产生约 2.5M 指令跟随样本与 1.1M 指令生成样本，两者不能相加当作独立轨迹数。NavBrain-VLN 的四个 R2R 设置都使用 970,209 个决策样本，低于本矩阵的 1M 阈值；第二梯队的新增 Qwen-RobotNav 8B 单目配置则来自 15.6M 规模的混合训练数据。
    - NavGPT VLA 8B 的累计训练混合从 1.70M 扩至 19.28M 后，R2R-CE SR 从 65.3% 升至 74.51%；每阶段同时改变数据量与任务组成，因此不能把全部增益归因于样本数量。其 19.28M 还包含同一路线的不同视角及增强版本，不是独立轨迹数。
    - Efficient-VLN 只用 106K 样本（其中 30K 为自采 DAgger 轨迹）达到 73.2%，GroundingVLN 以 188K 样本达到 69.9%，TAMP-Nav 以 90K 合成轨迹冷启动加两级 GRPO 达到 66.2%，仍是减少数据需求的参考。SeekVLN 新增的 111K FRG 样本之外还继承底座额外数据与 DAgger 数据，不能把完整训练量写成 111K。
 4. **第一梯队更常使用多相机，单目仍有高分方法**：
-   - 第一梯队 8/13（62%）使用多目或全景，第二梯队为 3/16（19%）。同模型对照中，Qwen-RobotNav 8B 全景 72.1% 对单目 65.7%，4B 为 69.5% 对 66.9%；NavFoM 四视角 61.7% 对单视角 56.2%。矩阵中 Qwen-RobotNav 两行分别取各设定的最好配置，两行相减不是同模型增量。
+   - 第一梯队 10/17（59%）使用多目或全景，第二梯队为 3/17（18%）。同模型对照中，Qwen-RobotNav 8B 全景 72.1% 对单目 65.7%，4B 为 69.5% 对 66.9%；NavFoM 四视角 61.7% 对单视角 56.2%；NavBrain-VLN 全景策略为 79.3%，单目前视为 76.5%，带协作推理分别为 82.5% 和 79.5%。这些对照还同时改变了模型调用方式，不能把所有差值都归因于相机视野。
    - Navigent 以多视角取得全量榜最高的 84.0% SR，NavGPT-3 使用四视角取得 81.51%；Robostral 的单目 77.4%、SimpleVLN 的单目 76.7%、Efficient-VLN 的单目 73.2% 和 LightNav-0 的单目 68.5% 说明更广视野不是取得高分的必要条件。NavGPT-3 的仿真四视角成绩与 Go2 前向单目部署也不能混作同一评测配置。
    - SeekVLN 通过单目相机按需扫描侧视角，在 100 条任务干预实验中以自适应观察取得 73% SR，高于固定每两步观察的 62%；这是主动感知的子集证据，不能与全量榜混用。
 5. **双系统与 Agentic 的价值需要用系统内消融判断**：
-   - 快慢双系统采纳率为第一梯队 4/13（31%）、第二梯队 7/16（44%）；Agentic 为 2/13（15%）对 3/16（19%）。SimpleVLN 不加任何模块、只改输入组织与训练流程达到 76.7% SR。第一梯队的 Agentic 条目为 Navigent 与 NavGPT-3，工具调用的增益要结合各自的消融判断。
+   - 快慢双系统采纳率为第一梯队 6/17（35%）、第二梯队 7/17（41%）；Agentic 为 2/17（12%）对 3/17（18%）。NavBrain-VLN 的两条协作推理行由冻结 VLM 选择像素子目标、控制器执行，因此按本表定义属于快慢双系统；它没有由 VLM 调度外部工具，Agentic 仍记 –。SimpleVLN 不加任何模块、只改输入组织与训练流程达到 76.7% SR。第一梯队的 Agentic 条目仍为 Navigent 与 NavGPT-3，工具调用的增益要结合各自的消融判断。
    - 在同一个 8B VLA 上加入 GPT-6 Astra 与完整 Harness，R2R-CE SR 从 74.51% 升到 81.51%，RxR-CE 从 78.19% 升到 90.43%，同时引入了远程 Planner、路线证据、地图与回溯等额外能力和成本，不能只归因于双系统结构。
    - 100 条工具消融中，Astra 用地图与回溯、不调用 VLA 已有 83% SR，加入 VLA 的完整配置为 82%；VLA 的直接价值是把动作推理间隔降至平均 0.78 秒并减少规划轮次。每 16 步复查虽把另一组配置的 SR 从 77% 提升到 83%，累计 token 却增加约 12.9 倍，不能把更频繁监督当作没有代价的精度提升。
    - Navigent 在冻结 GPT-6 的情况下取得 84.0% 全量 SR。固定提示词的 Open-Nav100 对照中，同时开启几何检查与路线复查把 SR 从 77% 提高到 82%，这 5 个点反映组合改动。HarnessVLN 以免训练方法取得 60.8% SR，但 SPL 为 43.5；矩阵外 GPT-6-Astra 在 R2R-CE-100 的单目固定接口上也有高分。这些基座与评测集不同的结果适合用于提出假设，不能代替同条件对照。
 6. **DAgger 与上下文压缩普遍存在，具体机制比打勾更有解释力**：
-   - DAgger / 纠偏数据为第一梯队 7/13（54%）、第二梯队 9/16（56%），合计 16/29（55%）；上下文压缩为第一梯队 8/13（62%）、第二梯队 10/16（62%），合计 18/29（62%）。两者都不能单独解释 SR 档位，但 SimpleVLN 的数据消融里 DAgger 是单项增益最大的一步（R2R-CE +7.5、RxR-CE +8.1 个点）。Efficient-VLN 的消融也指向数据调度：把固定混合比的 DAgger 换成随步数衰减的 Adaptive DAgger（早期让模型自己走、后期交给专家），R2R-CE SR 从 60.3% 升到 67.8%，RxR-CE 从 63.8% 升到 75.6%。
+   - DAgger / 纠偏数据为第一梯队 11/17（65%）、第二梯队 9/17（53%），合计 20/34（59%）；上下文压缩为第一梯队 8/17（47%）、第二梯队 11/17（65%），合计 19/34（56%）。NavBrain-VLN 的四行因 rollout 纠错数据记 DAgger；其最多八张历史图像是固定数量的观测输入，没有显式 Token 压缩或 KV 复用，因此不记上下文压缩。两类要素都不能单独解释 SR 档位；SimpleVLN 的数据消融里 DAgger 是单项增益最大的一步（R2R-CE +7.5、RxR-CE +8.1 个点）。Efficient-VLN 的消融也指向数据调度：把固定混合比的 DAgger 换成随步数衰减的 Adaptive DAgger（早期让模型自己走、后期交给专家），R2R-CE SR 从 60.3% 升到 67.8%，RxR-CE 从 63.8% 升到 75.6%。
    - NavGPT VLA 重新标注 DAgger 偏航状态，监督从当前位置到目标的最短路径方向；Codec 则在预算约束下把图像分辨率移向变化更大的历史观测，容量充足时与位置分配规则一致。
    - 其他上下文机制包括 JanusVLN 的滑动窗口 KV、GA-VLN 的 BEV 池化、TAMP-Nav 的关键帧与 STI Token、Efficient-VLN 的旋转前 KV 缓存与打包训练前缀共享、LightNav-0 的慢快历史压缩，以及 HarnessVLN 的有界工作记忆与图检索。它们作用于不同位置，不能因同列为 ✓ 就视作等价算法。
 7. **第一梯队已有更高分的公开实现，复现范围仍要核对**：
-   - 本次矩阵中的开源率为第一梯队 7/13（54%）、第二梯队 8/16（50%）。两行 NavGPT 配置来自同一论文并共享 VLA，统计是条目数，不是独立模型或独立实验数。
+   - 本次矩阵中的开源率为第一梯队 7/17（41%）、第二梯队 8/17（47%）。NavGPT 的两行配置和 NavBrain-VLN 的四行配置均来自同一论文，统计是评测条目数，不是独立模型或独立实验数。
    - [NavGPT-3 官方仓库](https://github.com/metacognitionai/NavGPT-3)公开了 VLA 推理、Harness、仿真评测与配置，既可复现独立 VLA，也可研究完整系统；完整系统还依赖远程 Planner，公开代码不等于全部运行成本与部署组件都开放。
    - 基于 ZEOS 的 Unitree 部署运行时代码仍待另行发布，因此仿真评测与实机线程抢占应区分复现。Image2Nav、OmniNav、LightNav-0 仍是已有公开实现的前列参考，其他条目的开源列沿用各自核对记录。
 
-**小结**：这 29 个条目的比较仍只说明相关性，部分条目共享模型或训练数据，不能把采纳率当作要素贡献。Navigent 用多视角、几何执行检查和回退机制，以冻结的 GPT-6 取得 84.0% SR，为全量评测补上了一条高分免训练结果。NavGPT-3 在相同 VLA 上构建可检查、可回溯的执行接口，以四视角完整系统达到 81.51% SR；它也表明，双系统的控制频率、工具链的纠错能力和路线复查的上下文成本需要分别评估。SeekVLN 的主动观察与 RSI-Nav 的合成监督闭环，分别说明离散动作也能利用几何反馈，以及单目离散动作策略可通过数据改进进入第一梯队；SimpleVLN 更进一步，以不改架构的原生 MLLM 配合 IL–DAgger–RL 达到 76.7%，提示许多附加模块的增益需要与同等训练流程下的原生基线对比后再判断；Efficient-VLN 不用 RL、不堆数据，只靠 DAgger 调度和训练-推理对齐（动作隔离掩码）就达到 73.2%，是“第一梯队靠堆数据”这一相关性的反例。矩阵外 GPT-6-Astra 的高分仍来自 100 条子集，应保留为通用模型导航能力的信号，不能与全量结果混比；NavGPT-3 接近 RxR 人类基线也应注明人类使用离散环境，而非宣称同一实机协议下已经解决导航。
+**小结**：这 34 个条目的比较仍只说明相关性，部分条目共享模型或训练数据，不能把采纳率当作要素贡献。Navigent 用多视角、几何执行检查和回退机制，以冻结的 GPT-6 取得 84.0% SR，为全量评测补上了一条高分免训练结果。NavBrain-VLN 的全景策略配合按需 VLM 协作在 R2R-CE 达到 82.5% SR，策略单独运行也达到 79.3%；其训练使用在线 RL 与 rollout 纠错，但 970,209 个决策样本仍低于矩阵的堆数据门槛。NavGPT-3 在相同 VLA 上构建可检查、可回溯的执行接口，以四视角完整系统达到 81.51% SR；它也表明，双系统的控制频率、工具链的纠错能力和路线复查的上下文成本需要分别评估。SeekVLN 的主动观察与 RSI-Nav 的合成监督闭环，分别说明离散动作也能利用几何反馈，以及单目离散动作策略可通过数据改进进入第一梯队；SimpleVLN 更进一步，以不改架构的原生 MLLM 配合 IL–DAgger–RL 达到 76.7%，提示许多附加模块的增益需要与同等训练流程下的原生基线对比后再判断；Efficient-VLN 不用 RL、不堆数据，只靠 DAgger 调度和训练-推理对齐（动作隔离掩码）就达到 73.2%，是“第一梯队靠堆数据”这一相关性的反例。矩阵外 GPT-6-Astra 的高分仍来自 100 条子集，应保留为通用模型导航能力的信号，不能与全量结果混比；NavGPT-3 接近 RxR 人类基线也应注明人类使用离散环境，而非宣称同一实机协议下已经解决导航。
 
 ---
 
@@ -7275,6 +7288,93 @@ $$P_{\text{model}} = 1 - \beta_t = \alpha^{t/T}$$
 
 ---
 
+## 51. NavBrain-VLN (2026)
+{: id="navbrain-vln"}
+———让导航策略在训练中从执行错误学习，并在推理时按需请求协助
+
+📄 **Paper**: [arXiv:2612.05398](https://arxiv.org/abs/2612.05398)
+
+### 精华
+{: id="精华-53"}
+
+导航训练不应只按静态难度标签分配样本，而应让策略实际走一遍，再把学习重心转向它当前仍会犯错的路段。NavBrain-VLN先用监督学习建立像素目标预测能力，再用执行轨迹验证偏差并修正，最后用候选动作对应的物理路线分歧重加权在线强化学习。推理时由导航策略默认掌舵，仅在它发出CALL时才让冻结的通用VLM复核或短暂接管。训练反馈闭环与推理协作是两项可独立启用的机制，报告中的实机试验只验证了前者训练所得策略，不包含VLM协助。
+
+---
+
+### 1. 研究背景/问题
+{: id="1-研究背景问题-52"}
+
+连续环境中的视觉语言导航（VLN）要求机器人依照语言指令持续选择移动目标、穿越路口并判断何时停止。静态训练集难以预测模型更新后哪些决策仍然困难，而让大模型在每一步都参与推理又会增加时延与调用成本。本文分别从训练反馈和选择性请求两个阶段处理这两个问题。
+
+---
+
+### 2. 主要方法/创新点
+{: id="2-主要方法创新点-50"}
+
+<div align="center">
+  <img src="/images/vln/NavBrain-VLN-overview.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1346/854" />
+<figcaption>系统总览：训练时依次进行难例监督、执行反馈修正和路线感知在线强化学习；推理时策略可请求通用 VLM 复核提案或进行最多三步的有限纠正。</figcaption>
+</div>
+
+NavBrain-VLN由导航策略、可选的通用视觉语言模型（General-Purpose VLM）和环境专用执行器组成。导航策略根据指令、当前图像和历史观测输出归一化图像坐标中的像素目标或STOP，并同时预测是否发出CALL；没有CALL时直接执行自己的目标，有CALL时将目标交给冻结的VLM决定保留（KEEP）还是替换（INTERVENE）。替换目标仍受最多三个高层像素目标决策的时限约束，之后控制权回到导航策略。
+
+把推理时的控制权交接拆开看，CALL并不等于“把任务交给另一个模型”：导航策略始终先给出缓存提案，通用VLM只负责核验或有限纠正，执行器再把被接受的像素目标落实为移动。
+
+```mermaid
+graph TD
+    A["指令 + 当前图像 + 历史观测"] --> B["导航策略：像素目标或 STOP + CALL"]
+    B --> C{"是否请求协助？"}
+    C -- "否" --> E["执行器执行策略目标"]
+    C -- "是" --> D["通用 VLM：KEEP 或 INTERVENE"]
+    D --> E
+    E --> F["新观测与执行反馈"]
+    F --> B
+```
+
+训练数据包含来自 HM3D、MP3D、R2R、RxR 和 ScaleVLN 的 970,209 个指令条件决策样本，其中 573,956 个来自 HM3D/MP3D 的自生成数据（占 59.2%）。策略以 Qwen3.5-9B 为底座，输入指令、当前观测和最多八张历史前视图，输出像素目标或STOP以及CALL信号。数据构建把轨迹执行、指令生成、真值航点投影和困难度标注串成一条流水线。
+
+<div align="center">
+  <img src="/images/vln/NavBrain-VLN-data-pipeline.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1346/713" />
+<figcaption>训练语料的来源构成与标注流程：970,209 个决策样本覆盖五类数据源，生成数据还经过轨迹执行、指令生成、像素目标投影和困难度标注。</figcaption>
+</div>
+
+在这套数据中，HM3D/MP3D 的自生成样本占多数，困难度标签则只覆盖需要明确标注的内部决策。模型不是单纯记忆现成的像素标签，而是在多个场景来源上学习把指令和视野中的位置对应起来。
+
+**阶段一：困难度引导监督微调（SFT）。** 输入是离线生成的指令—轨迹决策对、真值像素目标和困难度标签；对困难决策重复采样，让模型学习下一步可执行目标，同时学习初始CALL标签。困难标签覆盖约 27.6% 的已标注内部决策。该阶段在 R2R-CE val-unseen 上达到 69.0% SR。
+
+**阶段二：执行反馈纠错。** 将阶段一策略放进 Habitat 跑一轮，收集它实际访问的状态，而非只复用示范轨迹上的状态。系统检查当前位置和提议目标相对剩余真值路线的偏离；偏差达到阈值、动作无效、形成空间循环或远离终点时，将事件判为需要纠正。以当前观测下经控制器验证的真值像素目标替换错误提案，并仅在纠错起点标记正CALL，后续恢复路段标记负CALL。共保留 135,629 个访问决策和 6,618 个验证纠错样本。微调后 SR 为 73.3%。
+
+**阶段三：路线感知在线强化学习。** 每个状态采样四个候选目标，随机执行其中一个以获得真实后继状态，并利用导航网格计算四个候选各自对应的物理路径。按路径相似性将候选分组，再根据不同路线组的局部质量差异调整路线熵的权重。这样能把学习资源放在“走左边还是右边”这类会改变实际路线的选择上，而不是把同一条走廊上的不同像素点误当作不同决策。
+
+举个小例子：四个候选像素点投影后，候选 A、B 都沿同一条走廊前进，候选 C、D 则分别穿过路口的左、右出口。若只数像素点，四个候选看起来都不同；按物理路线分组后却只有三种路线选择（AB、C、D）。如果 C 路线还被障碍物显著拉长，质量门控会让模型重点学习避开这条差路线。四个采样候选中随机选一个实际执行，另外三个只用于同一状态下的比较。
+
+论文用同一决策状态下采样的一百个目标可视化训练变化。监督微调阶段的提案集中在局部区域，执行反馈重定向后开始覆盖更多目标，在线强化学习则进一步改变了实际执行轨迹；图中的颜色表示投影到水平面的目标离散程度。它展示的是训练行为变化的例子，不能单独代表所有场景的总体性能。
+
+<div align="center">
+  <img src="/images/vln/NavBrain-VLN-route-evolution.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:657/676" />
+<figcaption>三个训练阶段的行为变化：左侧为执行轨迹，右侧为同一决策点的一百个候选像素目标及其水平面离散度。</figcaption>
+</div>
+
+训练目标由像素目标/STOP 的自回归监督目标与CALL辅助目标构成；阶段二对验证纠错样本加权，阶段三则用路线质量加权的策略优化信号更新导航策略。报告没有把这几阶段压成一个统一的显式总损失公式，故此处按其训练信号分别说明。消融中，完整质量加权策略达到 79.3% SR，高于均匀在线强化学习的 76.3% 和仅用物理路线熵的 77.2%。
+
+推理协作采用“策略先提案，按需请求”的数据流：策略生成像素目标和CALL信号；若请求，系统把指令、同步视图、有限历史、缓存目标及近期控制反馈交给冻结的通用VLM；VLM返回KEEP或INTERVENE，执行器再根据深度和相机位姿把像素点转换为航点。仿真中使用 Habitat 控制器，实机部署则使用深度投影、Nav2 与底盘控制。本文只在仿真评估这种VLM协作。
+
+---
+
+### 3. 核心结果/发现
+{: id="3-核心结果发现-51"}
+
+全流程训练的全景导航策略在 R2R-CE val-unseen 上达到 79.3% 成功率（SR）和 73.1% SPL，在 RxR-CE 上达到 83.8% SR 和 75.9% SPL。加入 Collaborative Inference 后，两项任务的 SR 分别为 82.5% 和 87.7%；这是 Habitat 仿真结果。在线强化学习中，完整质量加权优于均匀采样和单独路线熵加权。实机评估使用单前视策略，在 AgiBot D1 Edu 上完成 26/30 次试验（86.7%），其中六项固定任务各跑五次；评估不包含通用 VLM 调用。
+
+---
+
+### 4. 局限性
+{: id="4-局限性-51"}
+
+实机评估仅覆盖一台机器人、一个环境中的六项固定英语任务，不能据此判断跨建筑、机器人形态或任务分布的泛化能力。训练数据含模型生成指令与困难度标签，执行纠正依赖仿真路线和控制器质量；VLM协作尚未在实机上验证。
+
+---
+
 # 参考资料
 {: id="参考资料"}
 
@@ -7351,6 +7451,7 @@ $$P_{\text{model}} = 1 - \beta_t = \alpha^{t/T}$$
 48. **RSI-Nav** (2026). 让同一个导航模型“写指令—走一遍—筛数据—立即更新”，使合成监督随策略一起进化. arXiv: [2610.15782](https://arxiv.org/abs/2610.15782)
 49. **SimpleVLN** (2026). 不改架构，原生 MLLM 也能做到 VLN 前沿. arXiv: [2610.23203](https://arxiv.org/abs/2610.23203)
 50. **Efficient-VLN** (2025). A Simple yet Strong Baseline for Efficient Vision-Language Navigation. arXiv: [2512.10310](https://arxiv.org/abs/2512.10310)
+51. **NavBrain-VLN** (2026). 让导航策略在训练中从执行错误学习，并在推理时按需请求协助. arXiv: [2612.05398](https://arxiv.org/abs/2612.05398)
 {: .paper-references}
 
 
@@ -7421,6 +7522,7 @@ $$P_{\text{model}} = 1 - \beta_t = \alpha^{t/T}$$
     { m: "RSI-Nav", t: ['端到端', '数据增强', '连续环境', '实机部署'] },
     { m: "SimpleVLN", t: ['端到端', '强化学习', '连续环境', '实机部署'] },
     { m: "Efficient-VLN", t: ['端到端', '加速优化', '连续环境'] },
+    { m: "NavBrain-VLN", t: ['强化学习', '连续环境', '实机部署'] },
   ];
 
   // 其余两篇文章的论文清单。各篇的 .paper-section 只在本页存在，

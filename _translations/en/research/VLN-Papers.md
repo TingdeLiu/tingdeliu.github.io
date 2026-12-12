@@ -15,14 +15,14 @@ comments: false
 author: Tingde Liu
 toc: true
 toc_expand: 2
-excerpt: "50 detailed readings on instruction-following VLN, with benchmark leaderboards, technical comparisons, methods, experiments, and limitations."
+excerpt: "51 detailed readings on instruction-following VLN, with benchmark leaderboards, technical comparisons, methods, experiments, and limitations."
 ---
 
 
 
 > This collection accompanies the [VLN survey](/en/VLN-Survey/) with detailed readings on instruction-following navigation and its supporting foundations.
 >
-> It covers 50 representative methods, benchmarks, and foundational works. Goal navigation, agentic navigation, and supporting work on locomotion and mobile manipulation appear in [Goal Navigation](/en/VLN-Papers-Extended/) and [Agentic Navigation](/en/Agentic-Navigation-Papers/). The collections are organized by research focus and reading sequence; publication status is not the sole criterion.
+> It covers 51 representative methods, benchmarks, and foundational works. Goal navigation, agentic navigation, and supporting work on locomotion and mobile manipulation appear in [Goal Navigation](/en/VLN-Papers-Extended/) and [Agentic Navigation](/en/Agentic-Navigation-Papers/). The collections are organized by research focus and reading sequence; publication status is not the sole criterion.
 
 > Instruction-following leaderboards and cross-method comparisons remain here. Readings focused on agent systems or goal navigation live in their respective collections; paper names in the tables link directly to those readings.
 
@@ -51,11 +51,15 @@ Continuous environment · English commands · val-unseen (1839 items in total)
 |:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
 | [ScoutNav (four views · Astra)](/en/Agentic-Navigation-Papers/#scoutnav) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">100-episode subset</span> | 2026 | Training-free | GPT-6-Astra + Qwen3.8-27B | 86.0 | 66.1 | 2.8 | 88.0 | [Yes](https://github.com/BBYL9413/ScoutNav) |
 | [Navigent (multi-view)](/en/Agentic-Navigation-Papers/#navigent) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | Training-free | GPT-6 | **84.0** | 72.9 | 2.22 | 86.1 | [Yes](https://github.com/MarsLab-Navigent/Navigent) |
-| [NavGPT-3 (four views · Astra)](/en/Agentic-Navigation-Papers/#navgpt-3) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | Trained | GPT-6-Astra/Qwen3-VL-8B | 81.51 | 70.42 | **2.18** | **86.99** | [Yes](https://github.com/metacognitionai/NavGPT-3) |
+| [NavBrain-VLN (panoramic)](#navbrain-vln) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span><sup>†</sup> | 2026 | Trained | Qwen3.5-9B | 82.5 | **75.9** | **1.55** | 86.4 | No |
+| [NavGPT-3 (four views · Astra)](/en/Agentic-Navigation-Papers/#navgpt-3) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | Trained | GPT-6-Astra/Qwen3-VL-8B | 81.51 | 70.42 | 2.18 | **86.99** | [Yes](https://github.com/metacognitionai/NavGPT-3) |
 | [GPT-6-Astra (monocular · ultra)](/en/Agentic-Navigation-Papers/#gpt-6-astra) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">100-episode subset</span> | 2026 | Training-free | GPT-6-Astra | 81.3 | 71.5 | 2.9 | 83.7 | No |
+| [NavBrain-VLN (monocular)](#navbrain-vln) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span><sup>†</sup> | 2026 | Trained | Qwen3.5-9B | 79.5 | 69.8 | 1.94 | 85.1 | No |
+| [NavBrain-VLN (panoramic)](#navbrain-vln) | 2026 | Trained | Qwen3.5-9B | 79.3 | 73.1 | 2.50 | 83.9 | No |
 | [ScoutNav (four views · Gemini)](/en/Agentic-Navigation-Papers/#scoutnav) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">100-episode subset</span> | 2026 | Training-free | Gemini-3.8-Flash + Qwen3.8-27B | 79.0 | 57.7 | 3.6 | 86.0 | [Yes](https://github.com/BBYL9413/ScoutNav) |
-| [Robostral Navigate (monocular)](#robostral-navigate) | 2026 | Trained | Mistral-8B | 77.4 | **74.2** | 3.20 | 81.3 | No |
+| [Robostral Navigate (monocular)](#robostral-navigate) | 2026 | Trained | Mistral-8B | 77.4 | 74.2 | 3.20 | 81.3 | No |
 | [SimpleVLN (monocular)](#simplevln) | 2026 | Trained | Qwen3.5-9B | 76.7 | 72.6 | 2.63 | 84.1 | No |
+| [NavBrain-VLN (monocular)](#navbrain-vln) | 2026 | Trained | Qwen3.5-9B | 76.5 | 67.0 | 2.82 | 83.0 | No |
 | [GPT-6-Astra (monocular · medium)](/en/Agentic-Navigation-Papers/#gpt-6-astra) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">100-episode subset</span> | 2026 | Training-free | GPT-6-Astra | 75.7 | 65.6 | 3.0 | 80.7 | No |
 | [NavGPT VLA 8B (four views)](/en/Agentic-Navigation-Papers/#navgpt-3) | 2026 | Trained | Qwen3-VL-8B | 74.51 | 68.54 | 3.29 | 80.19 | [Yes](https://github.com/metacognitionai/NavGPT-3) |
 | [Efficient-VLN (monocular)](#efficient-vln) | 2025 | Trained | Qwen3-VL-8B | 73.2 | 65.0 | 3.29 | 78.2 | No |
@@ -130,9 +134,13 @@ Continuous environment · Multilingual commands (English/Hindi/Telugu) · val-un
 
 | Model | Year | Paradigm | Base model | SR ↑ | SPL ↑ | NE ↓ | OSR ↑ | Open source |
 |:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
-| [NavGPT-3 (four views · Astra)](/en/Agentic-Navigation-Papers/#navgpt-3) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | Trained | GPT-6-Astra/Qwen3-VL-8B | **90.43** | **74.31** | **1.56** | – | [Yes](https://github.com/metacognitionai/NavGPT-3) |
+| [NavGPT-3 (four views · Astra)](/en/Agentic-Navigation-Papers/#navgpt-3) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | Trained | GPT-6-Astra/Qwen3-VL-8B | **90.43** | 74.31 | **1.56** | – | [Yes](https://github.com/metacognitionai/NavGPT-3) |
+| [NavBrain-VLN (panoramic)](#navbrain-vln) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span><sup>†</sup> | 2026 | Trained | Qwen3.5-9B | 87.7 | 74.7 | 1.65 | – | No |
 | [Navigent (multi-view)](/en/Agentic-Navigation-Papers/#navigent) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | Training-free | GPT-6 | 86.0 | 69.1 | 1.92 | – | [Yes](https://github.com/MarsLab-Navigent/Navigent) |
+| [NavBrain-VLN (panoramic)](#navbrain-vln) | 2026 | Trained | Qwen3.5-9B | 83.8 | **75.9** | 2.08 | – | No |
+| [NavBrain-VLN (monocular)](#navbrain-vln) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span><sup>†</sup> | 2026 | Trained | Qwen3.5-9B | 82.2 | 63.5 | 2.14 | – | No |
 | [SimpleVLN (monocular)](#simplevln) | 2026 | Trained | Qwen3.5-9B | 80.1 | 69.9 | 2.51 | – | No |
+| [NavBrain-VLN (monocular)](#navbrain-vln) | 2026 | Trained | Qwen3.5-9B | 78.7 | 61.0 | 2.60 | – | No |
 | [NavGPT VLA 8B (four views)](/en/Agentic-Navigation-Papers/#navgpt-3) | 2026 | Trained | Qwen3-VL-8B | 78.19 | 68.98 | 3.05 | – | [Yes](https://github.com/metacognitionai/NavGPT-3) |
 | [Qwen-RobotNav (panoramic)](#qwen-robotnav) | 2026 | Trained | Qwen3-VL-8B | 76.5 | 65.7 | 3.58 | – | No |
 | [Efficient-VLN (monocular)](#efficient-vln) | 2025 | Trained | Qwen3-VL-8B | 75.6 | 60.0 | 3.18 | – | No |
@@ -333,7 +341,7 @@ Note: each row uses the numbers reported in its own paper; CMA is the baseline t
 ## Component adoption matrix
 {: id="要素打勾矩阵"}
 
-To compare the technical recipes of **leading models with R2R-CE SR ≥ 60%**, the table below records components for all 29 entries with SR ≥ 60% in leaderboard ①, each checked against its paper. Qwen-RobotNav's panoramic / monocular configurations and NavGPT-3's full system / standalone VLA 8B are listed separately, and SR is shown to one decimal place. Gray subset results, such as R2R-CE-100, have too few samples and use different evaluation protocols, so they are excluded from the matrix. See the note below.
+To compare the technical recipes of **leading models with R2R-CE SR ≥ 60%**, the table below records components for all 34 entries with SR ≥ 60% in leaderboard ①, each checked against its paper. Qwen-RobotNav's panoramic and different-size monocular configurations, NavGPT-3's full system and standalone VLA 8B, and NavBrain-VLN's monocular / panoramic and policy-only / collaborative configurations are listed separately. SR is shown to one decimal place. Gray subset results, such as R2R-CE-100, have too few samples and use different evaluation protocols, so they are excluded from the matrix. See the note below.
 
 **Judgment criteria:** Assess the configuration that produced the reported R2R-CE score. Components not disclosed in the paper are marked –.
 
@@ -354,38 +362,43 @@ To compare the technical recipes of **leading models with R2R-CE SR ≥ 60%**, t
 | Rank | Model | R2R-CE SR ↑ | Data scaling | Multi-view | Fast / slow | Agentic | Pixel grounding | Continuous actions | RL | DAgger / corrections | Context compression | Open source |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | [**Navigent**](/en/Agentic-Navigation-Papers/#navigent) (multi-view) | **84.0%** | – | ✓ | – | ✓ | ✓ | – | – | – | – | ✓ |
-| 2 | [**NavGPT-3**](/en/Agentic-Navigation-Papers/#navgpt-3) (four views · Astra) | **81.5%** | ✓ | ✓ | ✓ | ✓ | – | ✓ | – | ✓ | ✓ | ✓ |
-| 3 | [**Robostral Navigate**](#robostral-navigate) (monocular) | **77.4%** | ✓ | – | ✓ | – | ✓ | ✓ | ✓ | – | ✓ | – |
-| 4 | [**SimpleVLN**](#simplevln) (monocular) | **76.7%** | ✓ | – | – | – | – | – | ✓ | ✓ | – | – |
-| 5 | [**NavGPT VLA 8B**](/en/Agentic-Navigation-Papers/#navgpt-3) (four views) | **74.5%** | ✓ | ✓ | – | – | – | ✓ | – | ✓ | ✓ | ✓ |
-| 6 | [**Efficient-VLN**](#efficient-vln) (monocular) | **73.2%** | – | – | – | – | – | – | – | ✓ | ✓ | – |
-| 7 | [**Qwen-RobotNav**](#qwen-robotnav) (panoramic) | **72.1%** | ✓ | ✓ | – | – | – | ✓ | – | – | ✓ | – |
-| 8 | [**ABot-N1**](#abot-n1) (three cameras) | **70.9%** | ✓ | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ | – | – |
-| 9 | [**Image2Nav**](#image2sim) (180° FOV) | **70.3%** | ✓ | ✓ | – | – | – | – | – | ✓ | ✓ | ✓ |
-| 10 | [**GroundingVLN**](#groundingvln) (three cameras) | **69.9%** | – | ✓ | ✓ | – | ✓ | – | ✓ | – | – | – |
-| 11 | [**OmniNav**](#omninav) (multi-view) | **69.5%** | ✓ | ✓ | – | – | – | ✓ | – | – | ✓ | ✓ |
-| 12 | [**RSI-Nav**](#rsi-nav) (monocular) | **68.6%** | ✓ | – | – | – | – | – | – | – | – | ✓ |
-| 13 | [**LightNav-0**](#lightnav-0) (monocular) | **68.5%** | ✓ | – | – | – | ✓ | – | ✓ | ✓ | ✓ | ✓ |
-| 14 | [**AstraNav-World**](#astranav-world) (multi-view) | **67.9%** | – | ✓ | – | – | – | ✓ | – | – | – | ✓ |
-| 15 | [**SeekVLN**](#seekvln) (monocular, three views on demand) | **67.5%** | ✓ | – | – | – | – | – | ✓ | ✓ | – | – |
-| 16 | [**SEDualVLN**](#sedualvln) (monocular) | **67.3%** | – | – | ✓ | ✓ | – | – | – | ✓ | ✓ | – |
-| 17 | [**AgentVLN**](/en/Agentic-Navigation-Papers/#agentvln) (monocular) | **67.2%** | – | – | ✓ | ✓ | ✓ | – | – | – | – | ✓ |
-| 18 | [**Qwen-RobotNav**](#qwen-robotnav) (monocular) | **66.9%** | ✓ | – | – | – | – | ✓ | – | – | ✓ | – |
-| 19 | [**TAMP-Nav**](#tamp-nav) (multi-view) | **66.2%** | – | ✓ | ✓ | – | ✓ | – | ✓ | – | ✓ | ✓ |
-| 20 | [**Dual-Anchoring**](#dual-anchoring) (monocular) | **65.6%** | ✓ | – | – | – | – | – | – | ✓ | ✓ | – |
-| 21 | [**AwareVLN**](#awarevln) (monocular) | **65.4%** | – | – | – | – | – | – | – | ✓ | – | ✓ |
-| 22 | [**CorrectNav**](#correctnav) (monocular) | **65.1%** | ✓ | – | – | – | – | – | – | ✓ | – | ✓ |
-| 23 | [**DualVLN**](#dualvln) (monocular) | **64.3%** | ✓ | – | ✓ | – | ✓ | ✓ | – | ✓ | ✓ | ✓ |
-| 24 | [**VLN-Cache**](#vln-cache) (monocular) | **63.1%** | ✓ | – | ✓ | – | ✓ | ✓ | – | ✓ | ✓ | – |
-| 25 | [**ReflectVLN**](/en/Agentic-Navigation-Papers/#reflectvln) (monocular) | **62.8%** | ✓ | – | ✓ | – | – | ✓ | – | ✓ | – | – |
-| 26 | [**NavFoM**](#navfom) (multi-view) | **61.7%** | ✓ | ✓ | – | – | – | ✓ | – | – | ✓ | – |
-| 27 | [**GA-VLN**](#ga-vln) (monocular) | **61.0%** | – | – | – | – | – | – | – | – | ✓ | ✓ |
-| 28 | [**HarnessVLN**](/en/Agentic-Navigation-Papers/#harnessvln) (monocular RGB-D) | **60.8%** | – | – | ✓ | ✓ | ✓ | – | – | – | ✓ | – |
-| 29 | [**JanusVLN**](#janusvln) (monocular) | **60.5%** | ✓ | – | – | – | – | – | – | ✓ | ✓ | ✓ |
-| **Statistics** | **Component adoption** | **Highest 84.0%** | **19/29 (66%)** | **11/29 (38%)** | **11/29 (38%)** | **5/29 (17%)** | **10/29 (34%)** | **12/29 (41%)** | **7/29 (24%)** | **16/29 (55%)** | **18/29 (62%)** | **15/29 (52%)** |
+| 2 | [**NavBrain-VLN**](#navbrain-vln) (panoramic + VLM-assisted) | **82.5%** | – | ✓ | ✓ | – | ✓ | – | ✓ | ✓ | – | – |
+| 3 | [**NavGPT-3**](/en/Agentic-Navigation-Papers/#navgpt-3) (four views · Astra) | **81.5%** | ✓ | ✓ | ✓ | ✓ | – | ✓ | – | ✓ | ✓ | ✓ |
+| 4 | [**NavBrain-VLN**](#navbrain-vln) (monocular + VLM-assisted) | **79.5%** | – | – | ✓ | – | ✓ | – | ✓ | ✓ | – | – |
+| 5 | [**NavBrain-VLN**](#navbrain-vln) (panoramic) | **79.3%** | – | ✓ | – | – | ✓ | – | ✓ | ✓ | – | – |
+| 6 | [**Robostral Navigate**](#robostral-navigate) (monocular) | **77.4%** | ✓ | – | ✓ | – | ✓ | ✓ | ✓ | – | ✓ | – |
+| 7 | [**SimpleVLN**](#simplevln) (monocular) | **76.7%** | ✓ | – | – | – | – | – | ✓ | ✓ | – | – |
+| 8 | [**NavBrain-VLN**](#navbrain-vln) (monocular) | **76.5%** | – | – | – | – | ✓ | – | ✓ | ✓ | – | – |
+| 9 | [**NavGPT VLA 8B**](/en/Agentic-Navigation-Papers/#navgpt-3) (four views) | **74.5%** | ✓ | ✓ | – | – | – | ✓ | – | ✓ | ✓ | ✓ |
+| 10 | [**Efficient-VLN**](#efficient-vln) (monocular) | **73.2%** | – | – | – | – | – | – | – | ✓ | ✓ | – |
+| 11 | [**Qwen-RobotNav**](#qwen-robotnav) (panoramic) | **72.1%** | ✓ | ✓ | – | – | – | ✓ | – | – | ✓ | – |
+| 12 | [**ABot-N1**](#abot-n1) (three cameras) | **70.9%** | ✓ | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ | – | – |
+| 13 | [**Image2Nav**](#image2sim) (180° FOV) | **70.3%** | ✓ | ✓ | – | – | – | – | – | ✓ | ✓ | ✓ |
+| 14 | [**GroundingVLN**](#groundingvln) (three cameras) | **69.9%** | – | ✓ | ✓ | – | ✓ | – | ✓ | – | – | – |
+| 15 | [**OmniNav**](#omninav) (multi-view) | **69.5%** | ✓ | ✓ | – | – | – | ✓ | – | – | ✓ | ✓ |
+| 16 | [**RSI-Nav**](#rsi-nav) (monocular) | **68.6%** | ✓ | – | – | – | – | – | – | – | – | ✓ |
+| 17 | [**LightNav-0**](#lightnav-0) (monocular) | **68.5%** | ✓ | – | – | – | ✓ | – | ✓ | ✓ | ✓ | ✓ |
+| 18 | [**AstraNav-World**](#astranav-world) (multi-view) | **67.9%** | – | ✓ | – | – | – | ✓ | – | – | – | ✓ |
+| 19 | [**SeekVLN**](#seekvln) (monocular, three views on demand) | **67.5%** | ✓ | – | – | – | – | – | ✓ | ✓ | – | – |
+| 20 | [**SEDualVLN**](#sedualvln) (monocular) | **67.3%** | – | – | ✓ | ✓ | – | – | – | ✓ | ✓ | – |
+| 21 | [**AgentVLN**](/en/Agentic-Navigation-Papers/#agentvln) (monocular) | **67.2%** | – | – | ✓ | ✓ | ✓ | – | – | – | – | ✓ |
+| 22 | [**Qwen-RobotNav**](#qwen-robotnav) (monocular) | **66.9%** | ✓ | – | – | – | – | ✓ | – | – | ✓ | – |
+| 23 | [**TAMP-Nav**](#tamp-nav) (multi-view) | **66.2%** | – | ✓ | ✓ | – | ✓ | – | ✓ | – | ✓ | ✓ |
+| 24 | [**Qwen-RobotNav 8B**](#qwen-robotnav) (monocular) | **65.7%** | ✓ | – | – | – | – | ✓ | – | – | ✓ | – |
+| 25 | [**Dual-Anchoring**](#dual-anchoring) (monocular) | **65.6%** | ✓ | – | – | – | – | – | – | ✓ | ✓ | – |
+| 26 | [**AwareVLN**](#awarevln) (monocular) | **65.4%** | – | – | – | – | – | – | – | ✓ | – | ✓ |
+| 27 | [**CorrectNav**](#correctnav) (monocular) | **65.1%** | ✓ | – | – | – | – | – | – | ✓ | – | ✓ |
+| 28 | [**DualVLN**](#dualvln) (monocular) | **64.3%** | ✓ | – | ✓ | – | ✓ | ✓ | – | ✓ | ✓ | ✓ |
+| 29 | [**VLN-Cache**](#vln-cache) (monocular) | **63.1%** | ✓ | – | ✓ | – | ✓ | ✓ | – | ✓ | ✓ | – |
+| 30 | [**ReflectVLN**](/en/Agentic-Navigation-Papers/#reflectvln) (monocular) | **62.8%** | ✓ | – | ✓ | – | – | ✓ | – | ✓ | – | – |
+| 31 | [**NavFoM**](#navfom) (multi-view) | **61.7%** | ✓ | ✓ | – | – | – | ✓ | – | – | ✓ | – |
+| 32 | [**GA-VLN**](#ga-vln) (monocular) | **61.0%** | – | – | – | – | – | – | – | – | ✓ | ✓ |
+| 33 | [**HarnessVLN**](/en/Agentic-Navigation-Papers/#harnessvln) (monocular RGB-D) | **60.8%** | – | – | ✓ | ✓ | ✓ | – | – | – | ✓ | – |
+| 34 | [**JanusVLN**](#janusvln) (monocular) | **60.5%** | ✓ | – | – | – | – | – | – | ✓ | ✓ | ✓ |
+| **Statistics** | **Component adoption** | **Highest 84.0%** | **20/34 (59%)** | **13/34 (38%)** | **13/34 (38%)** | **5/34 (15%)** | **14/34 (41%)** | **13/34 (38%)** | **11/34 (32%)** | **20/34 (59%)** | **19/34 (56%)** | **15/34 (44%)** |
 {: .vln-component-matrix}
 
-Note: VLN-Cache is a training-free token-caching layer on DualVLN and inherits its other components. OmniNav uses only its fast system (VLM + waypoint regression head) for R2R / RxR; slow-system frontier exploration is used only for OVON, so the dual-system column is marked –. Qwen-RobotNav's collaboration with a high-level planning agent applies only to long-horizon tasks such as EQA; its R2R-CE score comes from the navigation model itself. System 1 in both Dual-Anchoring and SEDualVLN uses StreamVLN, inheriting its sliding-window KV and voxel pruning. HarnessVLN uses `ground_target` to locate a subgoal in an image region before querying depth. ABot-N1's 30M pretraining samples and DAgger rollouts, and Image2Nav's discrete outputs and online DAgger, are recorded from their respective arXiv papers.
+Note: NavBrain-VLN's four rows share one trained policy and use online RL with execution-grounded correction; only panoramic configurations count as multi-view, and only collaborative inference counts as fast/slow because the frozen generalist selects pixel subgoals on demand for the executor. The generalist returns KEEP / INTERVENE rather than dispatching external tools, so Agentic is marked –. Its 970,209 decision samples are below the 1M data-scaling threshold. Up to eight historical images are fixed history input, not token / KV compression under these criteria; the paper provides no code or weights. Qwen-RobotNav's high-level planner collaboration is used only for long-horizon tasks such as EQA, while its R2R-CE scores come from the navigation model itself; its 8B monocular result (65.7%) and 4B monocular result (66.9%) are listed separately. Other notes: VLN-Cache is a training-free token-caching layer on DualVLN and inherits its other components. OmniNav uses only its fast system (VLM + waypoint regression head) for R2R / RxR; slow-system frontier exploration is used only for OVON, so the dual-system column is marked –. System 1 in both Dual-Anchoring and SEDualVLN uses StreamVLN, inheriting its sliding-window KV and voxel pruning. HarnessVLN uses `ground_target` to locate a subgoal in an image region before querying depth. ABot-N1's 30M pretraining samples and DAgger rollouts, and Image2Nav's discrete outputs and online DAgger, are recorded from their respective arXiv papers.
 
 SeekVLN's classifications: C2PO is PPO post-training, so RL is marked ✓. The model directly outputs discrete text actions, while mode tokens control additional observation; this does not constitute a fast/slow dual system, Agentic architecture, or continuous action head under these criteria. It uses a monocular camera and adds left, front, and right views only during SEEK. The multiple-camera column is therefore marked – under the “multi-view or panoramic input at every step” criterion, which does not imply zero additional perception cost. All four R2R baseline metrics match the configuration with 1.6M extra samples in [Aux-Think Table 1](https://arxiv.org/html/2505.11886v4). **Based on this metric correspondence, we infer** that data scaling and DAgger data are inherited from the base model, and mark both ✓; SeekVLN does not separately identify the base checkpoint. Historical-frame sampling does not disclose a dedicated token / KV compression mechanism, so context compression is marked –. No code or weight link is provided in the paper, so open source is provisionally marked –.
 
@@ -404,54 +417,54 @@ Navigent uses a direction-labeled multi-view composite at every step. GPT-6 coor
 ## Analysis of adoption rates
 {: id="统计研判"}
 
-Divide the 29 entries into two tiers at 68% SR and compare component adoption:
+Divide the 34 entries into two tiers at 68% SR and compare component adoption:
 
-| Element | First tier (SR ≥ 68%, 13 entries) | Second tier (60%–68%, 16 entries) | Total (29 entries) |
+| Element | First tier (SR ≥ 68%, 17 entries) | Second tier (60%–68%, 17 entries) | Total (34 entries) |
 |:--|:--:|:--:|:--:|
-| Data scaling | 10/13 (77%) | 9/16 (56%) | 19/29 (66%) |
-| Multiple cameras | 8/13 (62%) | 3/16 (19%) | 11/29 (38%) |
-| Fast/slow dual system | 4/13 (31%) | 7/16 (44%) | 11/29 (38%) |
-| Agentic | 2/13 (15%) | 3/16 (19%) | 5/29 (17%) |
-| Pixel grounding | 5/13 (38%) | 5/16 (31%) | 10/29 (34%) |
-| Continuous action head | 6/13 (46%) | 6/16 (38%) | 12/29 (41%) |
-| **Reinforcement learning** | **5/13 (38%)** | **2/16 (12%)** | 7/29 (24%) |
-| DAgger / corrective data | 7/13 (54%) | 9/16 (56%) | 16/29 (55%) |
-| Context compression | 8/13 (62%) | 10/16 (62%) | 18/29 (62%) |
-| Open source | 7/13 (54%) | 8/16 (50%) | 15/29 (52%) |
+| Data scaling | 10/17 (59%) | 10/17 (59%) | 20/34 (59%) |
+| Multiple cameras | 10/17 (59%) | 3/17 (18%) | 13/34 (38%) |
+| Fast/slow dual system | 6/17 (35%) | 7/17 (41%) | 13/34 (38%) |
+| Agentic | 2/17 (12%) | 3/17 (18%) | 5/34 (15%) |
+| Pixel grounding | 9/17 (53%) | 5/17 (29%) | 14/34 (41%) |
+| Continuous action head | 6/17 (35%) | 7/17 (41%) | 13/34 (38%) |
+| **Reinforcement learning** | **9/17 (53%)** | **2/17 (12%)** | 11/34 (32%) |
+| DAgger / corrective data | 11/17 (65%) | 9/17 (53%) | 20/34 (59%) |
+| Context compression | 8/17 (47%) | 11/17 (65%) | 19/34 (56%) |
+| Open source | 7/17 (41%) | 8/17 (47%) | 15/34 (44%) |
 
 > These comparisons show correlations within leading models. Gains attributable to a component must be assessed through each paper's ablations.
 
-1. **RL adoption still differs between tiers, but RL is not required for the first tier (38% vs 12%):**
-   - Five of the 13 first-tier entries use navigation RL post-training: Robostral uses CISPO, SimpleVLN uses DAPO, ABot-N1 uses GRPO, GroundingVLN uses GEAR, and LightNav-0 uses GRPO. The second tier includes SeekVLN and TAMP-Nav among 16 entries. NavGPT-3, the standalone NavGPT VLA 8B, Efficient-VLN, and RSI-Nav use no navigation RL post-training and reach the first tier with 81.51%, 74.51%, 73.2%, and 68.6%; the general-purpose Planner called by the full system does not count as navigation RL in this column.
+1. **RL adoption still differs between tiers, but RL is not required for the first tier (53% vs 12%):**
+   - Nine of the 17 first-tier entries use navigation RL post-training: Robostral uses CISPO, SimpleVLN uses DAPO, ABot-N1 uses GRPO, GroundingVLN uses GEAR, LightNav-0 uses GRPO, and NavBrain-VLN contributes four evaluated configurations. The second tier still includes SeekVLN and TAMP-Nav among 17 entries. NavGPT-3, the standalone NavGPT VLA 8B, Efficient-VLN, and RSI-Nav use no navigation RL post-training and reach the first tier with 81.51%, 74.51%, 73.2%, and 68.6%; the general-purpose Planner called by the full system does not count as navigation RL in this column.
    - Controlled ablations provide stronger evidence: removing GEAR reduces GroundingVLN SR from 69.9% to 57.2%, and replacing it with a naive 2D pixel-distance reward gives 66.2%. SimpleVLN runs 40 DAPO steps on synthesized tasks, raising Qwen3-VL-4B from 65.4% to 73.8% R2R-CE SR, and its binary success reward beats an SPL reward (70.1% vs 68.9% under GRPO). On SeekVLN's 613-route deduplicated subset, removing counterfactual rewards reduces SR from 68.5% to 65.1%. These subset scores are not directly comparable with the full leaderboard.
    - Geometric rewards can supervise pixel targets and continuous waypoints, and can also train active observation through geodesic-distance changes after discrete actions. The RL checkmark records only adoption, not reward design or training quality.
 2. **Spatial-target outputs are more common in the first tier, but standalone policies and full systems should be read separately:**
-   - Nine of the 13 first-tier entries use pixel targets or continuous waypoints. Navigent uses pixel anchors for execution checks and discrete primitives for motion. The other four output discrete actions: SimpleVLN reaches 76.7% with monocular RGB and discrete action chunks, Efficient-VLN likewise reaches 73.2% with monocular discrete action chunks, Image2Nav uses 10M synthetic trajectories and a 180° field of view, and RSI-Nav reaches 68.6% with monocular RGB and policy-synchronized synthetic supervision. The corresponding proportion in the second tier is 9/16; the other seven are discrete-action models, the highest being SeekVLN at 67.5%.
-   - Continuous action heads appear in 6/13 (46%) versus 6/16 (38%), and pixel grounding in 5/13 (38%) versus 5/16 (31%). NavGPT-3's continuous waypoints come from the VLA, while the Planner itself chooses tools and language instructions; the LocateAnything grounding data used in training do not make it a pixel-target navigation interface.
+   - Thirteen of the 17 first-tier entries use pixel targets or continuous waypoints. Navigent uses pixel anchors for execution checks and discrete primitives for motion, and all four NavBrain-VLN configurations predict pixel goals. The other four output discrete actions: SimpleVLN reaches 76.7% with monocular RGB and discrete action chunks, Efficient-VLN likewise reaches 73.2% with monocular discrete action chunks, Image2Nav uses 10M synthetic trajectories and a 180° field of view, and RSI-Nav reaches 68.6% with monocular RGB and policy-synchronized synthetic supervision. In the second tier, 10/17 use spatial targets or continuous waypoints; the other seven are discrete-action models, the highest being SeekVLN at 67.5%.
+   - Continuous action heads appear in 6/17 (35%) versus 7/17 (41%), and pixel grounding in 9/17 (53%) versus 5/17 (29%). NavBrain-VLN maps image-coordinate targets through depth to an environment-specific executor. NavGPT-3's continuous waypoints come from the VLA, while the Planner itself chooses tools and language instructions; the LocateAnything grounding data used in training do not make it a pixel-target navigation interface.
    - Measurable output interfaces make spatial rewards easier to use, but SeekVLN shows that discrete text actions can also learn from subsequent environment changes, and SimpleVLN pushes a discrete action-chunk policy past 76% with only a binary task-success reward. The relationship between interface and RL cannot be explained by cross-paper adoption rates alone.
 3. **Large-scale data coverage is a common condition for high scores, while data quality and source composition also change results:**
-   - In the first tier, 10/13 (77%) use at least 1M training samples or trajectories: the two NavGPT-3 rows share about 19.28M effective records, SimpleVLN pools expert demonstrations from R2R, RxR, and ScaleVLN, and others include ABot-N1's 30M, Qwen-RobotNav's 15.6M, Image2Nav's 10M, OmniNav's 9.2M, Robostral's 2.4M, and LightNav-0's 4K+ hours of simulation data. RSI-Nav's recursive stage produces about 2.5M instruction-following samples and 1.1M instruction-generation samples; the two cannot be added as a count of independent trajectories.
+   - In the first tier, 10/17 (59%) use at least 1M training samples or trajectories: the two NavGPT-3 rows share about 19.28M effective records, SimpleVLN pools expert demonstrations from R2R, RxR, and ScaleVLN, and others include ABot-N1's 30M, Qwen-RobotNav's 15.6M, Image2Nav's 10M, OmniNav's 9.2M, Robostral's 2.4M, and LightNav-0's 4K+ hours of simulation data. RSI-Nav's recursive stage produces about 2.5M instruction-following samples and 1.1M instruction-generation samples; the two cannot be added as a count of independent trajectories. NavBrain-VLN uses 970,209 decisions in each of its four R2R configurations, below the 1M threshold; the additional Qwen-RobotNav 8B monocular row in the second tier uses the paper's 15.6M mixed training samples.
    - As NavGPT VLA 8B's cumulative training mixture grows from 1.70M to 19.28M, its R2R-CE SR rises from 65.3% to 74.51%. Each stage changes data quantity and task composition together, so not all of the gain can be attributed to sample count. Its 19.28M also includes different views and augmented versions of the same route, so it is not a count of independent trajectories.
    - Efficient-VLN reaches 73.2% with only 106K samples (30K of them self-collected DAgger trajectories), GroundingVLN reaches 69.9% with 188K samples, and TAMP-Nav reaches 66.2% with 90K synthetic cold-start trajectories plus two-stage GRPO; these remain references for reducing data requirements. Beyond SeekVLN's 111K new FRG samples, it also inherits the base model's extra data and DAgger data, so its full training volume should not be written as 111K.
 4. **The first tier uses multiple cameras more often, but monocular methods also score highly:**
-   - Multi-view or panoramic inputs appear in 8/13 first-tier entries (62%) and 3/16 second-tier entries (19%). In within-model comparisons, Qwen-RobotNav 8B gives 72.1% panoramic versus 65.7% monocular, and 4B gives 69.5% versus 66.9%; NavFoM gives 61.7% with four views versus 56.2% with a single view. The two Qwen-RobotNav matrix rows take the best configuration of each setting, so subtracting them is not a same-model gain.
+   - Multi-view or panoramic inputs appear in 10/17 first-tier entries (59%) and 3/17 second-tier entries (18%). In within-model comparisons, Qwen-RobotNav 8B gives 72.1% panoramic versus 65.7% monocular, and 4B gives 69.5% versus 66.9%; NavFoM gives 61.7% with four views versus 56.2% with a single view. NavBrain-VLN reaches 79.3% with its panoramic policy and 76.5% with a single front view; with collaborative inference, the corresponding scores are 82.5% and 79.5%. These comparisons also change the inference mode, so the full difference cannot be attributed to camera coverage alone.
    - Navigent leads the full-split leaderboard at 84.0% SR with multi-view input, and NavGPT-3 reaches 81.51% using four views; Robostral's monocular 77.4%, SimpleVLN's monocular 76.7%, Efficient-VLN's monocular 73.2%, and LightNav-0's monocular 68.5% show that a wider field of view is not required for a high score. NavGPT-3's four-view simulation score and its forward-monocular Go2 deployment are also not the same evaluation configuration.
    - SeekVLN scans side views on demand with a monocular camera and reaches 73% SR with adaptive observation in a 100-task intervention experiment, above the 62% of observing every two steps. This is subset evidence for active perception and should not be mixed with the full leaderboard.
 5. **The value of dual systems and Agentic designs must be judged through within-system ablations:**
-   - Fast/slow dual systems appear in 4/13 first-tier entries (31%) and 7/16 second-tier entries (44%); Agentic designs in 2/13 (15%) versus 3/16 (19%). SimpleVLN reaches 76.7% SR through input organization and training changes, with no added module. Navigent and NavGPT-3 are the two first-tier Agentic entries. Their within-system ablations are the basis for evaluating the effects of tool use.
+   - Fast/slow dual systems appear in 6/17 first-tier entries (35%) and 7/17 second-tier entries (41%); Agentic designs in 2/17 (12%) versus 3/17 (18%). NavBrain-VLN's two collaborative rows count as dual-system entries under these criteria because the frozen VLM selects pixel subgoals for a separate executor. They are not Agentic entries because the VLM returns KEEP / INTERVENE rather than dispatching external tools. SimpleVLN reaches 76.7% SR through input organization and training changes, with no added module. Navigent and NavGPT-3 remain the two first-tier Agentic entries. Their within-system ablations are the basis for evaluating the effects of tool use.
    - Adding GPT-6 Astra and the full Harness to the same 8B VLA raises R2R-CE SR from 74.51% to 81.51% and RxR-CE from 78.19% to 90.43%, while also adding a remote Planner, route evidence, maps, backtracking, and their costs, so the gain cannot be attributed to the dual-system structure alone.
    - In the 100-task tool ablation, Astra already reaches 83% SR with maps and backtracking and no VLA, while the full configuration with the VLA reaches 82%. The VLA's direct value is cutting the action-inference interval to an average of 0.78 seconds and reducing planning rounds. Reviewing every 16 steps raises another configuration's SR from 77% to 83%, but increases cumulative tokens about 12.9 times, so more frequent supervision should not be treated as a cost-free accuracy gain.
    - Navigent reaches 84.0% full-split SR with a frozen GPT-6. With prompts fixed on Open-Nav100, enabling geometry checks and route review together raises SR from 77% to 82%. Those 5 points reflect the combined change. HarnessVLN reaches 60.8% SR as a training-free method, but with SPL 43.5; outside the matrix, GPT-6-Astra also scores highly with a fixed monocular interface on R2R-CE-100. Results from different base models and evaluation sets are suited to forming hypotheses, not to replacing matched comparisons.
 6. **DAgger and context compression are widespread; specific mechanisms explain more than checkmarks:**
-   - DAgger / corrective data appear in 7/13 first-tier entries (54%) and 9/16 second-tier entries (56%), 16/29 (55%) overall; context compression in 8/13 (62%) versus 10/16 (62%), 18/29 (62%) overall. Neither alone explains the SR tier, but DAgger is the largest single step in SimpleVLN's data ablation (+7.5 points on R2R-CE and +8.1 on RxR-CE). Efficient-VLN's ablation also points to data scheduling: replacing fixed-ratio DAgger with Adaptive DAgger that decays over steps (letting the model drive early and handing over to the expert later) raises R2R-CE SR from 60.3% to 67.8% and RxR-CE from 63.8% to 75.6%.
+   - DAgger / corrective data appear in 11/17 first-tier entries (65%) and 9/17 second-tier entries (53%), 20/34 (59%) overall; context compression appears in 8/17 (47%) versus 11/17 (65%), 19/34 (56%) overall. NavBrain-VLN's four rows count as DAgger because training uses policy rollouts and verified correction data. Its fixed history of up to eight images does not include explicit token compression or KV reuse. Neither component alone explains the SR tier, but DAgger is the largest single step in SimpleVLN's data ablation (+7.5 points on R2R-CE and +8.1 on RxR-CE). Efficient-VLN's ablation also points to data scheduling: replacing fixed-ratio DAgger with Adaptive DAgger that decays over steps (letting the model drive early and handing over to the expert later) raises R2R-CE SR from 60.3% to 67.8% and RxR-CE from 63.8% to 75.6%.
    - NavGPT VLA relabels DAgger off-route states to supervise the shortest-path direction from the current position to the goal; Codec shifts image resolution under a budget constraint toward history observations that change more, and matches the position-based allocation rule when capacity is sufficient.
    - Other context mechanisms include JanusVLN's sliding-window KV, GA-VLN's BEV pooling, TAMP-Nav's keyframes and STI tokens, Efficient-VLN's pre-rotation KV cache and packed-training prefix sharing, LightNav-0's slow/fast history compression, and HarnessVLN's bounded working memory and graph retrieval. They act at different points and should not be treated as equivalent algorithms just because they share a checkmark.
 7. **The first tier now has higher-scoring public implementations, but reproduction scope still needs checking:**
-   - In this matrix, open-source availability is 7/13 (54%) in the first tier and 8/16 (50%) in the second. The two NavGPT rows come from the same paper and share the VLA; the statistics count entries, not independent models or experiments.
+   - In this matrix, open-source availability is 7/17 (41%) in the first tier and 8/17 (47%) in the second. The two NavGPT rows and four NavBrain-VLN rows each come from a single paper; the statistics count evaluation entries, not independent models or experiments.
    - The [NavGPT-3 official repository](https://github.com/metacognitionai/NavGPT-3) publishes VLA inference, the Harness, simulation evaluation, and configurations, supporting reproduction of the standalone VLA as well as study of the full system. The full system still depends on a remote Planner, so public code does not mean that all runtime costs and deployment components are open.
    - The ZEOS-based Unitree deployment runtime code is still to be released separately, so simulation evaluation and real-robot thread preemption should be reproduced separately. Image2Nav, OmniNav, and LightNav-0 remain leading references with public implementations, and the open-source column for other entries keeps its earlier review records.
 
-**Summary:** Comparing these 29 entries still shows only correlation; some entries share models or training data, so adoption rates should not be read as component contributions. Navigent reaches 84.0% SR on the full split with multi-view observations, geometric execution checks, backtracking, and a frozen GPT-6. NavGPT-3 builds an inspectable, backtrackable execution interface on the same VLA and reaches 81.51% SR with its four-view full system; it also shows that dual-system control frequency, the corrective ability of a toolchain, and the context cost of route review must be evaluated separately. SeekVLN's active observation and RSI-Nav's closed synthetic-supervision loop show, respectively, that discrete actions can also use geometric feedback and that a monocular discrete-action policy can reach the first tier through better data. SimpleVLN goes further, reaching 76.7% with an unmodified native MLLM trained through IL–DAgger–RL, which suggests that gains from added modules should be judged against a native baseline trained with an equally strong pipeline. Efficient-VLN reaches 73.2% without RL or data scaling, relying only on DAgger scheduling and training–inference alignment (the action-isolating mask), a counterexample to the correlation that "the first tier relies on data scaling". GPT-6-Astra's high score outside the matrix still comes from a 100-episode subset; it should be kept as a signal of general-model navigation ability, not mixed with full results. NavGPT-3's approach to the RxR human baseline should also note that humans used a discrete environment, rather than claiming navigation is solved under the same real-robot protocol.
+**Summary:** Comparing these 34 entries still shows correlations, not component contributions, and several entries share a model or training data. NavBrain-VLN's panoramic policy with on-demand VLM assistance reaches 82.5% SR on R2R-CE, while the policy alone reaches 79.3%; its training uses online RL and rollout correction, but its 970,209 decision samples remain below the matrix's data-scaling threshold. Navigent reaches 84.0% SR on the full split with multi-view observations, geometric execution checks, backtracking, and a frozen GPT-6. NavGPT-3 builds an inspectable, backtrackable execution interface on the same VLA and reaches 81.51% SR with its four-view full system; it also shows that dual-system control frequency, the corrective ability of a toolchain, and the context cost of route review must be evaluated separately. SeekVLN's active observation and RSI-Nav's closed synthetic-supervision loop show, respectively, that discrete actions can also use geometric feedback and that a monocular discrete-action policy can reach the first tier through better data. SimpleVLN goes further, reaching 76.7% with an unmodified native MLLM trained through IL–DAgger–RL, which suggests that gains from added modules should be judged against a native baseline trained with an equally strong pipeline. Efficient-VLN reaches 73.2% without RL or data scaling, relying only on DAgger scheduling and training–inference alignment (the action-isolating mask), a counterexample to the correlation that "the first tier relies on data scaling". GPT-6-Astra's high score outside the matrix still comes from a 100-episode subset; it should be kept as a signal of general-model navigation ability, not mixed with full results. NavGPT-3's approach to the RxR human baseline should also note that humans used a discrete environment, rather than claiming navigation is solved under the same real-robot protocol.
 
 ---
 
@@ -7663,6 +7676,87 @@ Evaluation is limited to Habitat simulation, with no real-robot experiments. Usi
 
 ---
 
+## 51. NavBrain-VLN (2026)
+{: id="navbrain-vln"}
+———Training navigation from execution errors, with assistance on demand
+
+### Key takeaways
+{: id="精华-53"}
+
+Navigation training should not allocate updates from static difficulty labels alone. The policy should execute routes, expose its current errors, and shift learning toward the decisions it still gets wrong. NavBrain-VLN moves from supervised learning to execution-grounded correction and then to route-aware online reinforcement learning. At inference, the navigation policy stays in control by default and asks a frozen general-purpose VLM to review or briefly correct a proposal only when it emits CALL. The reported robot trials evaluate the trained navigation policy without VLM assistance.
+
+---
+
+### 1. Background and problem
+{: id="1-研究背景问题-52"}
+
+Continuous vision-and-language navigation (VLN) requires a robot to choose movement targets, pass intersections, and decide when to stop while following natural language instructions. A static training set cannot predict which decisions will remain difficult after the policy changes, while involving a large model at every step increases latency and call costs. The paper addresses these issues through training-time feedback and selective inference-time assistance.
+
+---
+
+### 2. Method and innovations
+{: id="2-主要方法创新点-50"}
+
+<div align="center">
+  <img src="/images/vln/NavBrain-VLN-overview.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1346/854" />
+<figcaption>System overview. Training proceeds through difficulty-guided supervision, execution-grounded correction, and route-aware online reinforcement learning. At inference, the policy can request review or up to three corrective pixel-goal decisions from a general-purpose VLM.</figcaption>
+</div>
+
+NavBrain-VLN combines a Navigation Policy, an optional General-Purpose VLM, and an environment-specific executor. Given the instruction, current image, and observation history, the policy outputs a normalized image-coordinate goal or STOP together with a binary CALL signal. Without CALL, its proposal is executed directly. With CALL, a frozen VLM returns KEEP to approve the cached proposal or INTERVENE with a replacement. Any intervention is limited to at most three high-level pixel-goal decisions, after which control returns to the policy.
+
+The handoff does not mean that the policy gives the whole task to another model. It always makes and caches a proposal first. The generalist only reviews that proposal or corrects it for a short, bounded interval, and an executor turns the accepted pixel goal into motion.
+
+```mermaid
+graph TD
+    A["Instruction + current image + observation history"] --> B["Navigation Policy: pixel goal or STOP + CALL"]
+    B --> C{"Request assistance?"}
+    C -- "No" --> E["Executor follows the policy goal"]
+    C -- "Yes" --> D["General-Purpose VLM: KEEP or INTERVENE"]
+    D --> E
+    E --> F["New observation and execution feedback"]
+    F --> B
+```
+
+The training corpus contains 970,209 instruction-conditioned decision samples from HM3D, MP3D, R2R, RxR, and ScaleVLN. Of these, 573,956 (59.2%) are self-generated HM3D/MP3D decisions. The Navigation Policy uses Qwen3.5-9B as its backbone, takes the instruction, current observation, and up to eight past front views, and predicts a pixel goal or STOP together with CALL. Corpus construction links trajectory execution, instruction writing, ground-truth waypoint projection, and difficulty annotation.
+
+<div align="center">
+  <img src="/images/vln/NavBrain-VLN-data-pipeline.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1346/713" />
+<figcaption>Training data sources and annotation pipeline. The 970,209 decision samples come from five sources; generated data also passes through trajectory execution, instruction writing, pixel-goal projection, and difficulty annotation.</figcaption>
+</div>
+
+**Stage 1: difficulty-guided supervised fine-tuning (SFT).** The input consists of instruction–trajectory decision pairs, ground-truth pixel goals, and offline difficulty labels. Hard decisions are oversampled so the model learns to predict executable goals or STOP, as well as initial CALL labels. Difficulty is explicitly annotated for 27.6% of labeled interior decisions. This stage reaches 69.0% SR on R2R-CE val-unseen.
+
+**Stage 2: execution-grounded correction.** The Stage 1 policy runs one collection sweep in Habitat, gathering states it actually visits rather than relying only on demonstration states. The system checks deviations from the remaining ground-truth route and triggers correction for large drift, invalid actions, spatial loops, or stopping far from the goal. At the start of a verified error event, a controller-validated ground-truth pixel goal replaces the proposal and receives a positive CALL label. Subsequent recovery steps receive ground-truth targets and negative CALL labels. The sweep retains 135,629 visited decisions and 6,618 verified corrections. The resulting policy reaches 73.3% SR.
+
+**Stage 3: route-aware online reinforcement learning.** At each state, the policy samples four candidate goals, executes one at random, and projects all four into physical paths on the navigation mesh. Candidates are grouped by route similarity, then the route-entropy weight is adjusted using the quality differences among route groups. This focuses learning on choices that change the physical route, such as taking the left or right branch, instead of treating every distinct pixel as a distinct decision.
+
+For a small example, suppose four pixel goals project to physical routes. A and B follow the same corridor, while C and D use the left and right exits at an intersection. The four image points form only three route choices after grouping: AB, C, and D. If route C is much longer because of an obstacle, the quality gate emphasizes avoiding it. One of the four goals is executed to produce a real successor state; the other three support a same-state comparison.
+
+The paper visualizes one hundred sampled goals at the same decision state across training. Proposals are concentrated during SFT, spread after execution-grounded correction, and accompany a changed executed trajectory after online RL. Colors show the dispersion of goals projected onto the horizontal plane. This is an illustrative training example, not an aggregate result across all scenes.
+
+<div align="center">
+  <img src="/images/vln/NavBrain-VLN-route-evolution.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:657/676" />
+<figcaption>Behavior across the three training stages. The left panels show executed trajectories; the right panels show one hundred candidate pixel goals at a selected decision and their horizontal-plane dispersion.</figcaption>
+</div>
+
+The training signals combine autoregressive supervision for pixel goals and STOP with an auxiliary CALL objective. Stage 2 upweights verified correction examples, while Stage 3 uses route-quality-weighted policy optimization. The report does not define one unified loss for all three stages, so these objectives are described separately. In ablations, full quality-gated weighting reaches 79.3% SR, above uniform online RL at 76.3% and physical route entropy alone at 77.2%.
+
+At inference, the policy proposes a goal and CALL signal. If it requests help, the frozen generalist receives the instruction, synchronized views, bounded history, cached goal, and recent controller feedback. It returns KEEP or INTERVENE, and the executor maps the accepted pixel target to a waypoint using depth and camera pose. Habitat uses a simulator controller, while physical deployment uses depth projection, Nav2, and the robot chassis. The paper evaluates VLM-assisted inference only in simulation.
+
+---
+
+### 3. Core results and findings
+{: id="3-核心结果发现-51"}
+
+The panoramic Navigation Policy reaches 79.3% SR and 73.1% SPL on R2R-CE val-unseen, and 83.8% SR and 75.9% SPL on RxR-CE. With Collaborative Inference, SR rises to 82.5% and 87.7%, respectively; these are Habitat simulation results. The route-quality-weighted online RL ablation also outperforms uniform RL and route entropy alone. In a separate real-robot evaluation, the single-front-view policy succeeds in 26 of 30 trials (86.7%) on an AgiBot D1 Edu across six fixed tasks. Those trials do not use General-Purpose VLM calls.
+
+---
+
+### 4. Limitations
+{: id="4-局限性-51"}
+
+The robot evaluation covers six fixed English tasks on one platform and does not establish generalization across buildings, robot morphologies, or task distributions. The training data include model-generated instructions and difficulty labels, and correction depends on simulator routes and controller quality. Collaborative Inference has not been evaluated on a physical robot.
+
 # References
 {: id="参考资料"}
 
@@ -7739,6 +7833,7 @@ The following table organizes papers with publication information tagged by conf
 48. **RSI-Nav** (2026). Generate instructions, execute them, filter the data, and update immediately so that synthetic supervision evolves with the policy. arXiv: [2610.15782](https://arxiv.org/abs/2610.15782)
 49. **SimpleVLN** (2026). Frontier VLN from a native MLLM, without architectural changes. arXiv: [2610.23203](https://arxiv.org/abs/2610.23203)
 50. **Efficient-VLN** (2025). A Simple yet Strong Baseline for Efficient Vision-Language Navigation. arXiv: [2512.10310](https://arxiv.org/abs/2512.10310)
+51. **NavBrain-VLN** (2026). A self-evolving and collaborative system for vision-language navigation. arXiv: [2612.05398](https://arxiv.org/abs/2612.05398)
 {: .paper-references}
 
 
@@ -7809,6 +7904,7 @@ The following table organizes papers with publication information tagged by conf
     { m: "RSI-Nav", t: ['End-to-end', 'Data augmentation', 'Continuous environments', 'Real-robot deployment'] },
     { m: "SimpleVLN", t: ['End-to-end', 'Reinforcement learning', 'Continuous environments', 'Real-robot deployment'] },
     { m: "Efficient-VLN", t: ['End-to-end', 'Inference optimization', 'Continuous environments'] },
+    { m: "NavBrain-VLN", t: ['Reinforcement learning', 'Continuous environments', 'Real-robot deployment'] },
   ];
 
 
