@@ -7680,6 +7680,8 @@ Evaluation is limited to Habitat simulation, with no real-robot experiments. Usi
 {: id="navbrain-vln"}
 ———Training navigation from execution errors, with assistance on demand
 
+📄 **Paper**: [arXiv:2612.05398](https://arxiv.org/abs/2612.05398)
+
 ### Key takeaways
 {: id="精华-53"}
 
