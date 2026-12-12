@@ -1103,7 +1103,19 @@ CityLoop 将在线地图导航、2D Gaussian Splatting 仿真和实体机器人�
 
 统一策略接口将在线导航服务、MatrixCity 2DGS 仿真和 Unitree G1 真机连接起来，并可对定位位置与朝向施加扰动。系统先解析用户请求并选定有效目的地，再获取全局路线；执行策略结合语言指令、短视觉历史、导航上下文和动作历史逐步导航。任务需在有效目的地附近主动输出停止动作才算成功。
 
+<div align="center">
+  <img src="/images/vln/CityLoop-sandbox.webp" width="90%" loading="lazy" alt="同一策略从地图获取路线，再用第一视角历史决定移动或停止。三个执行后端共享动作与终止接口。" />
+<figcaption>CityLoop 原文图 1。同一策略从地图获取路线，再用第一视角历史决定移动或停止。三个执行后端共享动作与终止接口。</figcaption>
+</div>
+
 RouteGround 以四类数据训练 Qwen3-VL-4B，分别针对导航上下文理解、关键点视觉定位、路线工具与第一视角冲突仲裁、完整路线闭环执行。反事实样本让模型练习在路线提示和可见道路证据不一致时作出选择。
+
+<div align="center">
+  <img src="/images/vln/CityLoop-curriculum.webp" width="90%" loading="lazy" alt="四列训练样本分别考察路线理解、路口视觉定位、工具与视觉冲突、整段路线执行。" />
+<figcaption>CityLoop 原文图 3。四列训练样本分别考察路线理解、路口视觉定位、工具与视觉冲突、整段路线执行。</figcaption>
+</div>
+
+地图提示转弯时，GPS 偏移可能让提示提前一个路口出现。此时可用刚经过的街景判断是否已经看到目标路口。表 3 的分阶段训练实验给出了判断依据：只训练路线理解和视觉定位时，中等扰动下关键点准确率为 16.6%；加入冲突样本后升至 61.0%。再加入完整路线，关键点准确率降至 59.0%，同一扰动下的闭环成功率却从 20.0% 升至 32.0%。项目若只保留路口分类分数，就会错过最后一阶段带来的收益。
 
 ### 3. 核心结果/发现
 {: id="cityloop-results"}
@@ -1138,7 +1150,19 @@ STEMFly 面向 OpenUAV 的长距离无人机指令导航，将 IMU 和深度线�
 
 STEMFly 每步接收前、左、右、下、后五路相机图像和 6-DoF 位姿，并预测相对位移航点。Sensor-Augmented Prompt Injection 将 IMU 与深度读数转换为语言提示；Temporal-Diversity Frame Selection 根据视觉差异筛选历史帧；Memory-Augmented Success Verification 在停止前检索成功轨迹的代表帧，与当前观察核验终止决定。
 
+<div align="center">
+  <img src="/images/vln/STEMFly-framework.webp" width="90%" loading="lazy" alt="SAPI 编码传感器状态，TDFS 挑选有差异的历史帧，MASV 用成功停靠的视觉记忆核验当前终点。" />
+<figcaption>STEMFly 原文图 1。SAPI 编码传感器状态，TDFS 挑选有差异的历史帧，MASV 用成功停靠的视觉记忆核验当前终点。</figcaption>
+</div>
+
 评测基于 OpenUAV 的多模态轨迹，论文对 Test Unseen Object 和 Test Unseen Map 分别采用原始与修订协议报告多次运行结果。成功要求终点距目标 20 m 内。
+
+<div align="center">
+  <img src="/images/vln/STEMFly-evaluation.webp" width="90%" loading="lazy" alt="同一飞行轨迹中，原协议把下视深度的小幅变化记为碰撞，修订协议允许继续飞向目标。" />
+<figcaption>STEMFly 原文图 2。同一飞行轨迹中，原协议把下视深度的小幅变化记为碰撞，修订协议允许继续飞向目标。</figcaption>
+</div>
+
+到达判定同时受模型和评测器影响。表 1 的未见物体测试中，原协议下 STEMFly 与 TravelUAV 的成功率分别为 30.31% 和 22.42%，相差 7.89 个百分点。换用修订协议，二者分别为 43.03% 和 36.25%，LongFly 为 43.87%。因此，复现时应在同一协议内比较模型，并将两种协议对同一轨迹的碰撞判定单独记录。模型识别终点的能力与评测器提前结束回合的频率，可以据此分开分析。
 
 ### 3. 核心结果/发现
 {: id="stemfly-results"}

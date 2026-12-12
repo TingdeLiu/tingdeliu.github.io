@@ -1096,7 +1096,19 @@ Urban navigation often evaluates global map routes, first-person visual recognit
 
 One policy interface connects an online navigation service, MatrixCity 2DGS simulation, and a Unitree G1 robot, with perturbations to localization position and heading. The system first resolves a user request to a valid destination and obtains a global route. During execution, the policy uses the instruction, a short visual history, navigation context, and action history. Success requires actively issuing a stop action within the valid destination threshold.
 
+<div align="center">
+  <img src="/images/vln/CityLoop-sandbox.webp" width="90%" loading="lazy" alt="A single policy receives a map route and uses recent egocentric views to move or stop. All three back ends share the action and termination interface." />
+<figcaption>Source: CityLoop, Fig. 1. A single policy receives a map route and uses recent egocentric views to move or stop. All three back ends share the action and termination interface.</figcaption>
+</div>
+
 RouteGround fine-tunes Qwen3-VL-4B on four capability groups covering navigation-context understanding, visual grounding at keypoints, arbitration between route tools and first-person evidence, and complete closed-loop route execution. Counterfactual samples teach the model to choose between route guidance and visible road evidence when they conflict.
+
+<div align="center">
+  <img src="/images/vln/CityLoop-curriculum.webp" width="90%" loading="lazy" alt="The four training sets cover route interpretation, grounding at junctions, conflicting guidance, and complete routes." />
+<figcaption>Source: CityLoop, Fig. 3. The four training sets cover route interpretation, grounding at junctions, conflicting guidance, and complete routes.</figcaption>
+</div>
+
+A GPS offset can trigger a turn cue one junction early. The recent street views let the policy check whether it has reached the intended junction. In Table 3, adding conflict examples raises medium-error keypoint accuracy from 16.6% to 61.0%. Adding full routes then lowers that score to 59.0% but raises closed-loop success under the same perturbation from 20.0% to 32.0%. Both measurements matter when selecting a training checkpoint.
 
 ### 3. Main results and findings
 {: id="cityloop-results"}
@@ -1131,7 +1143,19 @@ Long flights can lose pose changes and previously seen landmarks when the model 
 
 At each step, STEMFly receives front, left, right, downward, and rear camera images plus a 6-DoF pose, then predicts a relative displacement waypoint. Sensor-Augmented Prompt Injection converts IMU and depth readings into language prompts. Temporal-Diversity Frame Selection chooses historical frames based on visual differences. Memory-Augmented Success Verification retrieves representative frames from successful trajectories and compares them with the current view before stopping.
 
+<div align="center">
+  <img src="/images/vln/STEMFly-framework.webp" width="90%" loading="lazy" alt="SAPI encodes sensor state, TDFS selects visually distinct history frames, and MASV checks the current destination against visual memories of successful stops." />
+<figcaption>Source: STEMFly, Fig. 1. SAPI encodes sensor state, TDFS selects visually distinct history frames, and MASV checks the current destination against visual memories of successful stops.</figcaption>
+</div>
+
 Experiments use multimodal OpenUAV trajectories and report repeated runs on Test Unseen Object and Test Unseen Map under both the original and revised protocols. Success requires the final position to be within 20 m of the target.
+
+<div align="center">
+  <img src="/images/vln/STEMFly-evaluation.webp" width="90%" loading="lazy" alt="On the same flight, a small downward depth change triggers a collision under the original evaluator. The revised evaluator allows flight to continue." />
+<figcaption>Source: STEMFly, Fig. 2. On the same flight, a small downward depth change triggers a collision under the original evaluator. The revised evaluator allows flight to continue.</figcaption>
+</div>
+
+Both the model and the evaluator affect termination. On Test Unseen Object in Table 1, original-protocol success is 30.31% for STEMFly and 22.42% for TravelUAV, a difference of 7.89 percentage points. Under the revised protocol the scores are 43.03% and 36.25%, with LongFly at 43.87%. Compare models within each protocol and log both collision decisions on the same flight to distinguish goal recognition from early termination by the evaluator.
 
 ### 3. Main results and findings
 {: id="stemfly-results"}

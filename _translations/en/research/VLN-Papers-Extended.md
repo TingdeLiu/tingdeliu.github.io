@@ -3880,7 +3880,19 @@ Real fire experiments are dangerous and expensive, while common navigation bench
 
 FireWorld extracts object, geometry, and material properties from semantically annotated indoor 3D scenes. It generates fire plans from ignition locations, intensity, and random seeds, then propagates fire through voxels using a lightweight physics-inspired model linked to changes in temperature, smoke, and sensor observations. Hazard propagation is precomputed separately from online robot control to support scalable scenario generation.
 
+<div align="center">
+  <img src="/images/vln/FireNav-fireworld.webp" width="90%" loading="lazy" alt="FireWorld synchronizes a precomputed hazard timeline with robot poses and sensor sampling to generate observations at the current time." />
+<figcaption>Source: FireNav, Fig. 3. FireWorld synchronizes a precomputed hazard timeline with robot poses and sensor sampling to generate observations at the current time.</figcaption>
+</div>
+
 FireNav fuses RGB-D, thermal imaging, and mmWave radar into local hazard-aware representations, which are aggregated into a shared map. A global planner assigns exploration regions to robots, while local planners execute collision-free paths that account for hazard exposure. The benchmark contains 1,623 ObjectNav and PersonNav episodes across 36 indoor scenes, with extensible target categories.
+
+<div align="center">
+  <img src="/images/vln/FireNav-planning.webp" width="90%" loading="lazy" alt="Each robot fuses local observations. The global planner assigns search regions and local planning accounts for traversability and exposure." />
+<figcaption>Source: FireNav, Fig. 5. Each robot fuses local observations. The global planner assigns search regions and local planning accounts for traversability and exposure.</figcaption>
+</div>
+
+For a paired planner comparison, reuse the initial poses, target, and hazard timeline. A slower robot can then encounter thicker smoke because of its own trajectory, while the simulated fire evolves identically across runs. Table 1 reports 150.2 seconds to bake one timeline. A joint observation from two robots at 640 × 480 takes 74.85 ms in fast mode and 225.73 ms at full quality. Record the rendering mode when comparing runtimes.
 
 ### 3. Main results and findings
 {: id="3-核心结果发现-33"}

@@ -4099,7 +4099,19 @@ If a high-level vision-language model selects every primitive action, even a sma
 
 The outer S2 loop is a frozen general-purpose VLM. It reads the instruction, panoramic observations, route memory, and the previous execution report, then selects among tools for advancing, surveying in place, backtracking, climbing stairs, or arriving. The inner S1 loop is a compact navigation VLA that repeatedly reads refreshed RGB observations and predicts short action chunks under a high-level sub-instruction and reference view.
 
+<div align="center">
+  <img src="/images/vln/LoopVLN-harness.webp" width="90%" loading="lazy" alt="S2 selects a tool and a local goal. S1 predicts action chunks from refreshed views until execution monitoring hands control back to S2." />
+<figcaption>Source: LoopVLN, Fig. 2. S2 selects a tool and a local goal. S1 predicts action chunks from refreshed views until execution monitoring hands control back to S2.</figcaption>
+</div>
+
 During training, S1 uses perturbed subgoal starts, obstacle-recovery rollouts, expert-relabeled policy states, and explicit local-completion supervision. The harness monitors each step and stores odometry-measured movement separately from model-reported semantic progress. It returns control to S2 when the local goal is completed, execution is interrupted, or the action budget is exhausted.
+
+<div align="center">
+  <img src="/images/vln/LoopVLN-route-length.webp" width="90%" loading="lazy" alt="RxR success rates and high-level decisions per episode are grouped by route length, exposing the reasoning cost of longer routes." />
+<figcaption>Source: LoopVLN, Fig. 3. RxR success rates and high-level decisions per episode are grouped by route length, exposing the reasoning cost of longer routes.</figcaption>
+</div>
+
+Two failures can be tested separately: the executor keeps moving after drifting from its subgoal, or the reasoner fails to recover after a drift. In Table 5, a fixed initial plan with the same S1 weights achieves 44.0% success versus 78.0% with replanning. In Table 6, removing execution checks lowers success to 70.0%, and removing the report lowers it to 75.0%. These OpenNav-100 ablations use the best run. The separately reported 77.7% is a three-run mean.
 
 ### 3. Main results and findings
 {: id="3-核心结果发现-52"}
@@ -4136,7 +4148,19 @@ Lifelong goal navigation uses scene memory to propose targets, but a plausible r
 
 The Verification-Gated Decision Loop (VGDL) coordinates candidate assessment, goal-conditioned viewpoint grounding, and arrival validation. The system first decides whether a candidate merits a visit, finds a suitable viewpoint for inspecting it, and then verifies it from a fresh observation. Confirmation completes the request and records experience. Rejection excludes the checked snapshot and temporarily cools down the associated object, then triggers another candidate selection or exploration. A technical non-verdict is handled separately from semantic rejection.
 
+<div align="center">
+  <img src="/images/vln/PRUDENT-Nav-architecture.webp" width="90%" loading="lazy" alt="VGDL checks candidates and arrival views. DPEM retains experience across requests, and CAE ranks frontiers when exploration is needed." />
+<figcaption>Source: PRUDENT-Nav, Fig. 3. VGDL checks candidates and arrival views. DPEM retains experience across requests, and CAE ranks frontiers when exploration is needed.</figcaption>
+</div>
+
 Dual-Perspective Episodic Memory (DPEM) stores confirmed request-to-stop associations in a Query Bank and candidate-specific verification findings in Scene Notes. Reusing experience across requests still requires checking the current task. Cost-Aware Exploration balances frontier potential against navigation cost when selecting where to explore.
+
+<div align="center">
+  <img src="/images/vln/PRUDENT-Nav-rejection.webp" width="90%" loading="lazy" alt="After fresh evidence rules out candidate A, the agent updates eligibility and obtains a new close-up view at candidate C." />
+<figcaption>Source: PRUDENT-Nav, Fig. 1. After fresh evidence rules out candidate A, the agent updates eligibility and obtains a new close-up view at candidate C.</figcaption>
+</div>
+
+Verification has a travel cost. In Table 3, adding VGDL alone raises GOAT-Bench success from 69.78% to 74.46% while path-weighted success falls from 49.79% to 40.61%. Adding cost-aware exploration brings the two metrics to 77.70% and 51.44%. With cross-request memory they reach 81.65% and 55.50%. A replication can log candidate eligibility before and after each check, distance spent on verification, and reuse of successful stops in later requests.
 
 ### 3. Main results and findings
 {: id="3-核心结果发现-53"}
