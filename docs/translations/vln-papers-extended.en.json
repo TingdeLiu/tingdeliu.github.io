@@ -1,11 +1,11 @@
 {
   "source": "_posts/research/2026-01-06-VLN-Papers-ObjectNav.md",
   "translation": "_translations/en/research/VLN-Papers-Extended.md",
-  "reviewed_on": "2026-12-04",
-  "source_revision_date": "2026-12-04",
+  "reviewed_on": "2026-12-12",
+  "source_revision_date": "2026-12-12",
   "sections": {
-    "metadata": "8455e8173250e83925edf54b6f8deb25cf123ff3777d04f973780ff47589148b",
-    "introduction": "669a479f1367794e12d2c70add379d1f265831ad207bb9d75559011fabbefe53",
+    "metadata": "4964e647a209fcba04e78fa60833c6d154d6071f7dc4ae57a1222df70faf7026",
+    "introduction": "f29457ee71607ec772405947e31e205384c1c570713f946bb41e51acdaafa5da",
     "目标导航性能排行榜": "86451859b2afe949aa72380e68680c64d76f2a9e5ffe3e58bfe0b519fd047461",
     "④ 封闭类别物体目标 · ObjectNav（HM3D · MP3D · Gibson）": "9a84337f6ccb2e9933e3e3626a5629381db24d5e5aa906e0e1faf0676168ba88",
     "⑤ 开放词汇物体目标 · HM3D-OVON": "513af7d3ce4feea1ce15151232f40cc7dfd742fa1be3a2e5067215d8ce3af0fb",
@@ -194,8 +194,14 @@
     "paper:frontier-as-token / 2. 主要方法/创新点": "0c2d92bdfd31db5261a34d43f8ca0a3846693f2d9fb69d5dffc37ed69080ac0c",
     "paper:frontier-as-token / 3. 核心结果/发现": "5654d020f78463d75a431b9363fce8886867cbac8b4936c1008abd155724f036",
     "paper:frontier-as-token / 4. 局限性": "667b65c6e876dbc047206c9f1819fdce120b00f3fbefb453efcc3d0f2d5ec3fc",
+    "paper:firenav / 28. FireNav (2026)": "3cec57e3e901557ec20a3d2cced41aebb132c2b988ca20a3bd6d810e83f1020d",
+    "paper:firenav / 精华": "ff425c45ef4d221716d130a2473d594301e9fedf0102cedaac9a13eb928cd7b2",
+    "paper:firenav / 1. 研究背景/问题": "f4a4b7817605dedf5fc60c91fab7d3a116bfe70f15b4b3a70293394011476e2a",
+    "paper:firenav / 2. 主要方法/创新点": "b235ae8c23efb3a2a2097d19b656459e1e5889af5beeb55b36b0c1554fd9777f",
+    "paper:firenav / 3. 核心结果/发现": "0d5c4a07faeeed0413f6deabe7a437868db5aee277ca48ae53adb67631438ee9",
+    "paper:firenav / 4. 局限性": "87015300a62c0dc5a8923d31983e74fadeaf1bb88770270f70d2beab1e65b281",
     "参考资料": "c6909a34733f06b163d2f52bf177742b01cc4b7963a27bbf7c699ec4da5e31d1",
-    "论文引用": "42f674a2759cd7ccd6fc58a5d6c2677e0712a58ceb2f30e6f0fedc47bbf1dddc",
-    "已迁移的 Agentic 导航精读": "ee556351f4f02524d72b1a1b59e07e5eb2c41c522130ca6c5eb6f8a6a1863d3d"
+    "论文引用": "02cb3edf3205b8e1e182d48282d694b4ddbe8d7f25fc16f3e2afb127ea255697",
+    "已迁移的 Agentic 导航精读": "6fb8e07c8d36c69c3c2ed4c8687196655834e9f14109c7240509dc858750909c"
   }
 }

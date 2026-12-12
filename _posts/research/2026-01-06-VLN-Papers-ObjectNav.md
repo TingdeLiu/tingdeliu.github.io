@@ -4,21 +4,21 @@ lang: zh-CN
 translation_id: vln-papers-extended
 permalink: /VLN-Papers-Extended/
 title: "VLN 论文精读：目标导航"
-date: 2026-12-04
+date: 2026-12-12
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: true
 author: Tingde Liu
 toc: true
 toc_expand: 2
-excerpt: "27 篇目标导航及支撑方法精读，覆盖 ObjectNav、图像目标、点目标与多模态目标，提供分任务性能排行榜。"
+excerpt: "28 篇目标导航及支撑方法精读，覆盖 ObjectNav、图像目标、点目标与多模态目标，提供分任务性能排行榜。"
 ---
 
 
 * 目录
 {:toc}
 
-> 本篇收录 27 篇目标导航及支撑研究。目标导航给定物体类别、描述、图像或坐标，要求机器人寻找并到达目标；下文先列目标导航方法，再单列相关策略、世界模型与评测工作。
+> 本篇收录 28 篇目标导航及支撑研究。目标导航给定物体类别、描述、图像或坐标，要求机器人寻找并到达目标；下文先列目标导航方法，再单列相关策略、世界模型与评测工作。
 >
 > 工具调用、主动交互、持久空间记忆与持续决策系统已独立整理为 [Agentic 导航篇](/Agentic-Navigation-Papers/)；指令跟随方法见[指令跟随篇](/VLN-Papers/)。交叉工作的精读按研究重点分篇，目标导航排行榜仍在本页统一维护，并链接至对应论文所在篇目。
 
@@ -3739,6 +3739,51 @@ graph TD
 
 ---
 
+## 28. FireNav (2026)
+{: id="firenav"}
+——动态室内火灾中的多机器人搜救基准
+
+📄 **Paper**: [arXiv:2612.12106](https://arxiv.org/abs/2612.12106) · [Project Page](https://firenav.github.io/)
+
+### 精华
+{: id="精华-35"}
+
+FireNav 将动态火势和烟雾引入具身导航评测，并提供可复现的多机器人室内搜救任务。配套 FireWorld 从静态场景生成随时间变化的火灾与多模态观测，再由 FireNav 评测协同搜索、风险估计和局部避险。基准同时提供 1,623 个 ObjectNav 与 PersonNav 回合以及实体四足机器人验证。对导航项目的价值在于，它把成功率和路径效率之外的危险暴露纳入评测，也扩充了开放的室内导航数据资源。
+
+---
+
+### 1. 研究背景/问题
+{: id="1-研究背景问题-34"}
+
+真实火灾实验成本高且危险，常见导航基准则主要在静态、无危险的单机器人环境中评测。研究者因此缺少可重复研究动态危险、多人机协同和安全效率权衡的环境。
+
+---
+
+### 2. 主要方法/创新点
+{: id="2-主要方法创新点-32"}
+
+FireWorld 从带语义标注的室内 3D 场景中提取物体、几何和材料属性，按起火点、强度和随机种子生成火灾方案。火势以轻量物理启发模型在体素空间中传播，并与温度、烟雾造成的传感器观测变化关联。其设计将危险传播预先计算，与机器人在线控制解耦，以便批量生成场景和回合。
+
+FireNav 的导航框架融合 RGB-D、热成像和毫米波雷达，形成带危险信息的局部表示，再汇总为共享地图。全局规划器负责为多个机器人分配探索区域，局部规划器则在避障和危险暴露代价下执行路径。基准包含 36 个室内场景和 1,623 个物体导航、人员搜救回合，目标类别可扩展。
+
+---
+
+### 3. 核心结果/发现
+{: id="3-核心结果发现-33"}
+
+- 与无火灾条件相比，动态火灾使常规导航的 SR 和 SPL 分别下降 39.1% 和 31.2%。
+- 相同火灾条件下，FireNav 报告 SR 与 SPL 平均提高 49.5% 和 31.6%，平均危险暴露和严重危险暴露率分别降低 13.2% 和 11.2%。
+- 作者在两台实体四足机器人上展示了部署可行性，并评估不同场景、火灾条件和团队规模。
+
+---
+
+### 4. 局限性
+{: id="4-局限性-33"}
+
+FireWorld 使用轻量物理模型而非完整 CFD，火势预计算后也不受机器人动作影响。当前多机器人实验假设通信可靠，危险传感器仿真与更大规模实地验证仍有提升空间。
+
+---
+
 # 参考资料
 {: id="navigation-references"}
 
@@ -3772,6 +3817,7 @@ graph TD
 25. **VLingNav** (2026). Embodied Navigation with Adaptive Reasoning and Visual-Assisted Linguistic Memory. arXiv: [2601.08665](https://arxiv.org/abs/2601.08665) · Project Page: [wsakobe/VLingNav-web](https://github.com/wsakobe/VLingNav-web)
 26. **X-NavDP** (2026). 多构型机器人通用视觉导航的组内 Q值重加权 Diffusion RL 强化学习微调框架. arXiv: [2607.28560](https://arxiv.org/abs/2607.28560) · CoRL 2026 · Code: [InternRobotics/NavDP](https://github.com/InternRobotics/NavDP)
 27. **Frontier-as-Token** (2026). 给每个前沿一个持久编号，让 VLM 比较候选；停止靠多帧证据累积，误检处设"隔离区". arXiv: [2611.40343](https://arxiv.org/abs/2611.40343) · IROS 2026
+28. **FireNav** (2026). *FireNav: A Physics-Grounded Benchmark for Cooperative Multi-Agent Navigation in Dynamic Indoor Fire Environments*. arXiv: [2612.12106](https://arxiv.org/abs/2612.12106)
 
 # 已迁移的 Agentic 导航精读
 {: id="moved-agent-readings"}
@@ -3830,6 +3876,7 @@ graph TD
     { m: "EgoPathBench", t: ['数据集', '零样本', 'CoT', '连续环境'] },
     { m: "VLingNav", t: ['双系统', '连续环境', 'CoT'] },
     { m: "Frontier-as-Token", t: ['零样本', 'BEV'] },
+    { m: "FireNav", t: ['数据集', '实机部署', '基础工作'] },
   ];
 
   // 其余两篇文章的论文清单。各篇的 .paper-section 只在本页存在，
@@ -3843,6 +3890,8 @@ graph TD
     { n: "7. LM-Nav (2022)", a: "lm-nav", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['零样本', '连续环境', '实机部署'] },
     { n: "3. DA-Nav (2026)", a: "da-nav", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['CoT', '数据集', '连续环境', '实机部署'] },
     { n: "9. ROAM (2026)", a: "roam", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['强化学习', '连续环境', '实机部署'] },
+    { n: "10. CityLoop (2026)", a: "cityloop", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['数据集', '连续环境', '实机部署'] },
+    { n: "11. STEMFly (2026)", a: "stemfly", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['数据集', '连续环境'] },
     { n: "2. CausalNav (2026)", a: "causalnav", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['Agentic', '拓扑图'] },
     { n: "1. R2R (2018)", a: "r2r", url: "/VLN-Papers/", label: "指令跟随篇", t: ['离散环境', '数据集'] },
     { n: "2. VLN-CE (2020)", a: "vln-ce", url: "/VLN-Papers/", label: "指令跟随篇", t: ['数据集', '连续环境', '基础工作'] },
@@ -3924,6 +3973,8 @@ graph TD
     { n: "28. SuperNav-1.5 (2026)", a: "supernav-1-5", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', 'SLAM', '零样本', '实机部署'] },
     { n: "29. Navigent (2026)", a: "navigent", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '连续环境', '实机部署'] },
     { n: "30. ScoutNav (2026)", a: "scoutnav", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '零样本', '连续环境', '加速优化', '实机部署'] },
+    { n: "31. LoopVLN (2026)", a: "loopvln", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '连续环境', '加速优化'] },
+    { n: "32. PRUDENT-Nav (2026)", a: "prudent-nav", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '零样本', '数据集'] },
   ];
 
   var ALL_TAGS = ['双系统', '端到端', 'Agentic', 'CoT', '扩散模型', '拓扑图', 'SLAM', '高斯表示',

@@ -1,10 +1,10 @@
 {
   "source": "_posts/research/2026-01-05-VLN-Papers-InstructionFollowing.md",
   "translation": "_translations/en/research/VLN-Papers.md",
-  "reviewed_on": "2026-12-06",
-  "source_revision_date": "2026-12-06",
+  "reviewed_on": "2026-12-12",
+  "source_revision_date": "2026-12-12",
   "sections": {
-    "metadata": "b2391a19dfdc6ee882f06c2af06e0cd35d7e86073cec4ac09bff0ac75f23a918",
+    "metadata": "1de13aab62753e194ba9c7c2ff769eea3b9fda4989732a436b8104e179d9bb89",
     "introduction": "05837fdefdeb710af454a635dc9bc78e60583324966f080a985fd08714a6d8e2",
     "性能排行榜": "f3c2c6abb83a0c720a6b0bf842fca7c0bf564af2922ca8ff70e6c4ba0cd4afd3",
     "① R2R-CE": "74bd4344b219937d2126e289aafb91e79c3ef3ff794b942f7f0f460a0593e1b5",
@@ -477,6 +477,6 @@
     "参考资料": "37b0f14294c325d590ec513f27a4d22572998634a6132090258473b1ca1b7f2b",
     "已发表论文（会议 / 期刊）": "309f9a4cdf8951de66684fd92c50c9d187b846d81b94b1fa94abb40edf5ce9da",
     "论文引用": "aca4897b609cd4d418457c872f8afe7921d9f0d208842b72828dd9fc07b46696",
-    "已迁移的论文精读": "d9efe821120da69f2d968ca33fe816eb17c7445a22d4e516b1e0ffd85d4855c0"
+    "已迁移的论文精读": "2d917219be67e04eac4c272db22e206647107a626a7ef50be296adf6c78b57ee"
   }
 }

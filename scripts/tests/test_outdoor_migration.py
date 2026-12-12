@@ -11,16 +11,16 @@ EN = ROOT / '_translations/en/research'
 class OutdoorMigrationTests(unittest.TestCase):
     def test_single_reading_and_contiguous_numbering(self):
         for path, count in [
-            (CN / '2026-01-06-VLN-Papers-ObjectNav.md', 27),
-            (EN / 'VLN-Papers-Extended.md', 27),
-            (CN / '2026-01-06-VLN-Papers-Outdoor.md', 9),
+            (CN / '2026-01-06-VLN-Papers-ObjectNav.md', 28),
+            (EN / 'VLN-Papers-Extended.md', 28),
+            (CN / '2026-01-06-VLN-Papers-Outdoor.md', 11),
         ]:
             text = path.read_text(encoding='utf-8')
             numbers = [int(n) for n in re.findall(r'^## (\d+)\. ', text, re.M)]
             self.assertEqual(numbers, list(range(1, count + 1)))
         outdoor = (CN / '2026-01-06-VLN-Papers-Outdoor.md').read_text(encoding='utf-8')
         self.assertEqual(outdoor.count('## 2. CausalNav (2026)'), 1)
-        self.assertIn('收录 9 篇精读', outdoor)
+        self.assertIn('当前收录 11 篇精读', outdoor)
         for anchor in ['abot-n1', 'canonnav', 'nomad', 'sparsevideonav', 'vl-nav']:
             self.assertIn('#' + anchor + ')', outdoor)
 
@@ -42,6 +42,8 @@ class OutdoorMigrationTests(unittest.TestCase):
                 self.assertEqual([entry for entry in entries if entry[1] == anchor], [(title, anchor, '/VLN-Papers-Outdoor/')])
             outdoor_url = '/en/VLN-Papers-Outdoor/' if path.parent == EN else '/VLN-Papers-Outdoor/'
             self.assertEqual([entry for entry in entries if entry[1] == 'roam'], [('9. ROAM (2026)', 'roam', outdoor_url)])
+            self.assertEqual([entry for entry in entries if entry[1] == 'cityloop'], [('10. CityLoop (2026)', 'cityloop', outdoor_url)])
+            self.assertEqual([entry for entry in entries if entry[1] == 'stemfly'], [('11. STEMFly (2026)', 'stemfly', outdoor_url)])
             target = EN / 'VLN-Papers-Extended.md' if path.parent == EN else CN / '2026-01-06-VLN-Papers-ObjectNav.md'
             goals = target.read_text(encoding='utf-8')
             for title, anchor, url in entries:
@@ -90,7 +92,7 @@ class OutdoorMigrationTests(unittest.TestCase):
         self.assertNotIn('published: false', text)
         self.assertIn('translation_scope: complete', text)
         self.assertNotIn('{:toc}', text)
-        self.assertEqual(re.findall(r'^## (\d+)\. ', text, re.M), list(map(str, range(1, 10))))
+        self.assertEqual(re.findall(r'^## (\d+)\. ', text, re.M), list(map(str, range(1, 12))))
         originals, translated = paper_sections(source), paper_sections(text)
         self.assertEqual(originals.keys(), translated.keys())
         for anchor in originals:

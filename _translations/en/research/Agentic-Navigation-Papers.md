@@ -5,22 +5,22 @@ translation_id: agentic-navigation-papers
 permalink: /en/Agentic-Navigation-Papers/
 source_path: _posts/research/2026-11-07-VLN-Papers-AgenticNav.md
 source_url: /Agentic-Navigation-Papers/
-source_revision_date: 2026-12-04
-translation_updated: 2026-12-04
+source_revision_date: 2026-12-12
+translation_updated: 2026-12-12
 title: "VLN Papers: Agentic Navigation"
-date: 2026-12-04
+date: 2026-12-12
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: false
 author: Tingde Liu
 toc: true
 toc_expand: 2
-excerpt: "30 readings on tool use, active interaction, spatial memory, and continuing navigation."
+excerpt: "32 readings on tool use, active interaction, spatial memory, and continuing navigation."
 ---
 
 
 
-> This collection covers 30 works on how LLM/VLM agents call perception and movement tools, request help, read and write spatial memory, and replan or resume tasks using execution feedback. It includes supporting work on mobile manipulation and spatial mapping; individual papers need not implement every mechanism.
+> This collection covers 32 works on how LLM/VLM agents call perception and movement tools, request help, read and write spatial memory, and replan or resume tasks using execution feedback. It includes supporting work on mobile manipulation and spatial mapping; individual papers need not implement every mechanism.
 >
 > Papers are grouped by research focus. Agent systems evaluated on goal navigation, such as SuperNav, NavHarness, and EvoLife, are read here. See [Goal Navigation](/en/VLN-Papers-Extended/) for goal-navigation methods and leaderboards, and [Instruction Following](/en/VLN-Papers/) for instruction-following methods and results. Results that papers here report on standard benchmarks appear in those leaderboards, and all leaderboards are collected on the [Embodied Navigation Leaderboard](/en/VLN-Leaderboard/).
 
@@ -4078,6 +4078,80 @@ All numbers come from single runs on 100 episodes, where a 4-point SR gap equals
 
 ---
 
+## 31. LoopVLN (2026)
+{: id="loopvln"}
+——A closed-loop local executor for agentic vision-and-language navigation
+
+📄 **Paper**: [arXiv:2612.08956](https://arxiv.org/abs/2612.08956)
+
+### Takeaways
+{: id="精华-54"}
+
+LoopVLN separates sparse route-level reasoning from continuous local action control. A frozen high-level VLM selects subgoals and recovery tools, while a navigation-trained compact VLA continuously refreshes visual observations and predicts short action chunks within each subgoal. The harness monitors execution and returns a report when the subgoal completes, becomes blocked, or exhausts its budget. The design suggests reporting navigation success together with high-level call count, end-to-end latency, and recovery after interruption.
+
+### 1. Background / problem
+{: id="1-研究背景问题-53"}
+
+If a high-level vision-language model selects every primitive action, even a small turn or obstacle avoidance triggers a costly reasoning call. A fast local policy alone, however, struggles with route-level reasoning, deviation recovery, and long-horizon replanning.
+
+### 2. Method / contributions
+{: id="2-主要方法创新点-51"}
+
+The outer S2 loop is a frozen general-purpose VLM. It reads the instruction, panoramic observations, route memory, and the previous execution report, then selects among tools for advancing, surveying in place, backtracking, climbing stairs, or arriving. The inner S1 loop is a compact navigation VLA that repeatedly reads refreshed RGB observations and predicts short action chunks under a high-level sub-instruction and reference view.
+
+During training, S1 uses perturbed subgoal starts, obstacle-recovery rollouts, expert-relabeled policy states, and explicit local-completion supervision. The harness monitors each step and stores odometry-measured movement separately from model-reported semantic progress. It returns control to S2 when the local goal is completed, execution is interrupted, or the action budget is exhausted.
+
+### 3. Main results and findings
+{: id="3-核心结果发现-52"}
+
+- On OpenNav-100, SR is 77.7%, 6.0 percentage points above the strongest shared-backbone baseline. High-level VLM calls fall by 69.2%, and median episode time is 8.9× shorter.
+- SR reaches 74.3% on the full R2R-CE val-unseen split. Zero-shot SR on the stratified 1,000-episode English subset of RxR-CE is 72.1%.
+- A Unitree G1 completes all 30 trials across three real-world scenes without real-world fine-tuning.
+
+### 4. Limitations
+{: id="4-局限性-52"}
+
+The local executor is trained in MP3D scenes, and cross-environment results still depend on the high-level reasoner and evaluation split. The paper changes both execution policy and training data, so ablations and end-to-end latency on local hardware remain important for replication.
+
+---
+
+## 32. PRUDENT-Nav (2026)
+{: id="prudent-nav"}
+——Using arrival verification to update lifelong navigation search state
+
+📄 **Paper**: [arXiv:2612.14496](https://arxiv.org/abs/2612.14496)
+
+### Takeaways
+{: id="精华-55"}
+
+PRUDENT-Nav verifies remembered target candidates using fresh observations after arrival and feeds rejection back into subsequent search. It separates confirmed request-to-stop experiences from candidate-specific verification notes, then decides which history to reuse for the current request. Frontier exploration also balances potential benefit against travel cost. The central lesson is that task verification should update candidate eligibility, preventing the agent from repeatedly pursuing the same incorrect memory.
+
+### 1. Background / problem
+{: id="1-研究背景问题-54"}
+
+Lifelong goal navigation uses scene memory to propose targets, but a plausible remembered location may not provide a view that confirms the target. If a failed verification merely ends the current attempt without changing search state, the agent may select the same candidate again.
+
+### 2. Method / contributions
+{: id="2-主要方法创新点-52"}
+
+The Verification-Gated Decision Loop (VGDL) coordinates candidate assessment, goal-conditioned viewpoint grounding, and arrival validation. The system first decides whether a candidate merits a visit, finds a suitable viewpoint for inspecting it, and then verifies it from a fresh observation. Confirmation completes the request and records experience. Rejection excludes the checked snapshot and temporarily cools down the associated object, then triggers another candidate selection or exploration. A technical non-verdict is handled separately from semantic rejection.
+
+Dual-Perspective Episodic Memory (DPEM) stores confirmed request-to-stop associations in a Query Bank and candidate-specific verification findings in Scene Notes. Reusing experience across requests still requires checking the current task. Cost-Aware Exploration balances frontier potential against navigation cost when selecting where to explore.
+
+### 3. Main results and findings
+{: id="3-核心结果发现-53"}
+
+- On GOAT-Bench, SR is 81.65% and SPL is 55.50% at the 1 m success radius. Under the stricter 0.25 m criterion, SR is 78.42% and SPL is 53.50%.
+- SR is 81.10% on HM3D-v2 and 63.35% on HM3D-OVON.
+- Ablations report complementary contributions from verification feedback, episodic memory, and cost-aware exploration.
+
+### 4. Limitations
+{: id="4-局限性-53"}
+
+Experiments use simulator localization and path planning with a frozen GPT-4o backbone, leaving real-world localization errors and other model backbones unverified. Visual occlusion or similar objects can also make verification ambiguous, and recovery cannot guarantee task completion.
+
+---
+
 # References
 {: id="navigation-references"}
 {: id="navigation-references"}
@@ -4116,6 +4190,8 @@ All numbers come from single runs on 100 episodes, where a 4-point SR gap equals
 28. **SuperNav-1.5** (2026). Structured Spatial Memory For Agentic Navigation Systems. arXiv: [2611.29912v2](https://arxiv.org/abs/2611.29912v2)
 29. **Navigent** (2026). Navigent: A Geometry-Grounded Agentic Framework for Vision Language Navigation. arXiv: [2611.34249](https://arxiv.org/abs/2611.34249)
 30. **ScoutNav** (2026). ScoutNav: Look–Act Decoupling for Cost-Efficient Agentic Vision-and-Language Navigation. arXiv: [2611.41535](https://arxiv.org/abs/2611.41535) · Code: [BBYL9413/ScoutNav](https://github.com/BBYL9413/ScoutNav)
+31. **LoopVLN** (2026). *LoopVLN: A Dual-Brain Harness Coupling Reasoning and VLA Execution Loops for Agentic Vision-and-Language Navigation*. arXiv: [2612.08956](https://arxiv.org/abs/2612.08956)
+32. **PRUDENT-Nav** (2026). *PRUDENT-Nav: A Deliberative Harness for Reliable Lifelong Embodied Navigation*. arXiv: [2612.14496](https://arxiv.org/abs/2612.14496)
 
 <script>
 (function () {
@@ -4150,6 +4226,8 @@ All numbers come from single runs on 100 episodes, where a 4-point SR gap equals
     { m: "AgenticJevNav", t: ['Agentic', 'Zero-shot', 'Continuous environments', 'Real-robot deployment'] },
     { m: "Navigent", t: ['Agentic', 'Continuous environments', 'Real-robot deployment'] },
     { m: "ScoutNav", t: ['Agentic', 'Zero-shot', 'Continuous environments', 'Inference optimization', 'Real-robot deployment'] },
+    { m: "LoopVLN", t: ['Agentic', 'Continuous environments', 'Inference optimization'] },
+    { m: "PRUDENT-Nav", t: ['Agentic', 'Zero-shot', 'Datasets'] },
   ];
 
 
@@ -4162,6 +4240,8 @@ All numbers come from single runs on 100 episodes, where a 4-point SR gap equals
     { n: "7. LM-Nav (2022)", a: "lm-nav", url: "/VLN-Papers-Outdoor/", label: "Outdoor navigation (Chinese)", t: ['Zero-shot', 'Continuous environments', 'Real-robot deployment'] },
     { n: "3. DA-Nav (2026)", a: "da-nav", url: "/VLN-Papers-Outdoor/", label: "Outdoor navigation (Chinese)", t: ['CoT', 'Datasets', 'Continuous environments', 'Real-robot deployment'] },
     { n: "9. ROAM (2026)", a: "roam", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Reinforcement learning', 'Continuous environments', 'Real-robot deployment'] },
+    { n: "10. CityLoop (2026)", a: "cityloop", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Datasets', 'Continuous environments', 'Real-robot deployment'] },
+    { n: "11. STEMFly (2026)", a: "stemfly", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Datasets', 'Continuous environments'] },
     { n: "1. R2R (2018)", a: "r2r", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Discrete environments', 'Datasets'] },
     { n: "2. VLN-CE (2020)", a: "vln-ce", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Datasets', 'Continuous environments', 'Foundational work'] },
     { n: "3. DUET (2022)", a: "duet", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Topological maps', 'End-to-end', 'Discrete environments'] },
@@ -4240,6 +4320,7 @@ All numbers come from single runs on 100 episodes, where a 4-point SR gap equals
     { n: "25. VLingNav (2026)", a: "vlingnav", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Dual systems', 'Continuous environments', 'CoT'] },
     { n: "26. X-NavDP (2026)", a: "x-navdp", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Diffusion models', 'Reinforcement learning', 'Continuous environments', 'Real-robot deployment'] },
     { n: "27. Frontier-as-Token (2026)", a: "frontier-as-token", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Zero-shot', 'BEV'] },
+    { n: "28. FireNav (2026)", a: "firenav", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Datasets', 'Real-robot deployment', 'Foundational work'] },
   ];
 
   var ALL_TAGS = ['Dual systems', 'End-to-end', 'Agentic', 'CoT', 'Diffusion models', 'Topological maps', 'SLAM', 'Gaussian representations',

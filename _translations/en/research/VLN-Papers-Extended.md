@@ -5,24 +5,24 @@ translation_id: vln-papers-extended
 permalink: /en/VLN-Papers-Extended/
 source_path: _posts/research/2026-01-06-VLN-Papers-ObjectNav.md
 source_url: /VLN-Papers-Extended/
-source_revision_date: 2026-12-04
-translation_updated: 2026-12-04
+source_revision_date: 2026-12-12
+translation_updated: 2026-12-12
 title: "VLN Papers: Goal Navigation"
-date: 2026-12-04
+date: 2026-12-12
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: false
 author: Tingde Liu
 toc: true
 toc_expand: 2
-excerpt: "27 readings on goal navigation and supporting policies, with ObjectNav, image-goal, point-goal, and multimodal leaderboards."
+excerpt: "28 readings on goal navigation and supporting policies, with ObjectNav, image-goal, point-goal, and multimodal leaderboards."
 ---
 
 
 * Contents
 {:toc}
 
-> This collection covers 27 works on goal navigation and supporting research. Goal navigation asks a robot to find and reach a category, description, image, or coordinate goal. Goal-navigation methods come first, followed by related policies, world models, and evaluation work.
+> This collection covers 28 works on goal navigation and supporting research. Goal navigation asks a robot to find and reach a category, description, image, or coordinate goal. Goal-navigation methods come first, followed by related policies, world models, and evaluation work.
 >
 > Tool use, active interaction, persistent spatial memory, and continuing decisions are covered in [Agentic Navigation](/en/Agentic-Navigation-Papers/); see [Instruction Following](/en/VLN-Papers/) for instruction-following methods. Overlapping works are assigned by research focus. Goal-navigation leaderboards remain here and link to the collection containing each reading.
 
@@ -3859,6 +3859,43 @@ FaT depends on the open-vocabulary detector for semantic cues, so categories wea
 
 ---
 
+## 28. FireNav (2026)
+{: id="firenav"}
+——A benchmark for multi-robot search and rescue in dynamic indoor fires
+
+📄 **Paper**: [arXiv:2612.12106](https://arxiv.org/abs/2612.12106) · [Project Page](https://firenav.github.io/)
+
+### Takeaways
+{: id="精华-35"}
+
+FireNav introduces evolving fire and smoke into embodied navigation evaluation and provides reproducible multi-robot indoor search-and-rescue tasks. FireWorld generates time-varying fires and multimodal observations from static scenes, while FireNav evaluates cooperative exploration, hazard estimation, and local risk-aware navigation. The benchmark contains 1,623 ObjectNav and PersonNav episodes across 36 scenes and includes deployment on physical quadrupeds. It adds hazard exposure to the success and path-efficiency metrics commonly used in navigation and expands the set of open indoor navigation resources.
+
+### 1. Background / problem
+{: id="1-研究背景问题-34"}
+
+Real fire experiments are dangerous and expensive, while common navigation benchmarks focus on static, hazard-free environments with a single robot. This leaves few reproducible settings for studying dynamic hazards, team coordination, and the trade-off between safety and efficiency.
+
+### 2. Method / contributions
+{: id="2-主要方法创新点-32"}
+
+FireWorld extracts object, geometry, and material properties from semantically annotated indoor 3D scenes. It generates fire plans from ignition locations, intensity, and random seeds, then propagates fire through voxels using a lightweight physics-inspired model linked to changes in temperature, smoke, and sensor observations. Hazard propagation is precomputed separately from online robot control to support scalable scenario generation.
+
+FireNav fuses RGB-D, thermal imaging, and mmWave radar into local hazard-aware representations, which are aggregated into a shared map. A global planner assigns exploration regions to robots, while local planners execute collision-free paths that account for hazard exposure. The benchmark contains 1,623 ObjectNav and PersonNav episodes across 36 indoor scenes, with extensible target categories.
+
+### 3. Main results and findings
+{: id="3-核心结果发现-33"}
+
+- Dynamic fire reduces conventional navigation SR and SPL by 39.1% and 31.2%, respectively, compared with the no-fire setting.
+- Under the same fire conditions, FireNav reports average increases of 49.5% in SR and 31.6% in SPL, while reducing average hazard exposure and severe hazard exposure rate by 13.2% and 11.2%.
+- The authors demonstrate deployment feasibility on two physical quadruped robots and evaluate different scenes, fire conditions, and team sizes.
+
+### 4. Limitations
+{: id="4-局限性-33"}
+
+FireWorld uses a lightweight physical model instead of full CFD, and precomputed fire evolution does not respond to robot actions. The current multi-robot evaluation assumes reliable communication, and higher-fidelity sensor simulation and larger real-world studies remain open.
+
+---
+
 # References
 {: id="navigation-references"}
 
@@ -3919,6 +3956,7 @@ FaT depends on the open-vocabulary detector for semantic cues, so categories wea
 <div id="2-主要方法创新点-9"><a href="/VLN-Papers-Outdoor/#2-主要方法创新点-9">CausalNav — moved to Outdoor Navigation (Chinese)</a></div>
 <div id="3-核心结果发现-10"><a href="/VLN-Papers-Outdoor/#3-核心结果发现-10">CausalNav — moved to Outdoor Navigation (Chinese)</a></div>
 <div id="4-局限性-10"><a href="/VLN-Papers-Outdoor/#4-局限性-10">CausalNav — moved to Outdoor Navigation (Chinese)</a></div>
+28. **FireNav** (2026). *FireNav: A Physics-Grounded Benchmark for Cooperative Multi-Agent Navigation in Dynamic Indoor Fire Environments*. arXiv: [2612.12106](https://arxiv.org/abs/2612.12106). Project: [firenav.github.io](https://firenav.github.io/)
 
 <script>
 (function () {
@@ -3950,6 +3988,7 @@ FaT depends on the open-vocabulary detector for semantic cues, so categories wea
     { m: "EgoPathBench", t: ['Datasets', 'Zero-shot', 'CoT', 'Continuous environments'] },
     { m: "VLingNav", t: ['Dual systems', 'Continuous environments', 'CoT'] },
     { m: "Frontier-as-Token", t: ['Zero-shot', 'BEV'] },
+    { m: "FireNav", t: ['Datasets', 'Real-robot deployment', 'Foundational work'] },
   ];
 
 
@@ -3962,6 +4001,8 @@ FaT depends on the open-vocabulary detector for semantic cues, so categories wea
     { n: "7. LM-Nav (2022)", a: "lm-nav", url: "/VLN-Papers-Outdoor/", label: "Outdoor navigation (Chinese)", t: ['Zero-shot', 'Continuous environments', 'Real-robot deployment'] },
     { n: "3. DA-Nav (2026)", a: "da-nav", url: "/VLN-Papers-Outdoor/", label: "Outdoor navigation (Chinese)", t: ['CoT', 'Datasets', 'Continuous environments', 'Real-robot deployment'] },
     { n: "9. ROAM (2026)", a: "roam", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Reinforcement learning', 'Continuous environments', 'Real-robot deployment'] },
+    { n: "10. CityLoop (2026)", a: "cityloop", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Datasets', 'Continuous environments', 'Real-robot deployment'] },
+    { n: "11. STEMFly (2026)", a: "stemfly", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Datasets', 'Continuous environments'] },
     { n: "2. CausalNav (2026)", a: "causalnav", url: "/VLN-Papers-Outdoor/", label: "Outdoor navigation (Chinese)", t: ['Agentic', 'Topological maps'] },
     { n: "1. R2R (2018)", a: "r2r", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Discrete environments', 'Datasets'] },
     { n: "2. VLN-CE (2020)", a: "vln-ce", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Datasets', 'Continuous environments', 'Foundational work'] },
@@ -4043,6 +4084,8 @@ FaT depends on the open-vocabulary detector for semantic cues, so categories wea
     { n: "28. SuperNav-1.5 (2026)", a: "supernav-1-5", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'SLAM', 'Zero-shot', 'Real-robot deployment'] },
     { n: "29. Navigent (2026)", a: "navigent", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Continuous environments', 'Real-robot deployment'] },
     { n: "30. ScoutNav (2026)", a: "scoutnav", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Continuous environments', 'Inference optimization', 'Real-robot deployment'] },
+    { n: "31. LoopVLN (2026)", a: "loopvln", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Continuous environments', 'Inference optimization'] },
+    { n: "32. PRUDENT-Nav (2026)", a: "prudent-nav", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Datasets'] },
   ];
 
   var ALL_TAGS = ['Dual systems', 'End-to-end', 'Agentic', 'CoT', 'Diffusion models', 'Topological maps', 'SLAM', 'Gaussian representations',

@@ -4,19 +4,19 @@ lang: zh-CN
 translation_id: agentic-navigation-papers
 permalink: /Agentic-Navigation-Papers/
 title: "VLN 论文精读：Agentic 导航"
-date: 2026-12-04
+date: 2026-12-12
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: true
 author: Tingde Liu
 toc: true
 toc_expand: 2
-excerpt: "30 篇 Agentic 导航论文精读，聚焦工具调用、主动交互、空间记忆与持续任务执行。"
+excerpt: "32 篇 Agentic 导航论文精读，聚焦工具调用、主动交互、空间记忆与持续任务执行。"
 ---
 
 
 
-> 本篇收录 30 篇工作，聚焦 LLM/VLM Agent 如何调用感知与运动工具、按需交互求助、读写空间记忆，并根据执行反馈重规划或恢复任务。包含移动操作、空间建图等支撑方向；这些机制不要求每篇论文全部具备。
+> 本篇收录 32 篇工作，聚焦 LLM/VLM Agent 如何调用感知与运动工具、按需交互求助、读写空间记忆，并根据执行反馈重规划或恢复任务。包含移动操作、空间建图等支撑方向；这些机制不要求每篇论文全部具备。
 >
 > 按论文的研究重点归类，目标导航中的 Agent 系统也收录于本篇，例如 SuperNav、NavHarness 与 EvoLife。目标导航方法与性能排行榜见[目标导航篇](/VLN-Papers-Extended/)；指令跟随方法与排行榜见[指令跟随篇](/VLN-Papers/)。本篇论文在标准基准上的成绩已列入对应榜单，全部榜单汇总在[具身导航排行榜](/VLN-Leaderboard/)。
 
@@ -3943,6 +3943,96 @@ Unitree Go2 EDU 与 G1 上部署，Insta360 全景相机提供四路视图、Rea
 
 ---
 
+## 31. LoopVLN (2026)
+{: id="loopvln"}
+——由局部闭环执行器承担连续控制的 Agentic VLN
+
+📄 **Paper**: [arXiv:2612.08956](https://arxiv.org/abs/2612.08956)
+
+### 精华
+{: id="精华-54"}
+
+LoopVLN 将稀疏的路线级推理与连续的局部动作控制拆成相互反馈的两层循环。冻结的高层 VLM 选择子目标和恢复工具，经过导航训练的小型 VLA 则在一个子目标内持续读取新图像并输出短动作块。Harness 逐步监控执行状态，在完成、受阻或预算耗尽时才把报告交回高层模型。对项目的启发是，导航 Agent 的评测应同时报告成功率、高层调用数、端到端时延和中断恢复结果。
+
+---
+
+### 1. 研究背景/问题
+{: id="1-研究背景问题-53"}
+
+若高层视觉语言模型负责每个原子动作，轻微转向和避障也会触发完整推理调用，导致成本和响应延迟过高。若只用快速局部策略，则又难以处理路线级推理、偏航恢复和长程重规划。
+
+---
+
+### 2. 主要方法/创新点
+{: id="2-主要方法创新点-51"}
+
+LoopVLN 的外层 S2 是冻结的通用 VLM，读取指令、全景观测、路线记忆和上次执行报告，并选择前进、原地环视、回退、爬楼或抵达等工具。内层 S1 是轻量导航 VLA，在高层指定的局部子指令和参考视图约束下，反复读取更新后的 RGB 观测并输出短动作块。
+
+训练时，S1 使用带扰动的子目标起点、障碍恢复轨迹和专家重新标注状态，并监督局部完成信号，使其学会处理局部偏差并判断何时返回控制权。Harness 监测每一步执行，将里程计记录的实际移动与模型报告的语义进度分开保存，在子目标完成、执行中断或达到预算时生成报告，交给 S2 决定继续、回退或重规划。
+
+---
+
+### 3. 核心结果/发现
+{: id="3-核心结果发现-52"}
+
+- OpenNav-100 上 SR 为 77.7%，比同主干最强对比方法高 6.0 个百分点；高层 VLM 调用减少 69.2%，中位回合时间缩短 8.9 倍。
+- R2R-CE val-unseen 全量划分上 SR 为 74.3%；RxR-CE 的英文 1,000 条分层子集零样本 SR 为 72.1%。
+- Unitree G1 在三个真实场景的 30 次实验全部成功，未进行真机微调。
+
+---
+
+### 4. 局限性
+{: id="4-局限性-52"}
+
+局部执行器在 MP3D 场景训练，跨环境结果仍依赖上层推理器和评测划分。论文也同时改变了执行策略与训练数据，复现时应通过消融区分两者的贡献，并核对本地硬件下的实际端到端延迟。
+
+---
+
+## 32. PRUDENT-Nav (2026)
+{: id="prudent-nav"}
+——将抵达核验结果写回长期导航搜索状态
+
+📄 **Paper**: [arXiv:2612.14496](https://arxiv.org/abs/2612.14496)
+
+### 精华
+{: id="精华-55"}
+
+PRUDENT-Nav 让导航 Agent 在走到记忆候选点后，用新观测核验目标，并把拒绝结果反馈给后续搜索。它区分已确认的请求—停靠经验与针对候选目标的核验记录，按当前请求决定哪些历史信息可复用。探索时再把前沿收益与路径代价一起纳入选择。对项目的启发是，任务完成核验不应只产出成功或失败标签，还应改变候选目标的资格，避免下一轮重复追逐同一个错误记忆。
+
+---
+
+### 1. 研究背景/问题
+{: id="1-研究背景问题-54"}
+
+长期目标导航依赖场景记忆提出目标候选，但记忆中看似合理的位置可能无法从当前视角确认目标。若核验失败只结束本次尝试而不更新搜索状态，智能体可能反复选择同一候选。
+
+---
+
+### 2. 主要方法/创新点
+{: id="2-主要方法创新点-52"}
+
+PRUDENT-Nav 以验证门控决策环 VGDL 协调候选评估、目标条件视角定位和抵达核验。系统先判断候选是否值得访问，再生成适于检查目标的停靠位置，最后用新视角核验。确认后完成请求并记录经验；拒绝会排除当前候选快照，并暂时冷却关联物体，随后重新选择候选或探索。技术性无法判定与语义拒绝分开处理。
+
+双视角情景记忆 DPEM 将经验保存为两部分：Query Bank 记录已确认的请求—停靠位置关系，Scene Notes 记录候选目标的核验发现。跨请求使用记忆时仍需重新验证当前任务。Cost-Aware Exploration 则在选择探索前沿时平衡潜在收益与导航代价。
+
+---
+
+### 3. 核心结果/发现
+{: id="3-核心结果发现-53"}
+
+- GOAT-Bench 的 1 米成功半径下，SR 为 81.65%，SPL 为 55.50%。更严格的 0.25 米条件下，SR 为 78.42%，SPL 为 53.50%。
+- HM3D-v2 上 SR 为 81.10%，HM3D-OVON 上 SR 为 63.35%。
+- 消融实验显示核验反馈、情景记忆和成本感知探索具有互补作用。
+
+---
+
+### 4. 局限性
+{: id="4-局限性-53"}
+
+实验使用仿真器定位和路径规划，并以冻结的 GPT-4o 为视觉语言骨干，真实定位误差与其他模型骨干上的鲁棒性尚未验证。视觉遮挡或相似目标也可能导致核验含糊，恢复机制无法保证任务最终完成。
+
+---
+
 # 参考资料
 {: id="navigation-references"}
 
@@ -3979,6 +4069,8 @@ Unitree Go2 EDU 与 G1 上部署，Insta360 全景相机提供四路视图、Rea
 28. **SuperNav-1.5** (2026). 把语义记忆绑到占据地图，让机器人能回到见过的地方. arXiv: [2611.29912v2](https://arxiv.org/abs/2611.29912v2)
 29. **Navigent** (2026). Navigent: A Geometry-Grounded Agentic Framework for Vision Language Navigation. arXiv: [2611.34249](https://arxiv.org/abs/2611.34249)
 30. **ScoutNav** (2026). 取证交给本地模型，动作留给 API 模型，免训练 Agentic VLN 的 API 费用砍掉一半. arXiv: [2611.41535](https://arxiv.org/abs/2611.41535) · Code: [BBYL9413/ScoutNav](https://github.com/BBYL9413/ScoutNav)
+31. **LoopVLN** (2026). *LoopVLN: A Dual-Brain Harness Coupling Reasoning and VLA Execution Loops for Agentic Vision-and-Language Navigation*. arXiv: [2612.08956](https://arxiv.org/abs/2612.08956)
+32. **PRUDENT-Nav** (2026). *PRUDENT-Nav: A Deliberative Harness for Reliable Lifelong Embodied Navigation*. arXiv: [2612.14496](https://arxiv.org/abs/2612.14496)
 
 <script>
 (function () {
@@ -4013,6 +4105,8 @@ Unitree Go2 EDU 与 G1 上部署，Insta360 全景相机提供四路视图、Rea
     { m: "AgenticJevNav", t: ['Agentic', '零样本', '连续环境', '实机部署'] },
     { m: "Navigent", t: ['Agentic', '连续环境', '实机部署'] },
     { m: "ScoutNav", t: ['Agentic', '零样本', '连续环境', '加速优化', '实机部署'] },
+    { m: "LoopVLN", t: ['Agentic', '连续环境', '加速优化'] },
+    { m: "PRUDENT-Nav", t: ['Agentic', '零样本', '数据集'] },
   ];
 
   // 其余两篇文章的论文清单。各篇的 .paper-section 只在本页存在，
@@ -4026,6 +4120,8 @@ Unitree Go2 EDU 与 G1 上部署，Insta360 全景相机提供四路视图、Rea
     { n: "7. LM-Nav (2022)", a: "lm-nav", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['零样本', '连续环境', '实机部署'] },
     { n: "3. DA-Nav (2026)", a: "da-nav", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['CoT', '数据集', '连续环境', '实机部署'] },
     { n: "9. ROAM (2026)", a: "roam", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['强化学习', '连续环境', '实机部署'] },
+    { n: "10. CityLoop (2026)", a: "cityloop", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['数据集', '连续环境', '实机部署'] },
+    { n: "11. STEMFly (2026)", a: "stemfly", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['数据集', '连续环境'] },
     { n: "1. R2R (2018)", a: "r2r", url: "/VLN-Papers/", label: "指令跟随篇", t: ['离散环境', '数据集'] },
     { n: "2. VLN-CE (2020)", a: "vln-ce", url: "/VLN-Papers/", label: "指令跟随篇", t: ['数据集', '连续环境', '基础工作'] },
     { n: "3. DUET (2022)", a: "duet", url: "/VLN-Papers/", label: "指令跟随篇", t: ['拓扑图', '端到端', '离散环境'] },
@@ -4104,6 +4200,7 @@ Unitree Go2 EDU 与 G1 上部署，Insta360 全景相机提供四路视图、Rea
     { n: "25. VLingNav (2026)", a: "vlingnav", url: "/VLN-Papers-Extended/", label: "目标导航篇", t: ['双系统', '连续环境', 'CoT'] },
     { n: "26. X-NavDP (2026)", a: "x-navdp", url: "/VLN-Papers-Extended/", label: "目标导航篇", t: ['扩散模型', '强化学习', '连续环境', '实机部署'] },
     { n: "27. Frontier-as-Token (2026)", a: "frontier-as-token", url: "/VLN-Papers-Extended/", label: "目标导航篇", t: ['零样本', 'BEV'] },
+    { n: "28. FireNav (2026)", a: "firenav", url: "/VLN-Papers-Extended/", label: "目标导航篇", t: ['数据集', '实机部署', '基础工作'] },
   ];
 
   var ALL_TAGS = ['双系统', '端到端', 'Agentic', 'CoT', '扩散模型', '拓扑图', 'SLAM', '高斯表示',

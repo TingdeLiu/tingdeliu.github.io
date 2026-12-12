@@ -3,7 +3,7 @@ layout: post
 lang: zh-CN
 translation_id: vln-papers-outdoor
 title: "VLN 论文精读：户外导航"
-date: 2026-11-25
+date: 2026-12-12
 permalink: /VLN-Papers-Outdoor/
 tags: [VLN, Outdoor Navigation, Robotics, Computer Vision, Deep Learning]
 categories: research
@@ -11,11 +11,11 @@ comments: true
 author: Tingde Liu
 toc: true
 toc_expand: 2
-excerpt: "户外具身导航论文精读，聚焦地图指引、城市街道与野外步道中的长距离导航；收录 9 篇精读，覆盖地图指引、网络视频学习、语言地标、偏航恢复、交通交互、历史回溯与高山徒步，分别记录评测协议和实机部署条件。"
+excerpt: "户外具身导航论文精读，聚焦地图指引、城市街道与野外步道中的长距离导航；收录 11 篇精读，覆盖城市级请求到抵达评测、公里级 UAV 指令导航、定位扰动与高山徒步，分别记录评测协议和实机部署条件。"
 ---
 
 
-> 本篇是 [VLN 综述](/VLN-Survey/)的配套户外导航阅读，关注机器人如何结合地图、语言与视觉，在城市街道、人行道和野外步道上完成长距离任务。当前收录 9 篇精读：WayTrace、CausalNav、DA-Nav、CityWalker、UrbanNav、MOSU2、LM-Nav、Compass 1 与 ROAM。内容从地图指引与语义检索，延伸到网络视频学习、语言地标落地、偏航恢复、交通交互、长历史回溯和四足机器人高山徒步。MOSU 作为 MOSU2 的前置方法介绍，不重复计篇。Compass 1 是覆盖室内外的通用导航方法，本篇重点关注其户外部署与持久记忆机制，不将其汇总成绩视为纯户外指标。
+> 本篇是 [VLN 综述](/VLN-Survey/)的配套户外导航阅读，关注机器人如何结合地图、语言与视觉，在城市街道、人行道和野外步道上完成长距离任务。当前收录 11 篇精读：WayTrace、CausalNav、DA-Nav、CityWalker、UrbanNav、MOSU2、LM-Nav、Compass 1、ROAM、CityLoop 与 STEMFly。内容从地图指引与语义检索，延伸到网络视频学习、语言地标落地、偏航恢复、交通交互、长历史回溯、城市级路线闭环、公里级空中导航和四足机器人高山徒步。MOSU 作为 MOSU2 的前置方法介绍，不重复计篇。Compass 1 是覆盖室内外的通用导航方法，本篇重点关注其户外部署与持久记忆机制，不将其汇总成绩视为纯户外指标。
 >
 > 相关方向见[指令跟随篇](/VLN-Papers/)、[目标导航篇](/VLN-Papers-Extended/)与 [Agentic 导航篇](/Agentic-Navigation-Papers/)。户外评测单独记录路线、定位误差和人工干预条件。
 >
@@ -53,6 +53,8 @@ SPL 沿用原表尺度。混合城镇评测的 CSR 98.15% 是**偏航事件的�
 | [LM-Nav](#lm-nav-results) | 免额外微调：冻结 GPT-3、CLIP、ViNG | 原文 Table 1，两组各 10 条查询的 Net Success | 两组均 80% | 目标环境先人工遍历建图；正文 85% 与表格口径存在差异 |
 | [Compass 1](#compass-1-results) | 训练：真实视频 + 网络视频联合训练 | 原文 Figure 7，四场景 × 八任务 × 十次，共 320 次实机测试 | 总 SR 79.4%；户外 Complex / Terrace / Street 分别约 79% / 81% / 74% | 总 SR 含室内办公室；分场景值沿用图中取整，各 80 次；依赖里程计与远端 GPU，不与其他自建基准排名 |
 | [ROAM](#roam-results) | 训练：仿真 RL 策略与预训练 VLM | 两条阿尔卑斯山区实机路线，按任务用时统计自主率 | Zermatt 10.1 km（96.7%），Seealpsee 2.38 km（97.5%） | 每条路线各跑一次，均有人工介入 |
+| [CityLoop](#cityloop-results) | 训练：Qwen3-VL-4B 的 4-bit LoRA | 关键点决策准确率；2DGS 整段路线成功率 | 关键点 78.4%（无定位误差）、59.0%（中等误差）；整段路线 46.0%、32.0% | 在线地图、2DGS 与真机共用接口；真机 20 次初测成功 6 次；地图与轨迹数据可用性需核实 |
+| [STEMFly](#stemfly-results) | 训练：UAV 视觉语言导航 | OpenUAV 原始与修订协议下的未见目标 / 地图划分 | 原始 Test Unseen Object：SR +7.89 个百分点、SPL +6.32 个百分点、NE −9.25 m | 协议版本分别报告；航空平台结果不与地面导航直接排名 |
 
 MOSU 的 GND 可通行比例、CityWalker/UrbanNav 的离线轨迹误差和 LM-Nav 的规划成功率不混入任务 SR；具体分项、传感器依赖和证据限制见各篇结果段。
 
@@ -1078,6 +1080,76 @@ $$s_f(u,v)=\sum_\ell p_\ell(u,v)\,v_{\ell,f}$$
 
 长程导航仍需要全局参考路线，实地部署依赖云端 VLM 和网络连接，主要实验在日间能见度较好的条件下进行。VLM 读对了场景也可能被分割错误拖累，视觉判断对薄冰、深泥等接触属性以及超过机体能力的台阶高度仍不可靠。
 
+---
+
+## 10. CityLoop (2026)
+{: id="cityloop"}
+———将城市导航评测贯通到用户请求、连续执行与实际抵达
+
+📄 **Paper**: [arXiv:2612.09755](https://arxiv.org/abs/2612.09755) · [Code](https://github.com/lalayang123456-ctrl/cityloop)
+
+### 精华
+{: id="cityloop-takeaways"}
+
+CityLoop 将在线地图导航、2D Gaussian Splatting 仿真和实体机器人接入同一策略接口，并支持可控定位扰动。RouteGround 的训练覆盖路线理解、视觉地标对齐、导航工具与现场证据冲突处理，以及整段路线执行。它报告关键点决策准确率和整段 2DGS 路线成功率，说明局部识别表现不能替代完整路线评测。项目可借鉴其从请求、目的地解析到抵达停止的任务定义，并为城市长路线记录定位误差和到达核验。
+
+### 1. 研究背景/问题
+{: id="cityloop-background"}
+
+城市导航通常把全局地图路线、第一视角识别和机器人控制拆开评测，无法观察它们组合后如何受定位误差影响。CityLoop 关注路线指引与视觉证据不一致、长路线误差累积和抵达判定。
+
+### 2. 主要方法/创新点
+{: id="cityloop-method"}
+
+统一策略接口将在线导航服务、MatrixCity 2DGS 仿真和 Unitree G1 真机连接起来，并可对定位位置与朝向施加扰动。系统先解析用户请求并选定有效目的地，再获取全局路线；执行策略结合语言指令、短视觉历史、导航上下文和动作历史逐步导航。任务需在有效目的地附近主动输出停止动作才算成功。
+
+RouteGround 以四类数据训练 Qwen3-VL-4B，分别针对导航上下文理解、关键点视觉定位、路线工具与第一视角冲突仲裁、完整路线闭环执行。反事实样本让模型练习在路线提示和可见道路证据不一致时作出选择。
+
+### 3. 核心结果/发现
+{: id="cityloop-results"}
+
+关键点决策准确率在无定位误差时为 78.4%，在中等定位误差时为 59.0%。完整 2DGS 路线成功率分别为 46.0% 和 32.0%。零样本真机初测完成 20 次中的 6 次。上述数字属于不同评测层级，不应混为单一成功率。
+
+### 4. 局限性
+{: id="cityloop-limitations"}
+
+定位误差下完整路线成功率仍明显降低，真机样本规模较小。代码库已公开，但完整地图和轨迹数据的下载及许可仍需核实。
+
+---
+
+## 11. STEMFly (2026)
+{: id="stemfly"}
+———把多传感器、时序观测与成功记忆用于公里级 UAV-VLN
+
+📄 **Paper**: [arXiv:2612.11683](https://arxiv.org/abs/2612.11683) · [Code](https://github.com/iLearn-Lab/NeurIPS26-STEMFly)
+
+### 精华
+{: id="stemfly-takeaways"}
+
+STEMFly 面向 OpenUAV 的长距离无人机指令导航，将 IMU 和深度线索、信息量更高的历史帧及抵达核验整合到视觉语言导航模型中。它分别处理飞行状态补充、冗余观测筛除和终止判断。论文同时给出原始与修订后的 OpenUAV 评测协议，因此比较性能时必须注明所用划分和协议版本。该工作扩展了户外具身导航的空间尺度，但其航空运动约束与地面机器人不同。
+
+### 1. 研究背景/问题
+{: id="stemfly-background"}
+
+长距离飞行中，仅依赖 RGB 和稀疏关键帧容易丢失姿态变化和历史地标信息。无人机还需要判断是否真正到达目标，避免过早结束或在目标附近持续飞行。
+
+### 2. 主要方法/创新点
+{: id="stemfly-method"}
+
+STEMFly 每步接收前、左、右、下、后五路相机图像和 6-DoF 位姿，并预测相对位移航点。Sensor-Augmented Prompt Injection 将 IMU 与深度读数转换为语言提示；Temporal-Diversity Frame Selection 根据视觉差异筛选历史帧；Memory-Augmented Success Verification 在停止前检索成功轨迹的代表帧，与当前观察核验终止决定。
+
+评测基于 OpenUAV 的多模态轨迹，论文对 Test Unseen Object 和 Test Unseen Map 分别采用原始与修订协议报告多次运行结果。成功要求终点距目标 20 m 内。
+
+### 3. 核心结果/发现
+{: id="stemfly-results"}
+
+原始 Test Unseen Object 评测中，周报所核对的结果为 SR 绝对提升 7.89 个百分点、SPL 提升 6.32 个百分点，导航误差减少 9.25 m。作者报告修订协议下仍有一致改进。OpenUAV 含 12,149 条人工采集轨迹，常见轨迹长度为 50–500 m。
+
+### 4. 局限性
+{: id="stemfly-limitations"}
+
+原始和修订协议的成绩需要分开解读，公开基线未必都在相同版本上重跑。UAV 的高度、姿态和动力学约束与地面移动机器人差异较大，不能直接外推到地面城市导航。
+
 # 相关工作与跨篇阅读
 {: id="outdoor-related-readings"}
 
@@ -1090,7 +1162,7 @@ $$s_f(u,v)=\sum_\ell p_\ell(u,v)\,v_{\ell,f}$$
 - **[VL-Nav](/VLN-Papers-Extended/#vl-nav)**：包含 Outdoor 开放区域评测，主要定位仍是目标导航。
 - **[Journey Dataset](/Spatial-Intelligence-Papers/#journey)**：提供 430.2 km 步行路线的全景、视频、GNSS 与 IMU 对齐数据，覆盖道路外定位、长时序 SLAM 和跨视角地理定位。它是户外导航的数据与定位基础，不提供语言指令或闭环导航策略，详细精读放在空间智能篇。
 
-本篇目前聚焦地面机器人户外导航。航空导航与自动驾驶属于相关但不同的任务范围，暂不迁入 WorldVLN 与 Qwen-Drive；仅有户外演示的通用指令跟随方法也不据此迁移。
+本篇以地面机器人户外导航为主，并单列 STEMFly 作为公里级 UAV-VLN 的相邻尺度案例；航空与地面平台使用不同的运动和成功判据，不混入同一排行榜。自动驾驶仍属于不同任务范围，WorldVLN 与 Qwen-Drive 暂不迁入；仅有户外演示的通用指令跟随方法也不据此迁移。
 
 # 参考资料
 
@@ -1105,3 +1177,5 @@ $$s_f(u,v)=\sum_\ell p_\ell(u,v)\,v_{\ell,f}$$
 7. **LM-Nav** (2022). *LM-Nav: Robotic Navigation with Large Pre-Trained Models of Language, Vision, and Action*. arXiv: [2207.04429v2](https://arxiv.org/abs/2207.04429v2).
 8. **Compass 1** (2026). Hai Zhang, Siqi Liang et al. *Compass 1: Towards Open-World and Persistent Embodied Navigation from Monocular RGB Videos*. arXiv: [2611.12087v1](https://arxiv.org/abs/2611.12087v1).
 9. **ROAM** (2026). Takahiro Miki et al. *Bridging vision-language reasoning and learned control for legged navigation in the wild*. [arXiv:2611.25215v1](https://arxiv.org/abs/2611.25215v1) · [Science Robotics 2026](https://doi.org/10.1126/scirobotics.aee1549).
+10. **CityLoop** (2026). *CityLoop: Sandbox for Tool-Grounded Urban Navigation*. arXiv: [2612.09755](https://arxiv.org/abs/2612.09755).
+11. **STEMFly** (2026). *STEMFly: Enhancing UAV Vision-Language Navigation via Sensor Grounding, Temporal Diversity and Episodic Memory*. arXiv: [2612.11683](https://arxiv.org/abs/2612.11683).

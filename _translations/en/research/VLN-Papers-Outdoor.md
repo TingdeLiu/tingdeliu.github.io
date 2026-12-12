@@ -5,20 +5,20 @@ translation_id: vln-papers-outdoor
 permalink: /en/VLN-Papers-Outdoor/
 source_path: _posts/research/2026-01-06-VLN-Papers-Outdoor.md
 source_url: /VLN-Papers-Outdoor/
-source_revision_date: 2026-12-11
-translation_updated: 2026-12-11
+source_revision_date: 2026-12-12
+translation_updated: 2026-12-12
 title: "VLN Papers: Outdoor Navigation"
-date: 2026-11-25
+date: 2026-12-12
 translation_scope: complete
 categories: research
 comments: false
 author: Tingde Liu
 toc: true
 toc_expand: 2
-excerpt: "Nine outdoor navigation readings covering map guidance, web-video learning, language landmarks, drift recovery, traffic interaction, history backtracking, and alpine hiking, with separate evaluation protocols and deployment conditions."
+excerpt: "Eleven outdoor navigation readings covering city-scale request-to-arrival evaluation, kilometer-scale UAV instruction following, localization perturbations, and alpine hiking, with separate protocols and deployment conditions."
 ---
 
-> This companion to the [VLN survey](/en/VLN-Survey/) examines how robots combine maps, language, and vision to navigate city streets, sidewalks, and outdoor trails over long distances. It contains nine readings: WayTrace, CausalNav, DA-Nav, CityWalker, UrbanNav, MOSU2, LM-Nav, Compass 1, and ROAM. Topics extend from map guidance and semantic retrieval to web-video learning, landmark grounding, drift recovery, traffic interaction, long-history backtracking, and quadruped hiking in the Alps. MOSU is introduced as the predecessor of MOSU2, not counted separately. Compass 1 is a general indoor–outdoor navigation method; this collection emphasizes its outdoor deployment and persistent memory, without treating its aggregate score as an outdoor-only metric.
+> This companion to the [VLN survey](/en/VLN-Survey/) examines how robots combine maps, language, and vision to navigate city streets, sidewalks, and outdoor trails over long distances. It contains eleven readings: WayTrace, CausalNav, DA-Nav, CityWalker, UrbanNav, MOSU2, LM-Nav, Compass 1, ROAM, CityLoop, and STEMFly. Topics extend from map guidance and semantic retrieval to web-video learning, landmark grounding, drift recovery, traffic interaction, long-history backtracking, city-scale route closure, kilometer-scale aerial navigation, and quadruped hiking in the Alps. MOSU is introduced as the predecessor of MOSU2, not counted separately. Compass 1 is a general indoor–outdoor navigation method; this collection emphasizes its outdoor deployment and persistent memory, without treating its aggregate score as an outdoor-only metric.
 >
 > Related collections cover [instruction following](/en/VLN-Papers/), [goal navigation](/en/VLN-Papers-Extended/), and [agentic navigation](/en/Agentic-Navigation-Papers/). Outdoor evaluations are recorded separately, including routes, localization errors, and human intervention conditions.
 >
@@ -56,6 +56,8 @@ SPL retains the original table's scale. The mixed-town CSR of 98.15% is the **re
 | [LM-Nav](#lm-nav-results) | No additional fine-tuning: frozen GPT-3, CLIP, ViNG | Original Table 1, Net Success for two sets of 10 queries | 80% in both sets | Environment mapped by human traversal first; the prose's 85% differs from the table |
 | [Compass 1](#compass-1-results) | Trained: real and web videos jointly | Original Figure 7, four scenarios × eight tasks × ten repeats, 320 real trials | Overall SR 79.4%; outdoor Complex / Terrace / Street about 79% / 81% / 74% | Overall includes the indoor office; rounded scenario values, 80 trials each; odometry and remote GPU required, not comparable across custom benchmarks |
 | [ROAM](#roam-results) | Trained: simulated RL policies and a pretrained VLM | Two field routes in the Alps, with autonomy measured by time | Zermatt 10.1 km (96.7%), Seealpsee 2.38 km (97.5%) | One run per route, with human intervention on both |
+| [CityLoop](#cityloop-results) | Trained: 4-bit LoRA on Qwen3-VL-4B | Keypoint decision accuracy; full-route 2DGS success | Keypoint: 78.4% (no localization error), 59.0% (medium error); full route: 46.0%, 32.0% | Online map, 2DGS, and robot share an interface; 6/20 preliminary physical trials succeeded; map/trajectory data availability requires checking |
+| [STEMFly](#stemfly-results) | Trained: UAV vision-language navigation | OpenUAV unseen-object / unseen-map splits under original and revised protocols | Original Test Unseen Object: SR +7.89 points, SPL +6.32 points, NE −9.25 m | Protocol versions reported separately; aerial results are not directly ranked against ground navigation |
 
 MOSU's GND traversability ratio, CityWalker/UrbanNav offline trajectory errors, and LM-Nav planning success are not merged into task SR. See individual results for breakdowns, sensor dependencies, and evidence limits.
 
@@ -1073,6 +1075,76 @@ For a long-range mission, the operator selects rough waypoints on a satellite ma
 
 Long-range navigation still requires a global reference route. The field deployment relied on a cloud-hosted VLM and network access, and the main experiments took place in daylight with good visibility. Segmentation errors can undermine correct VLM judgments. Visual reasoning remains unreliable for contact properties such as thin ice or deep mud and for judging stair heights beyond the robot's capabilities.
 
+## 10. CityLoop (2026)
+{: id="cityloop"}
+——A city-scale navigation loop from user request to physical arrival
+
+📄 **Paper**: [arXiv:2612.09755](https://arxiv.org/abs/2612.09755) · [Code](https://github.com/lalayang123456-ctrl/cityloop)
+
+### Takeaways
+{: id="cityloop-takeaways"}
+
+CityLoop connects online map navigation, 2D Gaussian Splatting simulation, and physical robots through a shared policy interface with controllable localization perturbations. RouteGround trains models on route understanding, visual landmark grounding, conflicts between navigation tools and visual evidence, and complete-route execution. It reports both keypoint decision accuracy and full-route 2DGS success, showing that local recognition alone cannot stand in for end-to-end route evaluation. The project can inform our task definitions from request and destination resolution through arrival verification, while motivating explicit reporting of localization error on long city routes.
+
+### 1. Background / problem
+{: id="cityloop-background"}
+
+Urban navigation often evaluates global map routes, first-person visual recognition, and robot control separately, obscuring how localization errors affect the full system. CityLoop studies disagreement between route guidance and visual evidence, error accumulation over long routes, and arrival decisions.
+
+### 2. Method / contributions
+{: id="cityloop-method"}
+
+One policy interface connects an online navigation service, MatrixCity 2DGS simulation, and a Unitree G1 robot, with perturbations to localization position and heading. The system first resolves a user request to a valid destination and obtains a global route. During execution, the policy uses the instruction, a short visual history, navigation context, and action history. Success requires actively issuing a stop action within the valid destination threshold.
+
+RouteGround fine-tunes Qwen3-VL-4B on four capability groups covering navigation-context understanding, visual grounding at keypoints, arbitration between route tools and first-person evidence, and complete closed-loop route execution. Counterfactual samples teach the model to choose between route guidance and visible road evidence when they conflict.
+
+### 3. Main results and findings
+{: id="cityloop-results"}
+
+Keypoint decision accuracy reaches 78.4% without localization error and 59.0% under medium error. Full-route success in 2DGS is 46.0% and 32.0%, respectively. In a preliminary zero-shot physical evaluation, the system succeeds in 6 of 20 trials. These figures describe different evaluation levels and should not be collapsed into one success rate.
+
+### 4. Limitations
+{: id="cityloop-limitations"}
+
+Full-route success drops substantially under localization error, and the physical evaluation is small. The code is public, while the availability and licensing of complete map and trajectory data require further verification.
+
+---
+
+## 11. STEMFly (2026)
+{: id="stemfly"}
+——Multisensor context, temporal observations, and arrival verification for kilometer-scale UAV-VLN
+
+📄 **Paper**: [arXiv:2612.11683](https://arxiv.org/abs/2612.11683) · [Code](https://github.com/iLearn-Lab/NeurIPS26-STEMFly)
+
+### Takeaways
+{: id="stemfly-takeaways"}
+
+STEMFly targets long-range UAV instruction following on OpenUAV, combining IMU and depth cues, informative historical frames, and arrival verification in a vision-language navigation model. The modules address flight-state context, redundant observations, and termination decisions. The paper reports both original and revised OpenUAV protocols, so comparisons need to state the split and protocol version. The work extends outdoor embodied navigation to aerial routes, whose motion constraints differ from those of ground robots.
+
+### 1. Background / problem
+{: id="stemfly-background"}
+
+Long flights can lose pose changes and previously seen landmarks when the model relies only on RGB and sparse keyframes. The UAV must also decide whether it has actually reached the goal, avoiding premature termination or unnecessary flight near the target.
+
+### 2. Method / contributions
+{: id="stemfly-method"}
+
+At each step, STEMFly receives front, left, right, downward, and rear camera images plus a 6-DoF pose, then predicts a relative displacement waypoint. Sensor-Augmented Prompt Injection converts IMU and depth readings into language prompts. Temporal-Diversity Frame Selection chooses historical frames based on visual differences. Memory-Augmented Success Verification retrieves representative frames from successful trajectories and compares them with the current view before stopping.
+
+Experiments use multimodal OpenUAV trajectories and report repeated runs on Test Unseen Object and Test Unseen Map under both the original and revised protocols. Success requires the final position to be within 20 m of the target.
+
+### 3. Main results and findings
+{: id="stemfly-results"}
+
+On the original Test Unseen Object evaluation, the result summarized in the weekly report is an absolute SR gain of 7.89 percentage points, a 6.32-point SPL gain, and a 9.25 m reduction in navigation error. The authors report consistent gains under the revised protocol. OpenUAV contains 12,149 human-collected trajectories, typically 50–500 m long.
+
+### 4. Limitations
+{: id="stemfly-limitations"}
+
+Results under the original and revised protocols need separate interpretation, and public baselines may not all have been rerun under the same version. UAV altitude, attitude, and dynamics differ substantially from ground robots, so these findings do not directly establish performance for urban ground navigation.
+
+---
+
 # Related work and further reading
 {: id="outdoor-related-readings"}
 
@@ -1085,7 +1157,7 @@ The following works include outdoor evaluation or general navigation policies bu
 - **[VL-Nav](/en/VLN-Papers-Extended/#vl-nav):** Includes an Outdoor open-area evaluation but remains primarily goal navigation.
 - **[Journey Dataset](/en/Spatial-Intelligence-Papers/#journey):** Provides aligned panoramas, video, GNSS, and IMU over a 430.2 km walking route, with off-road localization, long-horizon SLAM, and cross-view geolocation evaluations. It is a data and localization foundation for outdoor navigation rather than a language or closed-loop navigation policy, so the detailed reading remains in the Spatial Intelligence collection.
 
-This collection focuses on outdoor ground robots. Aerial navigation and autonomous driving are related but distinct; WorldVLN and Qwen-Drive are not moved here. General instruction-following methods are not relocated merely because they include an outdoor demonstration.
+This collection focuses primarily on outdoor ground robots and includes STEMFly as an adjacent kilometer-scale UAV-VLN case. Aerial and ground platforms use different motion and success criteria, so their results are not combined in one leaderboard. Autonomous driving remains a separate task; WorldVLN and Qwen-Drive are not moved here. General instruction-following methods are not relocated merely because they include an outdoor demonstration.
 
 # References
 {: id="参考资料"}
@@ -1102,3 +1174,5 @@ This collection focuses on outdoor ground robots. Aerial navigation and autonomo
 7. **LM-Nav** (2022). *LM-Nav: Robotic Navigation with Large Pre-Trained Models of Language, Vision, and Action*. arXiv: [2207.04429v2](https://arxiv.org/abs/2207.04429v2).
 8. **Compass 1** (2026). Hai Zhang, Siqi Liang et al. *Compass 1: Towards Open-World and Persistent Embodied Navigation from Monocular RGB Videos*. arXiv: [2611.12087v1](https://arxiv.org/abs/2611.12087v1).
 9. **ROAM** (2026). Takahiro Miki et al. *Bridging vision-language reasoning and learned control for legged navigation in the wild*. [arXiv:2611.25215v1](https://arxiv.org/abs/2611.25215v1) · [Science Robotics 2026](https://doi.org/10.1126/scirobotics.aee1549).
+10. **CityLoop** (2026). *CityLoop: Sandbox for Tool-Grounded Urban Navigation*. arXiv: [2612.09755](https://arxiv.org/abs/2612.09755).
+11. **STEMFly** (2026). *STEMFly: Enhancing UAV Vision-Language Navigation via Sensor Grounding, Temporal Diversity and Episodic Memory*. arXiv: [2612.11683](https://arxiv.org/abs/2612.11683).

@@ -1,12 +1,12 @@
 {
   "source": "_posts/research/2026-01-06-VLN-Papers-Outdoor.md",
   "translation": "_translations/en/research/VLN-Papers-Outdoor.md",
-  "reviewed_on": "2026-12-11",
-  "source_revision_date": "2026-12-11",
+  "reviewed_on": "2026-12-12",
+  "source_revision_date": "2026-12-12",
   "sections": {
-    "metadata": "bb5903a695404a7c683652d36579fb760bc3b4d88738ae20340480d21329a698",
-    "introduction": "9f4bad004f730a55e6a66cb5915e823bf05e2c8c82728580ac29af4a76ec2d04",
-    "户外导航评测记录": "81457a29b57ed4080b5b7cc8a2cd9458211bfeb87c1a1b931e96d17d1024b1d7",
+    "metadata": "3f59df8ffdd5a4c2bee65cc0dd0a8e0ecebfb5d126f2d5f1c15a0c9cab348d7b",
+    "introduction": "925e26117e4aed012dfb92ac598b337bbf5e860e8281a2ce04cb5efeb6cdd06d",
+    "户外导航评测记录": "eeaefd4dbe5b797186462b5e202c1a2880a33a2e3b222256476ae58a9d513202",
     "户外导航论文精读": "321bfe9855fb9299ed1512bbce15ce15e0544ccb34f0f87eadd04a531200a84f",
     "paper:waytrace / 1. WayTrace (2026)": "3634ca214ea2bc4ee557c4a28f7ce91006f590bb62051b06fab65865b01f1482",
     "paper:waytrace / 精华": "414d8b8d6edd05a74da74ff5f10f3d6ea413866df2a17208f7d2fa5bba93212f",
@@ -61,9 +61,21 @@
     "paper:roam / 1. 研究背景/问题": "a3bb757bb21807146a21ea0ca6165c5ebd80227163419aba926f652dbf4466da",
     "paper:roam / 2. 主要方法/创新点": "5684e59d37aa801236100f0fe4b5cd79b0674cc2ca80068711c13a36641d56fd",
     "paper:roam / 3. 核心结果/发现": "f87a17504a41641720f21d9cded30c8ac09a5ac9da9e9e3d12d9cdc60fb88c32",
-    "paper:roam / 4. 局限性": "6f9ebf5dcd5c61e79cd8386ccc3491df71e62f278ae24276a3e03d0242c4edc7",
-    "相关工作与跨篇阅读": "e00611ba59c1cf5757a7086d5c6ae3ea60dab8c3d0c16508378a5d5b2a90d46f",
+    "paper:roam / 4. 局限性": "bd2d803d23afdc7e8b5564c3ea79f9ab02a85cc5cf5d3f579cc524e227ddca71",
+    "paper:cityloop / 10. CityLoop (2026)": "a6f8acc9649e14a48427b3c235299a45095660b61e63853ae39f35e591798a15",
+    "paper:cityloop / 精华": "82f8e74acff12f24229728d9ec307204a151c4bb3422c519b5e2124ca0f7808d",
+    "paper:cityloop / 1. 研究背景/问题": "e3d783378bada43b4bee8f4539db479a2c964a420e1bcc267dab15b1799368bf",
+    "paper:cityloop / 2. 主要方法/创新点": "f8120d428a7031d92b7c5ebf235475cfb82261205409b5aec6a3bfc475799ddf",
+    "paper:cityloop / 3. 核心结果/发现": "9f67c467d9b2233c89dea9800a1179bb2a567e04e50d2b55d1dfd417f011912e",
+    "paper:cityloop / 4. 局限性": "b2866922c706aff8006467280cad11bc8cb5e2a64be599030a2a6fb2a7b84fd4",
+    "paper:stemfly / 11. STEMFly (2026)": "2843fa8868528e671dfb34f15285b2f98ffd898e5142443a742d344a1e60e44e",
+    "paper:stemfly / 精华": "a5ff9065082c8d024692f6f85d07afa6215c4f1d1437bc2b0c868b7ae0a5931a",
+    "paper:stemfly / 1. 研究背景/问题": "ef66eaffbc222df3b5783d5359dfd9b7e3e61e893d5c996a4b3f8e3f85f0e776",
+    "paper:stemfly / 2. 主要方法/创新点": "16ead0d5af81479f18b24861f354874bd64cc77270521d3ac055ea6f9f79e01d",
+    "paper:stemfly / 3. 核心结果/发现": "2a62cd2ee18959f64fdabf72a8bdf1fd263e7421371316884abdea0a3142ffbc",
+    "paper:stemfly / 4. 局限性": "79024edd82d59227e4b2ebed3f7c956b3553fcf0f23f5854bdc0b284db99ddd6",
+    "相关工作与跨篇阅读": "088e41d1b22ea49004259cfd3ecdc0dbda8d690d53a44a8d744aa0d3d8e65001",
     "参考资料": "9b02b96398a0ecec9519f4402648095347400e58028bcf57f57e2194eee8f5e6",
-    "论文引用": "36ebcdcd570de35089a4ecd795a9cce88935e9ba2aa857c066be625040984e66"
+    "论文引用": "ef12ac942c84a40c26dcd893dbfa3811a2b369e4255f599529629903c15bf4d8"
   }
 }
