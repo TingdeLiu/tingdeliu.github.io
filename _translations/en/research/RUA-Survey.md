@@ -629,6 +629,11 @@ On LIBERO-PRO, OpenVLA and π0 score 0 under position and task perturbations des
 
 ### Method {#openrua-method}
 
+<div align="center">
+  <img src="/images/agent/OpenRUA-architecture.webp" width="45%" loading="lazy" decoding="async" alt="OpenRUA's workspace-as-harness" />
+<figcaption>OpenRUA's workspace-as-harness: (a) the opening prompt states only the task; (b) the workspace tree, where solid branches are starter docs and tools and dashed branches are files the agent creates while running. Source: paper Fig. 2</figcaption>
+</div>
+
 ```
 openrua_workspace/
 ├── README.md          # entry point: how to get to know this machine
@@ -681,6 +686,11 @@ The strongest RUAs refine task-specific code over many rounds of trial and error
 
 ### Method {#hexashell-method}
 
+<div align="center">
+  <img src="/images/agent/HexaShell-architecture.webp" width="100%" loading="lazy" decoding="async" alt="HexaShell overview" />
+<figcaption>HexaShell overview: each turn the model writes one Python cell that runs in a sandbox; robot.* calls go to host-side perception (SAM 3 + geometry) and the Robot API, and per-setting adapters drive five environments. Source: paper Fig. 2</figcaption>
+</div>
+
 One Python cell per turn, running in a sandbox restricted by Landlock and seccomp (no network, no new processes), with robot calls forwarded to a host process. The only tools are python(code) and finish(status, summary); the robot API has 14 calls:
 
 | Category | API | Notes |
@@ -727,6 +737,11 @@ The authors' own evaluations use fewer episodes than official protocols, so lead
 The authors define zero-shot single-episode manipulation: no trial runs on the target task, no demonstrations, no resets. They argue that step-wise interfaces hide the full motion route, while code-as-policy hands execution to scripts that cannot see the scene, so neither closes the planning–execution gap.
 
 ### Method {#auriga-method}
+
+<div align="center">
+  <img src="/images/agent/Auriga-architecture.webp" width="100%" loading="lazy" decoding="async" alt="Auriga overview" />
+<figcaption>Auriga overview: the top shows the Cortex's decision policy, task belief and evidence record, with locating and previewing while the world is paused and execution and receipts while it advances; the bottom walks through the hang_mugs task. Source: paper Fig. 4</figcaption>
+</div>
 
 <figure class="rua-fig">
 <div class="rua-pipe">
@@ -781,6 +796,11 @@ There is no dedicated limitations section in the main text. The conclusion names
 
 ### Method {#k1-method}
 
+<div align="center">
+  <img src="/images/agent/Robo-Harness-K1-architecture.webp" width="100%" loading="lazy" decoding="async" alt="Robo-Harness K1's agent loop" />
+<figcaption>Robo-Harness K1's agent loop: starting from RGB observations, the model calls perception tools for region grounding, depth and geometry, anchor tracking and grasp candidates as needed, then action tools that an embodiment adapter turns into native control. Source: paper Fig. 2(A)</figcaption>
+</div>
+
 The model chooses one tool and its arguments at a time. Query tools return a receipt without moving the robot; physical commands return a receipt and a new observation after execution.
 
 | Tool family | Representative tools | Role |
@@ -813,6 +833,11 @@ The authors note that fine contact, coordinated release, and recovery planning r
 3. **Geometry is the last and biggest jump**: solving pixel-to-3D coordinates in code pushes the Score to 50.3, but raises cost to 12.53 US dollars per episode.
 
 ### Method {#justrua-method}
+
+<div align="center">
+  <img src="/images/agent/JustRUA-architecture.webp" width="90%" loading="lazy" decoding="async" alt="JustRUA's testbed loop and the four axes of the study" />
+<figcaption>JustRUA's testbed loop and the four axes of the study: the model issues a command, the unchanged CuRobo planner turns it into a motion, and the simulator returns the next observation. Solid boxes changed from the official L3 harness; dashed boxes vary along one axis of the study. Source: paper Fig. 2</figcaption>
+</div>
 
 The starting point is RoboDojo's official L3 harness: three RGB views, grasp-point and joint state, actions move_eef or give_up, and images kept only from the last two observations. The testbed puts the same loop into a Codex session (medium reasoning effort) with built-in tools off, returning one JSON per decision. The evaluation set has 111 episodes: the 23 highest-variance tasks on 4 fixed layouts each, and the other 19 on 1 layout. GPT-6.1 Sol separately reviews each episode's logs and video, counting empty grasps, drops, view adjustments, collisions, and other behaviors.
 
@@ -849,6 +874,11 @@ Simulation only, one benchmark, one model; each configuration run once; designs 
 4. **Practice pays off enormously**: RoboDojo goes from 26.4% zero-shot to 84.1% after practice, with no weight updates.
 
 ### Method {#amp1-method}
+
+<div align="center">
+  <img src="/images/agent/AMP1-architecture.webp" width="70%" loading="lazy" decoding="async" alt="The AMP1 harness" />
+<figcaption>The AMP1 harness: the generalist model controls the robot by writing code in a persistent Python interpreter, builds its own skills on top of the Harness SDK (perception, sensing, motion), and learns from experience through memory. Source: paper Fig. 6</figcaption>
+</div>
 
 - **Harness components**: an SDK called from a persistent Python interpreter, a robot server (returns images, depth, state; segments the point cloud into objects; checks and executes motion), and SDK docs appended to the system prompt.
 - **Observations**: instruction, remaining steps, joints, TCP pose, gripper, and per camera RGB, subsampled depth, intrinsics, and pose. The model sees an image only when its code displays one, and can project 3D elements onto images or render virtual viewpoints.
@@ -888,6 +918,11 @@ The robot waits for the model's reasoning, so the authors consider AMPs not yet 
 The authors argue that existing harnesses such as OpenRUA and ORA rely on task- or benchmark-specific wrappers that pre-bundle perception, kinematics, and actuation into fixed APIs; simulation benchmarks use synchronous step(action) loops that diverge from asynchronous hardware; static tool suites cap zero-shot performance, and self-improvement built on bespoke APIs gains little.
 
 ### Method {#kinex-method}
+
+<div align="center">
+  <img src="/images/agent/Kinex-architecture.webp" width="100%" loading="lazy" decoding="async" alt="Kinex overview" />
+<figcaption>Kinex overview: a coding agent drives real hardware and Kinex-Sim through a three-layer Skill / Execution / Device runtime, and improves itself through Code-as-Policy and Code-as-Skill. Source: paper Fig. 1</figcaption>
+</div>
 
 <figure class="rua-fig">
 <div class="rua-stack">
@@ -931,6 +966,11 @@ No dedicated limitations section was found in the version read. From the experim
 
 ### Method {#robota-rsi-method}
 
+<div align="center">
+  <img src="/images/agent/Robota-RSI-architecture.webp" width="100%" loading="lazy" decoding="async" alt="Robota-RSI carries the three stages of model training over to the harness" />
+<figcaption>Robota-RSI carries the three stages of model training over to the harness: pre-training yields one shared harness across many tasks, consolidation packages recurring tool sequences into native tools, and post-training adapts a copy to each target task. Source: paper Fig. 2 (top)</figcaption>
+</div>
+
 - **Pretraining**: starting from the no-harness baseline, one strategy and library are revised across 27 RoboDojo tasks; the reviser compares traces with stronger reference runs; strategies containing task names are rejected to keep task-specific information out.
 - **Consolidation**: a skill is a chain of "primitive → check → bounded recovery" stages; if recovery fails, execution stops and returns the failed stage and reason; skills are exposed as native tools with a JSON schema. The objective minimizes execution cost (weighting uncached input, cached input, and output tokens) without lowering success below the pretrained version.
 - **Five tool families**: perception and geometry, planning, manipulation, verification, local recovery; planning dry-runs IK and collision checks first and returns refused before any motion if infeasible.
@@ -965,6 +1005,11 @@ No separate limitations section. From the results: only 27 tasks remain after ph
 3. **Citation enables accountability**: actions can cite experience IDs, and after execution outcomes are compared with the cited experience to add supporting or conflicting evidence.
 
 ### Method {#snowball-method}
+
+<div align="center">
+  <img src="/images/agent/SnowBall-architecture.webp" width="100%" loading="lazy" decoding="async" alt="SnowBall overview" />
+<figcaption>SnowBall overview: a frozen VLM controls robots through an action-native harness (top left), memory covers body relations and external interaction (top right), and experience is organized as raw evidence → conditional cases → reusable knowledge (bottom). Source: paper Fig. 1</figcaption>
+</div>
 
 <figure class="rua-fig">
 <div class="rua-lib"><b>Experience library L = (E, C, K)</b>
@@ -1013,6 +1058,11 @@ No dedicated limitations section was found in the version read. The representati
 
 ### Method {#harness2-method}
 
+<div align="center">
+  <img src="/images/agent/Harness2-framework.webp" width="100%" loading="lazy" decoding="async" alt="Harness² couples two levels of recursion" />
+<figcaption>Harness² couples two levels of recursion: within a task, editors propose invariant and domain-specific candidates, execute them, and pass the evidence to a composer; after the task, a reflector stores reusable harnesses and evidence-supported lessons in the improvement library. Source: paper Fig. 3</figcaption>
+</div>
+
 A task is a chain of stages whose success probabilities multiply, so the weakest stage bounds the whole. The outer coding agent (Claude Opus 5.5) loops: estimate each stage's success → find the first stage below the gate → attribute the failure to coverage, program, interface, or allocation → change it → accept only if a paired comparison on identical layouts improves.
 
 - **VLA skills**: privileged state-based teachers (chunked TD3) → DAgger-style distillation into a π0.5 student, with three RGB views + proprioception and joint-space action chunks.
@@ -1049,6 +1099,11 @@ It needs a task simulator and object CAD models to train object-specific localiz
 3. **Queries are conditioned on the action**: "move the gripper to the black bowl" and "place on the plate" need different locations, so the query sentence comes from the current motion block.
 
 ### Method {#robolive-method}
+
+<div align="center">
+  <img src="/images/agent/RoboLive-architecture.webp" width="100%" loading="lazy" decoding="async" alt="RoboLive overview" />
+<figcaption>RoboLive overview: (1) at events, the frozen VLM composes a short plan of motion blocks; (2) four to five times per second, one prefill of the same VLM plus a probe grounds the target in 3D; (3) a 20 Hz controller servoes to the latest target and checks outcomes. Source: paper Fig. 2</figcaption>
+</div>
 
 <figure class="rua-fig">
 <div class="rua-rates">
@@ -1092,6 +1147,11 @@ No dedicated limitations section was found in the version read. From the method:
 
 ### Method {#pear-method}
 
+<div align="center">
+  <img src="/images/agent/PEAR-architecture.webp" width="100%" loading="lazy" decoding="async" alt="Robot-use reinforcement learning (RURL) in PEAR" />
+<figcaption>Robot-use reinforcement learning (RURL) in PEAR: like a CUA, the agent observes, reasons and outputs end-effector poses; it is trained with RL across simulators and transfers zero-shot to a real robot. Source: paper Fig. 1 (top)</figcaption>
+</div>
+
 - **Model**: Qwen3.8-27B reasoning model.
 - **Observation**: camera images + robot state as JSON; the system prompt describes the frame, cameras, and task, and earlier rounds stay in context.
 - **Action**: a JSON giving the change in each named quantity (end-effector pose in cm and radians), executed by IK and the controller; no perception tools, planners, or skill libraries.
@@ -1124,6 +1184,11 @@ Limited GPUs meant RoboDojo training covered only two tasks; on full RoboDojo on
 
 ### Method {#captain-method}
 
+<div align="center">
+  <img src="/images/agent/CaPtain-architecture.webp" width="100%" loading="lazy" decoding="async" alt="CaPtain overview" />
+<figcaption>CaPtain overview: the top shows one inference episode in CaPtain-Harness, where the policy writes Python cells against a low-level API and receives text receipts; the bottom shows the two training stages, SFT then RL with a physics critic, and the test settings. Source: paper Fig. 2</figcaption>
+</div>
+
 - **Harness**: a ReAct loop with actions as Python in a persistent sandbox; 22 capabilities plus finish(), covering perception (SAM 3, Molmo2 pointing), measurement (geometry only, never a grasp pose), motion (move_to, hold, recover, release), checks, and state queries; each call returns a text receipt of up to 300 characters.
 - **SFT**: about 26k synthetic trajectories from frontier models (mainly GPT-6 Astra), 0.86B tokens, a third visual QA; loss on agent tokens only, with turns showing repeated failures masked.
 - **RL**: streaming single-pass updates, 4 rollouts per start state, KL coefficient 0.002; reward 1 for success with finish(), 0.25 for success without, -0.3 for a false finish.
@@ -1151,6 +1216,11 @@ No dedicated section. The paper mentions late-RL "over-verification"; RoboDojo f
 3. **Compute-efficient**: 30 RL updates take about 650 GPU-hours, roughly one thirtieth of PEAR.
 
 ### Method {#fast-rua-method}
+
+<div align="center">
+  <img src="/images/agent/Fast-RUA-architecture.webp" width="100%" loading="lazy" decoding="async" alt="Fast-RUA post-training and deployment" />
+<figcaption>Fast-RUA post-training and deployment: expert trajectories collected in simulation are combined with visual question answering data for SFT, followed by RL, and the agent then runs locally in real time on a real robot. Source: paper Fig. 3</figcaption>
+</div>
 
 - **Harness**: following CodeAct, the agent writes executable Python in a fresh session each episode; tools include goto, look, find (candidate masks), and measure (center and size from depth or RGB silhouettes), with 3D tools supporting triangulation and ray–plane intersection; old images can be replaced by text placeholders.
 - **Expert data**: GPT-6 Astra in the same harness on RoboDojo, LIBERO-PRO, RoboTwin 2.0, and RoboCasa; successful trajectories selected by the simulator verdict, with the verdict removed from history; 2,793 trajectories and 33,932 supervised decision steps.
