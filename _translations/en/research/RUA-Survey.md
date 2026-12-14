@@ -5,10 +5,11 @@ translation_id: rua-survey
 permalink: /en/RUA-Survey/
 source_path: _posts/research/2026-12-09-RUA-Survey.md
 source_url: /RUA-Survey/
-source_revision_date: 2026-12-11
-translation_updated: 2026-12-11
+source_revision_date: 2026-12-14
+translation_updated: 2026-12-14
 title: "Robot-Use Agents: A Survey"
-date: 2026-12-11
+date: 2026-12-14
+rua_survey: true
 tags: [Robot-Use-Agent, Agent, Computer-Use, Embodied-AI, Harness-Engineering, Robotics, VLA, Benchmark]
 categories: research
 comments: false
@@ -31,18 +32,16 @@ The survey follows the line "what it is → where it came from → how it is bui
 
 A Computer-Use Agent (CUA) looks at screenshots and decides where to click and what to type. An RUA carries the same pattern over to robots: the model looks at camera images and joint states and decides where the gripper should go next and whether to close it, or writes a program for the robot to run. Put simply, a CUA is an assistant operating your computer over remote desktop, and an RUA is an assistant operating a robot arm over a camera and a remote control: the brain is the same, only the "hands" and "eyes" change.
 
-```
-           Computer-Use Agent                         Robot-Use Agent
-   ┌──────────────────────────────┐         ┌──────────────────────────────┐
-   │ screenshot / a11y tree / DOM │  observe│ RGB(-D) / joints / gripper   │
-   │            │                 │         │            │                 │
-   │   multimodal model (same)    │  decide │   multimodal model (same)    │
-   │            │                 │         │            │                 │
-   │ click(x,y) / type / script   │  act    │ move_pose / grasp / program  │
-   │            │                 │         │            │                 │
-   │ OS, browser (mostly undoable)│  world  │ physical world (often not)   │
-   └──────────────────────────────┘         └──────────────────────────────┘
-```
+<figure class="rua-fig">
+<div class="rua-compare">
+<div class="head">Computer-Use Agent</div><div></div><div class="head">Robot-Use Agent</div>
+<div class="rua-node">screenshot / a11y tree / DOM</div><div class="lab">observe</div><div class="rua-node robot">RGB(-D) / joints / gripper</div>
+<div class="rua-node model shared"><b>Multimodal model (the same one)</b><small>decide: the brain stays, only the "eyes" and "hands" change</small></div>
+<div class="rua-node"><code>click(x,y)</code> / <code>type</code> / script</div><div class="lab">act</div><div class="rua-node robot"><code>move_pose</code> / <code>grasp</code> / program</div>
+<div class="rua-node">OS, browser<small>mostly undoable</small></div><div class="lab">world</div><div class="rua-node robot">physical world<small class="warn">often not undoable</small></div>
+</div>
+<figcaption>CUA and RUA share the same multimodal model and differ in three layers: observation, action and environment. The key difference is that actions in the physical world often cannot be undone.</figcaption>
+</figure>
 
 The name spread largely through the essay [Robot-Use Agents](https://web.mit.edu/phillipi/www/writing/robot-use-agents.html) published by MIT's Phillip Isola in September 2026. His core argument comes down to three points:
 
@@ -92,16 +91,29 @@ What changed in 2026 is that the spatial reasoning and tool use of frontier mode
 
 Most of the "parts" of an RUA appeared first in computer use: the screenshot-and-action loop, harnesses that wrap complex operations as tools, pixel-level visual grounding, executable success checkers, public leaderboards, and finally "training harness capabilities into the model with reinforcement learning". This chapter walks through that line chronologically, then the parallel line inside robotics, and how the two met in 2026.
 
-```
- 2017        2022           2023-24               2024-10 ~ 2025          2026-07 ~ 12
-  │           │               │                        │                       │
-World of   WebShop       WebArena / Mind2Web      Claude Computer Use      VIA: robot = interface
- Bits      SayCan         OSWorld / SeeAct        OpenAI CUA / Operator    OpenRUA / HexaShell
-MiniWoB    Code as        Set-of-Mark / SeeClick  UI-TARS / OpenCUA        PEAR: RL learns to
-           Policies       CogAgent                native CUA models + RL   "use robots" natively
-  └──── web / GUI agent line ─┘  └── grounding ─┘   └─ products & training ─┘  └─ merge into RUA ─┘
-           └──────────── robot LLM line (planning → code → value maps) ────────────┘
-```
+<figure class="rua-fig">
+<div class="rua-scroll">
+<div class="rua-tl">
+<div class="year">2017</div>
+<div class="year">2022</div>
+<div class="year">2023–24</div>
+<div class="year">2024-10 ~ 2025</div>
+<div class="year now">2026-07 ~ 12</div>
+<ul><li>World of Bits</li><li>MiniWoB</li></ul>
+<ul><li>WebShop</li><li class="r">SayCan</li><li class="r">Code as Policies</li></ul>
+<ul><li>WebArena / Mind2Web</li><li>OSWorld / SeeAct</li><li>Set-of-Mark / SeeClick</li><li>CogAgent</li></ul>
+<ul><li>Claude Computer Use</li><li>OpenAI CUA / Operator</li><li>UI-TARS / OpenCUA</li><li>native CUA models + RL</li></ul>
+<ul><li>VIA: robot = interface</li><li>OpenRUA / HexaShell</li><li>PEAR: RL learns to "use robots" natively</li></ul>
+<div class="band gui b-gui">web / GUI agents</div>
+<div class="band gui b-grd">grounding</div>
+<div class="band gui b-com">products &amp; training</div>
+<div class="band merge b-mrg">merge into RUA</div>
+<div class="band bot b-bot">robot LLM line: planning → code → value maps</div>
+</div>
+</div>
+<div class="rua-legend"><span class="model">web / GUI agent line</span><span class="robot">robot LLM line</span></div>
+<figcaption>The computer-use line and the robot LLM line evolved in parallel and met in RUAs in the second half of 2026. Green entries belong to the robot line.</figcaption>
+</figure>
 
 ## 2.1 Before LLMs: World of Bits and MiniWoB {#world-of-bits}
 
@@ -160,12 +172,22 @@ The consensus of this line was "the LLM plans, specialized modules handle the lo
 
 Stanford's [VIA](https://arxiv.org/abs/2607.11119) (Visual Interface Agent, 2026-07) is the paper that joins the two lines. It trains no model; it builds a "robot control interface" for off-the-shelf Claude Code and Codex: a virtual workspace that renders a translucent target gripper over the real scene. Like a user operating 3D software with a mouse, the agent adjusts the target gripper with MCP tools such as hover (show depth), click (move the target near the clicked point), translate, and rotate, and only when satisfied calls execute_waypoint to move the real arm.
 
-```
-Outer loop: observe ──► plan next waypoint ──► execute_waypoint ──► robot moves ──► observe ...
-                              │
-            Inner "virtual" loop (robot stays still):
-            hover / click / translate / rotate ──► re-render ──► adjust again
-```
+<figure class="rua-fig rua-via">
+<div class="rua-scroll">
+<div>
+<div class="outer">
+<div class="rua-node robot"><b>Observe</b><small>camera view</small></div><div class="rua-arrow">→</div>
+<div class="rua-node model"><b>Plan next waypoint</b><small>adjusted in the virtual interface</small></div><div class="rua-arrow">→</div>
+<div class="rua-node harness"><b><code>execute_waypoint</code></b><small>committed only when satisfied</small></div><div class="rua-arrow">→</div>
+<div class="rua-node robot"><b>Robot moves</b><small>real arm</small></div><div class="rua-arrow">→</div>
+<div class="rua-arrow">↺<small>observe again</small></div>
+</div>
+<div class="hook"><span>↕ inside this step</span></div>
+<div class="inner"><b>Inner "virtual" loop (robot stays still)</b><span class="tag">hover</span><span class="tag">click</span><span class="tag">translate</span><span class="tag">rotate</span><span class="rua-arrow">→</span>re-render the translucent target gripper<span class="rua-arrow">→</span>adjust again<span class="rua-arrow">↺</span></div>
+</div>
+</div>
+<figcaption>VIA's two loops: each turn of the outer loop moves the real robot once; the inner loop only previews and edits in the virtual interface, so it can be repeated with no physical cost.</figcaption>
+</figure>
 
 The point of the design is the inner loop: in the real world, the consequence of an action is known only after the robot moves, while in the virtual interface the model can preview and revise repeatedly, just as a CUA hovers before clicking. Codex driving GPT-6 Astra succeeded 100% on all six robosuite tasks, and 24/25 on five real tasks with a Stretch mobile manipulator; stronger models gain more, with Claude Code rising from 43.3% (Sonnet 5) to 85.0% (Fable 5) and Codex from 38.3% (Terra 5.6) to 100% (Astra 6). The authors conclude that coding or computer-use agents are, in a sense, "already robot-control agents"; what they lack is the right interface.
 
@@ -202,23 +224,23 @@ The paper surveys 64 benchmarks and finds that almost all evaluate "Act" explici
 
 RUA implementations differ widely, but all can be broken down into the same loop: the model reads observations and chooses an action, the harness turns the action into commands the robot can execute, and the result is returned to the model after execution.
 
-```mermaid
-flowchart LR
-    Task["Task instruction"] --> Model["Multimodal model<br/>reasoning and decisions"]
-    Model -->|"tool call / code / target pose"| Harness["Harness<br/>parse, validate, dispatch"]
-    Harness --> Exec["Motion planning and controller<br/>or VLA skill"]
-    Exec --> Robot["Robot<br/>simulation or real"]
-    Robot --> Obs["Camera images<br/>joint and gripper state"]
-    Obs --> Perc["Perception tools<br/>segmentation, depth, geometry"]
-    Perc -.->|"measurements and receipts"| Model
-    Obs -.->|"raw observations"| Model
-    classDef model fill:#e8f1fb,stroke:#4a7fb5,color:#1f3b57
-    classDef harness fill:#fff4d6,stroke:#d19a1f,color:#5a4100
-    classDef robot fill:#eaf6ef,stroke:#4f9a6c,color:#1f4630
-    class Task,Model model
-    class Harness,Perc harness
-    class Exec,Robot,Obs robot
-```
+<figure class="rua-fig">
+<div class="rua-scroll">
+<div class="rua-loop">
+<div class="rua-node model"><b>Task instruction</b></div><div class="rua-arrow">→</div>
+<div class="rua-node model"><b>Multimodal model</b><small>reasoning and decisions; emits tool calls, code or target poses</small></div><div class="rua-arrow">→</div>
+<div class="rua-node harness"><b>Harness</b><small>parse, validate, dispatch</small></div><div class="rua-arrow">→</div>
+<div class="rua-node robot"><b>Motion planning and controller</b><small>or VLA skill</small></div><div class="rua-arrow">→</div>
+<div class="rua-node robot"><b>Robot</b><small>simulation or real</small></div>
+<div class="rua-arrow up">↑</div><div class="rua-arrow down">↓</div>
+<div class="ret">← measurements and receipts (via perception tools)<br>← raw observations (direct)</div>
+<div class="rua-node harness perc"><b>Perception tools</b><small>segmentation, depth, geometry</small></div><div class="rua-arrow from-right">←</div>
+<div class="rua-node robot obs"><b>Observations</b><small>camera images, joint and gripper state</small></div>
+</div>
+</div>
+<div class="rua-legend"><span class="model">model side</span><span class="harness">harness interfaces and tools</span><span class="robot">robot side</span></div>
+<figcaption>The minimal RUA loop: the top row is the downward action path, the bottom row is the observation return path. Works differ mainly in the observation interface, the action interface and verification.</figcaption>
+</figure>
 
 Blue is the model side, yellow is the interfaces and tools provided by the harness, and green is the robot side. Works differ mainly in three places: what the model can see (observation interface), how the model expresses actions (action interface), and who decides whether an action actually succeeded (verification).
 
@@ -455,12 +477,18 @@ The most common criticism of RUAs is that they are slow. AMP1's authors say plai
 
 [RUAcc-3D](https://arxiv.org/abs/2612.11103) profiles more than 1,000 ORA trajectories on LIBERO-Pro and RoboDojo: single-stream token decoding takes 81% and 79% of episode time respectively, and the robot spends 96% and 91% of the time waiting for the model; the prefix cache serves over 92% of input tokens, so prefill is not the bottleneck. In other words, RUAs are slow mainly because the model "writes slowly", not because it "reads slowly".
 
-```
-Episode time breakdown (RUAcc-3D profiling of ORA, schematic)
-LIBERO-Pro  |████████████████████████████████████████░░░░░░░░░| decode 81%
-RoboDojo    |███████████████████████████████████████░░░░░░░░░░| decode 79%
-             ▲ the robot is essentially idle during this span   ▲ prefill, tools, execution
-```
+<figure class="rua-fig">
+<div class="rua-bars">
+<div class="grp">LIBERO-Pro</div>
+<div class="k">token decoding</div><div class="track"><div class="fill" style="width:81%"></div></div><div class="v">81%</div>
+<div class="k">robot waiting</div><div class="track"><div class="fill idle" style="width:96%"></div></div><div class="v">96%</div>
+<div class="grp">RoboDojo</div>
+<div class="k">token decoding</div><div class="track"><div class="fill" style="width:79%"></div></div><div class="v">79%</div>
+<div class="k">robot waiting</div><div class="track"><div class="fill idle" style="width:91%"></div></div><div class="v">91%</div>
+<div class="note">The prefix cache serves over 92% of input tokens, so prefill is not the bottleneck: the model is slow to write, not to read.</div>
+</div>
+<figcaption>Where an RUA episode’s time goes, as a share of episode duration. Data from RUAcc-3D’s profiling of more than 1,000 ORA trajectories.</figcaption>
+</figure>
 
 ## 8.2 Three Layers of Solutions {#latency-solutions}
 
@@ -700,14 +728,21 @@ The authors define zero-shot single-episode manipulation: no trial runs on the t
 
 ### Method {#auriga-method}
 
-```mermaid
-flowchart TB
-    C["Cortex<br/>one persistent model session per episode<br/>task belief: plan / attention items / premise ledger"] --> T["Capability layer<br/>measure · act · compute · recall"]
-    T --> G["Admission gateway A<br/>the only path that moves the robot"]
-    G --> P["Preview: compile into a trajectory<br/>gripper paths, arm configurations, timing, clearance"]
-    P --> E["Execute + per-stage verification<br/>stop when tolerance is exceeded"]
-    E -->|"receipt: failed stage, miss, unexecuted stages, fresh view"| C
-```
+<figure class="rua-fig">
+<div class="rua-pipe">
+<div class="rail"><span>receipt: failed stage, miss, unexecuted stages, fresh view</span></div>
+<div class="rua-node model"><b>Cortex</b><small>one persistent model session per episode; task belief: plan / attention items / premise ledger</small></div>
+<div class="rua-arrow">↓</div>
+<div class="rua-node harness"><b>Capability layer</b><small>measure · act · compute · recall</small></div>
+<div class="rua-arrow">↓</div>
+<div class="rua-node harness"><b>Admission gateway A</b><small>the only path that moves the robot</small></div>
+<div class="rua-arrow">↓</div>
+<div class="rua-node harness"><b>Preview</b><small>compile into a trajectory: gripper paths, arm configurations, timing, clearance</small></div>
+<div class="rua-arrow">↓</div>
+<div class="rua-node robot"><b>Execute + per-stage verification</b><small>stop when tolerance is exceeded</small></div>
+</div>
+<figcaption>Auriga’s execution chain: every physical action passes the admission gateway and a whole-trajectory preview, and receipts flow back to the Cortex along the left.</figcaption>
+</figure>
 
 - **Task belief**: each premise in the ledger is pending, supported, contradicted, or unknown; no physical action is admitted before a belief is submitted.
 - **Information boundary**: no simulator depth, hidden object poses, contact state, or evaluator internals.
@@ -854,16 +889,15 @@ The authors argue that existing harnesses such as OpenRUA and ORA rely on task- 
 
 ### Method {#kinex-method}
 
-```
-┌──────────── Skill layer: .kinex/skills/*.md (progressive disclosure: name and description first) ────┐
-├──────────── Execution layer: a single exec tool ─────────────────────────────────────────────────┤
-│   inline Python or saved script → rclpy async interface (asyncio.gather, timeouts) → finish(JSON) │
-│   persistent runtime: devices live across turns, tf2 tree anchored to a shared world clock        │
-├──────────── Device layer: 11 device kinds, validated profile.yaml ───────────────────────────────┤
-│   service (one-shot) · topic (stream) · action (long-running with feedback)  e.g. SAM3 / VLA / MoveIt 2 │
-└───────────────────────────────────────────────────────────────────────────────────────────────────┘
-        Kinex-Sim: 8 public benchmarks, 14 embodiments, 892 base tasks (MuJoCo / SAPIEN / Isaac)
-```
+<figure class="rua-fig">
+<div class="rua-stack">
+<div class="rua-node model"><b>Skill layer</b><small><code>.kinex/skills/*.md</code>; progressive disclosure, name and description first</small></div>
+<div class="rua-node harness"><b>Execution layer<br>a single <code>exec</code> tool</b><small>inline Python or saved script → rclpy async interface (<code>asyncio.gather</code>, timeouts) → <code>finish(JSON)</code><br>persistent runtime: devices live across turns, tf2 tree anchored to a shared world clock</small></div>
+<div class="rua-node robot"><b>Device layer<br>11 device kinds</b><small>validated <code>profile.yaml</code>; service (one-shot) · topic (stream) · action (long-running with feedback)<br>e.g. SAM3 / VLA / MoveIt 2</small></div>
+<div class="foot">Kinex-Sim: 8 public benchmarks, 14 embodiments, 892 base tasks (MuJoCo / SAPIEN / Isaac)</div>
+</div>
+<figcaption>Kinex’s three layers: the model writes code through a single exec tool, device capabilities are described by profiles, and skills unfold on demand.</figcaption>
+</figure>
 
 New robots are onboarded by an /onboarding skill that turns a workspace description and vendor URDFs into device definitions, and a /calibrate skill that performs intrinsic, hand-eye, mounting, and tool-center calibration.
 
@@ -932,15 +966,23 @@ No separate limitations section. From the results: only 27 tasks remain after ph
 
 ### Method {#snowball-method}
 
-```
-         ┌────────────── Experience library L = (E, C, K) ──────────────┐
-         │  E raw evidence: images, measurements, execution records       │
-         │  C conditional cases: conditions + action + response, link E   │
-         │  K reusable knowledge: relation or procedure + conditions, link C│
-         └────────────────────────────────────────────────────────────────┘
-   Before: a memory agent selects context    During: the VLM calls query_experience
-   After: compare outcome with citation → add evidence / revise conditions (source and consistency checks)
-```
+<figure class="rua-fig">
+<div class="rua-lib"><b>Experience library L = (E, C, K)</b>
+<div class="tiers">
+<div class="rua-node robot"><b>E raw evidence</b><small>images, measurements, execution records</small></div>
+<div class="rua-arrow">←<small>links to</small></div>
+<div class="rua-node harness"><b>C conditional cases</b><small>conditions + action + response</small></div>
+<div class="rua-arrow">←<small>links to</small></div>
+<div class="rua-node model"><b>K reusable knowledge</b><small>relation or procedure + conditions</small></div>
+</div>
+</div>
+<div class="rua-phases">
+<div class="rua-node"><b>Before</b><small>a memory agent selects context</small></div>
+<div class="rua-node"><b>During</b><small>the VLM calls <code>query_experience</code></small></div>
+<div class="rua-node"><b>After</b><small>compare outcome with cited experience → add evidence or revise conditions (source and consistency checks)</small></div>
+</div>
+<figcaption>SnowBall’s experience library: abstraction grows to the right, and every tier traces back to evidence in the tier below; the library is read and written before, during and after execution.</figcaption>
+</figure>
 
 The execution interface is "action-native": the VLM outputs end-effector poses and gripper commands; a single move uses move_eef, and a staged motion uses plan_motion to get a preview and execute_plan to approve execution up to the next observation point; with calibrated RGB-D, it can query the 3D position of image points without moving the robot.
 
@@ -1008,15 +1050,16 @@ It needs a task simulator and object CAD models to train object-specific localiz
 
 ### Method {#robolive-method}
 
-```
-Event-driven (on demand)  VLM ──► up to 5 motion blocks as JSON, e.g. [{"grasp":"black bowl"},{"place":"plate"}]
-                          (constrained decoding, ≤80 tokens; re-queried when blocks run out or fail)
-                                │ current block → query "Move the gripper to the black bowl"
-4~5 Hz           frozen VLM single prefill → attention of last 8 positions in 12 full-attention layers
-                 (2,304 maps of 16×16 per view) → probe g_θ → target pixel → depth → 3D target
-                                │ latest target
-20 Hz            controller: reference point approaches target and servoes; blocks check gripper gap and depth
-```
+<figure class="rua-fig">
+<div class="rua-rates">
+<div class="hz">on demand<small>event-driven</small></div><div class="rua-node model"><b>VLM → up to 5 motion blocks as JSON</b><small>e.g. <code>[{"grasp":"black bowl"},{"place":"plate"}]</code>; constrained decoding, ≤80 tokens; re-queried when blocks run out or fail</small></div>
+<div class="link">↓ current block → query "Move the gripper to the black bowl"</div>
+<div class="hz">4–5 Hz<small>target grounding</small></div><div class="rua-node harness"><b>frozen VLM single prefill → probe → 3D target</b><small>attention of the last 8 positions in 12 full-attention layers (2,304 maps of 16×16 per view) → probe <code>g_θ</code> → target pixel → depth → 3D target</small></div>
+<div class="link">↓ latest target</div>
+<div class="hz">20 Hz<small>control</small></div><div class="rua-node robot"><b>controller servoing</b><small>reference point approaches the target and servoes; blocks check gripper gap and depth</small></div>
+</div>
+<figcaption>RoboLive’s three rates: the slow VLM plans motion blocks only when needed, the mid-rate attention probe keeps the target fresh, and the fast controller tracks it.</figcaption>
+</figure>
 
 The probe mixes the 2,304 maps into 64 channels with a 1×1 convolution, adds a view embedding and two residual 3×3 convolutions, and outputs a logit and an offset per cell; it is trained only on LIBERO simulator reads, with no real-robot data.
 

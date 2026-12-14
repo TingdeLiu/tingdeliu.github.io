@@ -1,0 +1,184 @@
+/* Scoped to the Robot-Use Agent survey (zh + en). Figures replace ASCII/Mermaid diagrams,
+   which misalign with CJK text and shrink to unreadable sizes. Colors follow the site theme. */
+.rua-fig {
+  --rua-model: #2f6690;
+  --rua-model-bg: #eaf1f7;
+  --rua-harness: #9a6a14;
+  --rua-harness-bg: #f7efdc;
+  --rua-robot: #3d7a52;
+  --rua-robot-bg: #e7f1ea;
+  --rua-line: var(--rule, #dcdcd3);
+  --rua-muted: var(--muted, #6d6e64);
+  --rua-ink: var(--ink, #292a25);
+  --rua-accent: var(--accent, #a44c2c);
+  margin: 2rem auto;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid var(--rua-line);
+  border-radius: 6px;
+  background: var(--paper, #faf9f6);
+  color: var(--rua-ink);
+  font-size: .9rem;
+  line-height: 1.55;
+}
+html[data-theme="dark"] .rua-fig {
+  --rua-model: #93bbdc;
+  --rua-model-bg: #1c2731;
+  --rua-harness: #dbb36a;
+  --rua-harness-bg: #2b2518;
+  --rua-robot: #93c7a4;
+  --rua-robot-bg: #1b2a21;
+}
+.rua-fig figcaption {
+  margin-top: 1rem;
+  padding-top: .6rem;
+  border-top: 1px solid var(--rua-line);
+  color: var(--rua-muted);
+  font-size: .8rem;
+  text-align: left;
+}
+.rua-fig code { font-size: .85em; white-space: nowrap; }
+.rua-scroll { overflow-x: auto; }
+.rua-scroll > * { min-width: 620px; }
+
+/* Nodes and arrows */
+.rua-node {
+  padding: .55rem .7rem;
+  border: 1px solid var(--rua-line);
+  border-radius: 4px;
+  background: var(--panel, #f0efea);
+}
+.rua-node b { display: block; font-weight: 650; }
+.rua-node small { display: block; color: var(--rua-muted); font-size: .78rem; line-height: 1.45; }
+.rua-node.model { border-color: var(--rua-model); background: var(--rua-model-bg); }
+.rua-node.model b { color: var(--rua-model); }
+.rua-node.harness { border-color: var(--rua-harness); background: var(--rua-harness-bg); }
+.rua-node.harness b { color: var(--rua-harness); }
+.rua-node.robot { border-color: var(--rua-robot); background: var(--rua-robot-bg); }
+.rua-node.robot b { color: var(--rua-robot); }
+.rua-node.dashed { border-style: dashed; }
+.rua-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--rua-muted);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.rua-arrow small { display: block; font-size: .7rem; text-align: center; line-height: 1.3; }
+.rua-legend { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin-top: .9rem; color: var(--rua-muted); font-size: .78rem; }
+.rua-legend span::before {
+  content: "";
+  display: inline-block;
+  width: .7rem;
+  height: .7rem;
+  margin-right: .35rem;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  vertical-align: -.05rem;
+}
+.rua-legend .model::before { border-color: var(--rua-model); background: var(--rua-model-bg); }
+.rua-legend .harness::before { border-color: var(--rua-harness); background: var(--rua-harness-bg); }
+.rua-legend .robot::before { border-color: var(--rua-robot); background: var(--rua-robot-bg); }
+
+/* 1.1 CUA vs RUA */
+.rua-compare { display: grid; grid-template-columns: minmax(0, 1fr) 4.2rem minmax(0, 1fr); gap: .5rem; align-items: stretch; }
+.rua-compare .head { font-weight: 650; text-align: center; padding-bottom: .2rem; }
+.rua-compare .lab { display: flex; align-items: center; justify-content: center; color: var(--rua-muted); font-size: .8rem; }
+.rua-compare .shared { grid-column: 1 / -1; text-align: center; }
+.rua-compare .warn { color: var(--rua-accent); font-weight: 600; }
+.rua-compare .rua-node { text-align: center; }
+
+/* 2. timeline */
+.rua-tl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: .6rem; row-gap: .45rem; }
+.rua-tl .year { position: relative; padding: 0 0 .55rem; font-weight: 700; font-variant-numeric: tabular-nums; border-bottom: 2px solid var(--rua-line); }
+.rua-tl .year::after { content: ""; position: absolute; left: 0; bottom: -6px; width: 10px; height: 10px; border-radius: 50%; background: var(--rua-muted); }
+.rua-tl .year.now { color: var(--rua-accent); border-bottom-color: var(--rua-accent); }
+.rua-tl .year.now::after { background: var(--rua-accent); }
+.rua-tl ul { margin: .45rem 0 .2rem; padding: 0; list-style: none; font-size: .82rem; }
+.rua-tl li { margin: 0 0 .25rem; padding: 0; line-height: 1.45; }
+.rua-tl li:before { content: none; }
+.rua-tl .band { padding: .3rem .5rem; border-radius: 3px; font-size: .76rem; font-weight: 600; text-align: center; }
+.rua-tl .band.gui { background: var(--rua-model-bg); color: var(--rua-model); border: 1px solid var(--rua-model); }
+.rua-tl .band.bot { background: var(--rua-robot-bg); color: var(--rua-robot); border: 1px solid var(--rua-robot); }
+.rua-tl .band.merge { display: flex; align-items: center; justify-content: center; border: 1px solid var(--rua-accent); color: var(--rua-accent); background: transparent; }
+
+/* 2.6 VIA nested loop */
+.rua-via .outer { display: flex; align-items: stretch; gap: .35rem; }
+.rua-via .outer .rua-node { flex: 1 1 0; text-align: center; }
+.rua-via .outer .rua-arrow { flex: 0 0 1.2rem; }
+.rua-via .hook { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); margin: .2rem 0; color: var(--rua-harness); font-size: .8rem; }
+.rua-via .hook span { grid-column: 3 / 6; text-align: center; }
+.rua-via .inner { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; padding: .7rem .8rem; border: 1px dashed var(--rua-harness); border-radius: 4px; background: var(--rua-harness-bg); }
+.rua-via .inner > b { color: var(--rua-harness); margin-right: .3rem; }
+.rua-via .tag { padding: .1rem .45rem; border: 1px solid var(--rua-line); border-radius: 3px; background: var(--paper, #faf9f6); font-family: var(--mono, ui-monospace, SFMono-Regular, Consolas, monospace); font-size: .78rem; }
+.rua-via .loop-note { margin-top: .5rem; color: var(--rua-muted); font-size: .8rem; }
+
+/* 3.1 minimal loop */
+.rua-loop { display: grid; grid-template-columns: minmax(0, .8fr) 2.2rem minmax(0, 1fr) 2.2rem minmax(0, 1fr) 2.2rem minmax(0, 1fr) 2.2rem minmax(0, .9fr); row-gap: .25rem; align-items: stretch; }
+.rua-loop .up { grid-column: 3; }
+.rua-loop .down { grid-column: 9; }
+.rua-loop .ret { grid-column: 3 / 7; display: flex; flex-direction: column; justify-content: center; padding: .35rem .6rem; border: 1px dashed var(--rua-model); border-radius: 4px; color: var(--rua-model); font-size: .78rem; text-align: center; }
+.rua-loop .perc { grid-column: 7; }
+.rua-loop .obs { grid-column: 9; }
+.rua-loop .from-right { grid-column: 8; }
+
+/* 8.1 latency bars */
+.rua-bars { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) 3rem; gap: .35rem .7rem; align-items: center; }
+.rua-bars .grp { grid-column: 1 / -1; margin-top: .4rem; font-weight: 650; }
+.rua-bars .grp:first-child { margin-top: 0; }
+.rua-bars .k { color: var(--rua-muted); font-size: .8rem; }
+.rua-bars .track { height: .9rem; border-radius: 2px; background: var(--panel, #f0efea); overflow: hidden; }
+.rua-bars .fill { height: 100%; background: var(--rua-accent); }
+.rua-bars .fill.idle { background: var(--rua-muted); opacity: .55; }
+.rua-bars .v { font-variant-numeric: tabular-nums; font-weight: 650; text-align: right; }
+.rua-bars .note { grid-column: 1 / -1; margin-top: .5rem; color: var(--rua-muted); font-size: .8rem; }
+
+/* Auriga: vertical pipeline with return rail */
+.rua-pipe { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); column-gap: .7rem; }
+.rua-pipe .rail { grid-row: 1 / span 9; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 1.4rem 0; border: 1px dashed var(--rua-accent); border-right: 0; border-radius: 4px 0 0 4px; color: var(--rua-accent); font-size: .78rem; }
+.rua-pipe .rail span { writing-mode: vertical-rl; letter-spacing: .05em; }
+.rua-pipe .rail::before { content: "▲"; font-size: .7rem; margin-bottom: .3rem; }
+.rua-pipe .rua-arrow { grid-column: 2; height: 1.3rem; }
+.rua-pipe .rua-node { grid-column: 2; }
+
+/* Kinex layer stack */
+.rua-stack { display: flex; flex-direction: column; gap: .35rem; }
+.rua-stack .rua-node { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: .8rem; align-items: start; }
+.rua-stack .rua-node small { font-size: .8rem; }
+.rua-stack .foot { margin-top: .4rem; color: var(--rua-muted); font-size: .8rem; text-align: center; }
+
+/* SnowBall experience library */
+.rua-lib { padding: .8rem; border: 1px solid var(--rua-model); border-radius: 4px; }
+.rua-lib > b { display: block; margin-bottom: .6rem; color: var(--rua-model); }
+.rua-lib .tiers { display: grid; grid-template-columns: minmax(0, 1fr) 2.6rem minmax(0, 1fr) 2.6rem minmax(0, 1fr); align-items: stretch; }
+.rua-phases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin-top: .8rem; }
+.rua-phases .rua-node b { font-size: .82rem; }
+
+/* RoboLive: three rates */
+.rua-rates { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); gap: .3rem .8rem; }
+.rua-rates .hz { display: flex; flex-direction: column; justify-content: center; padding: .4rem; border-radius: 4px; background: var(--panel, #f0efea); font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+.rua-rates .hz small { color: var(--rua-muted); font-weight: 400; font-size: .72rem; }
+.rua-rates .link { grid-column: 2; padding-left: 1rem; color: var(--rua-muted); font-size: .78rem; }
+
+@media (max-width: 640px) {
+  .rua-fig { padding: 1rem .8rem .8rem; font-size: .85rem; }
+  .rua-compare { grid-template-columns: minmax(0, 1fr) 2.8rem minmax(0, 1fr); gap: .35rem; }
+  .rua-stack .rua-node { grid-template-columns: 1fr; gap: .2rem; }
+  .rua-phases { grid-template-columns: 1fr; }
+  .rua-rates { grid-template-columns: 4.6rem minmax(0, 1fr); }
+  .rua-bars { grid-template-columns: 5rem minmax(0, 1fr) 2.6rem; }
+}
+.rua-tl li.r { color: var(--rua-robot); }
+.rua-tl .b-gui { grid-column: 1 / 3; grid-row: 3; }
+.rua-tl .b-grd { grid-column: 3 / 4; grid-row: 3; }
+.rua-tl .b-com { grid-column: 4 / 5; grid-row: 3; }
+.rua-tl .b-mrg { grid-column: 5 / 6; grid-row: 3 / 5; }
+.rua-tl .b-bot { grid-column: 2 / 5; grid-row: 4; }
+.rua-via .outer, .rua-via .hook { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr) 1.4rem) 4.2rem; gap: 0; }
+.rua-via .outer > .rua-arrow:last-child { flex-direction: column; gap: .2rem; }
+.rua-via .outer > .rua-arrow:last-child small { white-space: nowrap; }
+.rua-via .hook span { grid-column: 3; }
+.rua-loop > * { grid-row: 1; }
+.rua-loop .up, .rua-loop .down { grid-row: 2; }
+.rua-loop .ret, .rua-loop .perc, .rua-loop .from-right, .rua-loop .obs { grid-row: 3; }
+.rua-rates code { white-space: normal; overflow-wrap: anywhere; }
