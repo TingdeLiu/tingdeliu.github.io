@@ -5,10 +5,10 @@ translation_id: rua-survey
 permalink: /en/RUA-Survey/
 source_path: _posts/research/2026-12-09-RUA-Survey.md
 source_url: /RUA-Survey/
-source_revision_date: 2026-12-14
-translation_updated: 2026-12-14
+source_revision_date: 2026-12-15
+translation_updated: 2026-12-15
 title: "Robot-Use Agents: A Survey"
-date: 2026-12-14
+date: 2026-12-15
 rua_survey: true
 tags: [Robot-Use-Agent, Agent, Computer-Use, Embodied-AI, Harness-Engineering, Robotics, VLA, Benchmark]
 categories: research
@@ -1137,13 +1137,21 @@ No dedicated limitations section was found in the version read. From the method:
 
 ## 11.12 PEAR (2026) {#read-pear}
 
-📄 **Paper**: [arXiv:2611.18562](https://arxiv.org/abs/2611.18562) (Training Reasoning Models in Simulation to Natively Use Real Robots) · [Code](https://github.com/mit-han-lab/pear) · MIT, UC Berkeley, NVIDIA and others
+📄 **Paper**: [arXiv:2611.18562](https://arxiv.org/abs/2611.18562) (Training Reasoning Models in Simulation to Natively Use Real Robots) · [Code](https://github.com/mit-han-lab/pear) · MIT, UC Berkeley, UCSD, NVIDIA, Inco AI (corresponding author Song Han)
 
 ### Takeaways {#pear-takeaways}
 
 1. **Learn robot use the way models learned computer use**: no harness, no demonstrations, no SFT, only RL on a binary success reward.
-2. **A curriculum is what gets learning started**: the base model succeeds on only about 2% of LIBERO episodes, so without a curriculum there is no learning signal.
-3. **General capability is preserved**: the mean change across nine general benchmarks is -0.15 points, and every paired confidence interval includes zero.
+2. **A curriculum is what gets learning started**: the base model succeeds on only about 2% of episodes in the first three LIBERO suites and 0.4% on LIBERO-Long; with a binary reward, all-failure groups carry no gradient, so tasks must be ordered from easy to hard.
+3. **It reads the instruction instead of replaying motions**: when LIBERO-Pro swaps the task, π0.5, which imitates demonstrations, falls from 96.9% to 0.75%, while PEAR falls from 74.4% to 57.4%.
+4. **General capability is preserved**: the mean change across nine general benchmarks is -0.15 points, and every paired confidence interval includes zero.
+5. **The price is speed and compute**: at xhigh reasoning effort each round uses about 3.2k thinking tokens and about 4.3 seconds; training costs about 30,000 H100-equivalent GPU-hours.
+
+### Motivation {#pear-motivation}
+
+The computer-use recipe is: look at a screenshot, reason, emit one click or keystroke, then train that ability into a native model with RL. PEAR carries the same recipe over to robots: look at camera frames and arm state, reason, emit the next end-effector pose (the paper calls this Robot-Use RL, RURL).
+
+The authors deliberately add no harness, arguing that components such as SAM 3, skill libraries and motion primitives restrict the action space. They also skip SFT: high-quality in-distribution data is lacking, and they worry SFT would hurt general capability. In their view robotics data belongs in pretraining or mid-training, not in post-training SFT.
 
 ### Method {#pear-method}
 
@@ -1152,25 +1160,108 @@ No dedicated limitations section was found in the version read. From the method:
 <figcaption>Robot-use reinforcement learning (RURL) in PEAR: like a CUA, the agent observes, reasons and outputs end-effector poses; it is trained with RL across simulators and transfers zero-shot to a real robot. Source: paper Fig. 1 (top)</figcaption>
 </div>
 
+**Interface**
+
 - **Model**: Qwen3.8-27B reasoning model.
-- **Observation**: camera images + robot state as JSON; the system prompt describes the frame, cameras, and task, and earlier rounds stay in context.
-- **Action**: a JSON giving the change in each named quantity (end-effector pose in cm and radians), executed by IK and the controller; no perception tools, planners, or skill libraries.
-- **RL**: group-normalized advantage shared by every token of an episode; all-success or all-failure groups are dropped; a score-centering term corrects for one to two versions of policy lag; 128 groups × 8 rollouts per step, learning rate 1e-6, no KL or entropy term.
-- **Curriculum**: LIBERO Goal/Spatial/Object (steps 1–148) → add LIBERO-Long (149–225) → two RoboDojo tasks (115 more steps).
-- **Infrastructure**: built on verl and LMCache (prefix KV cache offloaded to CPU), sequences up to 256k; the current version is estimated at about 30,000 H100-equivalent GPU-hours.
+- **Observation**: each round first gives the current value of every named quantity as JSON, grouped by part, followed by camera images; what each quantity means is conveyed only by its name. The system prompt consists of a shared protocol (OBSERVATION, ACTION, EXECUTION, RESPONSE FORMAT), an environment section (cameras, frames, initial gripper orientation) and the task, and earlier rounds stay in context.
+- **Action**: a JSON with the same structure giving the change to each quantity, lengths in cm and angles in radians, 0 meaning no change. The reply must end with exactly one fenced JSON action block. There are no perception tools, planners, or skill libraries.
+- **Execution**: LIBERO uses Franka's operational-space controller, RoboDojo uses IK following Cartesian waypoints on a dual-arm ARX, and the real robot uses its own IK and controller. The controller runs until all targets are reached and the robot is at rest, or until it is blocked. When IK has no solution the model retries, and the retry counts as a round.
+- **Termination**: an episode ends when the simulator reports success, when the step limit or context budget is reached, or when the reply contains no valid action.
+
+**Reinforcement learning**
+
+- **Reward and advantage**: 1 for success, 0 otherwise. Episodes with the same task and initial state form a group and get group-normalized advantages; every generated token of an episode (reasoning and actions in all rounds) shares that advantage, and the loss is averaged over tokens.
+- **Loss**: REINFORCE with the group mean as baseline, without PPO clipping.
+- **Filtering**: all-success and all-failure groups have zero advantage, so they are dropped and resampled (DAPO-style).
+- **Asynchrony correction**: rollouts and updates are fully asynchronous, so the rollout policy lags one or two versions behind. The loss adds a "score-centering" term: from each token's score function it subtracts that function's expectation under the rollout policy's next-token distribution (the method comes from Marek & Ryabinin 2026). It is used alone, without truncated importance sampling.
+- **Hyperparameters**: 128 groups × 8 rollouts per step after filtering, AdamW with learning rate 1e-6, no KL or entropy term, temperature 1.0; all training uses xhigh reasoning effort, and chain-of-thought length is unlimited apart from the context budget.
+
+**Curriculum**
+
+| Stage | Training steps | Tasks |
+| :--- | :--- | :--- |
+| 1 | 1–148 | LIBERO Goal, Spatial, Object |
+| 2 | 149–225 | Add LIBERO-Long (step 225 is the "LIBERO-only" model) |
+| 3 | 226–340 | RoboDojo general_pickup and align_blocks |
+
+**Infrastructure**
+
+- Built on verl and LMCache (prefix KV cache offloaded to CPU), fully asynchronous; the training context is 256k for LIBERO and 160k for RoboDojo, with a prefix-cache hit rate of about 95% or higher.
+- Rollouts use the model's own MTP layer for speculative decoding (frozen during training, average acceptance length 2.4), at about 11k tokens/s per node. LIBERO renders on the rollout nodes' CPUs; RoboDojo runs in Isaac containers on separate GPU nodes.
+- An episode averages about 94k tokens, 19.7 rounds, and 39 to 59 images; over training this falls from 119k tokens / 19.9 rounds to 82k tokens / 18.5 rounds.
+- About 50,000 H100-equivalent GPU-hours for an earlier version; the current version is estimated at about 30,000.
 
 ### Results {#pear-results}
 
-| Evaluation | Base model | PEAR | Reference |
+**LIBERO** (50 episodes per task, 2,000 in total; paper Table 2)
+
+| Model | Spatial | Object | Goal | Long | Average |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Qwen3.8-27B base (xhigh) | 1.2 | 1.8 | 2.8 | 0.4 | 1.6 |
+| **PEAR, LIBERO only (xhigh)** | 85.8 | 97.0 | 61.4 | 53.2 | **74.4** |
+| PEAR, LIBERO only (low) | 30.4 | 35.9 | 18.9 | 2.5 | 21.9 |
+| GPT-6 Astra (max) | 82.6 | 82.2 | 80.2 | 77.4 | 80.6 |
+| GPT-6 Astra (medium) | 26.0 | 67.0 | 59.4 | 44.6 | 49.3 |
+| GPT-6.1 Sol (max) | 78.8 | 83.4 | 76.8 | 65.8 | 76.2 |
+| π0.5 (SFT on LIBERO) | 98.8 | 98.2 | 98.0 | 92.4 | 96.9 |
+
+Training curve: 64.0% at step 148, 69.5% at step 184, 74.4% at step 225. Before it was added to training (step 148), LIBERO-Long already reached 39.0% zero-shot. In Goal and Long, 19% and 33% of episodes end because the context fills its 256k budget.
+
+**LIBERO-Pro perturbations** (paper Table 3)
+
+| Model | Task swap | Position swap | Reworded instruction | Restyled objects | Mean |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| π0.5 | 0.75 | 20.8 | 95.8 | 96.0 | 53.3 |
+| PEAR (LIBERO only) | 57.4 | 57.5 | 73.3 | 60.2 | 62.1 |
+
+π0.5 is stronger on reworded instructions and restyled objects, but fails almost completely when the same scene gets a different task, because it imitates demonstrations and repeats the old motion; PEAR reads the new instruction and acts on it. On LIBERO-Plus the two drop by similar amounts (11.2 points for π0.5, 12.2 for PEAR), and robot initial-state perturbation hurts PEAR most (-36.5 points).
+
+**RoboLab-120 zero-shot** (120 tasks; the final result averages two runs; paper Table 5)
+
+| Model | All | Simple (64) | Moderate (39) | Complex (17) | Score |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Base model | 5.4 | 5.2 | 7.7 | 1.2 | 12.1 |
+| PEAR LIBERO only | 22.1 | 28.6 | 19.5 | 3.5 | 35.0 |
+| **PEAR final** | **37.3** | **44.6** | **35.8** | 13.2 | 51.3 |
+| Cosmos3-Nano-Policy | 36.8 | 40.6 | 35.4 | **25.3** | **51.9** |
+| π0.5 (DROID) | 28.0 | 29.7 | 31.5 | 13.5 | 43.4 |
+| DreamZero | 25.7 | 26.1 | 30.0 | 14.1 | 39.8 |
+| GR00T N1.6 | 7.2 | 8.8 | 7.9 | 0.0 | 17.1 |
+
+PEAR leads on All, Simple and Moderate, but trails Cosmos3-Nano-Policy clearly on Complex tasks and slightly on the official Score.
+
+**RoboDojo** (dual-arm ARX)
+
+- LIBERO-only model, zero-shot: general_pickup 39.9% (base 10.7%), align_blocks 17.0% (base 13.0%).
+- After 115 steps of stage-3 RL: general_pickup 71.2%, align_blocks 78.8%.
+- Full benchmark, 42 tasks in 54 settings × 10 episodes: base 1/540, final 21/540 (general_pickup 8/10, align_blocks 7/10, match_and_pick_from_conveyor 3/10, solve_equation 3/10); 370 of 540 episodes (68.5%) fail because the 256k context runs out.
+
+**Real dual-arm YAM** (no real-robot data, 30 trials per model; a trial fails after more than 25 rounds or more than 32k reasoning tokens in one round)
+
+| Model | align blocks (5 scenes × 2) | general pickup (10 objects × 2) | Total |
 | :--- | :--- | :--- | :--- |
-| LIBERO | 1.6% | 74.4% | GPT-6 Astra medium 49.3% / max 80.6% |
-| LIBERO-Pro task perturbation | — | 57.4% | π0.5 0.75% |
-| RoboLab-120 zero-shot | 5.4% | 37.3% | π0.5 28.0%, Cosmos3-Nano-Policy 36.8% |
-| Real dual-arm YAM (30 trials) | 0% | 60% | LIBERO-only version 23% |
+| Base model | — | — | 0/30 |
+| LIBERO only | 1/10 | 6/20 | 7/30 (23%) |
+| **Final** | 6/10 | 12/20 | **18/30 (60%)** |
+
+Of the final model's 12 failures, 6 ran out of rounds, 3 left blocks unaligned, 2 toppled the object, and 1 let a ball roll away; the air pump toppled in all 6 attempts across models. Successful episodes used 7 to 24 rounds and 23k to 132k context tokens. The paper also shows two reasoning tasks (drawing a line version of The Starry Night on a whiteboard, and choosing phenolphthalein over iodine and ethanol to test alkalinity), without success counts.
+
+**General capability** (thinking mode, paired bootstrap 95% confidence intervals; paper Table 6): AIME 2026 +0.2, GPQA Diamond +0.1, IFBench -0.3, LiveCodeBench v6 +0.4, RealWorldQA -0.4, ERQA -2.0, MMMU val +0.3, MMMU-Pro standard +0.3, MMMU-Pro vision +0.1; the nine-benchmark mean moves from 81.64 to 81.49. The largest drop is on embodied reasoning, ERQA (68.5 to 66.5).
+
+**Reasoning effort and speed**: on LIBERO, thinking tokens per round are 3.23k at xhigh and 0.86k at low, with success of 74.4% and 21.9% respectively (training used only xhigh). At about 747 tokens/s on one GB300, a round takes about 4.3 seconds (xhigh) or 1.1 seconds (low); one RTX 5090 decodes about 221 tokens/s and an M5 Max about 52 tokens/s.
 
 ### Limitations {#pear-limitations}
 
-Limited GPUs meant RoboDojo training covered only two tasks; on full RoboDojo only 21 of 540 episodes succeed, and 370 end on context exhaustion; only two simulators and one 27B model; chains of thought up to 32k tokens with no length penalty; LIBERO falls to 21.9% at low reasoning effort; pose-level actions mean many rounds. Fast-RUA was proposed to address exactly these issues.
+Issues the authors list:
+
+- **Scale**: limited GPUs meant RoboDojo training covered only two tasks; only two simulators, starting from a 27B base model. Most full-RoboDojo failures are context exhaustion, and the authors expect a stronger base model with longer context, or a harness that manages context, to help.
+- **Speed**: about 4.3 seconds per round at xhigh, and some chains of thought reach 32k tokens (over half a minute per move); training has no length penalty, and shortening chains of thought is left to future work.
+- **Prompt dependence**: the 27B model lacks embodiment knowledge, and harder tasks need detailed descriptions of the robot and task in the prompt.
+- **Action granularity**: each round outputs one end-effector pose rather than an action chunk, accuracy depends on the controller, and complex motions take many rounds.
+
+Also note when reading: the paper has no run without the curriculum, so its necessity rests on indirect evidence; the real robot has only 30 trials, and the only no-RL control is the base model; RoboDojo's 71.2% / 78.8% (163 to 200 episodes per task) and the full benchmark's 8/10 and 7/10 (10 episodes per setting) are two evaluations of different size.
+
+Fast-RUA was proposed to address the compute, latency and low-starting-point problems among these.
 
 ## 11.13 CaPtain (2026) {#read-captain}
 
@@ -1207,13 +1298,23 @@ No dedicated section. The paper mentions late-RL "over-verification"; RoboDojo f
 
 ## 11.14 Fast-RUA (2026) {#read-fast-rua}
 
-📄 **Paper**: [arXiv:2612.06021](https://arxiv.org/abs/2612.06021) · [Code](https://github.com/roboterax/Fast-RUA) · [Project](https://roboterax.github.io/Fast-RUA) · RobotEra, Tsinghua and others
+📄 **Paper**: [arXiv:2612.06021](https://arxiv.org/abs/2612.06021) · [Code](https://github.com/roboterax/Fast-RUA) · [Project](https://roboterax.github.io/Fast-RUA) · Tsinghua, HKUST (Guangzhou), Peking University, Shanghai Jiao Tong University, RobotEra; project lead Yanjiang Guo, advisor Jianyu Chen
 
 ### Takeaways {#fast-rua-takeaways}
 
-1. **The harness raises the starting point first**: the same Qwen3.8-27B starts at 1.6% with PEAR's original interface and about 20% with a 3D perception harness.
-2. **Good results without thinking**: non-thinking SFT, 100 to 300 tokens per reply, decisions in under a second.
-3. **Compute-efficient**: 30 RL updates take about 650 GPU-hours, roughly one thirtieth of PEAR.
+1. **The harness raises the starting point first**: the same Qwen3.8-27B goes from the 5.4% PEAR reported on RoboLab-120 to 20.0%, and at LIBERO update 0 from about 1.6% to about 20%.
+2. **Geometry goes to tools**: frontier models often write their own code for camera matrices, two-camera triangulation and ray–plane intersection; Fast-RUA turns these into tools so the model only needs a short plan.
+3. **Good results without thinking**: non-thinking SFT, 100 to 300 tokens per reply, decisions in under a second.
+4. **SFT before RL**: after SFT, RL converges in 30 updates; skipping SFT and running RL directly makes replies grow longer and reaches only 45.0% on RoboLab-120 (50.8% with SFT+RL).
+5. **Compute-efficient**: 30 RL updates take about 650 GPU-hours, which the paper calls roughly one thirtieth of PEAR.
+
+### Motivation {#fast-rua-motivation}
+
+The authors see two barriers to deploying RUAs: strong performance relies on closed frontier models behind paid APIs, and long reasoning causes high latency, so a single tabletop task can take tens of minutes.
+
+PEAR showed that an open model can learn robot use through simulated RL, but at a high price: about 30,000 H100-equivalent GPU-hours, and thousands of reasoning tokens and several seconds per round; lowering reasoning effort drops its LIBERO success from 74.4% to 21.9%.
+
+The authors also observe that frontier models spend much of their reasoning in RUA tasks recovering spatial information: writing code for camera intrinsics and extrinsics, two-camera triangulation, and ray–plane intersection. Fast-RUA hands geometry to tools, teaches the planning style through expert demonstrations, and leaves only the final improvement to RL.
 
 ### Method {#fast-rua-method}
 
@@ -1222,25 +1323,92 @@ No dedicated section. The paper mentions late-RL "over-verification"; RoboDojo f
 <figcaption>Fast-RUA post-training and deployment: expert trajectories collected in simulation are combined with visual question answering data for SFT, followed by RL, and the agent then runs locally in real time on a real robot. Source: paper Fig. 3</figcaption>
 </div>
 
-- **Harness**: following CodeAct, the agent writes executable Python in a fresh session each episode; tools include goto, look, find (candidate masks), and measure (center and size from depth or RGB silhouettes), with 3D tools supporting triangulation and ray–plane intersection; old images can be replaced by text placeholders.
-- **Expert data**: GPT-6 Astra in the same harness on RoboDojo, LIBERO-PRO, RoboTwin 2.0, and RoboCasa; successful trajectories selected by the simulator verdict, with the verdict removed from history; 2,793 trajectories and 33,932 supervised decision steps.
-- **SFT**: co-trained with visual QA whose targets are the base model's own thinking-enabled answers, to preserve general capability.
-- **RL**: GRPO with binary terminal reward, groups of 8, only mixed-outcome groups kept, and always-successful initial states sampled less often. A chain-of-thought length penalty shortened replies but slowed convergence.
+**Harness**
+
+- **Action space**: following CodeAct, each round the model writes a short plan and then one or more executable Python calls, run in order. Feedback can be printed output, the value of the last expression, an execution error, or requested camera views.
+- **Session**: each episode opens a fresh Python session; variables and functions persist across rounds, so later calls can reuse earlier measured poses by name.
+- **Tools**: general motion and perception tools such as goto, look, find and measure. find returns candidate masks for a text description or image location; measure estimates an object's center and dimensions from a mask or image location, using depth points when depth is available and silhouettes plus camera geometry in RGB-only settings. The agent can also read the gripper pose, check whether candidate poses are reachable, lift only after the gripper confirms a hold, and request fresh views from external or wrist RGB-D cameras. 3D computation supports depth-based estimation, two-camera triangulation and ray–plane intersection (the paper does not give these tools' function signatures).
+- **Context**: each round is appended in order so the KV cache can be reused. During demonstration collection the initial views are kept, and once images exceed the budget the oldest later images are replaced with text placeholders, while code and text results stay. An episode ends when the environment terminates or the budget runs out.
+
+**Expert data**
+
+The teacher is GPT-6 Astra using the same harness, instructed to give concise reasoning before each code block. Only trajectories the simulator judges successful are kept, with the verdict removed from the interaction history; each round becomes one training example.
+
+| Simulator | Task settings | Trajectories | Decision steps |
+| :--- | :--- | :--- | :--- |
+| RoboDojo | 50 | 594 | 11,803 |
+| LIBERO-PRO | 155 | 1,240 | 8,929 |
+| RoboTwin 2.0 | 50 | 482 | 4,341 |
+| RoboCasa | 51 | 477 | 8,859 |
+| **Total** | **306** | **2,793** | **33,932** |
+
+**SFT**
+
+- **Non-thinking mode**: only the tokens after an empty thinking block are supervised, that is, concise reasoning plus executable code.
+- **Visual QA co-training**: QA data comes from FineVision and LLaVA-OneVision-1.5, covering spatial relations, diagrams and charts; the targets are the base Qwen model's own full thinking-enabled answers at varying reasoning effort, to preserve general capability.
+- **Mixing**: each update has equal numbers of robot and QA examples, and the two sources are token-normalized separately and weighted equally. The paper does not report SFT learning rate, epochs or compute.
+
+**RL**
+
+- Starts from the SFT checkpoint and trains on the four LIBERO suites with thinking disabled.
+- Binary terminal reward: 1 for task completion, 0 otherwise.
+- GRPO: 8 rollouts per task and initial state; the advantage applies only to policy-generated tokens, while tool outputs and observations serve only as context.
+- Only mixed-outcome groups are kept; initial states where all 8 rollouts succeed are sampled less often afterwards.
+- 30 updates take about 650 GPU-hours and about 10 hours of wall-clock time.
+- **Length-penalty trial**: reward falls linearly once a reply exceeds 400 tokens, bottoming out at 1,200 excess tokens. Replies do get shorter, but convergence takes 80 updates; direct RL with the harness alone needs 50, and Fast-RUA only 30.
 
 ### Results {#fast-rua-results}
 
 | Evaluation | Result | Reference |
 | :--- | :--- | :--- |
-| LIBERO (training curve) | 88.76% (30 updates, about 10 hours) | GPT-6 Astra 80.6%, PEAR 74.4% |
-| RoboLab-120 zero-shot | base 20.0% → SFT 42.1% → SFT+RL 50.8% | Direct RL without SFT 45.0% |
-| RoboDojo General Pickup | 90.0% (after SFT) | PEAR 71.2% |
-| Real Franka, five unseen tasks | 70% (35/50) | Base model + harness 18% |
+| LIBERO (training curve) | 88.76% (30 updates, about 10 hours) | GPT-6 Astra max 80.6%, PEAR 74.4% |
+| RoboLab-120 zero-shot (120 tasks × 2 seeds) | base + harness 20.0% → SFT 42.1% → SFT+RL 50.8% | Direct RL without SFT 45.0%; PEAR LIBERO-only 22.1%, final 37.3% |
+| RoboDojo General Pickup | 90.0% after SFT (45/50; 36/40 on the 40 layouts unseen in SFT) | PEAR 71.2% |
+| Real Franka, five unseen tasks | 70% (35/50) | Base model + harness 18% (9/50) |
 
-Model scale (RoboLab-120 after SFT): 4B 18.3%, 9B 30.8%, 27B 42.1%; the 9B model without RL already beats π0.5 (28.0%).
+**What the harness alone does**: with direct RL at the same xhigh reasoning effort, by update 30 PEAR's model reaches about 65% with Fast-RUA's harness and under 20% with PEAR's original interface.
+
+**Model scale** (after SFT, without RL, RoboLab-120): Qwen3.5-4B 18.3%, Qwen3.5-9B 30.8%, Qwen3.8-27B 42.1%. Without RL, the 9B model already beats π0.5 (28.0%) and LIBERO-only PEAR (22.1%).
+
+**Real robot** (Franka, zero-shot, 10 trials per task; paper Table 2)
+
+| Task | Base model + harness | Fast-RUA |
+| :--- | :--- | :--- |
+| Color-matched drawers | 0% | 50% |
+| Sort tubes by cap color | 30% | 80% |
+| Marker into cup | 20% | 70% |
+| Tree handover | 30% | 70% |
+| Build an equation with number tiles | 10% | 80% |
+| **Total** | **18% (9/50)** | **70% (35/50)** |
+
+Two more tasks are shown only qualitatively: reading a handwritten equation and writing the answer with a marker, and a three-disk Tower of Hanoi solved in 7 moves in about 3.5 minutes. A natural-language hint (such as "use a 60° pitch on the drawer handle") fixes IK failures, showing that the concise-reasoning agent stays easy for a person to steer.
+
+**General capability** (paper Table 1)
+
+| Model | MMMU | RealWorldQA | ERQA |
+| :--- | :--- | :--- | :--- |
+| Qwen3.8-27B | 80.70 | 84.10 | 68.50 |
+| PEAR | 81.00 | 83.70 | 66.50 |
+| Fast-RUA (SFT checkpoint) | 80.78 | 81.83 | 64.25 |
+
+**Latency**: each decision (from submitting the observation to receiving a complete tool call) takes under 1 second, with replies of about 100 to 300 tokens. Baselines' per-round latency and the GPU-hours of four configurations appear only in Fig. 5; the text gives no numbers.
 
 ### Limitations {#fast-rua-limitations}
 
-The authors mention the balance between thinking and response time (per-turn adaptive reasoning as future work), that discrete Python tool calls suit continuous force control and dexterous or deformable manipulation poorly, and that execution is sensitive to RGB-D noise. Note that 88.76% is a training-curve success rate, not a held-out evaluation, and that the general-capability table reports the SFT checkpoint, where ERQA drops 4.25 points, slightly more than the "under 3%" stated in the text.
+The authors mention three points:
+
+- **Reasoning versus latency**: non-thinking mode may limit hard planning and failure recovery; future work is per-turn adaptive reasoning that spends thinking tokens only when needed.
+- **High-frequency control**: discrete Python tool calls suit continuous force control and dexterous or deformable-object manipulation poorly; learned low-level visuomotor policies could be exposed as callable skills.
+- **Dependence on 3D perception**: execution is sensitive to RGB-D noise, severe occlusion, reflective surfaces and calibration drift; visual verification and active viewpoint selection could help.
+
+Also note when reading:
+
+- 88.76% is a success rate on the RL training curve, not a held-out evaluation; the paper gives no held-out LIBERO result and no per-suite numbers.
+- LIBERO-PRO, RoboTwin 2.0 and RoboCasa serve only as SFT data sources; the paper reports no evaluation on these three benchmarks.
+- The general-capability table reports the SFT checkpoint, not SFT+RL; ERQA drops 4.25 points, slightly more than the "under 3%" stated in the text.
+- By the paper's own numbers (30,000 / 650), the "roughly one thirtieth of PEAR" is about 46 times, and PEAR counts H100-equivalent GPU-hours while Fast-RUA does not state its GPU type, so the two may not be comparable.
+- The checkpoint used on the real robot added RoboLab simulation trajectories to SFT (still no real-robot data); the paper names the robot inconsistently (Franka Research 3 versus a Franka Panda in the DROID setup).
+- The model-scale comparison mixes two generations, Qwen3.5 and Qwen3.8.
 
 ## 11.15 ORA (2026) {#read-ora}
 
