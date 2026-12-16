@@ -3,7 +3,7 @@ layout: post
 lang: zh-CN
 translation_id: vln-survey
 title: "VLN 综述"
-date: 2026-12-01
+date: 2026-12-15
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: true
@@ -875,7 +875,7 @@ flowchart TB
 
 ## 5.2 室外场景
 
-室外 VLN 面临更大的空间尺度与更强的环境不确定性：地标在数百米尺度上稀疏分布且外观相似，光照、天气和动态交通持续变化，GPS 与地图先验的可用性也因场景而异。Touchdown（Chen et al., CVPR 2019）研究街景中的语言导航与空间定位；StreetLearn 提供街景学习环境，本身不应等同于路线指令数据集；map2seq 则涉及地图辅助的导航指令。这一分支正与自动驾驶中的语言条件规划、户外服务机器人的语义导航逐步汇合。
+室外 VLN 面临更大的空间尺度与更强的环境不确定性：地标在数百米尺度上稀疏分布且外观相似，光照、天气和动态交通持续变化，GPS 与地图先验的可用性也因场景而异。Touchdown（Chen et al., CVPR 2019）研究街景中的语言导航与空间定位；StreetLearn 提供街景学习环境，本身不应等同于路线指令数据集；map2seq 则涉及地图辅助的导航指令。两者的数据规模与口径见第 6.6 节。这一分支正与自动驾驶中的语言条件规划、户外服务机器人的语义导航逐步汇合。
 
 <div align="center">
   <img loading="lazy" decoding="async" src="/images/vln/vln_outdoor.png" width="100%" alt="室外街景 VLN 示例" />
@@ -917,26 +917,34 @@ flowchart TB
 | 路线指令跟随 | R2R / R4R / RxR | 短路径、组合路径、多语言 | 到达、效率、路径忠实度 |
 | 连续环境执行 | R2R-CE / RxR-CE | 观测视场、低层动作或路点、滑动设置 | 到达、停止、实际行走路径 |
 | 目标指代与搜索 | REVERIE / SOON | 到达目标附近与正确识别目标 | 导航成功 + 目标定位 |
-| 长时序多子任务 | LHPR-VLN | 独立子任务成功与连续执行成功 | 子任务完成、错误传播 |
+| 长时序多子任务 | LHPR-VLN / I2O2I-Nav | 独立子任务成功与连续执行成功；是否跨越室内外切换 | 子任务完成、错误传播 |
+| 多模态终身目标 | GOAT-Bench | 类别、语言、图像三种目标描述；子任务之间场景不重置 | 逐子任务成功与效率、记忆复用 |
 | 对话协作 | CVDN / TEACh | 对话历史输入与在线问答；导航与操作 | 任务进度、交互与执行 |
-| 社交与物理约束 | HA-VLN 2.0 / VLN-PE / VLNVerse | 人群、形态、动力学及任务子集 | 到达 + 社交或具身失败 |
+| 社交与物理约束 | HA-VLN 2.0 / VLN-PE / VLNVerse / VLAN | 人群、形态、动力学、使用者可达性及任务子集 | 到达 + 社交、碰撞或具身失败 |
 | 需求推理 | DDN | 需求满足与固定类别搜索 | 找到满足需求的物体 |
-| 空中语言导航 | AerialVLN / CityNav / OpenFly | 地图输入、飞行自由度、环境来源 | 到达、三维路径、执行约束 |
+| 空中语言导航 | AerialVLN / CityNav / OpenFly / SatNav | 地图输入、飞行自由度、环境来源 | 到达、三维路径、执行约束 |
+| 室外街景导航 | Touchdown / map2seq | 街景全景图节点；指令依据街景还是地图写成 | 到达、编辑距离加权成功、空间定位 |
 
 下表仅列有明确计数对象的规模。年份采用首次公开年份；会议年份另注。**路径、指令、对话与 episode 不能互换**，转换到连续环境后的样本数也不能直接照搬离散版本。
 
 | 数据资源 | 可核对的规模 | 统计口径与来源 |
 |:---|:---|:---|
 | R2R（2018） | 7,189 条路径，21,567 条指令 | 每条路径 3 条指令；[原论文](https://arxiv.org/abs/1711.07280) |
+| Touchdown（2018；CVPR 2019） | 29,641 张纽约街景全景，9,326 个示例 | 每个示例含导航指令与空间描述两段；[原论文](https://arxiv.org/abs/1811.12354) |
 | RxR（2020） | 约 126k 条指令及约 126k 条跟随示范 | 英语、印地语、泰卢固语；Guide 与 Follower 分开发布；[官方数据仓库](https://github.com/google-research-datasets/RxR) |
 | CVDN（2019） | 2,000 余段对话 | 对话数不是从历史切出的导航实例数；[原论文](https://arxiv.org/abs/1907.04957) |
+| map2seq（2020；ACL 2021） | 7,672 条众包指令 | 每条配一条 OpenStreetMap 路线，并经 Street View 人工跟随验证；[原论文](https://arxiv.org/abs/2012.15329) |
 | TEACh（2021；AAAI 2022） | 3,000 余段对话 | 家务任务交互对话，派生评测实例另计；[论文 v3](https://arxiv.org/abs/2110.00534v3) |
 | AerialVLN（2023） | 25 个场景，8,446 条路径，25,338 条指令 | 标准版本每路径 3 条指令；[原论文表 1](https://arxiv.org/html/2308.06735v1) |
 | ScaleVLN（2023） | 1,200 余环境，约 490 万指令—轨迹对 | 合成训练增强数据；[论文 v2](https://arxiv.org/abs/2307.15644v2) |
 | LHPR-VLN（2024；CVPR 2025） | 3,260 个任务，平均约 150 个任务步 | “平均”不能写成所有任务的最小长度；[论文 v3](https://arxiv.org/abs/2412.09082v3) |
+| GOAT-Bench（2024；CVPR 2024） | 181 个 HM3DSem 场景，312 个物体类别，约 680k 个 episode | 引言口径；每个 episode 含 5–10 个子任务；[原论文](https://arxiv.org/abs/2404.06609) |
 | CityNav（2024；ICCV 2025） | 32,637 条人类示范轨迹 | 覆盖 Cambridge / Birmingham 两座城市；[论文 v3](https://arxiv.org/abs/2406.14240v3) |
 | OpenFly（2025；ICLR 2026） | 18 个场景，100k 条轨迹 | 多引擎数据，不能由轨迹量推出语言多样性；[论文 v7](https://arxiv.org/abs/2502.18041v7) |
 | HA-VLN 2.0（2025；IROS 2026） | 16,844 条社交情境指令 | 以版本化协议确认离散/连续子集；[论文 v5](https://arxiv.org/abs/2503.14229v5) |
+| SatNav（2026；NeurIPS 2026 E&D） | 18 座城市 59 个场景，118,494 个 episode | 观测为卫星图裁剪，不含三维资产；[论文 v1](https://arxiv.org/abs/2609.31507v1) |
+| I2O2I-Nav（2026） | 20 个真实扫描室内外复合场景，1,374 个 episode | 分 L1 / L2 / L3 三级，arXiv v1 未标注会议；[论文 v1](https://arxiv.org/abs/2610.18307v1) |
+| VLAN（2026；NeurIPS 2026 E&D） | 1,000 个场景，20K 条轨迹，160K 张关键帧 | 五类使用者分别标注通行性；[论文 v1](https://arxiv.org/abs/2611.18346v1) |
 | InternData-N1 | 240k 余轨迹、3,000 余场景 | 数据卡汇总口径，包含多个子集；[官方数据卡](https://huggingface.co/datasets/InternRobotics/InternData-N1)，查阅于 2026-09-26 |
 
 ## 6.2 指令导向与连续导航
@@ -1134,6 +1142,24 @@ LHPR-VLN 关注连续子任务中的规划一致性。除总体完成情况，�
 
 记忆机制也应围绕任务状态验证：模型是否记住已经完成的目标，是否重复访问已排除区域，执行失败后是否错误地把子任务标为完成。这些证据比单纯展示更长的上下文窗口更能说明长程能力。
 
+### 6.3.5 GOAT-Bench
+
+GOAT-Bench（Go to Any Thing）要求智能体在同一场景中依次到达 5–10 个目标，每个目标以物体类别、语言描述或目标图像三者之一给出。完成一个子任务后场景不重置，因此可以检验此前探索得到的记忆能否在后续子任务中复用。基准运行在 Habitat 上，引言统计为 181 个 HM3DSem 场景、312 个物体类别、680k 个 episode。[原论文](https://arxiv.org/abs/2404.06609)。
+
+原论文第 4 节给出的划分是 145 个训练场景（725k 个训练 episode）与 36 个验证场景（每场景 10 个 episode，即 50–100 个子任务），验证集分为 Val Seen、Val Seen Synonyms 与 Val Unseen；episode 总数与引言的 680k 口径不同，引用时应写明出处。子任务成功要求在距目标 1 m 内停止，每个子任务限 500 步，指标为 SR 与 SPL。
+
+**与 VLN 的边界**：只有语言描述类子任务接近 REVERIE 式的目标指代；类别与图像目标分别对应 ObjectNav 与 ImageNav。按第 2.2.1 节的原则，结果应按目标模态拆开报告，总成功率不能与 R2R 类结果直接比较。
+
+原论文发现，端到端 RL 方法（SenseAct-NN）总体成功率比模块化方法高 2.9–4.6 个百分点，SPL 却低 4.7–9.2 个百分点；使用记忆时，后续子任务的 SPL 约提升 1.9 倍（端到端）与 1.5 倍（模块化）。本文建议按子任务序号分组报告成功率与 SPL，用来确认记忆复用确实发生，而不只是总体均值上升。
+
+### 6.3.6 I2O2I-Nav
+
+I2O2I-Nav 把“走出室内、室外行进、进入目标建筑、在室内找到开放词汇目标”串成一个任务。20 个场景由真实室内外环境扫描而来（标注面积逾 115,000 m²），以 3DGS 渲染外观并配有对齐的碰撞网格，在 Isaac Sim 中运行，共 1,374 个 episode。[论文 v1](https://arxiv.org/abs/2610.18307v1)，2026 年 10 月提交，未标注会议。
+
+任务分三级：L1 是 Exit、OutdoorNav、Entrance、OVON 四个原语；L2 是两段组合（I2O、O2I）；L3 是四段全链。阶段之间不重置模拟器，下一阶段从上一阶段的实际终点出发。原论文报告单个原语的成功率为 40.5%–76%，而全链成功率只从固定策略链的 1.15% 提升到其模块化智能体的 4.02%。
+
+**读这个数字要注意样本量**：L3 只有 174 个 episode，4.02% 约等于 7 个成功样本，几个 episode 的差异就会改变排序。本文建议同时阅读 CSR、路线完成度 RC 与各阶段的条件成功率，定位链条在哪一环断开。它与 LHPR-VLN 一样体现长程失败的传播，此外还引入了室内外切换带来的定位与感知变化。
+
 ## 6.4 对话式与社交导航
 
 ### 6.4.1 CVDN
@@ -1160,6 +1186,14 @@ HA-VLN 2.0 将动态多人交互与个人空间约束纳入导航评测。到达
 
 本文建议固定或配对运行种子，重复测试不同人群交互情形；报告成功样本中的社交违规，以及失败样本是否因超时、碰撞或迷路结束。不要仅展示最顺利的一次轨迹。
 
+### 6.4.4 VLAN
+
+VLAN（Vision-Language Accessible Navigation）研究同一条路线对不同使用者是否可行。场景由第一视角视频重建为高斯泼溅场景，再在 Unity 中编辑障碍物、红绿灯与路线，共 1,000 个场景、20K 条轨迹、160K 张关键帧。每条路线针对人形机器人、视障用户、轮椅用户、无人机与四足机器人五类使用者，分别标注为 Passable、Bypass、HighRisk 或 Blocked。[论文 v1](https://arxiv.org/abs/2611.18346v1)，已被 NeurIPS 2026 Evaluations and Datasets Track 接收。
+
+**同一障碍，结论不同**：原文的例子是，低矮护栏对人形和四足机器人可以绕过，对视障用户属于高风险，对轮椅则完全阻断；高处的树枝与轮椅无关，却会挡住无人机。因此“到达”必须以使用者画像为条件来解释。
+
+动作预测设定使用 SR_act、目标到达 GR、无碰撞率 CF 与 SPL，语言引导设定另有按使用者计算的成功率。原文观察到一种“安全但不动”的失效：Qwen2.5-VL-3B 在无人机设定下 CF 为 0.947，SR_act 却只有 0.133。本文建议把 CF 与成功率放在同一张表中阅读，单看高安全率没有意义；从数据组织看，评测以关键帧上的判断为主，引用时应注明它与连续闭环执行的区别。
+
 ## 6.5 需求导向与常识推理
 
 ### 6.5.1 DDN
@@ -1170,7 +1204,7 @@ DDN 从用户需求推断满足需求的物体，例如将“我需要清洁”�
 
 本文建议把需求推断与空间搜索分开诊断：模型是否提出了可接受目标，目标是否在当前环境可用，随后是否找到并正确停止。将需求预先改写成固定物体类别再导航时，也应说明这一步使用了什么额外模型或监督。
 
-## 6.6 空中与特殊场景
+## 6.6 空中与室外街景
 
 ### 6.6.1 AerialVLN
 
@@ -1191,6 +1225,26 @@ CityNav 使用真实城市地理环境及语言配对的人类示范，研究视
 OpenFly 将多种渲染引擎、自动采集工具链与空中导航基准结合。研究价值在于数据生产和环境覆盖；跨引擎泛化仍需要隔离训练与测试引擎、场景和资产来验证。[论文 v7](https://arxiv.org/abs/2502.18041v7)。
 
 **跨引擎不只是换画面风格**：渲染、坐标系、深度定义和动作执行都可能变化。本文建议先对齐这些接口，再区分同场景换渲染、同引擎换场景和跨引擎跨场景三类实验。自动生成大量轨迹后，还应抽查语言是否描述了实际可见地标及真正执行的路线。
+
+### 6.6.4 SatNav
+
+SatNav 不使用三维资产：它把 Google Maps 卫星图与 OpenStreetMap 标注对齐，智能体的观测是按当前位置与朝向旋转裁剪的卫星图块。规模为五大洲 18 座城市、59 个场景、118,494 个 episode，平均轨迹长 379 m。动作空间是固定高度的平面四动作：前进 10 m、左转 15°、右转 15° 与停止。[论文 v1](https://arxiv.org/abs/2609.31507v1)，已被 NeurIPS 2026 Evaluations and Datasets Track 接收。
+
+**“无人机”导航的简化程度要写清**：固定高度、没有升降与速度控制，相当于把空中导航简化为俯视图上的二维路线问题，不能与 AerialVLN 的 4 DoF 或 OpenFly 的三维场景直接比较。它的价值在于城市级规模和跨城市划分：最强基线 StreamVLN* 的 SR 从 Test Seen 的 67.3% 降到 Test Unseen 的 58.4%；去掉长时记忆后，SwiftVLN 在 Test Seen 上的 SR 从 65.8% 降到 44.5%。迁移到真实无人机视角需要额外适配，原文为此用 24K 对无人机—卫星配对图像训练了一个适配器。
+
+### 6.6.5 Touchdown
+
+Touchdown 基于纽约的 Google Street View 构建，环境包含 29,641 张全景图和 61,319 条边，共 9,326 个示例。每个示例分两步：先按导航指令在街景图上走到目标位置，再完成空间描述消解（SDR），在全景图中找出描述所指的隐藏物体（一只名为 Touchdown 的泰迪熊）。指令平均长 108.0 个 token，明显长于 R2R。[原论文](https://arxiv.org/abs/1811.12354)。
+
+导航指标为任务完成率 TC、最短路径距离 SPD 与编辑距离加权成功 SED；SDR 使用 40 / 80 / 120 像素半径内的准确率等指标。原论文中 SDR 样本数前后不一致（引言为 27,575，表 2 为 25,575），引用时以表 2 的划分为准。
+
+**街景图仍是离散图**：与 R2R 一样在预定义节点之间移动，但节点间距、路口结构和城市外观带来不同的难点。全景图需通过 StreetLearn 渠道单独获取，复现时应记录所用的全景版本。
+
+### 6.6.6 map2seq
+
+map2seq 最初是指令生成数据集：给定 OpenStreetMap 上的一条路线，由众包标注员写出提及可见地标的导航指令，并在 Street View 中由他人跟随验证，共 7,672 条。[原论文](https://arxiv.org/abs/2012.15329)；数据见[项目页](https://cl.uni-heidelberg.de/statnlpgroup/map2seq)。
+
+**为什么列为 VLN 数据集**：后续室外 VLN 工作（如 Schumann & Riezler, ACL 2022）把它与 Touchdown 一起用于训练和评测。但它的指令是看着地图写的，地标描述偏向 OSM 中存在的实体（店铺、路口），与 Touchdown 看着街景写出的指令风格不同。混合训练时，应分别报告两个来源上的结果。
 
 ## 6.7 复现需记录的数据口径
 
@@ -1966,3 +2020,8 @@ Seen / Unseen 通常按基准场景划分，衡量同一任务内的场景泛化
 75. **JOP-VLN** — *Joint On-and-Off Policy Learning for Vision-and-Language Navigation*, arXiv 2026（核查 v1）. [[Paper]](https://arxiv.org/html/2607.13461v1)
 76. **NavGRPO** — *Trajectory-Diversity-Driven Robust Vision-and-Language Navigation*, arXiv 2026（核查 v1）. [[Paper]](https://arxiv.org/html/2603.15370v1)
 77. **GroundingVLN / GEAR** — *Reasoning and Acting with Grounding for Vision-Language Navigation*, arXiv 2026（核查 v3）. [[Paper]](https://arxiv.org/html/2609.18581v3)
+78. **GOAT-Bench** — Khanna et al., *GOAT-Bench: A Benchmark for Multi-Modal Lifelong Navigation*, CVPR 2024. [[Paper]](https://arxiv.org/abs/2404.06609)
+79. **map2seq** — Schumann & Riezler, *Generating Landmark Navigation Instructions from Maps as a Graph-to-Text Problem*, ACL 2021. [[Paper]](https://arxiv.org/abs/2012.15329)
+80. **SatNav** — Jiang et al., *SatNav: A Scalable Benchmark for Long-Horizon UAV Vision-Language Navigation from Satellite Imagery*, NeurIPS 2026 E&D（核查 v1）. [[Paper]](https://arxiv.org/abs/2609.31507v1)
+81. **I2O2I-Nav** — Shu et al., *I2O2I-Nav: A Benchmark with a Modular Agent for Long-Horizon Indoor-to-Outdoor-to-Indoor Navigation*, arXiv 2026（核查 v1）. [[Paper]](https://arxiv.org/abs/2610.18307v1)
+82. **VLAN** — Hu et al., *VLAN: Vision-Language Accessible Navigation*, NeurIPS 2026 E&D（核查 v1）. [[Paper]](https://arxiv.org/abs/2611.18346v1)

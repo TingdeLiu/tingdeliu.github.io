@@ -5,10 +5,10 @@ translation_id: vln-survey
 permalink: /en/VLN-Survey/
 source_path: _posts/research/2026-01-04-VLN-Survey.md
 source_url: /VLN-Survey/
-source_revision_date: 2026-12-01
-translation_updated: 2026-12-01
+source_revision_date: 2026-12-15
+translation_updated: 2026-12-15
 title: "Vision-Language Navigation: A Survey"
-date: 2026-12-01
+date: 2026-12-15
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: false
@@ -922,7 +922,7 @@ Indoor VLN focuses on homes, offices, and public buildings. Multiple rooms and e
 ## 5.2 Outdoor environments
 {: id="52-室外场景"}
 
-Outdoor VLN faces larger spatial scales and greater uncertainty. Similar-looking landmarks may be hundreds of meters apart; lighting, weather, and traffic change continuously; GPS and map availability vary. Touchdown (Chen et al., CVPR 2019) studies language navigation and spatial localization in street scenes. StreetLearn provides a street-view learning environment and should not itself be equated with a route-instruction dataset. map2seq addresses map-assisted navigation instructions. This branch is increasingly connected to language-conditioned autonomous-driving planning and semantic navigation for outdoor service robots.
+Outdoor VLN faces larger spatial scales and greater uncertainty. Similar-looking landmarks may be hundreds of meters apart; lighting, weather, and traffic change continuously; GPS and map availability vary. Touchdown (Chen et al., CVPR 2019) studies language navigation and spatial localization in street scenes. StreetLearn provides a street-view learning environment and should not itself be equated with a route-instruction dataset. map2seq addresses map-assisted navigation instructions. Section 6.6 gives their data scale and counting conventions. This branch is increasingly connected to language-conditioned autonomous-driving planning and semantic navigation for outdoor service robots.
 
 <div align="center">
   <img loading="lazy" decoding="async" src="/images/vln/vln_outdoor.png" width="100%" alt="Outdoor street-view VLN example" />
@@ -967,26 +967,34 @@ Start benchmark selection with the capability to be tested, then consider scale.
 | Route-instruction following | R2R / R4R / RxR | Short routes, composed routes, multilingual instructions | Arrival, efficiency, path fidelity |
 | Continuous-environment execution | R2R-CE / RxR-CE | Field of view, low-level actions or waypoints, sliding settings | Arrival, stopping, actual traveled path |
 | Object grounding and search | REVERIE / SOON | Reaching the vicinity versus correctly identifying the target | Navigation success + object localization |
-| Long-horizon multisubtask execution | LHPR-VLN | Independent subtask success versus continuous execution | Subtask completion, error propagation |
+| Long-horizon multisubtask execution | LHPR-VLN / I2O2I-Nav | Independent subtask success versus continuous execution; whether indoor–outdoor transitions are crossed | Subtask completion, error propagation |
+| Multimodal lifelong goals | GOAT-Bench | Category, language, and image goal specifications; no scene reset between subtasks | Per-subtask success and efficiency, memory reuse |
 | Dialogue collaboration | CVDN / TEACh | Dialogue history versus online Q&A; navigation versus manipulation | Task progress, interaction, execution |
-| Social and physical constraints | HA-VLN 2.0 / VLN-PE / VLNVerse | Crowds, morphology, dynamics, task subsets | Arrival + social or embodiment failures |
+| Social and physical constraints | HA-VLN 2.0 / VLN-PE / VLNVerse / VLAN | Crowds, morphology, dynamics, user accessibility, task subsets | Arrival + social, collision, or embodiment failures |
 | Demand reasoning | DDN | Satisfying a demand versus fixed-category search | Finding an object that satisfies the demand |
-| Aerial language navigation | AerialVLN / CityNav / OpenFly | Map inputs, flight degrees of freedom, environment sources | Arrival, three-dimensional paths, execution constraints |
+| Aerial language navigation | AerialVLN / CityNav / OpenFly / SatNav | Map inputs, flight degrees of freedom, environment sources | Arrival, three-dimensional paths, execution constraints |
+| Outdoor street-view navigation | Touchdown / map2seq | Street-view panorama nodes; whether instructions were written from street views or from maps | Arrival, edit-distance-weighted success, spatial grounding |
 
 The following table includes only scales with a clear counting unit. Years indicate first public release; conference years are noted separately. **Paths, instructions, dialogues, and episodes are not interchangeable**, and continuous-environment conversions cannot simply inherit the discrete version's counts.
 
 | Resource | Verifiable scale | Counting convention and source |
 |:---|:---|:---|
 | R2R (2018) | 7,189 paths, 21,567 instructions | 3 instructions per path; [original paper](https://arxiv.org/abs/1711.07280) |
+| Touchdown (2018; CVPR 2019) | 29,641 New York street-view panoramas, 9,326 examples | Each example has a navigation instruction and a spatial description; [original paper](https://arxiv.org/abs/1811.12354) |
 | RxR (2020) | About 126k instructions and about 126k following demonstrations | English, Hindi, Telugu; Guide and Follower released separately; [official data repository](https://github.com/google-research-datasets/RxR) |
 | CVDN (2019) | Over 2,000 dialogues | Dialogue count differs from navigation instances sliced from histories; [original paper](https://arxiv.org/abs/1907.04957) |
+| map2seq (2020; ACL 2021) | 7,672 crowdsourced instructions | Each paired with an OpenStreetMap route and validated by human following in Street View; [original paper](https://arxiv.org/abs/2012.15329) |
 | TEACh (2021; AAAI 2022) | Over 3,000 dialogues | Interactive household-task dialogues; derived evaluation instances counted separately; [paper v3](https://arxiv.org/abs/2110.00534v3) |
 | AerialVLN (2023) | 25 scenes, 8,446 paths, 25,338 instructions | 3 instructions per path in the standard version; [original paper, Table 1](https://arxiv.org/html/2308.06735v1) |
 | ScaleVLN (2023) | Over 1,200 environments, about 4.9 million instruction-trajectory pairs | Synthetic training augmentation; [paper v2](https://arxiv.org/abs/2307.15644v2) |
 | LHPR-VLN (2024; CVPR 2025) | 3,260 tasks, about 150 task steps on average | The mean must not be described as a minimum length for every task; [paper v3](https://arxiv.org/abs/2412.09082v3) |
+| GOAT-Bench (2024; CVPR 2024) | 181 HM3DSem scenes, 312 object categories, about 680k episodes | Introduction count; 5–10 subtasks per episode; [original paper](https://arxiv.org/abs/2404.06609) |
 | CityNav (2024; ICCV 2025) | 32,637 human demonstration trajectories | Cambridge and Birmingham; [paper v3](https://arxiv.org/abs/2406.14240v3) |
 | OpenFly (2025; ICLR 2026) | 18 scenes, 100k trajectories | Multiengine data; trajectory volume does not establish language diversity; [paper v7](https://arxiv.org/abs/2502.18041v7) |
 | HA-VLN 2.0 (2025; IROS 2026) | 16,844 socially contextualized instructions | Confirm discrete/continuous subsets against the versioned protocol; [paper v5](https://arxiv.org/abs/2503.14229v5) |
+| SatNav (2026; NeurIPS 2026 E&D) | 59 scenes in 18 cities, 118,494 episodes | Observations are satellite-image crops, with no 3D assets; [paper v1](https://arxiv.org/abs/2609.31507v1) |
+| I2O2I-Nav (2026) | 20 real scanned indoor–outdoor composite scenes, 1,374 episodes | L1 / L2 / L3 levels; arXiv v1 lists no venue; [paper v1](https://arxiv.org/abs/2610.18307v1) |
+| VLAN (2026; NeurIPS 2026 E&D) | 1,000 scenes, 20K trajectories, 160K keyframes | Traversability labeled separately for five user types; [paper v1](https://arxiv.org/abs/2611.18346v1) |
 | InternData-N1 | Over 240k trajectories and 3,000 scenes | Aggregate data-card counts across multiple subsets; [official data card](https://huggingface.co/datasets/InternRobotics/InternData-N1), accessed 2026-09-26 |
 
 ## 6.2 Instruction-following and continuous
@@ -1199,6 +1207,26 @@ LHPR-VLN focuses on planning consistency across sequential subtasks. Alongside o
 
 Validate memory around task state: does the model remember completed goals, revisit ruled-out regions, or incorrectly mark failed subtasks complete? Such evidence says more about long-horizon ability than a longer context window alone.
 
+### 6.3.5 GOAT-Bench
+{: id="635-goat-bench"}
+
+GOAT-Bench (Go to Any Thing) asks an agent to reach 5–10 goals in sequence within one scene, each given as an object category, a language description, or a goal image. The scene is not reset after a subtask, so the benchmark tests whether memory from earlier exploration is reused later. It runs in Habitat; the introduction reports 181 HM3DSem scenes, 312 object categories, and 680k episodes. See the [original paper](https://arxiv.org/abs/2404.06609).
+
+Section 4 of the paper splits the data into 145 training scenes (725k training episodes) and 36 validation scenes (10 episodes, or 50–100 subtasks, per scene), with Val Seen, Val Seen Synonyms, and Val Unseen splits. This episode count differs from the introduction's 680k, so cite the source of any number. A subtask succeeds when the agent stops within 1 m of the goal, with a 500-action budget per subtask; the metrics are SR and SPL.
+
+**Boundary with VLN**: only the language-description subtasks resemble REVERIE-style goal grounding; category and image goals correspond to ObjectNav and ImageNav. Following Section 2.2.1, report results per goal modality, and do not compare overall success directly with R2R-style results.
+
+The paper finds that end-to-end RL methods (SenseAct-NN) reach 2.9–4.6 points higher overall success than modular methods but 4.7–9.2 points lower SPL; with memory, SPL on later subtasks improves by about 1.9× (end-to-end) and 1.5× (modular). Report success and SPL grouped by subtask index to confirm that memory reuse actually happens, rather than only a higher overall mean.
+
+### 6.3.6 I2O2I-Nav
+{: id="636-i2o2i-nav"}
+
+I2O2I-Nav chains leaving a building, traveling outdoors, entering the target building, and finding an open-vocabulary target indoors into one mission. Its 20 scenes are scans of real indoor–outdoor environments (over 115,000 m² annotated), rendered with 3DGS and paired with aligned collision meshes in Isaac Sim, for 1,374 episodes in total. See [paper v1](https://arxiv.org/abs/2610.18307v1), submitted in October 2026 with no venue listed.
+
+Tasks have three levels: L1 contains four primitives (Exit, OutdoorNav, Entrance, OVON); L2 combines two stages (I2O, O2I); L3 is the full four-stage chain. The simulator is not reset between stages, so each stage starts from the previous stage's actual endpoint. The paper reports 40.5%–76% success on individual primitives, yet full-chain success rises only from 1.15% for a fixed policy chain to 4.02% for its modular agent.
+
+**Read this number with the sample size in mind**: L3 has only 174 episodes, so 4.02% is about 7 successes, and a few episodes can change the ranking. Read CSR, route completion RC, and per-stage conditional success together to locate where the chain breaks. Like LHPR-VLN, it shows long-horizon failure propagation, and it adds the localization and perception shifts of indoor–outdoor transitions.
+
 ## 6.4 Dialog and social navigation
 {: id="64-对话式与社交导航"}
 
@@ -1229,6 +1257,15 @@ HA-VLN 2.0 includes dynamic interactions with multiple people and personal-space
 
 Use fixed or paired seeds and repeat tests across crowd-interaction scenarios. Report social violations in successful episodes, and whether failures end through timeout, collision, or getting lost. Do not show only the smoothest trajectory.
 
+### 6.4.4 VLAN
+{: id="644-vlan"}
+
+VLAN (Vision-Language Accessible Navigation) asks whether the same route is feasible for different users. Scenes are reconstructed from egocentric video as Gaussian splats and then edited in Unity to add obstacles, traffic lights, and routes, giving 1,000 scenes, 20K trajectories, and 160K keyframes. Each route is labeled Passable, Bypass, HighRisk, or Blocked separately for five users: a humanoid robot, a blind or visually impaired user, a wheelchair user, a drone, and a quadruped. See [paper v1](https://arxiv.org/abs/2611.18346v1), accepted to the NeurIPS 2026 Evaluations and Datasets Track.
+
+**One obstacle, different verdicts**: in the paper's example, a low barrier can be bypassed by humanoid and quadruped robots, is high-risk for a visually impaired user, and blocks a wheelchair; an overhead branch is irrelevant to a wheelchair but obstructs a drone. "Arrival" must therefore be interpreted conditional on the user profile.
+
+The action-prediction setting uses SR_act, goal reaching GR, collision-free rate CF, and SPL; the language-guided setting adds per-user success. The paper observes a "safe but inactive" failure: Qwen2.5-VL-3B reaches CF 0.947 in the drone setting but only 0.133 SR_act. Read CF and success in the same table; a high safety rate alone means little. Judging from how the data are organized, evaluation centers on decisions at keyframes, so state how this differs from continuous closed-loop execution when citing it.
+
 ## 6.5 Demand-driven and commonsense
 {: id="65-需求导向与常识推理"}
 
@@ -1241,8 +1278,8 @@ DDN infers objects that satisfy user demands, such as mapping "I need to clean" 
 
 Diagnose demand inference and spatial search separately: is the proposed goal acceptable, available in the environment, and subsequently found with a correct stop? If demands are first rewritten as fixed object categories, disclose the additional model or supervision used.
 
-## 6.6 Aerial and specialized
-{: id="66-空中与特殊场景"}
+## 6.6 Aerial and outdoor street-view
+{: id="66-空中与室外街景"}
 
 ### 6.6.1 AerialVLN
 {: id="661-aerialvln"}
@@ -1266,6 +1303,29 @@ CityNav uses real urban geographic environments and language-paired human demons
 OpenFly combines multiple rendering engines, automated data-collection tools, and an aerial-navigation benchmark. Its contribution includes data production and environment coverage. Cross-engine generalization still requires separation of training and testing engines, scenes, and assets. See [paper v7](https://arxiv.org/abs/2502.18041v7).
 
 **Cross-engine transfer changes more than appearance**: rendering, coordinates, depth definitions, and action execution can differ. Align these interfaces first, then distinguish same-scene/different-renderer, same-engine/different-scene, and cross-engine/cross-scene experiments. After generating many trajectories, sample-check that language describes actually visible landmarks and the executed routes.
+
+### 6.6.4 SatNav
+{: id="664-satnav"}
+
+SatNav uses no 3D assets: it aligns Google Maps satellite imagery with OpenStreetMap annotations, and the agent observes satellite crops rotated to its current position and heading. It covers 59 scenes in 18 cities on five continents, with 118,494 episodes and an average trajectory of 379 m. The action space is planar at fixed altitude with four actions: forward 10 m, turn left 15°, turn right 15°, and stop. See [paper v1](https://arxiv.org/abs/2609.31507v1), accepted to the NeurIPS 2026 Evaluations and Datasets Track.
+
+**State how much the "UAV" task is simplified**: with fixed altitude and no climb, descent, or speed control, it reduces aerial navigation to a 2D route problem on overhead imagery and cannot be compared directly with AerialVLN's 4 DoF or OpenFly's 3D scenes. Its value lies in city-scale coverage and cross-city splits: the strongest baseline, StreamVLN*, drops from 67.3% SR on Test Seen to 58.4% on Test Unseen, and removing long-term memory lowers SwiftVLN's Test Seen SR from 65.8% to 44.5%. Transfer to real drone views needs extra adaptation; the paper trains an adapter on 24K paired UAV–satellite images.
+
+### 6.6.5 Touchdown
+{: id="665-touchdown"}
+
+Touchdown is built on New York Google Street View, with 29,641 panoramas and 61,319 edges, and contains 9,326 examples. Each example has two steps: follow a navigation instruction across the street-view graph to the goal, then perform spatial description resolution (SDR) to find a hidden object (a teddy bear named Touchdown) in the panorama. Instructions average 108.0 tokens, far longer than R2R. See the [original paper](https://arxiv.org/abs/1811.12354).
+
+Navigation metrics are task completion TC, shortest-path distance SPD, and success weighted by edit distance SED; SDR uses accuracy within 40 / 80 / 120-pixel radii, among others. The paper's SDR counts are inconsistent (27,575 in the introduction, 25,575 in Table 2); use the Table 2 splits when citing.
+
+**A street-view graph is still a discrete graph**: as in R2R, the agent moves between predefined nodes, but node spacing, intersection structure, and urban appearance pose different difficulties. Panoramas must be obtained separately through StreetLearn; record the panorama version used for reproduction.
+
+### 6.6.6 map2seq
+{: id="666-map2seq"}
+
+map2seq began as an instruction-generation dataset: given an OpenStreetMap route, crowdworkers wrote navigation instructions mentioning visible landmarks, which others then validated by following them in Street View, for 7,672 instructions. See the [original paper](https://arxiv.org/abs/2012.15329) and the data on the [project page](https://cl.uni-heidelberg.de/statnlpgroup/map2seq).
+
+**Why it counts as a VLN dataset**: later outdoor VLN work (for example, Schumann & Riezler, ACL 2022) uses it together with Touchdown for training and evaluation. Its instructions were written from maps, so landmark mentions favor entities present in OSM (shops, intersections), unlike Touchdown's instructions written while viewing street scenes. When training on both, report results on each source separately.
 
 ## 6.7 Data conventions for reproduction
 {: id="67-复现需记录的数据口径"}
@@ -2100,3 +2160,8 @@ Data-counting conventions, platform support, and core metrics were verified toge
 75. **JOP-VLN** — *Joint On-and-Off Policy Learning for Vision-and-Language Navigation*, arXiv 2026 (checked v1). [[Paper]](https://arxiv.org/html/2607.13461v1)
 76. **NavGRPO** — *Trajectory-Diversity-Driven Robust Vision-and-Language Navigation*, arXiv 2026 (checked v1). [[Paper]](https://arxiv.org/html/2603.15370v1)
 77. **GroundingVLN / GEAR** — *Reasoning and Acting with Grounding for Vision-Language Navigation*, arXiv 2026 (checked v3). [[Paper]](https://arxiv.org/html/2609.18581v3)
+78. **GOAT-Bench** — Khanna et al., *GOAT-Bench: A Benchmark for Multi-Modal Lifelong Navigation*, CVPR 2024. [[Paper]](https://arxiv.org/abs/2404.06609)
+79. **map2seq** — Schumann & Riezler, *Generating Landmark Navigation Instructions from Maps as a Graph-to-Text Problem*, ACL 2021. [[Paper]](https://arxiv.org/abs/2012.15329)
+80. **SatNav** — Jiang et al., *SatNav: A Scalable Benchmark for Long-Horizon UAV Vision-Language Navigation from Satellite Imagery*, NeurIPS 2026 E&D (checked v1). [[Paper]](https://arxiv.org/abs/2609.31507v1)
+81. **I2O2I-Nav** — Shu et al., *I2O2I-Nav: A Benchmark with a Modular Agent for Long-Horizon Indoor-to-Outdoor-to-Indoor Navigation*, arXiv 2026 (checked v1). [[Paper]](https://arxiv.org/abs/2610.18307v1)
+82. **VLAN** — Hu et al., *VLAN: Vision-Language Accessible Navigation*, NeurIPS 2026 E&D (checked v1). [[Paper]](https://arxiv.org/abs/2611.18346v1)
