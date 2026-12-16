@@ -5,10 +5,10 @@ translation_id: vln-survey
 permalink: /en/VLN-Survey/
 source_path: _posts/research/2026-01-04-VLN-Survey.md
 source_url: /VLN-Survey/
-source_revision_date: 2026-12-15
-translation_updated: 2026-12-15
+source_revision_date: 2026-12-16
+translation_updated: 2026-12-16
 title: "Vision-Language Navigation: A Survey"
-date: 2026-12-15
+date: 2026-12-16
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: false
@@ -967,13 +967,16 @@ Start benchmark selection with the capability to be tested, then consider scale.
 | Route-instruction following | R2R / R4R / RxR | Short routes, composed routes, multilingual instructions | Arrival, efficiency, path fidelity |
 | Continuous-environment execution | R2R-CE / RxR-CE | Field of view, low-level actions or waypoints, sliding settings | Arrival, stopping, actual traveled path |
 | Object grounding and search | REVERIE / SOON | Reaching the vicinity versus correctly identifying the target | Navigation success + object localization |
-| Long-horizon multisubtask execution | LHPR-VLN / I2O2I-Nav | Independent subtask success versus continuous execution; whether indoor–outdoor transitions are crossed | Subtask completion, error propagation |
+| Long-horizon multisubtask execution | LHPR-VLN / I2O2I-Nav† / LH-AVLN† | Independent subtask success versus continuous execution; whether indoor–outdoor transitions are crossed or audio cues are added | Subtask completion, error propagation |
 | Multimodal lifelong goals | GOAT-Bench | Category, language, and image goal specifications; no scene reset between subtasks | Per-subtask success and efficiency, memory reuse |
 | Dialogue collaboration | CVDN / TEACh | Dialogue history versus online Q&A; navigation versus manipulation | Task progress, interaction, execution |
-| Social and physical constraints | HA-VLN 2.0 / VLN-PE / VLNVerse / VLAN | Crowds, morphology, dynamics, user accessibility, task subsets | Arrival + social, collision, or embodiment failures |
+| Social and physical constraints | HA-VLN 2.0 / VLN-PE / VLNVerse / VLAN / VLN-Safe† | Crowds, morphology, dynamics, user accessibility, task subsets | Arrival + social, collision, or embodiment failures |
 | Demand reasoning | DDN | Satisfying a demand versus fixed-category search | Finding an object that satisfies the demand |
-| Aerial language navigation | AerialVLN / CityNav / OpenFly / SatNav | Map inputs, flight degrees of freedom, environment sources | Arrival, three-dimensional paths, execution constraints |
+| Aerial language navigation | AerialVLN / CityNav / OpenFly / SatNav / IndoorUAV-v2† | Map inputs, flight degrees of freedom, environment sources | Arrival, three-dimensional paths, execution constraints |
 | Outdoor street-view navigation | Touchdown / map2seq | Street-view panorama nodes; whether instructions were written from street views or from maps | Arrival, edit-distance-weighted success, spatial grounding |
+| Real-world final-meters arrival | POINav-Bench† | Reconstructed real commercial areas; reaching the target POI entrance from signage | Collision-free arrival within 2 m |
+
+† Only an arXiv version exists so far, with no conference acceptance; data and conclusions may change across versions, so these get no subsection yet. VLN-Safe releases no new data: it compares "sliding" and "blocking" collision handling on R2R-CE. Under sliding, 38.5%–56.8% of successful episodes contain contact; switching to blocking lowers success by 11.7–36.1 percentage points ([paper v1](https://arxiv.org/abs/2610.14682v1)).
 
 The following table includes only scales with a clear counting unit. Years indicate first public release; conference years are noted separately. **Paths, instructions, dialogues, and episodes are not interchangeable**, and continuous-environment conversions cannot simply inherit the discrete version's counts.
 
@@ -993,8 +996,11 @@ The following table includes only scales with a clear counting unit. Years indic
 | OpenFly (2025; ICLR 2026) | 18 scenes, 100k trajectories | Multiengine data; trajectory volume does not establish language diversity; [paper v7](https://arxiv.org/abs/2502.18041v7) |
 | HA-VLN 2.0 (2025; IROS 2026) | 16,844 socially contextualized instructions | Confirm discrete/continuous subsets against the versioned protocol; [paper v5](https://arxiv.org/abs/2503.14229v5) |
 | SatNav (2026; NeurIPS 2026 E&D) | 59 scenes in 18 cities, 118,494 episodes | Observations are satellite-image crops, with no 3D assets; [paper v1](https://arxiv.org/abs/2609.31507v1) |
-| I2O2I-Nav (2026) | 20 real scanned indoor–outdoor composite scenes, 1,374 episodes | L1 / L2 / L3 levels; arXiv v1 lists no venue; [paper v1](https://arxiv.org/abs/2610.18307v1) |
+| I2O2I-Nav† (2026) | 20 real scanned indoor–outdoor composite scenes, 1,374 episodes | L1 / L2 / L3 levels; arXiv v1 lists no venue; [paper v1](https://arxiv.org/abs/2610.18307v1) |
 | VLAN (2026; NeurIPS 2026 E&D) | 1,000 scenes, 20K trajectories, 160K keyframes | Traversability labeled separately for five user types; [paper v1](https://arxiv.org/abs/2611.18346v1) |
+| LH-AVLN† (2026) | 156,550 tasks in the paper's Table 1, 172.17 steps on average | SoundSpaces 2.0 + Matterport3D, 2–4 goals per task; the paper does not clearly define what a "task" counts; [paper v2](https://arxiv.org/abs/2607.03920v2) |
+| POINav-Bench† (2026) | 11 commercial areas, 163 POIs | 126,398 m² in total; evaluation episode count not disclosed; plus 70K signage–entrance training pairs; [paper v1](https://arxiv.org/abs/2605.28237v1) |
+| IndoorUAV-v2† (2026) | 10,000 indoor scenes, about 2.7M VLN tasks and 3.1M VLA tasks | Task counts include four instruction-style variants; 691,120 physically executed base trajectories; 1,000 real scans plus 9,000 synthetic scenes; [paper v1](https://arxiv.org/abs/2612.20084v1) |
 | InternData-N1 | Over 240k trajectories and 3,000 scenes | Aggregate data-card counts across multiple subsets; [official data card](https://huggingface.co/datasets/InternRobotics/InternData-N1), accessed 2026-09-26 |
 
 ## 6.2 Instruction-following and continuous
@@ -2165,3 +2171,7 @@ Data-counting conventions, platform support, and core metrics were verified toge
 80. **SatNav** — Jiang et al., *SatNav: A Scalable Benchmark for Long-Horizon UAV Vision-Language Navigation from Satellite Imagery*, NeurIPS 2026 E&D (checked v1). [[Paper]](https://arxiv.org/abs/2609.31507v1)
 81. **I2O2I-Nav** — Shu et al., *I2O2I-Nav: A Benchmark with a Modular Agent for Long-Horizon Indoor-to-Outdoor-to-Indoor Navigation*, arXiv 2026 (checked v1). [[Paper]](https://arxiv.org/abs/2610.18307v1)
 82. **VLAN** — Hu et al., *VLAN: Vision-Language Accessible Navigation*, NeurIPS 2026 E&D (checked v1). [[Paper]](https://arxiv.org/abs/2611.18346v1)
+83. **LH-AVLN** — Chen et al., *LH-AVLN: A Benchmark for Long-Horizon Audio-Visual-Language Navigation*, arXiv 2026 (checked v2). [[Paper]](https://arxiv.org/abs/2607.03920v2)
+84. **VLN-Safe** — Pham et al., *Successful but Unsafe: An Analytical Benchmark for Revealing Collisions in Vision-and-Language Navigation*, arXiv 2026 (checked v1). [[Paper]](https://arxiv.org/abs/2610.14682v1)
+85. **IndoorUAV-v2** — Liu et al., *IndoorUAV-v2: Benchmarking Indoor Vision-Language UAV Navigation at Larger Scale and Higher Fidelity*, arXiv 2026 (checked v1). [[Paper]](https://arxiv.org/abs/2612.20084v1)
+86. **POINav** — Gong et al., *POINav: Benchmarking and Enhancing Final-Meters Arrival in Real-World Vision-Language Navigation*, arXiv 2026 (checked v1). [[Paper]](https://arxiv.org/abs/2605.28237v1)

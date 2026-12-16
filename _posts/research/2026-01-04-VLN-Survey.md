@@ -3,7 +3,7 @@ layout: post
 lang: zh-CN
 translation_id: vln-survey
 title: "VLN 综述"
-date: 2026-12-15
+date: 2026-12-16
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: true
@@ -917,13 +917,16 @@ flowchart TB
 | 路线指令跟随 | R2R / R4R / RxR | 短路径、组合路径、多语言 | 到达、效率、路径忠实度 |
 | 连续环境执行 | R2R-CE / RxR-CE | 观测视场、低层动作或路点、滑动设置 | 到达、停止、实际行走路径 |
 | 目标指代与搜索 | REVERIE / SOON | 到达目标附近与正确识别目标 | 导航成功 + 目标定位 |
-| 长时序多子任务 | LHPR-VLN / I2O2I-Nav | 独立子任务成功与连续执行成功；是否跨越室内外切换 | 子任务完成、错误传播 |
+| 长时序多子任务 | LHPR-VLN / I2O2I-Nav† / LH-AVLN† | 独立子任务成功与连续执行成功；是否跨越室内外切换、是否加入声音线索 | 子任务完成、错误传播 |
 | 多模态终身目标 | GOAT-Bench | 类别、语言、图像三种目标描述；子任务之间场景不重置 | 逐子任务成功与效率、记忆复用 |
 | 对话协作 | CVDN / TEACh | 对话历史输入与在线问答；导航与操作 | 任务进度、交互与执行 |
-| 社交与物理约束 | HA-VLN 2.0 / VLN-PE / VLNVerse / VLAN | 人群、形态、动力学、使用者可达性及任务子集 | 到达 + 社交、碰撞或具身失败 |
+| 社交与物理约束 | HA-VLN 2.0 / VLN-PE / VLNVerse / VLAN / VLN-Safe† | 人群、形态、动力学、使用者可达性及任务子集 | 到达 + 社交、碰撞或具身失败 |
 | 需求推理 | DDN | 需求满足与固定类别搜索 | 找到满足需求的物体 |
-| 空中语言导航 | AerialVLN / CityNav / OpenFly / SatNav | 地图输入、飞行自由度、环境来源 | 到达、三维路径、执行约束 |
+| 空中语言导航 | AerialVLN / CityNav / OpenFly / SatNav / IndoorUAV-v2† | 地图输入、飞行自由度、环境来源 | 到达、三维路径、执行约束 |
 | 室外街景导航 | Touchdown / map2seq | 街景全景图节点；指令依据街景还是地图写成 | 到达、编辑距离加权成功、空间定位 |
+| 真实场景末段到达 | POINav-Bench† | 真实商业区重建场景；依据招牌找到目标 POI 入口 | 2 m 内无碰撞到达 |
+
+† 目前只有 arXiv 版本、未见会议接收，数据与结论可能随版本变化，暂不单列小节。VLN-Safe 不发布新数据，而是在 R2R-CE 上比较“滑动”与“阻挡”两种碰撞处理：滑动设置下 38.5%–56.8% 的成功 episode 含碰撞接触，改为阻挡后成功率下降 11.7–36.1 个百分点（[论文 v1](https://arxiv.org/abs/2610.14682v1)）。
 
 下表仅列有明确计数对象的规模。年份采用首次公开年份；会议年份另注。**路径、指令、对话与 episode 不能互换**，转换到连续环境后的样本数也不能直接照搬离散版本。
 
@@ -943,8 +946,11 @@ flowchart TB
 | OpenFly（2025；ICLR 2026） | 18 个场景，100k 条轨迹 | 多引擎数据，不能由轨迹量推出语言多样性；[论文 v7](https://arxiv.org/abs/2502.18041v7) |
 | HA-VLN 2.0（2025；IROS 2026） | 16,844 条社交情境指令 | 以版本化协议确认离散/连续子集；[论文 v5](https://arxiv.org/abs/2503.14229v5) |
 | SatNav（2026；NeurIPS 2026 E&D） | 18 座城市 59 个场景，118,494 个 episode | 观测为卫星图裁剪，不含三维资产；[论文 v1](https://arxiv.org/abs/2609.31507v1) |
-| I2O2I-Nav（2026） | 20 个真实扫描室内外复合场景，1,374 个 episode | 分 L1 / L2 / L3 三级，arXiv v1 未标注会议；[论文 v1](https://arxiv.org/abs/2610.18307v1) |
+| I2O2I-Nav†（2026） | 20 个真实扫描室内外复合场景，1,374 个 episode | 分 L1 / L2 / L3 三级，arXiv v1 未标注会议；[论文 v1](https://arxiv.org/abs/2610.18307v1) |
 | VLAN（2026；NeurIPS 2026 E&D） | 1,000 个场景，20K 条轨迹，160K 张关键帧 | 五类使用者分别标注通行性；[论文 v1](https://arxiv.org/abs/2611.18346v1) |
+| LH-AVLN†（2026） | 原文表 1 记为 156,550 个任务，平均 172.17 步 | SoundSpaces 2.0 + Matterport3D，每个任务 2–4 个目标；“任务”的计数对象原文未明确定义；[论文 v2](https://arxiv.org/abs/2607.03920v2) |
+| POINav-Bench†（2026） | 11 个商业区，163 个 POI | 总面积 126,398 m²，评测 episode 数未披露；另有 70K 招牌—入口训练对；[论文 v1](https://arxiv.org/abs/2605.28237v1) |
+| IndoorUAV-v2†（2026） | 10,000 个室内场景，约 2.7M 个 VLN 任务、3.1M 个 VLA 任务 | 任务数含 4 种指令风格变体，物理执行的基础轨迹为 691,120 条；场景为 1,000 个真实扫描加 9,000 个合成；[论文 v1](https://arxiv.org/abs/2612.20084v1) |
 | InternData-N1 | 240k 余轨迹、3,000 余场景 | 数据卡汇总口径，包含多个子集；[官方数据卡](https://huggingface.co/datasets/InternRobotics/InternData-N1)，查阅于 2026-09-26 |
 
 ## 6.2 指令导向与连续导航
@@ -2025,3 +2031,7 @@ Seen / Unseen 通常按基准场景划分，衡量同一任务内的场景泛化
 80. **SatNav** — Jiang et al., *SatNav: A Scalable Benchmark for Long-Horizon UAV Vision-Language Navigation from Satellite Imagery*, NeurIPS 2026 E&D（核查 v1）. [[Paper]](https://arxiv.org/abs/2609.31507v1)
 81. **I2O2I-Nav** — Shu et al., *I2O2I-Nav: A Benchmark with a Modular Agent for Long-Horizon Indoor-to-Outdoor-to-Indoor Navigation*, arXiv 2026（核查 v1）. [[Paper]](https://arxiv.org/abs/2610.18307v1)
 82. **VLAN** — Hu et al., *VLAN: Vision-Language Accessible Navigation*, NeurIPS 2026 E&D（核查 v1）. [[Paper]](https://arxiv.org/abs/2611.18346v1)
+83. **LH-AVLN** — Chen et al., *LH-AVLN: A Benchmark for Long-Horizon Audio-Visual-Language Navigation*, arXiv 2026（核查 v2）. [[Paper]](https://arxiv.org/abs/2607.03920v2)
+84. **VLN-Safe** — Pham et al., *Successful but Unsafe: An Analytical Benchmark for Revealing Collisions in Vision-and-Language Navigation*, arXiv 2026（核查 v1）. [[Paper]](https://arxiv.org/abs/2610.14682v1)
+85. **IndoorUAV-v2** — Liu et al., *IndoorUAV-v2: Benchmarking Indoor Vision-Language UAV Navigation at Larger Scale and Higher Fidelity*, arXiv 2026（核查 v1）. [[Paper]](https://arxiv.org/abs/2612.20084v1)
+86. **POINav** — Gong et al., *POINav: Benchmarking and Enhancing Final-Meters Arrival in Real-World Vision-Language Navigation*, arXiv 2026（核查 v1）. [[Paper]](https://arxiv.org/abs/2605.28237v1)
