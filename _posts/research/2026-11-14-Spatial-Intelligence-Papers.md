@@ -3,7 +3,7 @@ layout: post
 lang: zh-CN
 translation_id: spatial-intelligence-papers
 title: "空间智能论文精读"
-date: 2026-11-14
+date: 2026-12-16
 tags: [Spatial Intelligence, 3D Vision, 3DGS, 3D-LLM, Spatial Reasoning]
 categories: research
 comments: true
@@ -3223,7 +3223,7 @@ Journey 使用三类互补数据。360° 全景提供稀疏但完整的周边空
 
 - Journey-WorldBench 表明，真实全景能够为世界模型提供真实地点的空间锚点，并支持最长约 290 m 的长轨迹视频生成评测。
 - Journey-SlamBench 将路线长度从 5 分钟片段扩展到 21.9–36.0 km 的日级序列。以 OKVIS2-X 为例，日级 ATE 达到约 1.5–1.75 km，说明短时跟踪精度不能直接代表长程全局一致性。
-- Journey-CVL 显示道路数据偏置会在自然环境中放大。已知朝向并在 Journey 上微调后，Loc2 的位置误差中位数在道路上为 3.5 m，在越野路径上为 4.8 m；未知朝向时分别为 6.0 m 和 7.9 m。连续视频中的相机运动还能在不重新训练的情况下进一步降低误差。
+- Journey-CVL 显示道路数据偏置会在自然环境中放大。已知朝向并在 Journey 上微调后，Loc2 的位置误差中位数在道路上为 2.4 m，在越野路径上为 4.8 m；未知朝向时分别为 2.8 m 和 7.9 m。连续视频中的相机运动还能在不重新训练的情况下进一步降低误差。
 
 ---
 
