@@ -18,7 +18,7 @@ excerpt: "VLA 配套论文精读，附 RoboDojo 官方统一榜快照，逐篇�
 
 > 本文是 [VLA 综述](/VLA-Survey/) 的配套论文精读。综述负责方法框架、数据与评测；这里保留逐篇的研究问题、方法、证据与局限。
 
-论文按收录顺序编号；旧的章节锚点仍然有效，综述中的链接可直接跳转。下方先列跨模型的 RoboDojo 官方统一评测榜；各论文自己的同设置对照表放在对应精读的「实验与证据」中，两类分数不能混排。
+π 系列论文集中在第 10–14 篇。论文编号调整后，原有章节锚点仍然有效，综述中的链接可直接跳转。下方先列跨模型的 RoboDojo 官方统一评测榜；各论文自己的同设置对照表放在对应精读的「实验与证据」中，两类分数不能混排。
 
 <span id="vla-leaderboard" class="vla-anchor-alias" aria-hidden="true"></span>
 
@@ -1132,9 +1132,169 @@ RECAP 工作流：从预训练的 VLA 开始，通过部署采集自主轨迹和
 
 ---
 
+<span id="5-40-pi1-2026" class="vla-anchor-alias" aria-hidden="true"></span>
+
+## 14. π1 (2026)
+{: id="5-14-pi1-2026"}
+
+——让动作成为多模态预训练的一等公民
+
+📄 **Paper**: https://www.pi.website/download/pi1.pdf
+
+### 精华
+
+1. **训练范式前移**：π1 从语言模型出发，把视觉和机器人动作一起纳入多模态预训练，让动作表征从一开始就与语言语义和物理交互绑定。
+2. **动作与未来视频共训**：生成专家同时预测连续动作和未来视频潜变量，视频分支提供接触、物体动力学和任务进度的密集监督，但推理时无需生成视频。
+3. **推理深入到运动层**：模型同时维护任务计划、对象状态和短时视觉记忆，并在约 1–2 秒的任务级循环与约 250 毫秒的动作级循环中异步决策。
+4. **长时域能力显著提升**：在 300 多个未见任务、600 多小时真实评测中，π1 的 50% 任务进度时域达到 6 分 53 秒，成功吞吐达到每小时 30.6 次。
+5. **泛化桥梁**：动作原生预训练与具身推理共同缩小了“知道该做什么”和“知道怎样做”的差距，支持复杂提示、失败恢复与未见机器人形态迁移。
+
+---
+
+### 1. 研究背景/问题
+
+现有机器人基础模型通常先训练视觉语言模型，再用机器人数据把它改造成 VLA。这样做容易保留语义知识，却让动作表征成为后接模块，难以把常识真正落实到抓取、接触、避障和纠错等低层运动中。π1 关注的目标是让机器人根据详细指令，连续完成做饭、整理衣物、组装线束和制造业配套等多步骤任务，并在中途发现错误后自行恢复。
+
+---
+
+### 2. 主要方法/创新点
+
+#### ① 整体框架
+
+π1 由 **8B action-native 多模态 VLM、动作与视频生成专家、价值专家** 三部分组成。输入包括任务提示、短历史多视角图像、机器人本体状态，以及可选的质量、速度和 advantage 元数据。VLM 负责视觉理解和文字推理，生成专家用 flow matching 产生连续动作，价值专家估计动作质量并把它转成训练时和推理时的条件信号。
+
+<div align="center">
+  <img src="/images/vla/pi1-architecture.webp" width="100%" />
+<figcaption>π1 的整体架构。VLM 统一处理视觉、语言和具身推理，生成专家输出连续动作并在训练时预测未来视频，价值专家提供 advantage 条件。</figcaption>
+</div>
+
+π1 的统一接口可以写成
+
+$$
+(l', a', I') = \pi\big((l, s, I)_{1:N}\big),
+$$
+
+其中 $l'$ 是中间推理文本，$a'$ 是一段连续动作，$I'$ 是视频预测结果。视频预测只在训练阶段启用，动作生成在推理阶段直接使用。
+
+#### ② Action-native 预训练
+
+π1 没有从现成 VLM 微调，而是从 8B 的语言模型初始化，同时训练语言任务、视觉任务、机器人动作和人类第一视角视频。视觉编码器采用从零训练的 ViT-g/16，并用 NaViT 风格打包处理不同分辨率。视觉损失加入动作监督、物体框与关键点定位、深度、表面法线和分割等机器人相关目标。
+
+| 维度 | 常见 VLA 做法 | π1 做法 |
+|---|---|---|
+| 初始化 | 先训练视觉语言模型，再接机器人动作 | 从语言模型起步，视觉与动作一起预训练 |
+| 动作地位 | 作为后接控制头或低层策略 | 与语言、图像并列的一等模态 |
+| 视觉特征 | 以语义识别为主 | 同时学习接触、几何、深度和可操作性 |
+| 训练数据 | 机器人数据承担主要对齐工作 | 互联网图文、人类视频和机器人轨迹共同参与 |
+
+#### ③ 动作与未来视频的联合生成
+
+生成专家在同一次前向计算中处理连续动作块和未来视频潜变量。动作在动作空间做 conditional flow matching，视频在冻结 VAE 的潜空间做 flow matching。训练时使用不对称注意力掩码，让带噪视频 token 可以读取动作 token，而动作 token 看不到未来视频。这样动作预测不会依赖未来信息，推理时可以去掉视频生成分支，同时保留它在训练阶段提供的动态监督。
+
+> **举个例子**：假设当前观测后要预测两个动作 $a_1,a_2$ 和两段未来视频潜变量 $v_1,v_2$。掩码允许 $v_1,v_2$ 读取 $a_1,a_2$，但禁止 $a_1,a_2$ 读取 $v_1,v_2$。动作分支因此学习“我准备怎样移动会导致什么变化”，却不会偷看未来画面，部署时只需输出动作。
+
+视觉记忆采用滑动窗口。每次保留当前多视角观测和此前五帧，历史长度增加时逐出最旧帧，因此单步计算量保持稳定。
+
+#### ④ Advantage conditioning
+
+π1 不把动作质量压缩成二元标签，而是使用连续分位数 $q \in [0,1]$ 表示当前动作相对其他动作的优劣。$q=0$ 接近普通行为克隆，$q \to 1$ 侧重提取近似最优行为。价值专家与策略共享 VLM 的 KV cache，同时学习分布式 $V$ 函数和 $Q$ 函数，并通过 distributional TD loss 计算动作分位数。这样模型可以吸收次优示范和自主 rollout，而不需要把价值学习拆成独立训练阶段。
+
+#### ⑤ 多级具身推理
+
+π1 的中间推理分成 **记忆、任务级推理、动作级推理**。记忆包含短时视觉缓存、开放与已完成子任务的 plan，以及任务相关对象的文字状态。任务级推理检查上一子任务是否完成、纠正计划与观测之间的矛盾，再选择满足前置条件的下一子任务。动作级推理把子任务转成未来几秒内的物体状态变化和手、底盘、躯干运动。
+
+<div align="center">
+  <img src="/images/vla/pi1-grounded-reasoning.webp" width="100%" />
+<figcaption>π1 的具身推理流程。任务级循环更新计划与对象记忆，动作级循环在更高频率下生成短时运动策略。</figcaption>
+</div>
+
+读者版的数据流如下。模型只在需要时增加推理量，并用异步执行避免高级思考阻塞低层动作。
+
+```mermaid
+graph TD
+    A["任务提示 + 最近观测 + 文本记忆"] --> B["任务级推理，每 1–2 秒"]
+    B --> C["更新计划、对象状态和下一子任务"]
+    C --> D["动作级推理，每约 250 毫秒"]
+    D --> E["动作与 rollout"]
+    E --> F["新观测和执行结果"]
+    F --> B
+```
+
+实时推理依靠三点实现。第一，模型预测 reasoning-effort token，让大多数稳定动作走快速路径。第二，任务级和动作级推理以不同频率运行。第三，使用 DFlash draft head 做 speculative decoding，并让推理与动作预测异步服务。
+
+#### ⑥ 端到端训练与推理
+
+训练阶段先由 VLM 编码语言、图像、本体状态和元数据，再由生成专家共同拟合动作块与未来视频潜变量，价值专家同步估计 $V$ 与 $Q$。推理阶段只保留动作生成路径。模型先更新任务记忆与计划，再生成动作级思考和连续动作块，执行后把新观测写回滑动窗口与文字记忆。
+
+---
+
+### 3. 核心结果/发现
+
+#### 未见长时域任务
+
+<div align="center">
+  <img src="/images/vla/pi1-task-horizon.webp" width="100%" />
+<figcaption>π1 在 600 多小时评测中的任务时域、任务进度和成功吞吐。模型代际提升呈现近似指数增长。</figcaption>
+</div>
+
+- 50% 任务进度对应的物理任务时域为 **6 分 53 秒**，π0.7 为 39 秒，π0.5 为 8 秒。π1 平均可完成约为上一代最佳模型 **10.6 倍**的人类工作量。
+- 成功吞吐为 **30.6 次/小时**，高于 π0.7 的 9.9 次/小时、GPT-6.2 Astra 的 4.6 次/小时和 Fable 5.2 的 2.3 次/小时。
+- 评测覆盖 8 个未见家庭与商业环境、300 多个任务和 600 多小时真实执行，任务最长包含约 103 个操作步骤。
+
+#### 复杂任务与失败恢复
+
+<div align="center">
+  <img src="/images/vla/pi1-long-horizon-rollouts.webp" width="100%" />
+<figcaption>π1 在组装线束、制造业配套、做饭和整理衣物中的长时域 rollout，并展示了掉落物回收和多余物品移除等恢复行为。</figcaption>
+</div>
+
+<div align="center">
+  <img src="/images/vla/pi1-long-horizon-results.webp" width="100%" />
+<figcaption>六类复杂任务的量化结果。π1 在任务进度或目标误差上均优于 π0.7 和 GPT-6.2 Astra。</figcaption>
+</div>
+
+| 任务 | π1 | π0.7 | GPT-6.2 Astra |
+|---|---:|---:|---:|
+| 拆包放置杂货 | 76% | 44% | 12% |
+| 准备烤蔬菜 | 77% | 21% | 0% |
+| 折叠并收纳衣物 | 61% | 39% | 20% |
+| 制造业配套装袋 | 92% | 55% | 0% |
+| 制作线束 | 52% | 22% | 4% |
+| 调整浓缩咖啡萃取 | 误差 2.1 秒 | 11.4 秒 | 12.0 秒 |
+
+这些任务需要精确解析用户偏好，例如把不同衣物放进指定抽屉，或者按重量和数量完成配套装袋。π1 能在蔬菜掉落、钻头多取等情况下重新规划，而不是把一次失误当成整段任务终止。
+
+#### 未见机器人形态迁移
+
+<div align="center">
+  <img src="/images/vla/pi1-unseen-embodiments.webp" width="100%" />
+<figcaption>π1 在未见模拟和真实机器人上的零样本迁移。加入 thinking 后，跨形态性能下降明显小于 π0.7。</figcaption>
+</div>
+
+在未见模拟平台上，π0.7 从训练内 ARX 平台迁移后性能下降超过 90%，π1 加 thinking 的相对下降约为 25%。在 Dexmate Vega-1P 和 FANUC CRX-30iA 两个未见真实平台上，π1 的平均任务进度超过 90%。不过，论文也指出长时域、强灵巧任务上的跨形态零样本迁移仍未解决。
+
+#### VLM 能力与消融
+
+π1 只用 8B 参数，却在 56 个 VLM 基准中取得较强表现。在 18 个内部机器人基准上排名第三，在 38 个公开基准上排名第五。整体表现领先 Qwen3.5-9B **17.7 个百分点**，领先参数量超过其三倍的 Qwen3.6-27B **12.0 个百分点**。视觉编码器在机器人专用探针上取得最强整体表现，动作预测误差最低。
+
+<div align="center">
+  <img src="/images/vla/pi1-ablations.webp" width="100%" />
+<figcaption>关键设计消融。视频共训、推理、advantage conditioning 和 action-native 基座共同提升短时域与长时域表现。</figcaption>
+</div>
+
+长时域消融中，Qwen3-VL base 的成功吞吐和任务进度为 **3.4 次/小时、59%**，去掉推理后为 **6.5 次/小时、71%**，完整 π1 达到 **9.8 次/小时、79%**。这说明多级推理对长任务的收益最大，视频共训、价值条件和 action-native 预训练也都提供了独立增益。
+
+---
+
+### 4. 局限性
+
+π1 的最长有效时域仍停留在分钟级，距离多小时自主运行还需要持续学习、更丰富的长时域记忆和更稳健的复杂环境恢复。复杂任务部分使用了针对任务族的微调，且长时域跨机器人形态迁移仍未验证到强灵巧场景，因此开放世界部署能力还有明显边界。
+
+---
+
 <span id="514-acot-vla-2026-5-13-acot-vla-2026" class="vla-anchor-alias" aria-hidden="true"></span>
 
-## 14. ACoT-VLA (2026)
+## 15. ACoT-VLA (2026)
 {: id="5-13-acot-vla-2026"}
 **副标题**: Action Chain-of-Thought for Vision-Language-Action Models
 **中文标题**: 在动作空间中进行推理的视觉-语言-动作模型
@@ -1243,7 +1403,7 @@ noisy action├─→ IAR (Implicit Action Reasoner)
 ---
 <span id="515-vlm4vla-2026-5-14-vlm4vla-2026" class="vla-anchor-alias" aria-hidden="true"></span>
 
-## 15. VLM4VLA (2026)
+## 16. VLM4VLA (2026)
 {: id="5-14-vlm4vla-2026"}
 **副标题**: Revisiting Vision-Language Models in Vision-Language-Action Models
 **中文标题**: 重新审视视觉-语言-动作模型中的视觉-语言模型
@@ -1384,7 +1544,7 @@ VLA任务最优区域 ←──────┘
 ---
 <span id="516-twinbrainvla-2026-5-15-twinbrain-vla-2026" class="vla-anchor-alias" aria-hidden="true"></span>
 
-## 16. TwinBrainVLA (2026)
+## 17. TwinBrainVLA (2026)
 {: id="5-15-twinbrain-vla-2026"}
 **副标题**: Unleashing VLM Potential in Embodied Tasks via Asymmetric Dual-Transformer Mixture
 **中文标题**: 通过非对称双Transformer混合机制释放通用VLM在具身任务中的潜力
@@ -1515,7 +1675,7 @@ Left Brain (冻结通才VLM)          Right Brain (可训练专才VLM)
 
 <span id="517-internvla-a1-2026-5-16-internvla-a1-2026" class="vla-anchor-alias" aria-hidden="true"></span>
 
-## 17. InternVLA-A1 (2026)
+## 18. InternVLA-A1 (2026)
 {: id="5-16-internvla-a1-2026"}
 ——Unifying Understanding, Generation and Action for Robotic Manipulation
 
@@ -1638,7 +1798,7 @@ Express Sorting 和 In-motion Ingredient Picking 任务的成功率对比：Inte
 
 <span id="518-internvla-a15-2026-5-18-internvla-a15-2026" class="vla-anchor-alias" aria-hidden="true"></span>
 
-## 18. InternVLA-A1.5 (2026)
+## 19. InternVLA-A1.5 (2026)
 {: id="5-18-internvla-a1.5-2026"}
 ——Unifying Understanding, Latent Foresight, and Action for Compositional Generalization
 
@@ -1764,7 +1924,7 @@ InternVLA-A1.5 的多阶段训练依赖以下核心损失函数。
 
 <span id="519-interndata-a1-2025-5-17-interndata-a1-2025" class="vla-anchor-alias" aria-hidden="true"></span>
 
-## 19. InternData-A1 (2025)
+## 20. InternData-A1 (2025)
 {: id="5-17-interndata-a1-2025"}
 **副标题**: Pioneering High-Fidelity Synthetic Data for Pre-training Generalist Policy
 
@@ -1877,7 +2037,7 @@ InternData-A1 在 9 个真实世界任务上的性能对比，包括 5 个常规
 
 <span id="520-isaac-gr00t-2025-2026-5-18-gr00t-2025" class="vla-anchor-alias" aria-hidden="true"></span>
 
-## 20. Isaac GR00T (2025-2026)
+## 21. Isaac GR00T (2025-2026)
 {: id="5-18-gr00t-2025"}
 Generalist Robot 00 Technology
 
@@ -1905,7 +2065,7 @@ NVIDIA 的下一代 Isaac GR00T 2 改用世界动作模型架构，其研究基�
 
 <span id="521-xiaomi-robotics-0-2026-5-19-xiaomi-r0-2026" class="vla-anchor-alias" aria-hidden="true"></span>
 
-## 21. Xiaomi-Robotics-0 (2026)
+## 22. Xiaomi-Robotics-0 (2026)
 {: id="5-19-xiaomi-r0-2026"}
 MoT Architecture for Real-Time Bimanual Manipulation ———国产开源 VLA 的实时性标杆
 
@@ -1954,7 +2114,7 @@ Xiaomi-R0 针对 VLA 模型在实际部署中常见的推理延迟问题，提�
 ---
 <span id="522-x-vla-2025-5-20-xvla-2025" class="vla-anchor-alias" aria-hidden="true"></span>
 
-## 22. X-VLA (2025)
+## 23. X-VLA (2025)
 {: id="5-20-xvla-2025"}
 Scalable Cross-Embodied Learning with Soft Prompting ———学术界彻底开源的具身范本
 
@@ -2001,7 +2161,7 @@ X-VLA 是由清华 AIR 和上海 AI 实验室联合推出的彻底开源项目�
 
 ---
 
-## 23. Motus (2025)
+## 24. Motus (2025)
 {: id="523-motus-2025"}
 ——A Unified Latent Action World Model
 
@@ -2167,7 +2327,7 @@ Motus VGM 模式（从观察和语言生成未来视频）在 Agilex-Aloha-2 上
 
 <span id="524-robogen-2024-5-23-robogen-2024" class="vla-anchor-alias" aria-hidden="true"></span>
 
-## 24. RoboGen (2024)
+## 25. RoboGen (2024)
 {: id="5-23-robogen-2024"}
 ———Towards Unleashing Infinite Data for Automated Robot Learning via Generative Simulation
 
@@ -2287,7 +2447,7 @@ A) Task Proposal  →  B) Scene Generation  →  C) Training Supervision Generat
 
 ---
 
-## 25. Qwen-VLA (2026)
+## 26. Qwen-VLA (2026)
 {: id="525-qwen-vla-2026"}
 ———统一操作、导航与轨迹预测的具身基础模型
 
@@ -2420,7 +2580,7 @@ ROBOINF 流水线在 IsaacLab 中自动构建场景（20 桌面场景 × 10 姿�
 具身动作数据规模远小于 VL 数据，长尾物体、接触丰富任务（如布料折叠、插槽）的鲁棒性仍有不足；操作/导航/VL 联合训练存在优化权衡，动作增强训练会轻微损伤纯 VL 和导航评测指标；当前评估以短时域、基准驱动为主，长时域真实部署（故障恢复、情景记忆）仍是未解挑战。
 <span id="526-spatialvla-2025-5-26-spatialvla" class="vla-anchor-alias" aria-hidden="true"></span>
 
-## 26. SpatialVLA (2025)
+## 27. SpatialVLA (2025)
 {: id="5-26-spatialvla"}
 ——融合 3D 空间表征与自适应动作网格的具身智能基础模型
 
@@ -2530,7 +2690,7 @@ $$\mathcal{L}(\theta) = \mathbb{E}_{p(A_t|o_t)} [\mathcal{L}(a_t, \tilde{a}_t)]$
 - **高维动作扩展困难**：目前的 Gaussian 分布拟合是针对单臂 7 自由度动作设计的。如果扩展到双臂协作、灵巧手操纵等多维度高自由度任务，网格组合数会指数级增长，需要设计更高效的空间共享网格或者隐式生成解码机制。
 <span id="527-harness-vla-2026-5-27-harness-vla" class="vla-anchor-alias" aria-hidden="true"></span>
 
-## 27. Harness VLA (2026)
+## 28. Harness VLA (2026)
 {: id="5-27-harness-vla"}
 📄 **Paper**: https://arxiv.org/abs/2607.08448
 
@@ -2638,7 +2798,7 @@ Planner 将 `VLA_ACT` 视为可被重新调整姿态并重试的局部基元。�
 2. **Bootstrapping 阶段需要试错预算**：建构 Task Specific Memory 和 Global Memory 前提是在参考种子任务上允许使用 `RESET` 并提供一定的自主探索试错时间。
 <span id="528-turbovla-2026-5-28-turbovla" class="vla-anchor-alias" aria-hidden="true"></span>
 
-## 28. TurboVLA (2026)
+## 29. TurboVLA (2026)
 {: id="5-28-turbovla"}
 ——实时视语言动作模型：在 RTX 4090 上实现 32 Hz 控制与低于 1 GB 显存占用
 
@@ -2760,7 +2920,7 @@ $$\hat{A}_n = D_{\theta}(Q_a, [Z^{vl}_n; Z^s_n]) \in \mathbb{R}^{H \times d_a}$$
 - **复杂跨模态推理受限**：对于需要多步隐式推理（如“先找到开瓶器再打开最左边的饮料瓶”）的复杂任务，仍需上层大语言模型进行高层规划并输出子目标指令，与 TurboVLA 的高效执行路径相结合。
 <span id="529-zr-0-2026-5-29-zr-0" class="vla-anchor-alias" aria-hidden="true"></span>
 
-## 29. ZR-0 (2026)
+## 30. ZR-0 (2026)
 {: id="5-29-zr-0"}
 ——基于密集具身思考链 (ECoT) 监督与跨本体推理/执行解耦的 2.6B 端到端 VLA 模型
 
@@ -2849,7 +3009,7 @@ $$\mathcal{L} = \mathcal{L}_{\mathrm{ntp}} + \alpha \mathcal{L}_{\mathrm{fm}}$$
 2. **单向前馈缺少测试时动态反思**：由于推理阶段跳过了 ECoT 的自回归生成，模型无法在执行中实时输出文字自纠错或进行基于语言的反思重规划。
 <span id="530-robottt-2026-5-30-robottt" class="vla-anchor-alias" aria-hidden="true"></span>
 
-## 30. RoboTTT (2026)
+## 31. RoboTTT (2026)
 {: id="5-30-robottt"}
 ——扩展具身策略注意力上下文至 8K Timesteps 的测试时训练 (TTT) 视觉-语言-动作模型
 
@@ -2942,7 +3102,7 @@ RoboTTT 建立在流匹配（Flow-Matching）策略 Backbone（本文默认使�
 * 快权重的更新依赖基于 MSE 的辅助目标，在遇到极端环境突变（如光照大幅剧变或视角剧烈晃动）时的表征稳定性与泛化泛用边界仍有待进一步深入探索。
 <span id="531-s-vla-2026-5-31-s-vla" class="vla-anchor-alias" aria-hidden="true"></span>
 
-## 31. S²-VLA (2026)
+## 32. S²-VLA (2026)
 {: id="5-31-s-vla"}
 ——状态空间引导的动态自适应注意力视觉-语言-动作模型：攻克长程具身操控累积误差
 
@@ -3044,7 +3204,7 @@ $$\hat{A}_{t:t+K-1} = \text{LN}(H^{(L_{\mathrm{out}})}) W_{\mathrm{out}}^\top + 
 
 ---
 
-## 32. LingBot-VLA 2.0 (2026)
+## 33. LingBot-VLA 2.0 (2026)
 {: id="5-32-lingbot-vla-20-2026"}
 
 *From Foundation to Application: Improving VLA Models in Practice* · [论文](https://arxiv.org/abs/2607.06403) · [项目与代码](https://github.com/robbyant/lingbot-vla-v2)
@@ -3098,7 +3258,7 @@ $$\hat{A}_{t:t+K-1} = \text{LN}(H^{(L_{\mathrm{out}})}) W_{\mathrm{out}}^\top + 
 
 ---
 
-## 33. τ₀-VLA (2026)
+## 34. τ₀-VLA (2026)
 {: id="5-33-tau0-vla-2026"}
 
 *$\tau_0$-VLA: a Hierarchical Robot Foundation Model with World-Model-Guided Test-Time Computation* · [论文](https://arxiv.org/abs/2608.16885) · [项目](https://tau0-vla.github.io/)
@@ -3138,7 +3298,7 @@ $$\hat{A}_{t:t+K-1} = \text{LN}(H^{(L_{\mathrm{out}})}) W_{\mathrm{out}}^\top + 
 
 ---
 
-## 34. ActionPiece (2026)
+## 35. ActionPiece (2026)
 {: id="5-34-actionpiece-2026"}
 
 *ActionPiece: Rethinking Action Tokenization for Autoregressive Vision-Language-Action Models* · [论文](https://arxiv.org/abs/2609.18487) · [项目](https://deepcybo-physai.github.io/ActionPiece/)
@@ -3189,7 +3349,7 @@ $$\hat{A}_{t:t+K-1} = \text{LN}(H^{(L_{\mathrm{out}})}) W_{\mathrm{out}}^\top + 
 
 ---
 
-## 35. Real-Time EXPO-FT (2026)
+## 36. Real-Time EXPO-FT (2026)
 {: id="5-35-real-time-expo-ft-2026"}
 
 *Reinforcement Learning for Real-Time Vision-Language-Action Policies* · [论文](https://arxiv.org/abs/2609.18207) · [项目](https://pd-perry.github.io/real-time-expo-ft/)
@@ -3235,7 +3395,7 @@ Kinetix 的 10 个延迟仿真环境中，论文报告该方法在 **10/10** 项
 
 ---
 
-## 36. Bee (2026)
+## 37. Bee (2026)
 {: id="5-36-bee-2026"}
 
 *Bee: Intervention-Adaptive Real-World Reinforcement Learning with Vision-Language-Action Models* · [论文](https://arxiv.org/abs/2609.27450)
@@ -3279,7 +3439,7 @@ Kinetix 的 10 个延迟仿真环境中，论文报告该方法在 **10/10** 项
 
 ---
 
-## 37. ACE-Brain-0.5 (2026)
+## 38. ACE-Brain-0.5 (2026)
 {: id="5-37-ace-brain-05-2026"}
 ——从动作生成走向感知、规划、执行与评估的统一具身框架
 
@@ -3424,7 +3584,7 @@ Refined 使用作者筛选的时序敏感任务并加入反向视频，属于额
 
 ---
 
-## 38. DreamZero / Isaac GR00T 2 (2026)
+## 39. DreamZero / Isaac GR00T 2 (2026)
 {: id="38-dreamzero-2026"}
 
 *World Action Models are Zero-shot Policies* · [论文](https://arxiv.org/abs/2602.15922) · [项目](https://dreamzero0.github.io/) · [NVIDIA：世界动作模型介绍](https://www.nvidia.com/en-gb/glossary/world-action-model/)
@@ -3460,7 +3620,7 @@ NVIDIA 关于 GR00T 2“在新任务、新环境中的成功率是领先 VLA 的
 
 ---
 
-## 39. Cosmos Policy (2026)
+## 40. Cosmos Policy (2026)
 {: id="39-cosmos-policy-2026"}
 
 *Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning* · ICLR 2026 · [论文](https://arxiv.org/abs/2601.16163) · [项目](https://research.nvidia.com/labs/dir/cosmos-policy/)
@@ -3487,163 +3647,5 @@ NVIDIA 关于 GR00T 2“在新任务、新环境中的成功率是领先 VLA 的
 ### 局限与启示
 
 开启规划后每个动作块约需 5 秒，并依赖多 GPU 并行做 best-of-N，不适合动态任务；世界模型要在演示分布之外预测准确，需要大量 rollout 数据；规划也只有一层 best-of-N 搜索。LIBERO 已接近饱和，98.5% 与 97% 左右的差距有限，更有说服力的是 RoboCasa 的少样本结果和真机规划消融。这篇工作说明“视频模型即策略”可以不加动作头实现，并为价值引导的测试时搜索提供了统一接口；与 [DreamZero](#38-dreamzero-2026) 的区别见上一节。
-
----
-
-## 40. π1 (2026)
-{: id="5-40-pi1-2026"}
-
-——让动作成为多模态预训练的一等公民
-
-📄 **Paper**: https://www.pi.website/download/pi1.pdf
-
-### 精华
-
-1. **训练范式前移**：π1 从语言模型出发，把视觉和机器人动作一起纳入多模态预训练，让动作表征从一开始就与语言语义和物理交互绑定。
-2. **动作与未来视频共训**：生成专家同时预测连续动作和未来视频潜变量，视频分支提供接触、物体动力学和任务进度的密集监督，但推理时无需生成视频。
-3. **推理深入到运动层**：模型同时维护任务计划、对象状态和短时视觉记忆，并在约 1–2 秒的任务级循环与约 250 毫秒的动作级循环中异步决策。
-4. **长时域能力显著提升**：在 300 多个未见任务、600 多小时真实评测中，π1 的 50% 任务进度时域达到 6 分 53 秒，成功吞吐达到每小时 30.6 次。
-5. **泛化桥梁**：动作原生预训练与具身推理共同缩小了“知道该做什么”和“知道怎样做”的差距，支持复杂提示、失败恢复与未见机器人形态迁移。
-
----
-
-### 1. 研究背景/问题
-
-现有机器人基础模型通常先训练视觉语言模型，再用机器人数据把它改造成 VLA。这样做容易保留语义知识，却让动作表征成为后接模块，难以把常识真正落实到抓取、接触、避障和纠错等低层运动中。π1 关注的目标是让机器人根据详细指令，连续完成做饭、整理衣物、组装线束和制造业配套等多步骤任务，并在中途发现错误后自行恢复。
-
----
-
-### 2. 主要方法/创新点
-
-#### ① 整体框架
-
-π1 由 **8B action-native 多模态 VLM、动作与视频生成专家、价值专家** 三部分组成。输入包括任务提示、短历史多视角图像、机器人本体状态，以及可选的质量、速度和 advantage 元数据。VLM 负责视觉理解和文字推理，生成专家用 flow matching 产生连续动作，价值专家估计动作质量并把它转成训练时和推理时的条件信号。
-
-<div align="center">
-  <img src="/images/vla/pi1-architecture.webp" width="100%" />
-<figcaption>π1 的整体架构。VLM 统一处理视觉、语言和具身推理，生成专家输出连续动作并在训练时预测未来视频，价值专家提供 advantage 条件。</figcaption>
-</div>
-
-π1 的统一接口可以写成
-
-$$
-(l', a', I') = \pi\big((l, s, I)_{1:N}\big),
-$$
-
-其中 $l'$ 是中间推理文本，$a'$ 是一段连续动作，$I'$ 是视频预测结果。视频预测只在训练阶段启用，动作生成在推理阶段直接使用。
-
-#### ② Action-native 预训练
-
-π1 没有从现成 VLM 微调，而是从 8B 的语言模型初始化，同时训练语言任务、视觉任务、机器人动作和人类第一视角视频。视觉编码器采用从零训练的 ViT-g/16，并用 NaViT 风格打包处理不同分辨率。视觉损失加入动作监督、物体框与关键点定位、深度、表面法线和分割等机器人相关目标。
-
-| 维度 | 常见 VLA 做法 | π1 做法 |
-|---|---|---|
-| 初始化 | 先训练视觉语言模型，再接机器人动作 | 从语言模型起步，视觉与动作一起预训练 |
-| 动作地位 | 作为后接控制头或低层策略 | 与语言、图像并列的一等模态 |
-| 视觉特征 | 以语义识别为主 | 同时学习接触、几何、深度和可操作性 |
-| 训练数据 | 机器人数据承担主要对齐工作 | 互联网图文、人类视频和机器人轨迹共同参与 |
-
-#### ③ 动作与未来视频的联合生成
-
-生成专家在同一次前向计算中处理连续动作块和未来视频潜变量。动作在动作空间做 conditional flow matching，视频在冻结 VAE 的潜空间做 flow matching。训练时使用不对称注意力掩码，让带噪视频 token 可以读取动作 token，而动作 token 看不到未来视频。这样动作预测不会依赖未来信息，推理时可以去掉视频生成分支，同时保留它在训练阶段提供的动态监督。
-
-> **举个例子**：假设当前观测后要预测两个动作 $a_1,a_2$ 和两段未来视频潜变量 $v_1,v_2$。掩码允许 $v_1,v_2$ 读取 $a_1,a_2$，但禁止 $a_1,a_2$ 读取 $v_1,v_2$。动作分支因此学习“我准备怎样移动会导致什么变化”，却不会偷看未来画面，部署时只需输出动作。
-
-视觉记忆采用滑动窗口。每次保留当前多视角观测和此前五帧，历史长度增加时逐出最旧帧，因此单步计算量保持稳定。
-
-#### ④ Advantage conditioning
-
-π1 不把动作质量压缩成二元标签，而是使用连续分位数 $q \in [0,1]$ 表示当前动作相对其他动作的优劣。$q=0$ 接近普通行为克隆，$q \to 1$ 侧重提取近似最优行为。价值专家与策略共享 VLM 的 KV cache，同时学习分布式 $V$ 函数和 $Q$ 函数，并通过 distributional TD loss 计算动作分位数。这样模型可以吸收次优示范和自主 rollout，而不需要把价值学习拆成独立训练阶段。
-
-#### ⑤ 多级具身推理
-
-π1 的中间推理分成 **记忆、任务级推理、动作级推理**。记忆包含短时视觉缓存、开放与已完成子任务的 plan，以及任务相关对象的文字状态。任务级推理检查上一子任务是否完成、纠正计划与观测之间的矛盾，再选择满足前置条件的下一子任务。动作级推理把子任务转成未来几秒内的物体状态变化和手、底盘、躯干运动。
-
-<div align="center">
-  <img src="/images/vla/pi1-grounded-reasoning.webp" width="100%" />
-<figcaption>π1 的具身推理流程。任务级循环更新计划与对象记忆，动作级循环在更高频率下生成短时运动策略。</figcaption>
-</div>
-
-读者版的数据流如下。模型只在需要时增加推理量，并用异步执行避免高级思考阻塞低层动作。
-
-```mermaid
-graph TD
-    A["任务提示 + 最近观测 + 文本记忆"] --> B["任务级推理，每 1–2 秒"]
-    B --> C["更新计划、对象状态和下一子任务"]
-    C --> D["动作级推理，每约 250 毫秒"]
-    D --> E["动作与 rollout"]
-    E --> F["新观测和执行结果"]
-    F --> B
-```
-
-实时推理依靠三点实现。第一，模型预测 reasoning-effort token，让大多数稳定动作走快速路径。第二，任务级和动作级推理以不同频率运行。第三，使用 DFlash draft head 做 speculative decoding，并让推理与动作预测异步服务。
-
-#### ⑥ 端到端训练与推理
-
-训练阶段先由 VLM 编码语言、图像、本体状态和元数据，再由生成专家共同拟合动作块与未来视频潜变量，价值专家同步估计 $V$ 与 $Q$。推理阶段只保留动作生成路径。模型先更新任务记忆与计划，再生成动作级思考和连续动作块，执行后把新观测写回滑动窗口与文字记忆。
-
----
-
-### 3. 核心结果/发现
-
-#### 未见长时域任务
-
-<div align="center">
-  <img src="/images/vla/pi1-task-horizon.webp" width="100%" />
-<figcaption>π1 在 600 多小时评测中的任务时域、任务进度和成功吞吐。模型代际提升呈现近似指数增长。</figcaption>
-</div>
-
-- 50% 任务进度对应的物理任务时域为 **6 分 53 秒**，π0.7 为 39 秒，π0.5 为 8 秒。π1 平均可完成约为上一代最佳模型 **10.6 倍**的人类工作量。
-- 成功吞吐为 **30.6 次/小时**，高于 π0.7 的 9.9 次/小时、GPT-6.2 Astra 的 4.6 次/小时和 Fable 5.2 的 2.3 次/小时。
-- 评测覆盖 8 个未见家庭与商业环境、300 多个任务和 600 多小时真实执行，任务最长包含约 103 个操作步骤。
-
-#### 复杂任务与失败恢复
-
-<div align="center">
-  <img src="/images/vla/pi1-long-horizon-rollouts.webp" width="100%" />
-<figcaption>π1 在组装线束、制造业配套、做饭和整理衣物中的长时域 rollout，并展示了掉落物回收和多余物品移除等恢复行为。</figcaption>
-</div>
-
-<div align="center">
-  <img src="/images/vla/pi1-long-horizon-results.webp" width="100%" />
-<figcaption>六类复杂任务的量化结果。π1 在任务进度或目标误差上均优于 π0.7 和 GPT-6.2 Astra。</figcaption>
-</div>
-
-| 任务 | π1 | π0.7 | GPT-6.2 Astra |
-|---|---:|---:|---:|
-| 拆包放置杂货 | 76% | 44% | 12% |
-| 准备烤蔬菜 | 77% | 21% | 0% |
-| 折叠并收纳衣物 | 61% | 39% | 20% |
-| 制造业配套装袋 | 92% | 55% | 0% |
-| 制作线束 | 52% | 22% | 4% |
-| 调整浓缩咖啡萃取 | 误差 2.1 秒 | 11.4 秒 | 12.0 秒 |
-
-这些任务需要精确解析用户偏好，例如把不同衣物放进指定抽屉，或者按重量和数量完成配套装袋。π1 能在蔬菜掉落、钻头多取等情况下重新规划，而不是把一次失误当成整段任务终止。
-
-#### 未见机器人形态迁移
-
-<div align="center">
-  <img src="/images/vla/pi1-unseen-embodiments.webp" width="100%" />
-<figcaption>π1 在未见模拟和真实机器人上的零样本迁移。加入 thinking 后，跨形态性能下降明显小于 π0.7。</figcaption>
-</div>
-
-在未见模拟平台上，π0.7 从训练内 ARX 平台迁移后性能下降超过 90%，π1 加 thinking 的相对下降约为 25%。在 Dexmate Vega-1P 和 FANUC CRX-30iA 两个未见真实平台上，π1 的平均任务进度超过 90%。不过，论文也指出长时域、强灵巧任务上的跨形态零样本迁移仍未解决。
-
-#### VLM 能力与消融
-
-π1 只用 8B 参数，却在 56 个 VLM 基准中取得较强表现。在 18 个内部机器人基准上排名第三，在 38 个公开基准上排名第五。整体表现领先 Qwen3.5-9B **17.7 个百分点**，领先参数量超过其三倍的 Qwen3.6-27B **12.0 个百分点**。视觉编码器在机器人专用探针上取得最强整体表现，动作预测误差最低。
-
-<div align="center">
-  <img src="/images/vla/pi1-ablations.webp" width="100%" />
-<figcaption>关键设计消融。视频共训、推理、advantage conditioning 和 action-native 基座共同提升短时域与长时域表现。</figcaption>
-</div>
-
-长时域消融中，Qwen3-VL base 的成功吞吐和任务进度为 **3.4 次/小时、59%**，去掉推理后为 **6.5 次/小时、71%**，完整 π1 达到 **9.8 次/小时、79%**。这说明多级推理对长任务的收益最大，视频共训、价值条件和 action-native 预训练也都提供了独立增益。
-
----
-
-### 4. 局限性
-
-π1 的最长有效时域仍停留在分钟级，距离多小时自主运行还需要持续学习、更丰富的长时域记忆和更稳健的复杂环境恢复。复杂任务部分使用了针对任务族的微调，且长时域跨机器人形态迁移仍未验证到强灵巧场景，因此开放世界部署能力还有明显边界。
 
 ---

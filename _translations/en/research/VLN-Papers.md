@@ -6,7 +6,7 @@ permalink: /en/VLN-Papers/
 source_path: _posts/research/2026-01-05-VLN-Papers-InstructionFollowing.md
 source_url: /VLN-Papers/
 source_revision_date: 2026-12-12
-translation_updated: 2026-12-12
+translation_updated: 2026-12-17
 title: "VLN Papers: Instruction Following"
 date: 2026-12-12
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
@@ -7922,6 +7922,7 @@ The following table organizes papers with publication information tagged by conf
     { n: "9. ROAM (2026)", a: "roam", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Reinforcement learning', 'Continuous environments', 'Real-robot deployment'] },
     { n: "10. CityLoop (2026)", a: "cityloop", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Datasets', 'Continuous environments', 'Real-robot deployment'] },
     { n: "11. STEMFly (2026)", a: "stemfly", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Datasets', 'Continuous environments'] },
+    { n: "12. Journey (2026)", a: "journey", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['SLAM', 'Datasets', 'Continuous environments'] },
     { n: "1. VLFM (2023)", a: "vlfm", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['SLAM', 'Zero-shot', 'Real-robot deployment'] },
     { n: "2. NoMaD (2023)", a: "nomad", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['End-to-end', 'Diffusion models', 'Zero-shot', 'Real-robot deployment'] },
     { n: "3. VL-Nav (2025)", a: "vl-nav", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['End-to-end', 'Zero-shot', 'Real-robot deployment'] },

@@ -204,7 +204,7 @@ VLA 改变的是任务到动作的学习方式。运动学、轨迹跟踪和反�
 | [ACE-Brain-0.5](/VLA-Papers/#5-37-ace-brain-05-2026) | 感知、规划、执行与评估能否共享具身骨干 | 分任务训练后合并参数，再少量混合微调 | 各能力分别评测，并核对执行评估的可靠性 |
 | [DreamZero / GR00T 2](/VLA-Papers/#38-dreamzero-2026) | 视频世界模型能否直接作为零样本策略 | 14B 自回归视频扩散模型联合生成未来画面与动作 | 指标是任务进度；7 Hz 依赖两块 GB200 |
 | [Cosmos Policy](/VLA-Papers/#39-cosmos-policy-2026) | 视频模型能否不改结构就变成策略 | 动作、状态与价值编码为潜帧，单阶段后训练与测试时规划 | 开启规划后每个动作块约 5 秒 |
-| [π1](/VLA-Papers/#5-40-pi1-2026) | 动作原生预训练能否支撑长时域推理与灵巧控制 | 动作、未来视频与价值联合训练，任务级和动作级推理异步执行 | 评测覆盖 600 多小时，跨形态零样本仍有限 |
+| [π1](/VLA-Papers/#5-14-pi1-2026) | 动作原生预训练能否支撑长时域推理与灵巧控制 | 动作、未来视频与价值联合训练，任务级和动作级推理异步执行 | 评测覆盖 600 多小时，跨形态零样本仍有限 |
 
 若目的是复现，应优先确认权重、数据处理、训练配置与评测代码是否匹配。代码公开、权重公开、数据公开和允许商业使用是不同条件，须分别查看对应版本的仓库与许可证。
 
@@ -616,7 +616,7 @@ VLA 的应用价值取决于任务变化带来的适配收益，能否覆盖数�
 |---|---|---|
 | 基础模型与跨机器人 | [RT-1](/VLA-Papers/#5-1-rt-1-2022) → [RT-2](/VLA-Papers/#5-2-rt-2-2023) → [OpenVLA](/VLA-Papers/#5-9-openvla-2024) → [π₀.7](/VLA-Papers/#513-π7-a-steerable-generalist-robotic-foundation-model-2026) → [LingBot-VLA 2.0](/VLA-Papers/#5-32-lingbot-vla-20-2026) | 规模和异构数据怎样转化为任务与具身泛化 |
 | 动作生成与表示 | [ACT](/VLA-Papers/#5-4-act-2023)、[π₀](/VLA-Papers/#5-10-pi0-2024)、[ActionPiece](/VLA-Papers/#5-34-actionpiece-2026) | 动作块、生成方式与离散化各自改变了什么 |
-| 长任务推理 | [π₀.5](/VLA-Papers/#5-11-pi05-2025)、[π1](/VLA-Papers/#5-40-pi1-2026)、[RoboTTT](/VLA-Papers/#5-30-robottt)、[τ₀-VLA](/VLA-Papers/#5-33-tau0-vla-2026) | 记忆、子任务与世界模型搜索能否提高闭环成功率 |
+| 长任务推理 | [π₀.5](/VLA-Papers/#5-11-pi05-2025)、[π1](/VLA-Papers/#5-14-pi1-2026)、[RoboTTT](/VLA-Papers/#5-30-robottt)、[τ₀-VLA](/VLA-Papers/#5-33-tau0-vla-2026) | 记忆、子任务与世界模型搜索能否提高闭环成功率 |
 | 在线改进与实时执行 | [RECAP](/VLA-Papers/#5-12-pi06-2025)、[Real-Time EXPO-FT](/VLA-Papers/#5-35-real-time-expo-ft-2026)、[Bee](/VLA-Papers/#5-36-bee-2026) | 如何计入机器人交互、人工纠正与延迟成本 |
 | 统一框架与系统编排 | [Qwen-VLA](/VLA-Papers/#525-qwen-vla-2026)、[Harness VLA](/VLA-Papers/#5-27-harness-vla)、[ACE-Brain-0.5](/VLA-Papers/#5-37-ace-brain-05-2026) | 能力放进同一模型还是交给外部编排，各自付出什么代价 |
 

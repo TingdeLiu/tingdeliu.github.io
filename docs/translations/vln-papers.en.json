@@ -1,7 +1,7 @@
 {
   "source": "_posts/research/2026-01-05-VLN-Papers-InstructionFollowing.md",
   "translation": "_translations/en/research/VLN-Papers.md",
-  "reviewed_on": "2026-12-12",
+  "reviewed_on": "2026-12-17",
   "source_revision_date": "2026-12-12",
   "sections": {
     "metadata": "1de13aab62753e194ba9c7c2ff769eea3b9fda4989732a436b8104e179d9bb89",
@@ -483,6 +483,6 @@
     "参考资料": "37b0f14294c325d590ec513f27a4d22572998634a6132090258473b1ca1b7f2b",
     "已发表论文（会议 / 期刊）": "309f9a4cdf8951de66684fd92c50c9d187b846d81b94b1fa94abb40edf5ce9da",
     "论文引用": "de058530d629be03d5ee26dd4f62e5c48dd2dc774f81aa09a883c1d1aaee2d4b",
-    "已迁移的论文精读": "f4f3eb9be3862f162cc2c2c22d2f1e5c535a87837f14f071c78dcf60ddc29345"
+    "已迁移的论文精读": "f5f6db7e63d645823c5ef5e0c14363a3b68cd2160adea9a629ce23a87e7fedf4"
   }
 }

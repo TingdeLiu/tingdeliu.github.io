@@ -1,7 +1,7 @@
 {
   "source": "_posts/research/2026-01-06-VLN-Papers-ObjectNav.md",
   "translation": "_translations/en/research/VLN-Papers-Extended.md",
-  "reviewed_on": "2026-12-12",
+  "reviewed_on": "2026-12-17",
   "source_revision_date": "2026-12-12",
   "sections": {
     "metadata": "4964e647a209fcba04e78fa60833c6d154d6071f7dc4ae57a1222df70faf7026",
@@ -202,6 +202,6 @@
     "paper:firenav / 4. 局限性": "87015300a62c0dc5a8923d31983e74fadeaf1bb88770270f70d2beab1e65b281",
     "参考资料": "c6909a34733f06b163d2f52bf177742b01cc4b7963a27bbf7c699ec4da5e31d1",
     "论文引用": "c35876ca0425643bcbd1aa407639dd3041f77c2e895167eb760e996ec31b8a8e",
-    "已迁移的 Agentic 导航精读": "2c73507327517b2b14a39a1739a2663fedb93cd56b722bb39ffd527071efbfe7"
+    "已迁移的 Agentic 导航精读": "ebfff955912fb2c429cf0b3ca8a776588d76fbce49fcfa2839c4b2e37d36e6c1"
   }
 }

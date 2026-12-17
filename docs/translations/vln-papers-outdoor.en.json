@@ -1,11 +1,11 @@
 {
   "source": "_posts/research/2026-01-06-VLN-Papers-Outdoor.md",
   "translation": "_translations/en/research/VLN-Papers-Outdoor.md",
-  "reviewed_on": "2026-12-12",
-  "source_revision_date": "2026-12-12",
+  "reviewed_on": "2026-12-17",
+  "source_revision_date": "2026-12-16",
   "sections": {
-    "metadata": "3f59df8ffdd5a4c2bee65cc0dd0a8e0ecebfb5d126f2d5f1c15a0c9cab348d7b",
-    "introduction": "925e26117e4aed012dfb92ac598b337bbf5e860e8281a2ce04cb5efeb6cdd06d",
+    "metadata": "7a4f186967a754d043493c5e2bd7febf1869e789d4e858ab7e0d499370190820",
+    "introduction": "f9994090bf10b7869907416e6ad66c4b8be51dd7f4aa3ae306ce135e0318bb20",
     "户外导航评测记录": "eeaefd4dbe5b797186462b5e202c1a2880a33a2e3b222256476ae58a9d513202",
     "户外导航论文精读": "321bfe9855fb9299ed1512bbce15ce15e0544ccb34f0f87eadd04a531200a84f",
     "paper:waytrace / 1. WayTrace (2026)": "3634ca214ea2bc4ee557c4a28f7ce91006f590bb62051b06fab65865b01f1482",
@@ -73,9 +73,21 @@
     "paper:stemfly / 1. 研究背景/问题": "ef66eaffbc222df3b5783d5359dfd9b7e3e61e893d5c996a4b3f8e3f85f0e776",
     "paper:stemfly / 2. 主要方法/创新点": "530636544ef060540734a869597aab55c6f9bdb5fe2567cd09c3de1d5ccb3e6a",
     "paper:stemfly / 3. 核心结果/发现": "2a62cd2ee18959f64fdabf72a8bdf1fd263e7421371316884abdea0a3142ffbc",
-    "paper:stemfly / 4. 局限性": "79024edd82d59227e4b2ebed3f7c956b3553fcf0f23f5854bdc0b284db99ddd6",
-    "相关工作与跨篇阅读": "088e41d1b22ea49004259cfd3ecdc0dbda8d690d53a44a8d744aa0d3d8e65001",
+    "paper:stemfly / 4. 局限性": "d3e2bff9b20844e12e905d5f8b53cf033306aeb4609429f4143fa73cb7b467ce",
+    "paper:journey / 12. Journey (2026)": "16c6113d58279708e63b7939f86159edf4ed63ccc938b1342889edcf2083925b",
+    "paper:journey / 精华": "5f311fd88426c8871009035466cfafa03f5d17bc4e62b90b8e1f08edae8edcae",
+    "paper:journey / 1. 研究背景/问题": "d60d6e2e318b4486650cc837f47da7c8fc40d07195ca6a41aed30fb658a09b4c",
+    "paper:journey / 2. 主要方法/创新点": "e9f9b57b24614e3fc29ad3be777f4f9c1f29d9d06747bc252c13896ce9f36ff8",
+    "paper:journey / 2.1 采集装备与协议": "d50699d06eb1ca10ee9ab33dac65a0ab4044b7655f3a617a411eacb0da71d4df",
+    "paper:journey / 2.2 七阶段处理流水线": "ee3e7654b9eb3c9939a1b2b7749a67385d0dc8cc0a602d2f61c53e4f3a39196f",
+    "paper:journey / 2.3 输出数据统计": "f4823c93cc8f55676bd34920ad9b4b951c00707cef395d451ac469474fe37e60",
+    "paper:journey / 2.4 应用一：地理锚定的世界模型（Journey-WorldBench）": "be02e9cf64ae525aa807ed638d005402bead5e9c04c4dc301e89be645c36c918",
+    "paper:journey / 2.5 应用二：长距离 SLAM 评测（Journey-SlamBench）": "4484ed876f88ad4b46210fb14b6c564653c74df700f088a814b9fb78c6d99d95",
+    "paper:journey / 2.6 应用三：非道路场景的跨视角定位（Journey-CVL）": "451942d477b9d64aa29f38fedb0a2941f92f3b0546f51eb265bdd1d2037700f8",
+    "paper:journey / 3. 核心结果/发现": "1026271a6fb7aaa6bd695e203c676667e0e8896dfd53973cd613310a48a402e0",
+    "paper:journey / 4. 局限性": "63650644fda9a09490a98a806dc292d5e58757c8b65c414fd869a0f2d162b852",
+    "相关工作与跨篇阅读": "d460c253804937fb2f10f6777bb236dcc6305935f8d261bb617d04a0bc0e826e",
     "参考资料": "9b02b96398a0ecec9519f4402648095347400e58028bcf57f57e2194eee8f5e6",
-    "论文引用": "ef12ac942c84a40c26dcd893dbfa3811a2b369e4255f599529629903c15bf4d8"
+    "论文引用": "16e949134e7c3511f28567f338962b4450926fb702ee29b74ab378d5c28701e2"
   }
 }

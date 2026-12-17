@@ -6,7 +6,7 @@ permalink: /en/Agentic-Navigation-Papers/
 source_path: _posts/research/2026-11-07-VLN-Papers-AgenticNav.md
 source_url: /Agentic-Navigation-Papers/
 source_revision_date: 2026-12-12
-translation_updated: 2026-12-12
+translation_updated: 2026-12-17
 title: "VLN Papers: Agentic Navigation"
 date: 2026-12-12
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
@@ -4266,6 +4266,7 @@ Experiments use simulator localization and path planning with a frozen GPT-4o ba
     { n: "9. ROAM (2026)", a: "roam", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Reinforcement learning', 'Continuous environments', 'Real-robot deployment'] },
     { n: "10. CityLoop (2026)", a: "cityloop", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Datasets', 'Continuous environments', 'Real-robot deployment'] },
     { n: "11. STEMFly (2026)", a: "stemfly", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Datasets', 'Continuous environments'] },
+    { n: "12. Journey (2026)", a: "journey", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['SLAM', 'Datasets', 'Continuous environments'] },
     { n: "1. R2R (2018)", a: "r2r", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Discrete environments', 'Datasets'] },
     { n: "2. VLN-CE (2020)", a: "vln-ce", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Datasets', 'Continuous environments', 'Foundational work'] },
     { n: "3. DUET (2022)", a: "duet", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Topological maps', 'End-to-end', 'Discrete environments'] },
