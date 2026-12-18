@@ -5,10 +5,10 @@ translation_id: ai-agent-survey
 permalink: /en/AI-Agent-Survey/
 source_path: _posts/research/2026-03-05-AI-Agent-Survey.md
 source_url: /AI-Agent-Survey/
-source_revision_date: 2026-11-07
-translation_updated: 2026-11-19
+source_revision_date: 2026-12-18
+translation_updated: 2026-12-18
 title: "AI Agents: A Survey"
-date: 2026-11-07
+date: 2026-12-18
 tags: [Agent, LLM, Multi-Agent, Survey]
 categories: research
 comments: false
@@ -287,6 +287,8 @@ flowchart TD
 This section and the next two discuss runtime support, feedback loops, and state orchestration, respectively. The three can appear in the same system and do not represent successive technological generations that replace one another.
 
 This methodology currently diverges in two directions. **DeepSeek Harness** (`dsh`), open-sourced by DeepSeek in August 2026, makes every layer a replaceable plug-in, even the agent loop itself (see [11.9 DeepSeek Harness](#119-deepseek-harness)). **Pi Agent** shrinks the core instead, using a system prompt of under 1,000 tokens and four default tools in exchange for context efficiency (see [11.10 Pi Agent](#1110-pi-agent)).
+
+[11.11 MiniMax Code](#1111-minimax-code) compares eight coding harnesses running the same version of M4. It shows how the cost per task depends on when the model loads tool descriptions, how often it rereads context, and how agents divide the work.
 
 > For a detailed technical analysis, see {% include content-link.html path='/Harness-Engineering/' fragment='' label='Harness Engineering' %}
 
@@ -4033,6 +4035,143 @@ flowchart LR
 Interestingly, the two reach the same goal by different routes: both believe that the product form of an agent should not be decided for the user by the framework author, but one gets there by "making everything replaceable" and the other by "giving nothing".
 
 The Databricks evaluation gives a current answer: on a real large codebase, **the benefit of shrinking may be more immediate than that of replaceability**, because for today's models context is still the scarcest resource, and restraint is worth more than abundance.
+
+---
+
+## 11.11 MiniMax Code
+{: id="1111-minimax-code"}
+
+*How can a change of coding harness halve token use with the same M4 model?*
+
+📄 **Paper**: [arXiv:2612.13801](https://arxiv.org/abs/2612.13801) · [Code](https://github.com/MiniMax-AI/minimax-code)
+
+### Key takeaways
+{: id="精华"}
+
+The model reads the conversation again with each request. The earlier a log enters the conversation, the more it costs to reread. MiniMax Code loads tool descriptions on demand and processes large intermediate results locally, sending back only what requires the model’s judgment. In multitask runs, execution accounts for about 90% of the tokens. The coordinator uses the remaining 10% to interpret constraints, verify deliverables, and decide when to interrupt the user. To judge whether the changes help, count accepted tasks, machine resources, and human time together. Check whether the user had to redo work to save compute.
+
+---
+
+### 1. Background and problem
+{: id="1-研究背景问题"}
+
+The paper calls the software that connects a model to tools, selects what it sees each turn, and decides when to stop a **harness**. The authors ran the same M4 version in eight coding harnesses on 230 tasks. Just 1.31 percentage points separated the top six scores, yet the highest average raw token count per task was roughly 2.3 times the lowest. Even with similar compute costs, developers can lose time relaying messages across sessions and repeating project rules.
+
+---
+
+### 2. Methods and innovations
+{: id="2-主要方法创新点"}
+
+<div align="center">
+  <img src="/images/agent/MiniMax-Code-architecture.webp" width="100%" alt="Three layers of MiniMax Code for session execution, task coordination, and reuse" />
+<figcaption>Figure 3. Each session manages its own context costs. A coordinator tracks constraints and checks results across sessions. Skills, plugins, and Mini Apps carry proven procedures over to new tasks.</figcaption>
+</div>
+
+MiniMax Code organizes work at three levels. **Token efficiency** concerns which information programs can handle locally. **Attention efficiency** concerns which results a person needs to see. **Leverage efficiency** concerns which procedures are worth packaging for reuse. The study examines how existing models work together and introduces no new training loss.
+
+#### What counts as a saving?
+{: id="怎样算一次有效的节省"}
+
+For tasks with explicit acceptance criteria, let $W$ count accepted tasks and $C$ measure the total cost of one resource across the batch. **Failures add cost to the denominator without increasing the numerator.** The paper calculates machine and human efficiency separately to keep tokens and minutes in their own units.
+
+$$
+\eta_{\mathrm{tok}} = \frac{W}{\tau}, \qquad
+\tau = U + 0.2R + 4O, \qquad
+\eta_{\mathrm{att}} = \frac{W}{A}.
+$$
+
+$U$, $R$, and $O$ count uncached input tokens, cached reads, and output tokens, respectively. Their sum is raw usage. The weights above apply to the single-model experiments. Cross-model cost comparisons use each API’s prices. $A$ measures active time spent reading, writing replies, and regaining context after a switch. It excludes waiting.
+
+Ranking by $W/C$ alone rewards abandoning difficult tasks. The authors first specify how much average quality $Q$ may decline. They resample paired tasks to estimate the score difference between the new method and baseline and its 95% confidence interval. Savings pass the **noninferiority test** only if the lower bound exceeds the negative of the prespecified margin. In the main tool search experiment, the margin was 5 percentage points. The interval was [−0.5, +10.5], so the lower bound of −0.5 cleared −5. The eight-harness comparison had no prespecified margin and cannot use this test retrospectively.
+
+#### Execution and the cost of rereading context
+{: id="执行层少读哪些内容少跑哪些轮次"}
+
+<div align="center">
+  <img src="/images/agent/MiniMax-Code-context-cost.webp" width="100%" alt="How tool definitions, accumulated history, and request count affect total input" />
+<figcaption>Figure 4. Each bar represents a request. On the left, tool definitions recur and history grows with each turn. The right illustrates three ways to reduce input by lowering fixed overhead, slowing history growth, or making fewer requests. Bar heights are illustrative.</figcaption>
+</div>
+
+> **Why does doubling the number of turns more than double the tokens reread?** Suppose each tool response adds 100 tokens and ignore other input. The first three requests reread 0, 100, and 200 tokens, totaling 300. The first six reread 1,500. With $g$ new tokens per turn, $N$ requests reread $gN(N-1)/2$ tokens. Caching cuts the unit price. The reads still count toward raw usage.
+
+**Tool Search.** Common file, search, and terminal tools keep their full descriptions. In direct-call mode, the system replaces descriptions of extension tools with a short directory grouped by service if there are more than 64 such tools or if the descriptions exceed the smaller of 27,500 tokens and 15% of the context window. The model searches names, descriptions, and parameters with `tool_search`, then calls the selected interface through `mcp_invoke`. Argument validation and permission checks still apply.
+
+**Prefix Freeze.** A cached prefix remains reusable only up to the first differing byte. Editing the initial tool list when a plugin arrives midway through a session would invalidate the cache for all later history. The system freezes its tool and skill directory between context compactions and appends notices of changes to new messages. New tools remain searchable until the next compaction rebuilds the directory. Across 54 pairs of sessions with tool changes, this reduced uncached input after the change by 95.9%.
+
+**Programmatic Tool Calling (PTC).** The model submits asynchronous JavaScript through `run_code`. In a sandbox, the program loops over approved tools and returns only selected fields. In an example that collected 25 product records, the collection stage went from 69 individual requests to three program requests. The whole task went from 93 requests to 14.
+
+**Returning only relevant interface changes.** Navigation invalidates element IDs from old snapshots. Browser programs locate elements again by role or text on the current page and report the result or where execution failed. On the desktop, the system batches actions and compares the accessibility tree before and after. It returns controls that appeared, disappeared, or changed. After clicking a sign-in link, for example, the model can see the new username field without rereading the whole window.
+
+#### Coordination and responsibility for user constraints
+{: id="协调层谁记住用户的约束谁处理执行细节"}
+
+<div align="center">
+  <img src="/images/agent/MiniMax-Code-coordination.webp" width="100%" alt="Instructions, constraints, and completion reports exchanged between Bunny and independent task sessions" />
+<figcaption>Figure 12. Bunny sends task descriptions and active constraints to workers and receives structured reports. Each session retains its full action history for the coordinator to inspect as needed.</figcaption>
+</div>
+
+The user talks to one persistent session, **Bunny**. It breaks down tasks, checks deliverables, and decides when work is complete. Routine updates wait until the next turn. Steps that require a personal decision, such as signing in, paying, or making an irreversible submission, trigger an interruption. Workers operate in independent sessions without inheriting the full conversation.
+
+| Stage | Coordinator (Bunny) | Worker |
+|---|---|---|
+| Assignment | Send the goal, acceptance criteria, the user’s wording, and up to 500 tokens of active constraints | Read project rules and work in a separate context |
+| Execution | Consolidate updates and process reports at the end of the turn | Operate the browser or desktop and retain intermediate records |
+| Acceptance | Check each requirement and request further work or independent review as needed | Report status, results, and file paths. For long replies, send the beginning, end, and location of the full text |
+
+**Keep constraints separate from summaries.** When the coordinator’s input reaches 60% of its usable limit, a background process summarizes older exchanges. The summary replaces them at the start of the next turn. User corrections, active requirements, and open questions remain separate and unchanged. The archive preserves the original wording. In a modified BEAM experiment with a fixed compaction threshold, disabling retrieval reduced the mean score from 0.65 to 0.47.
+
+This division works best when subtasks can be checked independently. Workers consume about 90% of the tokens, so Flash can handle broad exploration while M4 interprets constraints and checks the results. For a single tightly coupled task, new sessions repeat prefix reads and require extra explanations. The authors recommend using M4 alone in that case.
+
+#### Why does an unused plugin cost anything?
+{: id="复用层一个没被调用的插件为什么也有成本"}
+
+A skill packages instructions that agents can load. Plugins distribute and update them. Mini Apps let a person and an agent edit the same project. In MiniMax Video, for example, the user can style the first title card and ask the agent to match the other five. Editing that same timeline still counts as one task. Reuse counts only when the capability helps complete a separate assignment.
+
+A tool has a **context carrying cost** whenever its description travels with each request, even if the model never invokes it. Suppose each use saves an average of $\Delta$ weighted tokens over $n$ uses. Development costs $B$, maintenance costs $M$, and the description occupies $h$ tokens per request. With a cached-read weight of 0.2 over $N$ requests, the tool breaks even at equality and saves resources when the following inequality holds.
+
+$$
+n\Delta > B + M + 0.2hN.
+$$
+
+> **Worked example.** Suppose a tool saves 1,000 weighted tokens per use and runs once in 100 requests. A full description averaging 285 tokens costs $0.2 \times 285 \times 100 = 5700$ in cached reads alone. A directory entry of about 12 tokens costs 240, leaving 760 for development and maintenance. Under these assumptions, the paper estimates that covering the recurring cost requires one use every 18 requests with full descriptions or every 400 requests with the directory. Actual team returns remain unmeasured.
+
+---
+
+### 3. Results and findings
+{: id="3-核心结果发现"}
+
+<div align="center">
+  <img src="/images/agent/MiniMax-Code-harness-comparison.webp" width="100%" alt="Mean scores and raw tokens per task for eight coding harnesses running the same M4 model" />
+<figcaption>Figure 26. Moving left means fewer tokens per assigned task. Moving up means higher mean scores. For each harness on the dashed line, no other harness in this evaluation scored higher while using fewer tokens.</figcaption>
+</div>
+
+**One M4 model in eight harnesses (Table 15).** In a snapshot of one run across 230 tasks, MiniMax Code used **57.1%** fewer raw tokens and **55.1%** fewer weighted tokens than Claude Code. Its mean score was 0.59 percentage points lower (95% confidence interval [−3.65, +2.46]). The pi harness used even fewer tokens and scored 3.40 points below MiniMax Code.
+
+| Selected harnesses | Snapshot score | Raw tokens per task (millions) | Weighted tokens per task (millions) |
+|---|---:|---:|---:|
+| Claude Code | 58.18% | 48.23 | 11.16 |
+| MiniMax Code | 57.59% | 20.68 | 5.01 |
+| Codex | 56.90% | 21.31 | 5.03 |
+| pi | 54.19% | 17.35 | 4.21 |
+
+Usage averages include retries and divide M4 gateway traffic by all 230 assigned tasks. They exclude the judge and auxiliary calls to other models. MiniMax Code and pi each had one unfinished task at the snapshot, so their scores covered 229 tasks. With the remaining results included in Appendix D.2, MiniMax Code scored **57.75%**, 0.43 percentage points below Claude Code. Neither calculation establishes equivalent quality.
+
+**More requests can still cost less (Tables 3 and 4).** In the main experiment with 162 MCP tools, on-demand loading raised the mean request count from 13.3 to 16.8. Shorter tool descriptions brought average input per session down from 1,016,000 to 545,000 tokens. Mean weighted cost fell 43.8% and the pass rate rose from 88.5% to 93.0%. On GDPval, however, PTC reduced mean tokens per run by 44% while the mean score fell from 81.9 to 80.2. The authors describe this as a cost–quality trade-off.
+
+**Which gains transfer across models? (Table 14)** Loading tools on demand multiplied accepted tasks per weighted token by 2.02 on M3.1-Flash, 1.85 on DeepSeek-V4.1-Flash-1017, and 1.87 on M4. Automatically correcting argument types cut the call error rate on M3.1-Flash from 3.15% to 0.46%. The other two models saw no significant improvement.
+
+**Human attention (Table 9).** In a comparison using M4 throughout, with 24 tasks and up to five running concurrently, Bunny reduced estimated active time from 204.43 to 136.34 minutes. Among the 16 tasks scored pass or fail, passes also fell from 15 to 13. The estimate assumes 300 tokens per minute for reading, 30 for writing, and five seconds to resume a session.
+
+**Model assignment and cost (Table 10 and §4.4).** A separate 111-task experiment used M4 High for coordination and M4 Medium for execution as the baseline. Keeping the coordinator and switching workers to DeepSeek-V4.1-Flash-1017 High brought cost to 28% of baseline at the API list prices then in effect. The mean score moved from 0.700 to 0.688. Swapping the two roles raised cost to 108% of baseline and lowered the score to 0.654.
+
+---
+
+### 4. Limitations
+{: id="4-局限性"}
+
+The authors ran the eight-harness comparison once, using each harness’s defaults. The results may differ for other models or actual team bills. Attention estimates come from visible text, simulated user replies, and session switches. The study did not time human users. Plugin reuse also lacks a paired comparison with and without plugins at matched quality.
+
+---
 
 # 12. Agent security
 {: id="12-agent-安全"}

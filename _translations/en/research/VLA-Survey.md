@@ -5,10 +5,10 @@ translation_id: vla-survey
 permalink: /en/VLA-Survey/
 source_path: _posts/research/2026-01-24-VLA-Survey.md
 source_url: /VLA-Survey/
-source_revision_date: 2026-10-24
-translation_updated: 2026-11-19
+source_revision_date: 2026-12-17
+translation_updated: 2026-12-18
 title: "Vision-Language-Action Models: A Survey"
-date: 2026-10-24
+date: 2026-12-17
 tags: [VLA, VLM, Robotics, Manipulation, Deep Learning]
 categories: research
 comments: false
@@ -202,6 +202,7 @@ The following table compares representative work by **research question and tech
 | {% include content-link.html path='/VLA-Papers/' fragment='#5-11-pi05-2025' label='π₀.5' %} |How to generalize to new home environments|Joint training on heterogeneous data with high-level and low-level prediction|An unseen environment does not mean any unseen task can be completed|
 | {% include content-link.html path='/VLA-Papers/' fragment='#5-12-pi06-2025' label='π*₀.₆' %} |How to use execution experience to improve the policy|RECAP and expert-intervention data|Account for the costs of interaction, reward annotation, and manual correction|
 | {% include content-link.html path='/VLA-Papers/' fragment='#513-π7-a-steerable-generalist-robotic-foundation-model-2026' label='π₀.7' %} |Can prompts control how an action is performed?|Multimodal context of subtask instructions, subgoal images and training metadata|Separate the gain from steerability from the gain from model and data scale|
+| {% include content-link.html path='/VLA-Papers/' fragment='#5-14-pi1-2026' label='π1' %} |Can action-native pretraining support long-horizon reasoning and dexterous control?|Joint training on actions, future video and value estimates, with asynchronous task-level and action-level reasoning|Over 600 hours of evaluation, with limits on zero-shot transfer across embodiments|
 | {% include content-link.html path='/VLA-Papers/' fragment='#5-18-gr00t-2025' label='GR00T' %} |How a generalist robot model combines data and toolchains|Division of labor between a vision-language module and a motion expert|Clarify the model version, robot adaptation, and range of training data|
 | {% include content-link.html path='/VLA-Papers/' fragment='#5-20-xvla-2025' label='X-VLA' %} |How to adapt to heterogeneous hardware at low cost|Soft prompts learned per embodiment|A new robot still needs target data; report how much|
 | {% include content-link.html path='/VLA-Papers/' fragment='#525-qwen-vla-2026' label='Qwen-VLA' %} |Can manipulation, navigation, and trajectory prediction share one model?|Unified action and trajectory prediction with a DiT flow-matching decoder|Check whether joint training degrades individual tasks|
@@ -684,7 +685,7 @@ The per-paper methods, experiments, figures, and limitations have moved to {% in
 |---|---|---|
 |Foundation models and cross-robot learning| {% include content-link.html path='/VLA-Papers/' fragment='#5-1-rt-1-2022' label='RT-1' %} → {% include content-link.html path='/VLA-Papers/' fragment='#5-2-rt-2-2023' label='RT-2' %} → {% include content-link.html path='/VLA-Papers/' fragment='#5-9-openvla-2024' label='OpenVLA' %} → {% include content-link.html path='/VLA-Papers/' fragment='#513-π7-a-steerable-generalist-robotic-foundation-model-2026' label='π₀.7' %} → {% include content-link.html path='/VLA-Papers/' fragment='#5-32-lingbot-vla-20-2026' label='LingBot-VLA 2.0' %} |How scale and heterogeneous data translate into tasks and embodied generalization|
 |Action generation and representation| {% include content-link.html path='/VLA-Papers/' fragment='#5-4-act-2023' label='ACT' %}, {% include content-link.html path='/VLA-Papers/' fragment='#5-10-pi0-2024' label='π₀' %}, {% include content-link.html path='/VLA-Papers/' fragment='#5-34-actionpiece-2026' label='ActionPiece' %} |What have changed in action chunk, generation method and discretization?|
-|Long-horizon task reasoning| {% include content-link.html path='/VLA-Papers/' fragment='#5-11-pi05-2025' label='π₀.5' %}, {% include content-link.html path='/VLA-Papers/' fragment='#5-30-robottt' label='RoboTTT' %}, {% include content-link.html path='/VLA-Papers/' fragment='#5-33-tau0-vla-2026' label='τ₀-VLA' %} |Can memory, subtasks and world modelsearch improve closed-loop success rate?|
+|Long-horizon task reasoning| {% include content-link.html path='/VLA-Papers/' fragment='#5-11-pi05-2025' label='π₀.5' %}, {% include content-link.html path='/VLA-Papers/' fragment='#5-14-pi1-2026' label='π1' %}, {% include content-link.html path='/VLA-Papers/' fragment='#5-30-robottt' label='RoboTTT' %}, {% include content-link.html path='/VLA-Papers/' fragment='#5-33-tau0-vla-2026' label='τ₀-VLA' %} |Can memory, subtask planning and search with a world model improve closed-loop success rates?|
 |Online improvement and real-time execution| {% include content-link.html path='/VLA-Papers/' fragment='#5-12-pi06-2025' label='RECAP' %}, {% include content-link.html path='/VLA-Papers/' fragment='#5-35-real-time-expo-ft-2026' label='Real-Time EXPO-FT' %}, {% include content-link.html path='/VLA-Papers/' fragment='#5-36-bee-2026' label='Bee' %} |How to account for robot interaction, human correction, and delay costs|
 |Unified frameworks and system orchestration| {% include content-link.html path='/VLA-Papers/' fragment='#525-qwen-vla-2026' label='Qwen-VLA' %}, {% include content-link.html path='/VLA-Papers/' fragment='#5-27-harness-vla' label='Harness VLA' %}, {% include content-link.html path='/VLA-Papers/' fragment='#5-37-ace-brain-05-2026' label='ACE-Brain-0.5' %} |Should capabilities live in one model or in external orchestration, and what does each cost?|
 

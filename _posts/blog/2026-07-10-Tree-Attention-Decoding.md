@@ -238,5 +238,4 @@ Robostral 的 Tree Attention Training 可以概括为四步：
 # 参考资料
 
 1. Mistral AI. [**Robostral Navigate**](https://arxiv.org/abs/2607.20785v2). arXiv:2607.20785v2, 2026-07-24.
-2. 本地论文文件：[2607.20785v2.pdf](/new_paper/2607.20785v2.pdf)。
-3. Mistral AI. [**Robostral Navigate 官方介绍**](https://mistral.ai/news/robostral-navigate/), 2026.
+2. Mistral AI. [**Robostral Navigate 官方介绍**](https://mistral.ai/news/robostral-navigate/), 2026.

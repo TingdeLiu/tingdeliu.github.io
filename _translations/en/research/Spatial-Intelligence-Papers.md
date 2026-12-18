@@ -5,10 +5,10 @@ translation_id: spatial-intelligence-papers
 permalink: /en/Spatial-Intelligence-Papers/
 source_path: _posts/research/2026-11-14-Spatial-Intelligence-Papers.md
 source_url: /Spatial-Intelligence-Papers/
-source_revision_date: 2026-12-11
-translation_updated: 2026-12-11
+source_revision_date: 2026-12-16
+translation_updated: 2026-12-18
 title: "Spatial Intelligence: Paper Readings"
-date: 2026-11-14
+date: 2026-12-16
 tags: [Spatial Intelligence, 3D Vision, 3DGS, 3D-LLM, Spatial Reasoning]
 categories: research
 comments: false
@@ -3226,7 +3226,7 @@ The processed data includes 11,904 × 5,952 panoramas, stabilized and unstabiliz
 
 - Journey-WorldBench shows that real panoramas can provide spatial anchors for world models and support long-trajectory video-generation evaluation over routes up to about 290 m.
 - Journey-SlamBench extends from five-minute clips to day-scale sequences covering 21.9–36.0 km. For OKVIS2-X, day-scale ATE reaches about 1.5–1.75 km, showing that short-term tracking accuracy does not imply long-horizon global consistency.
-- Journey-CVL exposes the bias of road-based training in natural environments. With known orientation and fine-tuning on Journey, Loc2 reaches a median position error of 3.5 m on roads and 4.8 m off-road. With unknown orientation, the corresponding errors are 6.0 m and 7.9 m. Camera motion from the synchronized video reduces the error further without retraining.
+- Journey-CVL shows how road-based training can bias localization in natural environments. After fine-tuning on Journey, Loc2 achieves a median position error of 2.4 m on roads and 4.8 m off-road when the camera orientation is known. With unknown orientation, the corresponding errors are 2.8 m and 7.9 m. Camera motion from the synchronized video reduces the error further without retraining.
 
 ---
 

@@ -5,10 +5,10 @@ translation_id: vla-papers
 permalink: /en/VLA-Papers/
 source_path: _posts/research/2026-10-01-VLA-Papers.md
 source_url: /VLA-Papers/
-source_revision_date: 2026-11-20
-translation_updated: 2026-11-20
+source_revision_date: 2026-12-18
+translation_updated: 2026-12-18
 title: "Vision-Language-Action: Paper Readings"
-date: 2026-11-20
+date: 2026-12-18
 tags: [VLA, VLM, Robotics, Manipulation, Deep Learning]
 categories: research
 comments: false
@@ -22,7 +22,9 @@ excerpt: "Detailed readings of VLA research with an official RoboDojo leaderboar
 
 > This article provides the companion paper readings for {% include content-link.html path='/VLA-Survey/' fragment='' label='the VLA Survey' %}. The survey covers the methodological framework, datasets, and evaluation; this collection presents each paper's research question, method, evidence, and limitations.
 
-Papers are numbered in the order they were added; old section anchors still work, so links from the survey land on the right paper. The official RoboDojo leaderboard below compares models under a common evaluation protocol. Each paper's own matched-setting comparison table sits in the Experiments and evidence part of its reading; scores from the two kinds of evaluation must not be combined into one ranking.
+**New in December 2026.** [Web-VLA](#41-web-vla-2026) extracts hand movements from online videos. [DirectAct](#42-directact-2026) tests the trade-offs of predicting a whole action chunk in one pass. [LIBERO-Belt / πΔ](#43-libero-belt-2026) accounts for inference time as a robot picks and places objects on a moving conveyor. Read the last two together to see when saving a few milliseconds improves success rates.
+
+Readings 10–14 cover the π family. Links from the survey still work after renumbering. The official RoboDojo leaderboard below compares models under a shared protocol. Each reading also reports comparisons under the paper’s own experimental conditions. Keep these scores separate when ranking models.
 
 <span id="vla-leaderboard" class="vla-anchor-alias" aria-hidden="true"></span>
 
@@ -58,7 +60,7 @@ Papers are numbered in the order they were added; old section anchors still work
 # Paper readings
 {: id="5-论文精读"}
 
-This article covers 39 representative works, including VLA models, action policies, data-acquisition methods, and world models. Together they trace the technical lineage of VLA, but not all of them are VLA models, and the list is not an exhaustive ranking. Use the search box above or the side table of contents to jump to a paper.
+These 43 readings cover VLA models, action policies, data collection, world models, and benchmarks. Use the search box above or the table of contents to jump to a paper.
 
 |Topic|Suggested papers to read together|Main questions|
 |---|---|---|
@@ -67,7 +69,8 @@ This article covers 39 representative works, including VLA models, action polici
 |Generalization and learning from experience| π₀.5, π*₀.₆, π₀.7 |How to combine environment transfer, execution feedback, and behavioral guidance|
 |Reasoning and memory| ACoT-VLA, ZR-0, RoboTTT, S²-VLA |What is the value of intermediate supervision, historical states and task stages?|
 |Data and systems| UniSim, InternData-A1, RoboGen, GR00T |How data generation and system components support policy learning|
-|Recent developments| LingBot-VLA 2.0, τ₀-VLA, ActionPiece, Real-Time EXPO-FT, Bee |How large-scale generalization, search, action encoding, and online learning fit into a closed loop|
+| Policy optimization | LingBot-VLA 2.0, τ₀-VLA, ActionPiece, Real-Time EXPO-FT, Bee | How can a policy combine generalization, search, action encoding, and online learning? |
+| From video to dynamic pick-and-place | [Web-VLA](#41-web-vla-2026) → [DirectAct](#42-directact-2026) → [LIBERO-Belt / πΔ](#43-libero-belt-2026) | How can we obtain action labels, cut prediction time, and test control under motion? |
 
 Each section is organized by research question, core method, experimental results, and limitations. Numbers apply only to the experimental conditions of the cited paper; when comparing, also check the training data, robot platform, and evaluation protocol. The year in each title follows the paper or conference version; the dates of the first preprint and official publication may differ, so refer to the bibliographic information in the link.
 
@@ -1196,9 +1199,184 @@ Unlike traditional discrete token prediction, π0.7 trains its action expert wit
 
 ---
 
+<span id="5-40-pi1-2026" class="vla-anchor-alias" aria-hidden="true"></span>
+
+## 14. π1 (2026)
+{: id="5-14-pi1-2026"}
+
+*Training on actions from the start of multimodal pretraining*
+
+📄 **Paper**: https://www.pi.website/download/pi1.pdf
+
+### Key takeaways
+{: id="精华-8"}
+
+1. **Training starts earlier.** π1 starts with a language model and adds vision and robot actions together during multimodal pretraining. Action representations develop alongside language semantics and physical interaction.
+2. **Actions and future video share a training objective.** A generative expert predicts continuous actions and future video latents. Video supplies dense supervision for contact, object dynamics, and task progress. The robot can skip video generation at inference.
+3. **Reasoning extends to motion.** The model tracks a plan, object states, and recent images. A task-level loop runs every 1–2 seconds and an asynchronous action-level loop runs roughly every 250 milliseconds.
+4. **Longer tasks come within reach.** In over 600 hours of real-world evaluation on more than 300 unseen tasks, π1 reached a horizon of 6 minutes 53 seconds at 50% task progress and completed 30.6 tasks per hour.
+5. **Generalization.** Action-native pretraining and grounded reasoning help translate knowledge of a task into movements. The model can follow detailed prompts, recover from failures, and transfer to unfamiliar robots.
+
+---
+
+### 1. Background and problem
+{: id="1-研究背景问题-7"}
+
+Many robot foundation models start with a pretrained vision-language model (VLM) and add action prediction using robot data. This preserves semantic knowledge, but the later addition of a control module can make it hard to apply common sense to grasping, contact, obstacle avoidance, and error correction. π1 aims to follow detailed instructions through tasks such as cooking, putting away clothes, assembling wiring harnesses, and preparing manufacturing kits. The robot also needs to notice and correct mistakes along the way.
+
+---
+
+### 2. Methods and innovations
+{: id="2-主要方法创新点-7"}
+
+#### ① Architecture
+{: id="-整体框架"}
+
+π1 combines an **8B action-native multimodal VLM, an action and video generation expert, and a value expert**. The inputs are a task prompt, a short history of multiview images, robot proprioception, and optional metadata on quality, speed, and advantage. The VLM interprets the scene and reasons in text. The generative expert uses flow matching to produce continuous actions. The value expert estimates action quality and turns it into a conditioning signal for training and inference.
+
+<div align="center">
+  <img src="/images/vla/pi1-architecture.webp" alt="π1 architecture" width="100%" />
+<figcaption>π1 architecture. The VLM handles vision, language, and grounded reasoning. The generative expert outputs continuous actions and predicts future video during training. The value expert provides advantage conditioning.</figcaption>
+</div>
+
+The model maps a sequence of inputs to three outputs.
+
+$$
+(l', a', I') = \pi\big((l, s, I)_{1:N}\big),
+$$
+
+Here $l'$ is intermediate reasoning text, $a'$ is a chunk of continuous actions, and $I'$ is predicted video. Only training uses the video output. At inference, the robot uses the generated actions directly.
+
+#### ② Action-native pretraining
+{: id="-action-native-预训练"}
+
+The team initializes π1 from an 8B language model and trains it jointly on language tasks, visual tasks, robot actions, and first-person human video. They train a ViT-g/16 vision encoder from scratch, using NaViT-style packing for images of different resolutions. The visual objectives include action supervision, bounding boxes, keypoint localization, depth, surface normals, and segmentation.
+
+| Dimension | Common VLA approach | π1 |
+|---|---|---|
+| Initialization | Train a VLM, then add robot actions | Start from a language model and pretrain vision and actions together |
+| Role of actions | An added control head or low-level policy | A modality alongside language and images |
+| Visual features | Primarily semantic recognition | Contact, geometry, depth, and affordances as well as semantics |
+| Training data | Robot data provides most of the alignment | Web image–text pairs, human video, and robot trajectories all contribute |
+
+#### ③ Joint action and future video generation
+{: id="-动作与未来视频的联合生成"}
+
+In one forward pass, the generative expert processes continuous action chunks and future video latents. It applies conditional flow matching in action space and flow matching in the latent space of a frozen VAE. An asymmetric attention mask lets noisy video tokens attend to action tokens while blocking access in the reverse direction. Actions therefore depend only on available information. The video branch teaches the model about dynamics during training and can be removed at deployment.
+
+> Suppose the model predicts two actions $a_1,a_2$ and two future video latents $v_1,v_2$ from the current observation. The mask lets $v_1,v_2$ attend to $a_1,a_2$, but prevents $a_1,a_2$ from attending to $v_1,v_2$. The model learns how planned motions affect the scene without seeing future frames when it selects actions. At deployment it need only output actions.
+
+A sliding window holds the current multiview observation and the previous five frames. Evicting the oldest frame keeps the cost per step stable as the episode grows.
+
+#### ④ Advantage conditioning
+{: id="-advantage-conditioning"}
+
+π1 represents the relative quality of an action with a continuous quantile $q \in [0,1]$. At $q=0$ the policy approximates ordinary behavior cloning. As $q \to 1$ it favors near-optimal behavior. The value expert shares the VLM’s KV cache with the policy. It learns distributional $V$ and $Q$ functions with a distributional TD loss to estimate action quantiles. This lets the model learn from suboptimal demonstrations and autonomous rollouts in the same training stage.
+
+#### ⑤ Grounded reasoning at multiple levels
+{: id="-多级具身推理"}
+
+π1 divides intermediate reasoning into **memory, task-level reasoning, and action-level reasoning**. Memory holds recent visual observations, a plan listing pending and completed subtasks, and textual descriptions of relevant object states. Task-level reasoning checks the last subtask, reconciles discrepancies between the plan and the scene, and selects a next step whose prerequisites are met. Action-level reasoning predicts how object states should change over the next few seconds and how the hands, base, and torso should move.
+
+<div align="center">
+  <img src="/images/vla/pi1-grounded-reasoning.webp" alt="The task-level loop updates the plan and object memory" width="100%" />
+<figcaption>The task-level loop updates the plan and object memory. The faster action-level loop generates a short-term motion strategy.</figcaption>
+</div>
+
+The model spends more computation on reasoning when needed. Asynchronous execution keeps the robot moving while the task-level loop revises the plan.
+
+```mermaid
+graph TD
+    A["Task prompt + recent observations + text memory"] --> B["Task-level reasoning every 1–2 seconds"]
+    B --> C["Update plan, object states, and next subtask"]
+    C --> D["Action-level reasoning about every 250 ms"]
+    D --> E["Actions and rollout"]
+    E --> F["New observations and execution results"]
+    F --> B
+```
+
+Three choices enable real-time inference. A predicted reasoning-effort token lets most stable motions take a fast path. Task-level and action-level reasoning run at different rates. Finally, the model uses a DFlash draft head for speculative decoding and serves reasoning and action prediction asynchronously.
+
+#### ⑥ End-to-end training and inference
+{: id="-端到端训练与推理"}
+
+During training, the VLM encodes language, images, proprioception, and metadata. The generative expert fits action chunks and future video latents while the value expert estimates $V$ and $Q$. At inference, the generative expert produces only actions. The model updates the task memory and plan, reasons about motion, and predicts a continuous action chunk. After execution, it writes new observations to the sliding window and text memory.
+
+---
+
+### 3. Results and findings
+{: id="3-核心结果发现-2"}
+
+#### Unseen long-horizon tasks
+{: id="未见长时域任务"}
+
+<div align="center">
+  <img src="/images/vla/pi1-task-horizon.webp" alt="Task horizon, progress, and successful completions per hour across more than 600 hours of evaluation" width="100%" />
+<figcaption>Task horizon, progress, and successful completions per hour across more than 600 hours of evaluation. The gains across model generations appear roughly exponential.</figcaption>
+</div>
+
+- At 50% task progress, the physical task horizon was **6 minutes 53 seconds** for π1, 39 seconds for π0.7, and 8 seconds for π0.5. Measured in equivalent human work, π1 accomplished about **10.6 times** as much on average as the best model of the previous generation.
+- π1 averaged **30.6 successful completions per hour**, compared with 9.9 for π0.7, 4.6 for GPT-6.2 Astra, and 2.3 for Fable 5.2.
+- Evaluation covered eight unfamiliar home and commercial environments, more than 300 tasks, and over 600 hours of real execution. The longest tasks involved about 103 manipulation steps.
+
+#### Complex tasks and recovery
+{: id="复杂任务与失败恢复"}
+
+<div align="center">
+  <img src="/images/vla/pi1-long-horizon-rollouts.webp" alt="Long rollouts show π1 assembling wiring harnesses, preparing manufacturing kits, cooking, and putting away laundry" width="100%" />
+<figcaption>Long rollouts show π1 assembling wiring harnesses, preparing manufacturing kits, cooking, and putting away laundry. Recovery behaviors include retrieving dropped items and removing extras.</figcaption>
+</div>
+
+<div align="center">
+  <img src="/images/vla/pi1-long-horizon-results.webp" alt="Across six complex tasks, π1 outperformed π0.7 and GPT-6.2 Astra on task progress or deviation from the target." width="100%" />
+<figcaption>Across six complex tasks, π1 outperformed π0.7 and GPT-6.2 Astra on task progress or deviation from the target.</figcaption>
+</div>
+
+| Task | π1 | π0.7 | GPT-6.2 Astra |
+|---|---:|---:|---:|
+| Unpack and put away groceries | 76% | 44% | 12% |
+| Prepare vegetables for roasting | 77% | 21% | 0% |
+| Fold and put away laundry | 61% | 39% | 20% |
+| Bag parts for manufacturing kits | 92% | 55% | 0% |
+| Assemble a wiring harness | 52% | 22% | 4% |
+| Dial in espresso extraction | 2.1 s error | 11.4 s | 12.0 s |
+
+These tasks require the robot to follow detailed preferences, such as putting each type of clothing in a designated drawer or packing parts by weight and count. When it drops vegetables or picks up extra drill bits, π1 can revise the plan and continue.
+
+#### Transfer to unfamiliar robots
+{: id="未见机器人形态迁移"}
+
+<div align="center">
+  <img src="/images/vla/pi1-unseen-embodiments.webp" alt="Zero-shot transfer to unseen simulated and physical robots" width="100%" />
+<figcaption>Zero-shot transfer to unseen simulated and physical robots. With reasoning enabled, π1 loses considerably less performance across embodiments than π0.7.</figcaption>
+</div>
+
+When transferred from the familiar ARX platform to unseen simulated robots, π0.7 lost more than 90% of its performance. With reasoning enabled, π1 lost about 25%. On two unfamiliar physical platforms, Dexmate Vega-1P and FANUC CRX-30iA, π1 averaged over 90% task progress. Zero-shot transfer still poses a challenge when tasks demand both sustained execution and high dexterity.
+
+#### VLM performance and ablations
+{: id="vlm-能力与消融"}
+
+The 8B-parameter π1 ranked third across 18 internal robotics benchmarks and fifth across 38 public benchmarks, for 56 VLM benchmarks in total. Overall, it led Qwen3.5-9B by **17.7 percentage points** and Qwen3.6-27B, a model more than three times its size, by **12.0 points**. Its vision encoder performed best overall on robotics probes and had the lowest action prediction error.
+
+<div align="center">
+  <img src="/images/vla/pi1-ablations.webp" alt="Ablations of video co-training, reasoning, advantage conditioning, and the action-native backbone show how each contributes to short- and long-horizon performance." width="100%" />
+<figcaption>Ablations of video co-training, reasoning, advantage conditioning, and the action-native backbone show how each contributes to short- and long-horizon performance.</figcaption>
+</div>
+
+In the long-horizon ablations, the Qwen3-VL baseline achieved **3.4 completions per hour and 59% progress**. The variant without reasoning achieved **6.5 per hour and 71%**. Full π1 reached **9.8 per hour and 79%**. Multilevel reasoning contributed the largest gain on long tasks. Video co-training, value conditioning, and action-native pretraining each helped independently.
+
+---
+
+### 4. Limitations
+{: id="4-局限性-2"}
+
+The effective horizon of π1 still spans minutes. Hours of autonomy would require continual learning, richer long-term memory, and more reliable recovery in complex environments. Some complex tasks used fine-tuning specific to the task family. The paper also leaves open whether long-horizon transfer across robots works for highly dexterous tasks, limiting what we can infer about open-world deployment.
+
+---
+
 <span id="514-acot-vla-2026-5-13-acot-vla-2026" class="vla-anchor-alias" aria-hidden="true"></span>
 
-## 14. ACoT-VLA (2026)
+## 15. ACoT-VLA (2026)
 {: id="5-13-acot-vla-2026"}
 **Subtitle**: Action Chain-of-Thought for Vision-Language-Action Models
 **Translated title**: A vision-language-action model that reasons in action space
@@ -1307,7 +1485,7 @@ This approach requires extra inference modules; although their computational ove
 ---
 <span id="515-vlm4vla-2026-5-14-vlm4vla-2026" class="vla-anchor-alias" aria-hidden="true"></span>
 
-## 15. VLM4VLA (2026)
+## 16. VLM4VLA (2026)
 {: id="5-14-vlm4vla-2026"}
 **Subtitle**: Revisiting Vision-Language Models in Vision-Language-Action Models
 **Translated title**: Re-examining the vision-language model in vision-language-action models
@@ -1448,7 +1626,7 @@ The study ran no experiments on physical robots, mainly for reasons of fairness 
 ---
 <span id="516-twinbrainvla-2026-5-15-twinbrain-vla-2026" class="vla-anchor-alias" aria-hidden="true"></span>
 
-## 16. TwinBrainVLA (2026)
+## 17. TwinBrainVLA (2026)
 {: id="5-15-twinbrain-vla-2026"}
 **Subtitle**: Unleashing VLM Potential in Embodied Tasks via Asymmetric Dual-Transformer Mixture
 **Translated title**: Unleashing the potential of general-purpose VLMs in embodied tasks through an asymmetric dual-Transformer mixture
@@ -1579,7 +1757,7 @@ The current implementation requires the Left Brain and Right Brain to share the 
 
 <span id="517-internvla-a1-2026-5-16-internvla-a1-2026" class="vla-anchor-alias" aria-hidden="true"></span>
 
-## 17. InternVLA-A1 (2026)
+## 18. InternVLA-A1 (2026)
 {: id="5-16-internvla-a1-2026"}
 ——Unifying Understanding, Generation and Action for Robotic Manipulation
 
@@ -1702,7 +1880,7 @@ The Understanding Expert lacks joint training with multimodal VQA datasets, whic
 
 <span id="518-internvla-a15-2026-5-18-internvla-a15-2026" class="vla-anchor-alias" aria-hidden="true"></span>
 
-## 18. InternVLA-A1.5 (2026)
+## 19. InternVLA-A1.5 (2026)
 {: id="5-18-internvla-a1.5-2026"}
 ——Unifying Understanding, Latent Foresight, and Action for Compositional Generalization
 
@@ -1828,7 +2006,7 @@ At inference (real-robot deployment), the procedure is modified as follows to en
 
 <span id="519-interndata-a1-2025-5-17-interndata-a1-2025" class="vla-anchor-alias" aria-hidden="true"></span>
 
-## 19. InternData-A1 (2025)
+## 20. InternData-A1 (2025)
 {: id="5-17-interndata-a1-2025"}
 **Subtitle**: Pioneering High-Fidelity Synthetic Data for Pre-training Generalist Policy
 
@@ -1942,14 +2120,14 @@ Six sim-to-real tasks reach over 50% success rate using only 500 simulation epis
 
 <span id="520-isaac-gr00t-2025-2026-5-18-gr00t-2025" class="vla-anchor-alias" aria-hidden="true"></span>
 
-## 20. Isaac GR00T (2025-2026)
+## 21. Isaac GR00T (2025-2026)
 {: id="5-18-gr00t-2025"}
 Generalist Robot 00 Technology
 
 📄 **Paper**: [GR00T N1: An Open Foundation Model for Generalist Humanoid Robots](https://arxiv.org/abs/2503.14734) · **Code**: [Isaac-GR00T](https://github.com/NVIDIA/Isaac-GR00T)
 
 ### Key takeaways
-{: id="精华-8"}
+{: id="精华-9"}
 
 GR00T combines vision-language representations with an action expert, accompanied by robot adaptation and data tools. The architecture below is based on the original **N1** paper. For later versions, consult the model cards separately; parameters and results of different versions cannot be mixed.
 
@@ -1973,7 +2151,7 @@ NVIDIA's next-generation Isaac GR00T 2 switches to a world action model architec
 
 <span id="521-xiaomi-robotics-0-2026-5-19-xiaomi-r0-2026" class="vla-anchor-alias" aria-hidden="true"></span>
 
-## 21. Xiaomi-Robotics-0 (2026)
+## 22. Xiaomi-Robotics-0 (2026)
 {: id="5-19-xiaomi-r0-2026"}
 MoT Architecture for Real-Time Bimanual Manipulation: a real-time benchmark among domestic open-source VLAs
 
@@ -2022,7 +2200,7 @@ Real-time inference with large VLA models (such as those with 7B+ parameters) of
 ---
 <span id="522-x-vla-2025-5-20-xvla-2025" class="vla-anchor-alias" aria-hidden="true"></span>
 
-## 22. X-VLA (2025)
+## 23. X-VLA (2025)
 {: id="5-20-xvla-2025"}
 Scalable Cross-Embodiment Learning with Soft Prompting: a concrete example of full open-sourcing in academia
 
@@ -2069,7 +2247,7 @@ Robot hardware varies in form (number of joints, arm length, degrees of freedom)
 
 ---
 
-## 23. Motus (2025)
+## 24. Motus (2025)
 {: id="523-motus-2025"}
 ——A Unified Latent Action World Model
 
@@ -2235,7 +2413,7 @@ The current method requires substantial computing resources (about 18,400 GPU ho
 
 <span id="524-robogen-2024-5-23-robogen-2024" class="vla-anchor-alias" aria-hidden="true"></span>
 
-## 24. RoboGen (2024)
+## 25. RoboGen (2024)
 {: id="5-23-robogen-2024"}
 ———Towards Unleashing Infinite Data for Automated Robot Learning via Generative Simulation
 
@@ -2244,7 +2422,7 @@ The current method requires substantial computing resources (about 18,400 GPU ho
 🔗 **Simulation backend**: The [RoboGen paper](https://arxiv.org/html/2311.01455v2) uses the in-house version of Genesis provided by the development team; this is a tool-usage relationship.
 
 ### Key takeaways
-{: id="精华-9"}
+{: id="精华-10"}
 
 RoboGen is the first complete implementation of "generative simulation", proposed by CMU, Tsinghua, MIT, UMass, and other teams. The core idea can be summarized in one sentence: **use foundation models to automatically generate the entire "task-scene-supervision signal-policy" pipeline, so that robot skill learning no longer depends on manual annotation and data can be scaled almost without limit**.
 
@@ -2261,7 +2439,7 @@ RoboGen is the first complete implementation of "generative simulation", propose
 ---
 
 ### 1. Background and problem
-{: id="1-研究背景问题-7"}
+{: id="1-研究背景问题-8"}
 
 Simulation data is seen as the key to breaking the data bottleneck of real robots, but traditional simulation benchmarks (RLBench, MetaWorld, Behavior-100, etc.) rely heavily on manual construction: every task requires hand-designed assets, layouts, reward functions, and evaluation logic, so the cost of expansion is extremely high. As a result, even the largest manual benchmarks cover only dozens to slightly over a hundred tasks. Meanwhile, foundation models (LLMs/VLMs) already offer semantic priors, code generation, and 3D asset retrieval/generation. However, most existing "foundation model + robot" work (Code as Policies, VoxPoser, SayCan, etc.) has the LLM output policies or subtasks directly and still requires a ready-made simulation environment.
 
@@ -2270,7 +2448,7 @@ Simulation data is seen as the key to breaking the data bottleneck of real robot
 ---
 
 ### 2. Methods and innovations
-{: id="2-主要方法创新点-7"}
+{: id="2-主要方法创新点-8"}
 
 RoboGen's overall pipeline has four stages (paper Figure 2):
 
@@ -2320,7 +2498,7 @@ For soft-body tasks, GPT-4 generates a target shape description, Midjourney turn
 ---
 
 ### 3. Results and findings
-{: id="3-核心结果发现-2"}
+{: id="3-核心结果发现-3"}
 
 **Task diversity (paper Table 1, smaller is better):**
 
@@ -2364,7 +2542,7 @@ For soft-body tasks, GPT-4 generates a target shape description, Midjourney turn
 
 ---
 
-## 25. Qwen-VLA (2026)
+## 26. Qwen-VLA (2026)
 {: id="525-qwen-vla-2026"}
 ——An embodied foundation model unifying manipulation, navigation, and trajectory prediction
 
@@ -2373,7 +2551,7 @@ For soft-body tasks, GPT-4 generates a target shape description, Midjourney turn
 ---
 
 ### Key takeaways
-{: id="精华-10"}
+{: id="精华-11"}
 
 - Heterogeneous embodied tasks such as manipulation, navigation, and egocentric human actions essentially share the same computational structure: given visual observations, language instructions, and an embodiment description, predict a future action sequence. Qwen-VLA uses a unified action-and-trajectory prediction framework to absorb them all into a single model.
 - DiT-based flow matching is the key bridge that "decompresses" the discrete VLM token space into the continuous high-dimensional action space; text-to-action pretraining (T2A) warms up the DiT before CPT/SFT, letting the decoder learn language-to-action priors without visual shortcuts.
@@ -2384,14 +2562,14 @@ For soft-body tasks, GPT-4 generates a target shape description, Midjourney turn
 ---
 
 ### 1. Background and problem
-{: id="1-研究背景问题-8"}
+{: id="1-研究背景问题-9"}
 
 Existing embodied intelligence systems are highly specialized: manipulation models are designed for tabletop/dexterous manipulation, and navigation models focus on indoor waypoint prediction. The two cannot transfer across tasks, environments, or robot embodiments, and are hard to scale like general vision-language pretraining. The core challenge is that manipulation and navigation appear completely heterogeneous in output format, control frequency, action dimensionality, and evaluation protocol, yet they in fact share the same computational structure: both require the agent to condition on visual observations, language instructions, and embodiment constraints to predict future action sequences that are physically and semantically consistent. Qwen-VLA builds on this insight to unify the two in a single VLA model.
 
 ---
 
 ### 2. Methods and innovations
-{: id="2-主要方法创新点-8"}
+{: id="2-主要方法创新点-9"}
 
 <div align="center">
   <img src="/images/vla/QwenVLA-architecture-overview.webp" alt="Qwen-VLA overall architecture: a Qwen3.5 VLM backbone + a DiT flow-matching action expert, supporting three kinds of tasks at once: VLA (manipulation), VLN (navigation), and VL (language understanding)" width="1278" height="658" style="width: 100%;" loading="lazy" decoding="async" />
@@ -2474,7 +2652,7 @@ The ROBOINF pipeline automatically builds scenes in IsaacLab (20 tabletop scenes
 ---
 
 ### 3. Results and findings
-{: id="3-核心结果发现-3"}
+{: id="3-核心结果发现-4"}
 
 **Manipulation (simulation, a single generalist model vs. per-benchmark expert models)**:
 
@@ -2497,19 +2675,19 @@ The ROBOINF pipeline automatically builds scenes in IsaacLab (20 tabletop scenes
 ---
 
 ### 4. Limitations
-{: id="4-局限性-2"}
+{: id="4-局限性-3"}
 
 Embodied action data is far smaller in scale than VL data, and robustness on long-tail objects and contact-rich tasks (such as cloth folding and insertion) remains insufficient. Joint manipulation/navigation/VL training involves optimization trade-offs: action-enhanced training slightly hurts pure VL and navigation metrics. Current evaluation is mainly short-horizon and benchmark-driven, and long-term real deployment (failure recovery, scene memory) remains an unsolved challenge.
 <span id="526-spatialvla-2025-5-26-spatialvla" class="vla-anchor-alias" aria-hidden="true"></span>
 
-## 26. SpatialVLA (2025)
+## 27. SpatialVLA (2025)
 {: id="5-26-spatialvla"}
 ——An embodied foundation model integrating 3D spatial representations and adaptive action grids
 
 📄 **Paper**: https://arxiv.org/abs/2501.15830
 
 ### Key takeaways
-{: id="精华-11"}
+{: id="精华-12"}
 - Proposes **SpatialVLA**, which significantly improves a robot's spatial perception and fine manipulation by introducing 3D spatial priors into a vision-language-action (VLA) model.
 - Designs **Ego3D position encoding**, which back-projects the relative depth predicted by ZoeDepth and can integrate 3D spatial structure into 2D image features without camera extrinsic calibration.
 - Proposes **adaptive action grids**, which discretize the action space non-uniformly according to the Gaussian distribution of actions in the offline dataset, effectively improving the precision of action representation and reducing the number of tokens predicted per step from 7 to 3.
@@ -2519,14 +2697,14 @@ Embodied action data is far smaller in scale than VL data, and robustness on lon
 ---
 
 ### 1. Background and problem
-{: id="1-研究背景问题-9"}
+{: id="1-研究背景问题-10"}
 - Existing VLA models (such as OpenVLA and RT-2) rely mainly on 2D image input and lack precise spatial understanding of the 3D physical world, which limits robots in fine manipulation within complex, changing 3D spaces (such as dynamic obstacle avoidance and accurately grasping objects at different heights).
 - Building a general VLA model with 3D spatial perception poses two major challenges: first, the camera poses and parameters differ across robot platforms, making it hard to align the 3D observation space; second, different robots have different action ranges, control degrees of freedom, and controllers, making it hard to learn a unified, generalizable spatial action representation.
 
 ---
 
 ### 2. Methods and innovations
-{: id="2-主要方法创新点-9"}
+{: id="2-主要方法创新点-10"}
 
 <div align="center">
   <img src="/images/vla/SpatialVLA-highlights.webp" alt="SpatialVLA overview: combining Ego3D position encoding with adaptive action grids, pretrained on 1.1 million real-robot trajectories, it achieves strong 3D spatial understanding, zero-shot generalization, and fast fine-tuning." width="1446" height="779" style="width: 100%;" loading="lazy" decoding="async" />
@@ -2582,7 +2760,7 @@ Classification errors are computed on the discrete translation, rotation, and gr
 ---
 
 ### 3. Results and findings
-{: id="3-核心结果发现-4"}
+{: id="3-核心结果发现-5"}
 
 <div align="center">
   <img src="/images/vla/SpatialVLA-zero-shot-eval.webp" alt="Real-robot evaluation: zero-shot tests on the WidowX platform covering language understanding, background and pose changes, and dynamic interference; SpatialVLA achieves the highest average success rate." width="1446" height="574" style="width: 100%;" loading="lazy" decoding="async" />
@@ -2616,17 +2794,17 @@ Classification errors are computed on the discrete translation, rotation, and gr
 ---
 
 ### 4. Limitations
-{: id="4-局限性-3"}
+{: id="4-局限性-4"}
 - **Long-horizon tasks**: Although the model performs well in short-horizon closed-loop control, its single-frame-plus-history-token design limits gains on tasks that require long-term memory and multi-stage planning (such as LIBERO-Long). A longer-lasting history-aware layer needs to be developed.
 - **Scaling to high-dimensional actions is hard**: The current Gaussian-fit design targets single-arm 7-DoF actions. Extending to high-DoF tasks such as bimanual cooperation and dexterous manipulation would make the number of grid combinations grow exponentially, so a more efficient shared spatial grid or an implicit generative decoding mechanism is needed.
 <span id="527-harness-vla-2026-5-27-harness-vla" class="vla-anchor-alias" aria-hidden="true"></span>
 
-## 27. Harness VLA (2026)
+## 28. Harness VLA (2026)
 {: id="5-27-harness-vla"}
 📄 **Paper**: https://arxiv.org/abs/2607.08448
 
 ### Key takeaways
-{: id="精华-12"}
+{: id="精华-13"}
 
 - **Capability asymmetry and decoupled control**: The paper reveals that end-to-end vision-language-action (VLA) models are extremely strong at local action prediction in contact-rich phases, but extremely fragile in language understanding, long-horizon planning, and spatial transport. The frozen pretrained VLA is encapsulated as a single "contact primitive" (`VLA_ACT`), while non-contact operations are coordinated entirely by deterministic analytic primitives and a high-level agentic planner.
 - **A physical REPL closed-loop harness**: Builds a closed-loop agentic harness that abstracts robot control into an interactive interface similar to a software REPL. Combined with real-time RGB-D depth re-binding and sensor feedback, a high-level LLM/VLM can call primitives in structured JSON and carry out dynamic trial and error and resets.
@@ -2636,7 +2814,7 @@ Classification errors are computed on the discrete translation, rotation, and gr
 ---
 
 ### 1. Background and problem
-{: id="1-研究背景问题-10"}
+{: id="1-研究背景问题-11"}
 
 In recent years, end-to-end vision-language-action (VLA) models (such as OpenVLA, $\pi_0$, and GR00T) have made significant progress in imitation learning and complex contact-rich actions. However, the performance of such monolithic VLA models deteriorates sharply under real-world deployment perturbations, such as redirection of natural-language instructions (task redirection), swapping of object positions (position swap), or out-of-distribution (OOD) scenarios. The root cause is that the language-understanding channel of a VLA often degrades into a weak condition during end-to-end training. The model tends to blindly memorize the visual-motion trajectories of the training set and lacks high-level semantic binding and spatial transport control.
 
@@ -2647,7 +2825,7 @@ On the other hand, although LLM-based Code-as-Policies and agent tool-calling fr
 ---
 
 ### 2. Methods and innovations
-{: id="2-主要方法创新点-10"}
+{: id="2-主要方法创新点-11"}
 
 Harness VLA proposes an asymmetric layered architecture that confines the frozen VLA to a contact-rich primitive called by an agent, and hands control to an LLM/VLM-driven agentic planner and a unified primitive library, supplemented by a two-layer memory system.
 
@@ -2702,7 +2880,7 @@ The planner treats `VLA_ACT` as a local primitive that can be re-posed and retri
 ---
 
 ### 3. Results and findings
-{: id="3-核心结果发现-5"}
+{: id="3-核心结果发现-6"}
 
 <div align="center">
   <img src="/images/vla/HarnessVLA-libero-pro.webp" alt="LIBERO-Pro: out-of-distribution terminal states and behavioral differences between an end-to-end VLA and Harness VLA" width="1320" height="548" style="width: 100%;" loading="lazy" decoding="async" />
@@ -2732,20 +2910,20 @@ The planner treats `VLA_ACT` as a local primitive that can be re-posed and retri
 ---
 
 ### 4. Limitations
-{: id="4-局限性-4"}
+{: id="4-局限性-5"}
 
 1. **Reliance on the inference latency of the high-level VLM/LLM**: The closed-loop REPL mode depends on closed-loop inference and decisions by a large high-level model, so in extremely dynamic scenes that need millisecond-level, high-frequency (>50 Hz) obstacle avoidance or real-time continuous feedback it is still limited by API response latency.
 2. **The bootstrapping stage requires a trial-and-error budget**: Building task-specific and global memory presupposes that `RESET` is allowed on the reference seed task and that a certain amount of independent exploration time is available.
 <span id="528-turbovla-2026-5-28-turbovla" class="vla-anchor-alias" aria-hidden="true"></span>
 
-## 28. TurboVLA (2026)
+## 29. TurboVLA (2026)
 {: id="5-28-turbovla"}
 ——A real-time vision-language-action model: 32 Hz control and under 1 GB of GPU memory on an RTX 4090
 
 📄 **Paper**: https://arxiv.org/abs/2607.27205
 
 ### Key takeaways
-{: id="精华-13"}
+{: id="精华-14"}
 
 - Traditional VLA models (such as OpenVLA and $\pi_{0.5}$) generally use an LLM with hundreds of millions to billions of parameters as the core ($V \to L \to A$), so each control inference carries high compute and GPU memory overhead, making real-time high-frequency control hard to meet.
 - TurboVLA reworks this paradigm with a direct vision-language-to-action mapping ($V+L \to A$): a lightweight BERT extracts instruction semantics, and a 6-layer bidirectional vision-language interaction module fuses image and text features directly.
@@ -2756,7 +2934,7 @@ The planner treats `VLA_ACT` as a local primitive that can be re-posed and retri
 ---
 
 ### 1. Background and problem
-{: id="1-研究背景问题-11"}
+{: id="1-研究背景问题-12"}
 
 - **Computational bottleneck of traditional LLM-centric VLAs**: Current robot control policies based on vision-language-action (VLA) models (such as RT-2, OpenVLA, $\pi_0$, and $\pi_{0.5}$) generally place a large language model (LLM) at the core of perception and control (the $V \to L \to A$ path). Visual observations are mapped into the LLM's token space, concatenated with the instruction, and processed by an LLM with billions of parameters to generate actions.
 - **High latency and heavy resource dependence make edge deployment difficult**: Even for non-autoregressive models with an independent action expert (such as $\pi_{0.5}$), the visual and instruction features still have to pass through a huge LLM backbone, with inference latency typically 80-200 ms and GPU memory requirements as high as 8-16 GB. This limits the control update rate (usually only about 10 Hz) and rules out deployment on compute-constrained edge devices or consumer-grade graphics cards.
@@ -2765,7 +2943,7 @@ The planner treats `VLA_ACT` as a local primitive that can be re-posed and retri
 ---
 
 ### 2. Methods and innovations
-{: id="2-主要方法创新点-11"}
+{: id="2-主要方法创新点-12"}
 
 <div align="center">
   <img src="/images/vla/TurboVLA-vs-LLMcentric-VLA.webp" alt="Figure 1: Comparison of the traditional LLM-centric VLA architecture (left) and TurboVLA's direct language-interaction architecture (right), and the LIBERO performance-latency frontier" width="1122" height="745" style="width: 100%;" loading="lazy" decoding="async" />
@@ -2847,7 +3025,7 @@ Training uses an $\ell_1$ loss under behavior cloning, with no auxiliary languag
 ---
 
 ### 3. Results and findings
-{: id="3-核心结果发现-6"}
+{: id="3-核心结果发现-7"}
 
 <div align="center">
   <img src="/images/vla/TurboVLA-realworld-evaluation.webp" alt="Figure 4: Real-world evaluation scenarios and experimental success rates with the AgileX Piper robot arm" width="1118" height="533" style="width: 100%;" loading="lazy" decoding="async" />
@@ -2865,20 +3043,20 @@ Training uses an $\ell_1$ loss under behavior cloning, with no auxiliary languag
 ---
 
 ### 4. Limitations
-{: id="4-局限性-5"}
+{: id="4-局限性-6"}
 
 - **No high-level task planning**: TurboVLA is designed specifically for concrete execution-level instructions. With the LLM removed, it loses open-ended commonsense reasoning and long-horizon high-level task decomposition.
 - **Limited complex cross-modal reasoning**: For complex tasks that need multi-step implicit reasoning (such as "find the bottle opener first and then open the leftmost drink bottle"), a large upstream language model is still needed for high-level planning and for outputting subgoal instructions, combined with TurboVLA's efficient execution path.
 <span id="529-zr-0-2026-5-29-zr-0" class="vla-anchor-alias" aria-hidden="true"></span>
 
-## 29. ZR-0 (2026)
+## 30. ZR-0 (2026)
 {: id="5-29-zr-0"}
 ——A 2.6B end-to-end VLA model based on dense Embodied Chain-of-Thought (ECoT) supervision and cross-embodiment decoupling of reasoning and execution
 
 📄 **Paper**: https://arxiv.org/abs/2606.30552
 
 ### Key takeaways
-{: id="精华-14"}
+{: id="精华-15"}
 
 1. **Cross-embodiment alignment**: Addressing the heterogeneous low-level states and action spaces of single-arm, bimanual, and humanoid robots, ZR-0 points out that high-level cognitive processes such as object recognition, scene perception, and subtask decomposition are highly shared across embodiments, and proposes using dense embodied chain-of-thought (Dense ECoT) as the supervision signal to achieve cross-embodiment semantic alignment.
 2. **System 1 / System 2 dual-stream architecture with a zero-latency bypass at inference**: System 2 (Qwen3-VL-2B) learns rich physical-world commonsense and ECoT reasoning during training; System 1 (a DiT action expert) predicts continuous action chunks through flow matching. A dedicated attention mask lets the action expert interact only with the prompt features. **Autoregressive generation of ECoT text is skipped entirely at inference**, balancing high-level reasoning generalization with high-frequency real-time control.
@@ -2889,7 +3067,7 @@ Training uses an $\ell_1$ loss under behavior cloning, with no auxiliary languag
 ---
 
 ### 1. Background and problem
-{: id="1-研究背景问题-12"}
+{: id="1-研究背景问题-13"}
 
 - **Heterogeneity dilemma in cross-embodiment transfer**: The core obstacle to building a universal embodied manipulation policy is cross-embodiment generalization. Robot platforms differ fundamentally in manipulator degrees of freedom (6-DoF vs 7-DoF), control interface (joint angles vs end-effector pose), chassis type (fixed base vs mobile base), and sensor configuration. Traditional zero-padding or semantic-dimension mapping stays at the format level and cannot make the model learn deep semantic features that transfer across hardware.
 - **Shared high-level cognition vs. specific low-level actions**: Although low-level execution details vary across hardware, the **high-level cognitive decision loop** that humans and robots go through when performing manipulation tasks is common (for example, whether the arm is 6-DoF or 7-DoF, picking up a cup from a table requires the logical progression "identify the cup position $\to$ plan an approach path $\to$ align the gripper $\to$ close the gripper").
@@ -2898,7 +3076,7 @@ Training uses an $\ell_1$ loss under behavior cloning, with no auxiliary languag
 ---
 
 ### 2. Methods and innovations
-{: id="2-主要方法创新点-12"}
+{: id="2-主要方法创新点-13"}
 
 <div align="center">
   <img src="/images/vla/ZR-0-framework.webp" alt="Figure 1: ZR-0 overall architecture and dual-stream training process. During training, the System 2 VLM receives multimodal input and generates structured ECoT supervised by next-token prediction; the System 1 DiT action expert predicts continuous action chunks through flow matching, and a cross-attention mask ensures that it relies only on the input prompt features." width="1118" height="621" style="width: 100%;" loading="lazy" decoding="async" />
@@ -2944,7 +3122,7 @@ Here, the flow-matching timestep $\tau \sim \text{Beta}(1.5, 1.0)$ gives greater
 ---
 
 ### 3. Results and findings
-{: id="3-核心结果发现-7"}
+{: id="3-核心结果发现-8"}
 
 <div align="center">
   <img src="/images/vla/ZR-0-realworld-tasks.webp" alt="Figure 2: Real-world multi-task evaluation setup with an xArm robot arm (covering instruction following, color recognition, long-horizon planning, spatial reasoning, and OCR semantic understanding)" width="1118" height="541" style="width: 100%;" loading="lazy" decoding="async" />
@@ -2963,20 +3141,20 @@ Here, the flow-matching timestep $\tau \sim \text{Beta}(1.5, 1.0)$ gives greater
 ---
 
 ### 4. Limitations
-{: id="4-局限性-6"}
+{: id="4-局限性-7"}
 
 1. **Dependence on offline automatic annotation quality**: The ProcCorpus-60M dataset relies on upstream large models to generate ECoT pseudo-labels, and labeling noise (such as bounding-box drift under complex occlusion) may affect the purity of the intermediate representation.
 2. **One-way feedback and no dynamic reflection at test time**: Because the inference stage skips autoregressive ECoT generation, the model cannot output text self-corrections or perform language-based reflective replanning in real time during execution.
 <span id="530-robottt-2026-5-30-robottt" class="vla-anchor-alias" aria-hidden="true"></span>
 
-## 30. RoboTTT (2026)
+## 31. RoboTTT (2026)
 {: id="5-30-robottt"}
 ——Extending the attention context of embodied policies to 8K timesteps with test-time training (TTT) vision-language-action models
 
 📄 **Paper**: https://arxiv.org/abs/2607.15275
 
 ### Key takeaways
-{: id="精华-15"}
+{: id="精华-16"}
 
 * Test-time training (TTT), used to extend long context in language models, is successfully introduced into embodied vision-language-action (VLA) policies, increasing the historical context length of action control by three orders of magnitude to 8K timesteps (the corresponding duration depends on the input sampling frequency).
 * Gradient descent dynamically updates fast weights as a recurrent state at test time, letting the policy implicitly remember a long history while inference compute stays constant ($$O(1)$$ in the context length).
@@ -2987,7 +3165,7 @@ Here, the flow-matching timestep $\tau \sim \text{Beta}(1.5, 1.0)$ gives greater
 ---
 
 ### 1. Background and problem
-{: id="1-研究背景问题-13"}
+{: id="1-研究背景问题-14"}
 
 * **Core problem and motivation**: Most existing mainstream robot foundation models (such as GR00T-N1.7 and OpenVLA) rely only on a single frame or very short observation histories (usually 2-8 frames), and cannot build a long-term control context in multi-stage complex tasks lasting several minutes. Yet a long visual-action context is crucial for one-shot imitation from video demonstrations, online adaptive error correction from the deployment history, and long-horizon manipulation.
 * **Technical bottleneck**: With long visual-action contexts, traditional full attention faces expensive KV cache memory and compute as the sequence length grows, while linear recurrent structures such as RNNs or Gated DeltaNet lack the expressive power to fit visual-action streams of thousands of high-dimensional steps.
@@ -2996,7 +3174,7 @@ Here, the flow-matching timestep $\tau \sim \text{Beta}(1.5, 1.0)$ gives greater
 ---
 
 ### 2. Methods and innovations
-{: id="2-主要方法创新点-13"}
+{: id="2-主要方法创新点-14"}
 
 <div align="center">
   <img src="/images/vla/RoboTTT-architecture.webp" alt="RoboTTT overall architecture, sequence training, and inference process" width="1328" height="716" style="width: 100%;" loading="lazy" decoding="async" />
@@ -3047,7 +3225,7 @@ Initializing $$\alpha \approx 0.001$$ lets the model transition smoothly in the 
 ---
 
 ### 3. Results and findings
-{: id="3-核心结果发现-8"}
+{: id="3-核心结果发现-9"}
 
 <div align="center">
   <img src="/images/vla/RoboTTT-context-scaling.webp" alt="Scaling curve of pretraining context length and benchmark comparison on long-horizon assembly tasks" width="1333" height="765" style="width: 100%;" loading="lazy" decoding="async" />
@@ -3064,20 +3242,20 @@ Initializing $$\alpha \approx 0.001$$ lets the model transition smoothly in the 
 ---
 
 ### 4. Limitations
-{: id="4-局限性-7"}
+{: id="4-局限性-8"}
 
 * Pretraining on 8K-level long context sequences places high demands on high-quality continuous motion data and requires substantial computing resources during training.
 * The fast-weight update relies on an auxiliary MSE-based objective. Its representation stability and generalization limits under extreme environmental changes (such as large lighting changes or violent camera shaking) remain to be explored.
 <span id="531-s-vla-2026-5-31-s-vla" class="vla-anchor-alias" aria-hidden="true"></span>
 
-## 31. S²-VLA (2026)
+## 32. S²-VLA (2026)
 {: id="5-31-s-vla"}
 ——A state-space-guided, dynamically adaptive attention vision-language-action model: overcoming cumulative error in long-horizon embodied control
 
 📄 **Paper**: https://arxiv.org/abs/2606.27872
 
 ### Key takeaways
-{: id="精华-16"}
+{: id="精华-17"}
 
 1. **Breaking the static-fusion bottleneck**: To solve the compounding error that fixed, static fusion weights cause in traditional VLAs on long, multi-step tasks, it proposes the first long-horizon control framework based on **state-space-guided adaptive attention (SSGAA)**.
 2. **Belief state tracking**: The policy maintains a compact internal belief state $b_t$, using a lightweight GRU to recursively encode historical action-perception pairs and embodiment feedback. Learned in a self-supervised way within end-to-end action prediction, with no stage labels, it perceives the macro execution stage of the task (approach, grasp, align, place) and execution deviations.
@@ -3088,7 +3266,7 @@ Initializing $$\alpha \approx 0.001$$ lets the model transition smoothly in the 
 ---
 
 ### 1. Background and problem
-{: id="1-研究背景问题-14"}
+{: id="1-研究背景问题-15"}
 
 - **Error accumulation and collapse in long-horizon tasks**: Existing vision-language-action (VLA) models perform well on single-step, short-horizon tasks, but on long-horizon manipulation tasks that need continuous multi-step reasoning (such as "put the cream cheese box and the butter into the basket in sequence"), their success rate often drops sharply. The root cause is that small deviations in early decisions keep propagating and amplifying along the long chain of actions.
 - **Inherent limitations of static multimodal fusion**: Mainstream VLA models combine visual, language, and historical action features with fixed static weights or a single attention bottleneck. Yet the information needs differ fundamentally across the stages of real physical manipulation:
@@ -3100,7 +3278,7 @@ Initializing $$\alpha \approx 0.001$$ lets the model transition smoothly in the 
 ---
 
 ### 2. Methods and innovations
-{: id="2-主要方法创新点-14"}
+{: id="2-主要方法创新点-15"}
 
 <div align="center">
   <img src="/images/vla/S2-VLA-concept.webp" alt="Figure 1: Evolution of attention across stages in long-horizon control: traditional static-fusion VLA (left) versus S²-VLA with state-space-guided adaptive attention (right)" width="694" height="591" style="width: 100%;" loading="lazy" decoding="async" />
@@ -3153,7 +3331,7 @@ $$\hat{A}_{t:t+K-1} = \text{LN}(H^{(L_{\mathrm{out}})}) W_{\mathrm{out}}^\top + 
 ---
 
 ### 3. Results and findings
-{: id="3-核心结果发现-9"}
+{: id="3-核心结果发现-10"}
 
 <div align="center">
   <img src="/images/vla/S2-VLA-realworld.webp" alt="Figure 3: Real-world long-horizon control experiments with the ALOHA bimanual robot (including block pick-and-place, bimanual tableware handover, and stacking and sorting)" width="692" height="550" style="width: 100%;" loading="lazy" decoding="async" />
@@ -3176,14 +3354,14 @@ $$\hat{A}_{t:t+K-1} = \text{LN}(H^{(L_{\mathrm{out}})}) W_{\mathrm{out}}^\top + 
 ---
 
 ### 4. Limitations
-{: id="4-局限性-8"}
+{: id="4-局限性-9"}
 
 1. **Reliance on continuous proprioceptive input**: The recursive update of the belief state $b_t$ depends heavily on the robot's joint/end-effector feedback (proprioception). If a hardware sensor is lost or has severe latency jitter, the accuracy of state tracking may suffer.
 2. **Limited discrete high-level replanning**: The model focuses on adaptive attention adjustment at the execution level. In extreme situations such as irreversible damage to the environment (for example, the target object falling off the table), it still needs to be connected to an upstream large language model for high-level replanning.
 
 ---
 
-## 32. LingBot-VLA 2.0 (2026)
+## 33. LingBot-VLA 2.0 (2026)
 {: id="5-32-lingbot-vla-20-2026"}
 
 *From Foundation to Application: Improving VLA Models in Practice* · [Paper](https://arxiv.org/abs/2607.06403) · [Project and code](https://github.com/robbyant/lingbot-vla-v2)
@@ -3241,7 +3419,7 @@ The cross-embodiment results here are still comparisons under specific platforms
 
 ---
 
-## 33. Τ₀-VLA (2026)
+## 34. τ₀-VLA (2026)
 {: id="5-33-tau0-vla-2026"}
 
 *$\tau_0$-VLA: a Hierarchical Robot Foundation Model with World-Model-Guided Test-Time Computation* · [Paper](https://arxiv.org/abs/2608.16885) · [Project](https://tau0-vla.github.io/)
@@ -3285,7 +3463,7 @@ High-level world-model prediction, candidate search, and reflection increase dec
 
 ---
 
-## 34. ActionPiece (2026)
+## 35. ActionPiece (2026)
 {: id="5-34-actionpiece-2026"}
 
 *ActionPiece: Rethinking Action Tokenization for Autoregressive Vision-Language-Action Models* · [Paper](https://arxiv.org/abs/2609.18487) · [Project](https://deepcybo-physai.github.io/ActionPiece/)
@@ -3340,7 +3518,7 @@ The results mainly concern **discrete autoregressive action representations**, a
 
 ---
 
-## 35. Real-Time EXPO-FT (2026)
+## 36. Real-Time EXPO-FT (2026)
 {: id="5-35-real-time-expo-ft-2026"}
 
 *Reinforcement Learning for Real-Time Vision-Language-Action Policies* · [Paper](https://arxiv.org/abs/2609.18207) · [Project](https://pd-perry.github.io/real-time-expo-ft/)
@@ -3390,7 +3568,7 @@ These four tasks emphasize fast response and are not yet representative of long-
 
 ---
 
-## 36. Bee (2026)
+## 37. Bee (2026)
 {: id="5-36-bee-2026"}
 
 *Bee: Intervention-Adaptive Real-World Reinforcement Learning with Vision-Language-Action Models* · [Paper](https://arxiv.org/abs/2609.27450)
@@ -3438,7 +3616,7 @@ The roughly 20 pre-collected human correction clips and human takeovers during t
 
 ---
 
-## 37. ACE-Brain-0.5 (2026)
+## 38. ACE-Brain-0.5 (2026)
 {: id="5-37-ace-brain-05-2026"}
 
 From action generation toward a unified framework for perception, planning, execution, and evaluation
@@ -3446,7 +3624,7 @@ From action generation toward a unified framework for perception, planning, exec
 📄 **Paper**: [arXiv:2607.04426](https://arxiv.org/abs/2607.04426) · [Project](https://daxiaorobotics.github.io/ACE-Brain-0.5/) · [Official repository](https://github.com/DAXIAORobotics/ACE-Brain-0.5) · [Model weights](https://huggingface.co/ACERobotics/ACE-Brain-0.5-8B)
 
 ### Key takeaways
-{: id="精华-17"}
+{: id="精华-18"}
 
 ACE-Brain-0.5 explores how shared embodied representations can support spatial understanding, task planning, action generation, and execution evaluation, including whether behavior is making progress toward a goal.
 The transferable idea behind SSR+ is to train task capabilities separately, merge their parameters, and then calibrate output interfaces with a small amount of mixed fine-tuning to reduce conflicts among coordinate, action, and progress supervision.
@@ -3457,7 +3635,7 @@ Different experiments use the unified model, a navigation specialist, or separat
 ---
 
 ### 1. Background and research question
-{: id="1-研究背景问题-15"}
+{: id="1-研究背景问题-16"}
 
 End-to-end policies can predict the next control action, but spatial grounding, long-horizon task decomposition, and failure assessment often reside in separate modules. Tool-orchestrated robot systems can organize these capabilities without necessarily sharing one representation.
 Building on the spatial capabilities of ACE-Brain-0, ACE-Brain-0.5 studies how perception, planning, action, and evaluation can connect to a shared embodied backbone and improve using execution experience.
@@ -3466,7 +3644,7 @@ It is useful to read this work alongside {% include content-link.html path='/VLA
 ---
 
 ### 2. Main method and contributions
-{: id="2-主要方法创新点-15"}
+{: id="2-主要方法创新点-16"}
 
 #### Shared semantic backbone and fast action pathway
 {: id="共享语义骨干与快速动作通路"}
@@ -3544,7 +3722,7 @@ These diagnostic metadata construct offline supervision and are not provided to 
 ---
 
 ### 3. Main results and findings
-{: id="3-核心结果发现-10"}
+{: id="3-核心结果发现-11"}
 
 #### Read scores by model variant and training configuration
 {: id="按模型变体和训练设置读成绩"}
@@ -3588,14 +3766,14 @@ This ablation supports corrective data expansion as a way to reduce compounding 
 ---
 
 ### 4. Limitations
-{: id="4-局限性-9"}
+{: id="4-局限性-10"}
 
 Task variants, manipulation fine-tuning configurations, and the appendix's 2B implementation require separate interpretation. The results do not establish that one fixed 8B checkpoint retains all capabilities simultaneously in long-horizon real-robot tasks; the interface-calibration explanation for SSR+ also needs more complete stage-wise ablations and cost reporting.
 External-memory updates and oracle-assisted offline retraining have different requirements. As checked on 2026-10-19, the official GitHub root mainly contains README and assets; model weights are linked, but complete reproduction of training, action control, and evaluation remains limited.
 
 ---
 
-## 38. DreamZero / Isaac GR00T 2 (2026)
+## 39. DreamZero / Isaac GR00T 2 (2026)
 {: id="38-dreamzero-2026"}
 
 *World Action Models are Zero-shot Policies* · [Paper](https://arxiv.org/abs/2602.15922) · [Project](https://dreamzero0.github.io/) · [NVIDIA: What is a world action model](https://www.nvidia.com/en-gb/glossary/world-action-model/)
@@ -3635,7 +3813,7 @@ NVIDIA's claims that GR00T 2 succeeds on new tasks in new environments more than
 
 ---
 
-## 39. Cosmos Policy (2026)
+## 40. Cosmos Policy (2026)
 {: id="39-cosmos-policy-2026"}
 
 *Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning* · ICLR 2026 · [Paper](https://arxiv.org/abs/2601.16163) · [Project](https://research.nvidia.com/labs/dir/cosmos-policy/)
@@ -3666,5 +3844,234 @@ Video generation models have learned spatio-temporal dynamics from huge amounts 
 {: id="局限与启示-6"}
 
 With planning enabled each action chunk takes about 5 seconds and best-of-N relies on several GPUs in parallel, which rules out dynamic tasks. Accurate world-model prediction outside the demonstration distribution needs substantial rollout data, and planning is a single layer of best-of-N search. LIBERO is close to saturation, so the gap between 98.5% and roughly 97% means little; the few-shot RoboCasa result and the real-robot planning ablation are more convincing. The work shows that "video model as policy" works without an added action head and gives value-guided test-time search a unified interface; see the previous section for how it differs from [DreamZero](#38-dreamzero-2026).
+
+---
+
+## 41. Web-VLA (2026)
+{: id="41-web-vla-2026"}
+
+*Which hand movements in third-person video can teach a robot?*
+
+📄 **Paper**: [arXiv:2612.25745](https://arxiv.org/abs/2612.25745) · [Project page](https://fffstrong.github.io/Web-VLA/)
+
+### Key takeaways
+{: id="精华-19"}
+
+A bystander filming someone folding a towel records both hand motion and camera motion. Web-VLA expresses the future wrist trajectory in the current camera frame, then uses it to train the same action predictor that controls the robot. The clearest evidence comes from a comparison with the training budget held fixed. Including third-person video raised success in randomized RoboTwin 2.0 environments by **7.96 percentage points**.
+
+---
+
+### 1. Background and problem
+{: id="1-研究背景问题-17"}
+
+Teleoperation records joint commands directly, but collecting demonstrations across the range of objects and scenes found online is difficult. Human hands and grippers have different degrees of freedom, and the camera may move. How can a policy learn from action labels extracted from these videos?
+
+---
+
+### 2. Methods and innovations
+{: id="2-主要方法创新点-17"}
+
+<div align="center">
+  <img src="/images/vla/Web-VLA-policy.webp" alt="The Web-VLA vision-language backbone, action interfaces, and shared diffusion network" width="100%" />
+<figcaption>Figure 5 in the paper. The left side encodes images and the task. On the right, the action expert uses the interface type and valid dimensions to predict actions.</figcaption>
+</div>
+
+**How can a hand and a robot arm share a predictor?** PaliGemma-2 3B reads camera images and a prompt specifying the task, robot type, frame rate, and viewpoint. A dedicated token summarizes this information. A shared DiT action expert receives that token, an encoding of the control interface, a 212-dimensional state, and a noisy action chunk. It predicts 192 noise components per step. Separate slots represent the human hand, arm joints, end-effector pose, and gripper. Each example supervises only the slots it defines.
+
+> Consider three dimensions for finger flexion, arm joint angle, and gripper opening. The mask for human video is (1, 0, 0). For joint-controlled demonstrations with a gripper it is (0, 1, 1). A zero in the unused gripper slot of a human video therefore gives the model no instruction to close the gripper.
+
+Equation (2) uses a mask M to select valid action dimensions and time steps. It divides the denoising error by the number of valid elements. Here ε is the true noise and ε̂ is the network prediction.
+
+$$
+\mathcal L_{\mathrm{diff}} =
+\mathbb E \left[ \frac{\lVert M \odot (\hat\epsilon - \epsilon) \rVert_2^2}{\lVert M \rVert_1} \right].
+$$
+
+<div align="center">
+  <img src="/images/vla/Web-VLA-video.webp" alt="Filtering web videos, segmenting actions, and reconstructing hands in 3D" width="100%" />
+<figcaption>Figure 2 in the paper. Semantic labels identify the task, and 3D reconstruction recovers hand motion. Together they determine whether a clip is suitable for training.</figcaption>
+</div>
+
+**Extracting action labels.** The authors selected about 85,200 hours of manipulation clips from roughly 1.5 million hours of video. Third-person views account for 63.5%. For each clip, the system estimates camera poses and 3D hand poses. It transforms future wrist poses into the current camera frame, computes incremental translations and rotations, and adds finger joint angles. A mask excludes unreliable labels caused by occlusion.
+
+> Imagine someone holding a towel still on a table while the camera moves 10 cm to the right. In successive camera frames the hand appears to move 10 cm left. Expressing both observations in the initial frame gives zero displacement if the pose estimates are accurate.
+
+**Transferring from hands to robots.** Stage one uses only actions from web videos. Stage two mixes first-person human videos (30%), real robot trajectories (40%), simulated trajectories (20%), and replay from stage one (10%). Stage three retrieves clips similar to the target task. Astra uses validation performance to search hierarchically over data mixtures. The final RoboTwin fine-tuning uses only Clean demonstrations. At deployment, 20 DDIM steps produce 50 actions. The robot executes the first 16 before observing again.
+
+---
+
+### 3. Results and findings
+{: id="3-核心结果发现-12"}
+
+Under RoboTwin 2.0’s Clean-to-Random (C2R) protocol, each task has 50 Clean demonstrations. Testing randomizes the background, lighting, distractors, and initial poses. Table 2 of the paper reports mean success in the Random environment across 50 tasks with 100 trials each.
+
+| Training condition | Success | Comparison |
+|---|---:|---|
+| First-person web video only for pretraining and replay during mixed training | 57.06% | Fixed training budget, mixture search off |
+| Add third-person video, keep search off | 65.02% | Gain of 7.96 percentage points over the previous row |
+| Enable search and remove web video replay from Stage 2 | 68.44% | Compare with the full model to isolate replay |
+| Full model | **76.22%** | Replay adds 7.78 percentage points |
+
+The real-world trials varied one factor at a time, either the object instance, tabletop texture, or lighting. In Table 1, the dual-gripper PiPER averaged **67.0%** over five tasks, compared with 53.3% for π₀.5. On three tasks with two dexterous Sharpa hands, the averages were **56.7%** and 38.9%. The advantage varied by task. Under changed lighting, PiPER stacked blocks successfully in 45% of trials, below the 50% for π₀.5.
+
+---
+
+### 4. Limitations
+{: id="4-局限性-11"}
+
+Removing third-person footage also reduces the corpus to about 31,000 hours. The experiment cannot separate the effect of viewpoint from that of greater object and scene diversity. Each real-world task still used 50 or 100 teleoperated demonstrations, so the evidence concerns transfer after pretraining.
+
+---
+
+## 42. DirectAct (2026)
+{: id="42-directact-2026"}
+
+*When does predicting an entire action chunk at once lead to the wrong choice of route?*
+
+📄 **Paper**: [arXiv:2612.29037](https://arxiv.org/abs/2612.29037) · [Code](https://github.com/iPPLab/DirectAct)
+
+### Key takeaways
+{: id="精华-20"}
+
+Both methods call the action expert once. On RoboTwin, cutting ten-step flow matching to a single step yields 79.06% success. Training the same architecture to predict entire action chunks directly from expert demonstrations yields **91.03%**. The difference lies in what the network learns to predict. A tougher test of direct regression arises when either hand could complete the task from the same initial view.
+
+---
+
+### 1. Background and problem
+{: id="1-研究背景问题-18"}
+
+Flow-matching policies usually start from random noise and refine actions through repeated velocity predictions. Given an image and instruction, could the same action expert produce a future sequence in one pass? How much time would that save, and what might the policy lose?
+
+---
+
+### 2. Methods and innovations
+{: id="2-主要方法创新点-18"}
+
+<div align="center">
+  <img src="/images/vla/DirectAct-overview.webp" alt="Iterative flow matching and single-pass DirectAct, with success rates and action expert latency in three settings" width="100%" />
+<figcaption>Figure 1 in the paper. The left panel compares how each method generates an action chunk. The lower right measures only the action expert. Table 7 reports full policy latency including visual encoding.</figcaption>
+</div>
+
+**Preserving the conditioning inputs.** Fast-WAM encodes the current view with a video backbone and retains the video prediction loss during training. A second VLA based on π₀.5 uses PaliGemma to encode images and language. Both pass attention keys and values from each layer to the action expert, so each planning cycle encodes the observation only once.
+
+**Predicting actions directly.** The authors zero out the projected action content vectors and keep the positional encodings, so each position still identifies a future step. Generation time stays at zero while the visual and language conditions c vary with the scene. For a demonstrated action chunk A, Equation (4) gives the following objective.
+
+$$
+\hat A = f_\theta(0,0,c), \qquad
+\mathcal L = \mathbb E \left[\operatorname{Huber}\nolimits_{\delta=1}(\hat A-A)\right].
+$$
+
+The two zeros represent action content and generation time. The Huber loss is quadratic for small errors and grows linearly for large ones. Training averages the loss over valid action dimensions and time steps.
+
+> On LIBERO the policy predicts 10 actions and executes five in a row. Ten-step flow matching calls the expert 10 times to generate those actions. DirectAct generates all 10 in one call. Both check the camera again after action five, so the savings come from action generation.
+
+**Testing route selection.** Across five bimanual tasks, the authors held the demonstration count and the overall ratio of routes A and B fixed. For block stacking, route A uses the left arm to grasp the block and route B uses the right. When demonstrations repeat one route per scene, the image can identify the appropriate hand. When both routes appear for the same scene, a dimension-wise compromise may leave both hands short of the block.
+
+<div align="center">
+  <img src="/images/vla/DirectAct-routes.webp" alt="Distance from predicted actions to two expert routes and success rates for block stacking and bread placement" width="100%" />
+<figcaption>Figure 5 in the paper. Compare the orange distributions in groups 4 and 5. For block stacking, showing both routes in the same scene moves predictions toward their midpoint. The effect is much smaller for bread placement, where only the placement order changes.</figcaption>
+</div>
+
+---
+
+### 3. Results and findings
+{: id="3-核心结果发现-13"}
+
+Tables 1, 2, 6, and 7 give closed-loop success and end-to-end policy latency under matched conditions. The authors timed single-sample inference on an A100 in simulation and an RTX 5090 on hardware.
+
+| Model and task | Ten-step flow matching | DirectAct | Full policy latency |
+|---|---:|---:|---:|
+| Fast-WAM, mean across both RoboTwin domains | 91.26% | 91.03% | 144.30 → 72.79 ms |
+| π-style VLA, mean across four LIBERO suites | 93.48% | 94.15% | 79.24 → 66.41 ms |
+| Fast-WAM, four physical Franka tasks | 89.5% | 88.5% | 87.63 → 44.90 ms |
+
+**Where the policy spends time matters.** On LIBERO, action expert latency fell from 26.18 ms to 3.38 ms, a 7.74× speedup. Including vision and language encoding reduced the overall speedup to **1.19×**. The main RoboTwin experiment trained on both Clean and Randomized trajectories. C2R uses only Clean demonstrations, so the scores come from different protocols.
+
+**Conflicting routes widen the gap.** In Table 4, with one route repeated per scene, DirectAct and ten-step flow matching achieved 84.14% and 84.90%. Showing each route once per scene changed the scores to **75.25% and 90.56%**. On the intervention subset in Table 5, executing the first 24 steps of either expert route before handing control to DirectAct raised success from 74.00% to 91.42%. This suggests analyzing initial route selection separately from execution.
+
+---
+
+### 4. Limitations
+{: id="4-局限性-12"}
+
+The multiple-route study covers five simulated Fast-WAM tasks, with block stacking accounting for much of the gap. Each physical task had only 50 trials. Similar averages can also conceal differences in precision. DirectAct succeeded in 41 cylinder insertions, while ten-step flow matching succeeded in all 50.
+
+---
+
+## 43. LIBERO-Belt / πΔ (2026)
+{: id="43-libero-belt-2026"}
+
+*How far does the target travel while the robot computes its next move?*
+
+📄 **Paper**: [arXiv:2612.25945](https://arxiv.org/abs/2612.25945)
+
+### Key takeaways
+{: id="精华-21"}
+
+At a belt speed of 0.25 m/s, an object moves **2 cm** during 80 ms of inference. LIBERO-Belt keeps the simulated world moving while the policy computes. It tests picking moving objects, dropping items into moving baskets, and repeating operations separately. The authors adapt π₀.5 with two frame differences and a faster inference procedure, then swap models and inference settings to measure each contribution.
+
+---
+
+### 1. Background and problem
+{: id="1-研究背景问题-19"}
+
+On a static tabletop, spending more time on inference barely changes the target position. On a conveyor, a single image gives little evidence of speed, and by the time the policy has computed an action, the target may have left the intended contact point. After a successful grasp, the robot must also infer from the scene whether to continue.
+
+---
+
+### 2. Methods and innovations
+{: id="2-主要方法创新点-19"}
+
+<div align="center">
+  <img src="/images/vla/LIBERO-Belt-policy.webp" alt="Two camera views, short- and long-window frame differences, low-rank adaptation, and two-step action sampling in πΔ" width="90%" />
+<figcaption>Figure E1 in the paper. A fixed camera supplies the current frame and two difference images. A wrist camera provides a close-up. The lower right compares the integration steps needed to generate an action chunk from noise.</figcaption>
+</div>
+
+**Measuring motion over two intervals.** πΔ subtracts the fixed-camera frames from two and eight steps ago from the current frame. At 25 Hz, the 80 ms window captures recent displacement and the 320 ms window reveals slower motion. SigLIP receives both differences and the current fixed and wrist views. PaliGemma reads the image features and instruction. The language model’s original weights stay frozen while rank-64 LoRA adapters, the vision encoder, and the action expert train. Two Euler steps generate 10 actions at inference.
+
+<div align="center">
+  <img src="/images/vla/LIBERO-Belt-tasks.webp" alt="Objects and baskets moving on a conveyor, repeated operations, and a pause during a trial" width="100%" />
+<figcaption>Figure 1 in the paper. On the left, either the object or the basket moves. On the right, the scene determines how many times to repeat the operation. The instruction gives no count.</figcaption>
+</div>
+
+**Separating response speed from repetition.** The training set contains 4,320 demonstrations. Single pick-and-place trials cover five speeds from 0.05 to 0.25 m/s, with additional tests above and below that range. Repeated tasks use one to three objects in training and up to four or five at test time. A separate test pauses the belt near the second object. To succeed, the robot must place each object in a different basket and keep it there for 20 consecutive frames.
+
+**Converting latency to control steps.** The simulation advances every 40 ms. Section 3.4 rounds measured inference latency ℓ up to a whole number of waiting steps k. The robot continues executing its previous action chunk while it waits.
+
+$$
+k = \max\left(1,\left\lceil \frac{\ell}{40\,\mathrm{ms}}\right\rceil\right).
+$$
+
+> Reducing inference time from 106.9 ms to 96.0 ms still leaves a three-step wait. At 69.9 ms the wait falls to two steps. On a belt moving at 0.25 m/s, the target now travels 2 cm between observation and action onset instead of 3 cm.
+
+<div align="center">
+  <img src="/images/vla/LIBERO-Belt-delay.webp" alt="Success rates as latency increases, belt speeds move outside the training range, and more repetitions are required" width="100%" />
+<figcaption>Figure 3 in the paper. Shading on the left indicates when a 10-step action chunk runs out. The middle and right panels test unseen belt speeds and additional repetitions.</figcaption>
+</div>
+
+**Can the robot run out of actions?** The protocol requests a new chunk every k steps. By the time it arrives, the first k steps are obsolete. A chunk of length H must therefore satisfy $$H \ge 2k$$ to cover the next wait. With H equal to 10 and k equal to 6, only four usable actions remain. The robot holds the last action for two more steps.
+
+---
+
+### 3. Results and findings
+{: id="3-核心结果发现-14"}
+
+Appendix Table E2 pairs each trained model with both inference configurations. The success rates below average ten simulation settings, including in-range tasks, unseen speeds, extra repetitions, and a mid-task pause.
+
+| Trained model | Default inference, 10 sampling steps | Accelerated inference, 2 sampling steps |
+|---|---:|---:|
+| Two-frame π₀.5 | 59.4% (101.0 ms) | 65.3% (59.5 ms) |
+| πΔ | 67.4% (106.9 ms) | **73.1%** (69.9 ms) |
+
+The **13.7 percentage point** gain from the upper left to the lower right has two parts. Accelerating inference with the same two-frame model adds 5.9 points. Switching to πΔ with accelerated inference adds another 7.8 points. This second change affects both the inputs and fine-tuning, so frame differences alone cannot explain the entire gain.
+
+**Physical conveyor trials.** The robot ran at 15 Hz with frame differences two and five steps apart. Each task had 18 trials at each of three speeds. πΔ picked moving objects in **34/54** trials and placed items in moving containers in **33/54**. Single-frame π₀.5 achieved 25/54 on each task. Fisher’s exact tests pooled by task gave p = 0.12 and 0.18, respectively. The sample is too small to establish an advantage. At the highest speed, single-frame π₀.5 succeeded more often on both tasks.
+
+---
+
+### 4. Limitations
+{: id="4-局限性-13"}
+
+Simulation assumes fixed inference latency and omits jitter between calls, sensor transmission delays, and actuator latency. The authors also selected the frame-difference windows using held-out test scenes. That choice may affect the reported extrapolation scores.
 
 ---

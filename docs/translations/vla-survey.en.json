@@ -1,10 +1,10 @@
 {
   "source": "_posts/research/2026-01-24-VLA-Survey.md",
   "translation": "_translations/en/research/VLA-Survey.md",
-  "reviewed_on": "2026-11-19",
-  "source_revision_date": "2026-10-24",
+  "reviewed_on": "2026-12-18",
+  "source_revision_date": "2026-12-17",
   "sections": {
-    "metadata": "1659eca6ab65dd4614887a77d7c815436e00a5dec8f9c4ff7daa0781f319fa31",
+    "metadata": "319fb18a6b6fd6706c4dbe23fa0de5796615515fccae7bf2601bdd0be7b26d38",
     "introduction": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "引言": "5f79adbce2431b75aa405c12c83237cee09e24cd86c6ecf2524d1bfff2cf56e3",
     "1. VLA核心技术体系": "2f1197b7cfd59b290f0b26a0fd882b3fc3a6bf618db5a6b14d7f8450b60e4579",
@@ -16,7 +16,7 @@
     "统一策略与层级系统": "bf2edb76b6e58d6a87a634be4e337593c2cd6d4cdb96dae9e5f68bad47fc5220",
     "1.3 VLA与传统机器人控制的区别": "d5aefdc015d3a2ddfdbdd48df6fff4710639b680d71826db9ca173f7786b415e",
     "1.4 VLA任务分类": "d6a118b67449b8a26332cf5755845b302ece5756514a0e6ff9de2aedbdd7df47",
-    "1.5 主流VLA模型横向对比汇总": "36bfb066a597ce57aa94c3f4f39fa4a37743fade03e2d7a708438d49486e4987",
+    "1.5 主流VLA模型横向对比汇总": "d07a46cae4df3c2d792fadaabc28cff8178a0e4a134e4fb66bb39432c167b193",
     "1.6 架构演进与发展趋势": "d3ee38d684987fb6e2492ff4c5bb7235c9e634fe9fa3b4ccb73e55febcfd7b7c",
     "技术演进的几条主线": "ab2e3ae39efadc3b0951ac99c326e7a5b70bfde798abe5451d6828236aa63ba5",
     "四类学习信号的分工": "6dceea4e2e9994d6905ab0bc31a8b22325655c0398a309387e57ddf31710ae09",
@@ -71,7 +71,7 @@
     "从基准分数到真实能力": "3c3aa199559d49599ca353c0f941263364ee677c24deacef5372be260cbfb43d",
     "4. VLA的应用场景": "090671a359aa6a80a80597a61d12fe486694a469409b2836eb360419e0736085",
     "从演示到可用：以仓储拣选为例": "5eb50253e0eb409f9ef769d47fe80486b422e1718f69530e555f84b3d740ea92",
-    "5. 论文精读": "ebdd315165cc5773269dbce6f019b488b1c6b025c40206b7a61edd0ed229e210",
+    "5. 论文精读": "4449663a271cd4df51514b329895f2c1e8c6140ff17d3d002edffd32a565d3ee",
     "6. 总结与展望": "46a0881a377d9a257777dd0d7a576158c8067c7f039b11eadf89c44dbdb11247",
     "7. 参考资料": "621671935b286e153b96e58d655e02f49c7b507faaddd0fcd479b8196e1b496c"
   }
