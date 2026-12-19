@@ -87,7 +87,7 @@ excerpt: "TERN and ATHENA push R2R-CE to 86%–88% with minimal training-free to
 
 **Problem.** Training-free agentic navigation often requires frequent model-environment turns to turn semantic plans into low-level motion, inflating token costs and relying on auxiliary detection, segmentation, or waypoint networks.
 
-**Method.** TERN separates semantic reasoning from geometric execution: one general-purpose VLM gathers 360-degree context in one turn (`observe4`) and picks visible floor targets in image space (`goto_pixel`), while a geometric executor grounds the pixel with depth and runs A* over a costmap. The VLM retains control over sensing timing, target selection, small adjustments, and stopping.
+**Method.** TERN separates semantic reasoning from geometric execution: one general-purpose VLM gathers surrounding context in one turn (`observe4`) and picks visible floor targets in image space (`goto_pixel`), while a geometric executor grounds the pixel with depth and runs A* over a costmap. The VLM retains control over sensing timing, target selection, small adjustments, and stopping.
 
 <div align="center">
 <img src="/images/vln/weekly-20261219-tern.webp" alt="TERN multi-view pixel selection tools and call-count comparison" width="100%" loading="lazy" decoding="async" />
@@ -103,9 +103,9 @@ excerpt: "TERN and ATHENA push R2R-CE to 86%–88% with minimal training-free to
 ### 4. ATHENA
 {: id="athena"}
 
-**A minimal two-tool harness tops six benchmarks and exposes 12-point config sensitivity.**
+**A minimal two-tool harness tops six benchmarks and confirms high config sensitivity.**
 
-**[Paper](https://arxiv.org/abs/2612.27944v1)** · Track: Embodied Agentic Navigation · Task-agnostic navigation harness · Six benchmarks including R2R-CE
+**[Paper](https://arxiv.org/abs/2612.27944v1)** · Track: Embodied Agentic Navigation · Task-agnostic navigation harness · 6 benchmarks including R2R-CE
 
 **Problem.** Existing agentic navigation harnesses often hard-code fixed workflows or task-specific modules, limiting reuse across instruction following, object search, and image-goal tasks while leaving extra components poorly ablated.
 
@@ -140,7 +140,7 @@ excerpt: "TERN and ATHENA push R2R-CE to 86%–88% with minimal training-free to
 
 **Evidence.** Evaluated zero-shot with cleared maps per episode, the same harness reaches 63.0% SR / 40.2 SPL (3.84 m geodesic NE) on R2R-CE OpenNav-100 and 58.0% SR / 24.8 SPL on 100 MP3D ObjectNav episodes. In sequential ObjectNav, the agent queried the retained atlas in all 89 episodes with prior maps and inspected stored keyframes in 81 of them.
 
-**Assessment.** Pairing MCP tool contracts with a reloadable SQLite scene database closely fits long-lived home robots. Because evaluations use 100-episode subsets in simulation only, scores are not directly comparable to full-split baselines.
+**Assessment.** Pairing MCP tool contracts with a reloadable SQLite scene database closely fits long-lived home robots. Because its R2R-CE and ObjectNav evaluations use hundred-episode subsets in simulation only, scores are not directly comparable to full-split baselines.
 
 **Next step.** Read closely. Review the open-source MCP tool schema and asynchronous keyframe indexing to assess extensions to dynamic or outdoor spaces.
 
@@ -152,18 +152,18 @@ excerpt: "TERN and ATHENA push R2R-CE to 86%–88% with minimal training-free to
 
 - **RAC-NavBench.** 32 indoor, outdoor, and mixed scenes covering 15.8 km of routes and three crowd loads; project page lists code and dataset links, with full release planned upon publication. [Project page](https://rac-nav.github.io/)
 - **CoEgoGuide.** 9.79 hours and 20.7 km of real outdoor guide-dog footage across three European cities pairing quadruped and human chest-camera views, with CoEgoNav and CoEgoQA. [Project page](https://ruipingl.github.io/CoEgoGuide/)
-- **NavMoments.** Open-world step-level VLM navigation benchmark with 10K+ questions and ~20K real frames annotated with layered traversability and occlusion masks, showing 6–110 s decision times across 16 VLMs. [Paper](https://arxiv.org/abs/2612.25045v1)
-- **IndoorUAV-v2 / Nav2Manip-Bench.** IndoorUAV-v2 builds 10,000 2DGS indoor scenes and 2.7M UAV-VLN tasks in UE5 (release planned, [Project page](https://valyentinee.github.io/IndoorUAV-v2/)); Nav2Manip-Bench benchmarks end-to-end cross-room navigation to physical grasping (release planned).
+- **NavMoments.** Open-world step-level VLM navigation benchmark with over 10,000 questions and 20,000 real frames annotated with layered traversability and occlusion masks, showing 6–110 s decision times across 16 VLMs. [Paper](https://arxiv.org/abs/2612.25045v1)
+- **IndoorUAV-v2 / Nav2Manip-Bench.** The former builds 10,000 2DGS indoor scenes and 2.7 million UAV-VLN tasks (release planned, [Project page](https://valyentinee.github.io/IndoorUAV-v2/)); the latter benchmarks cross-room navigation to physical grasping for VLNM (release planned).
 - **Alpaca / CapabilityBench / RUABench.** Alpaca open-sources a social navigation mobile platform and ROS 2 stack ([Project page](https://alpacarobot2026.github.io)); CapabilityBench releases 23 multi-day household scenarios ([Codebase](https://github.com/CognitiveAISystems/CapabilityBench)); RUABench binds physics simulation to wall-clock inference latency ([Project page](https://ruabench.github.io/)).
 
 ### Navigation highlights and Robot Use Agent developments
 {: id="rua-developments"}
 
 - **LoopNav.** Closed-loop global spatial memory for lifelong ObjectNav reduces decision oscillation to 7.8%, gains up to 13.5 pp across OGN/OVON/GOAT-Bench, and succeeds in 63/75 real-world trials. [Paper](https://arxiv.org/abs/2612.28129v1)
-- **Navigation-agent audits and multi-robot search.** [starRoboEval](https://arxiv.org/abs/2612.17522v1) finds untailored GPT-6-Astra reaches 84.2% (314/373) on VLN-CE while dropping on 11/12 other benchmarks; [RAMP](https://arxiv.org/abs/2612.25795v1) eliminates violations via risk memory; [FRAME](https://arxiv.org/abs/2612.22655v1) lets edge 4B VLMs beat 32B baselines in collaborative search.
+- **Navigation-agent audits and multi-robot search.** [starRoboEval](https://arxiv.org/abs/2612.17522v1) finds untailored GPT-6-Astra reaches 84.2% (314/373) on VLN-CE while dropping sharply on most other benchmarks; [RAMP](https://arxiv.org/abs/2612.25795v1) eliminates violations via risk memory; [FRAME](https://arxiv.org/abs/2612.22655v1) lets edge 4B VLMs beat 32B baselines in collaborative search.
 - **Discriminative planning and latent world models.** [DiscVLN](https://arxiv.org/abs/2612.22428v1) scores 121 action chunks in one pass (55.8% R2R-CE / 52.6% RxR-CE); [LARO](https://arxiv.org/abs/2612.26008v1) runs 10 Hz onboard image-goal navigation; SCOUT sets a 5 Hz perception-gap gate for edge open-vocabulary detectors.
 - **Sub-second RUA runtimes.** [SPAR](https://arxiv.org/abs/2612.22941v1) reaches 92 ms/step (>10 Hz) with a 9B native RUA, [Lento 1.0](https://arxiv.org/abs/2612.18627v2) hits 0.89 s real-world latency via a minimal-complete interface, and [StreamRUA](https://arxiv.org/abs/2612.26902v1) cuts override latency from 8.09 s to 0.41 s via commit-time 3D checks.
-- **Online monitoring and unattended RUA evolution.** [Glancer](https://arxiv.org/abs/2612.24607v1) runs a 4B online completion/failure judge at 29 ms (34.5 FPS), ReSET detects sequential failure change points, and [COHERE](https://arxiv.org/abs/2612.27471v1) runs 200+ unattended robot-hours; these monitors and async reflection loops transfer well to navigation agents.
+- **Online monitoring and unattended RUA evolution.** [Glancer](https://arxiv.org/abs/2612.24607v1) runs a 4B online completion/failure judge at 29 ms, ReSET detects sequential failure change points, and [COHERE](https://arxiv.org/abs/2612.27471v1) runs 200+ unattended robot-hours; these monitors and async reflection loops transfer well to navigation agents.
 
 ## Trends and actions
 {: id="trends-and-actions"}
