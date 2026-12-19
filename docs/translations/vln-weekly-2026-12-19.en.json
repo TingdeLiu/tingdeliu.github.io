@@ -1,0 +1,22 @@
+{
+  "source": "_posts/weekly-reports/2026-12-19-VLN-Weekly.md",
+  "translation": "_translations/en/blog/vln-weekly-2026-12-19.md",
+  "reviewed_on": "2026-12-19",
+  "source_revision_date": "2026-12-19",
+  "sections": {
+    "metadata": "61d3dc6d8f1f0ed70da4f54580e769dd0e087598703fc0111496b69f401d408d",
+    "introduction": "40b058a2013d966bc0b4e6fd29d498bfac5188ce15d839b724dd770a12f3d1bd",
+    "一、本期要点": "695cac00e0ec9f16895d47b02d99280c1dc39bc3f002ad7643e66894b0671c11",
+    "二、精读": "c24cf56794e0a1d9f2e9938e4adcd01ffc78771e2067384325ff9605c2fd7079",
+    "1. RAC-Nav": "ee7a47185571123bc648c860f5fdf8502abee732b3bdb336c9537302246817ae",
+    "2. HeadFreeVLN": "da13b022a38ded57ba1c5b2449f0cc87632320458fdbefe23443d720e6ab9a68",
+    "3. TERN": "c0fc35e8073111f01127b42f4bcc905fde719ca09f204854bb3a68fc0389f4c2",
+    "4. ATHENA": "97b3856282758500c026923c88336b17d819cc8919e2443608e0c632753bc456",
+    "5. Nav-RUA": "e4378d0dd0c50cb247411302aa64df915c4b0ed6d76669746d9ff529c8e0bbe3",
+    "三、也值得一看": "fda6cec1fe42afbb9b5c5d66787a07235510c9af2eb176edf697c4be14f9de92",
+    "开放数据、基准与仿真环境": "627e1069798f8da69c2aec1225bb9e1dee16a993378e41a61e020fb94883d310",
+    "导航亮点与 Robot Use Agent 动向": "82f3e0476c6eea224085e9875d6d1b7014381a6ae5b1f35babc068b8af943f1b",
+    "四、趋势与行动": "dbb6df875c36e20482aeec271b8202414d9d66a478ab56a8acbc19d0e59e4f9d",
+    "五、全部工作索引": "9a508571a94e92582b9711b1b6d629402c13696bf51dad9eff14f7ffbb70375b"
+  }
+}
