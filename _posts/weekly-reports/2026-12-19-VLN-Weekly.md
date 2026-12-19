@@ -6,8 +6,8 @@ title: "具身导航周报 · 第 18 期"
 date: 2026-12-19
 last_modified_at: 2026-12-19
 issue_number: 18
-period_start: 2026-12-10
-period_end: 2026-12-17
+period_start: 2026-12-12
+period_end: 2026-12-18
 permalink: /vln-weekly-2026-12-19/
 tags: [VLN, VLA, Embodied Navigation, Weekly Digest, arXiv]
 categories: weekly

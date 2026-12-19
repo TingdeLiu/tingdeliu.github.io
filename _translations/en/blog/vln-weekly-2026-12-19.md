@@ -10,8 +10,8 @@ translation_updated: 2026-12-19
 title: "Embodied Navigation Weekly · Issue 18"
 date: 2026-12-19
 last_modified_at: 2026-12-19
-period_start: 2026-12-10
-period_end: 2026-12-17
+period_start: 2026-12-12
+period_end: 2026-12-18
 issue_number: 18
 tags: [VLN, VLA, Embodied Navigation, Weekly Digest, arXiv]
 categories: weekly
