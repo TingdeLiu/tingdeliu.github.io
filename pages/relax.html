@@ -13,18 +13,32 @@ excerpt: "一个像素风的小恐龙跑酷小游戏，读论文间隙放松一�
 
 <div class="relax-game">
   <div class="relax-hud" aria-live="off">
-    <button class="relax-shield" type="button" data-relax-shield disabled>护盾 ×<b data-relax-charges>0</b></button>
-    <span class="relax-perk" data-relax-perk hidden title="爱心护罩挡一次撞击，距离得分 ×1.5"></span>
-    <span>LV <b data-relax-level>1</b></span>
-    <span>HI <b data-relax-best>00000</b></span>
-    <span><b data-relax-score>00000</b></span>
+    <div class="relax-controls">
+      <button class="relax-shield" type="button" data-relax-shield disabled>
+        <span class="relax-shield-bar" data-relax-shield-bar></span>
+        <span class="relax-shield-label">护盾 ×<b data-relax-charges>0</b></span>
+      </button>
+      <button class="relax-mode" type="button" data-relax-mode aria-pressed="false" title="切换标准 / 硬核模式（硬核模式起步更快、弹幕更密、得分 ×1.5）">标准</button>
+      <button class="relax-mute" type="button" data-relax-mute aria-pressed="false" aria-label="开关游戏音效" title="开关音效">音 开</button>
+    </div>
+    <div class="relax-stats">
+      <span class="relax-combo" data-relax-combo hidden>×1</span>
+      <span class="relax-perk" data-relax-perk hidden title="爱心护罩挡一次撞击，距离得分 ×1.5"></span>
+      <span>LV <b data-relax-level>1</b></span>
+      <span>HI <b data-relax-best>00000</b></span>
+      <span><b data-relax-score>00000</b></span>
+    </div>
   </div>
-  <div class="relax-stage" data-relax-stage tabindex="0" role="application" aria-label="小恐龙跑酷：按空格、上方向键或点击画面跳跃">
+  <div class="relax-stage" data-relax-stage tabindex="0" role="application" aria-label="小恐龙跑酷：按空格或上键跳跃，下键下蹲或速降，X 键开护盾">
     <canvas data-relax-canvas></canvas>
     <button class="relax-skin" type="button" data-relax-skin aria-label="摇骰子，随机换一个角色" title="摇骰子换角色"><canvas></canvas></button>
     <p class="relax-message" data-relax-message aria-live="polite"></p>
   </div>
-  <p class="relax-help">空格 / ↑ 跳跃，按住跳得更高，↓ 加速落地；手机上点画面跳跃。<br>跳起来吃掉空中的盾牌可以攒护盾（最多 3 个），按 X / → 或点「护盾」开启，4 秒内撞碎障碍还能加分。</p>
+  <div class="relax-touch-bar" aria-hidden="true">
+    <button class="relax-touch-btn" type="button" data-relax-touch-duck>↓ 下蹲 / 速降</button>
+    <button class="relax-touch-btn relax-touch-btn--jump" type="button" data-relax-touch-jump>↑ 跳跃</button>
+  </div>
+  <p class="relax-help">空格 / ↑ / W 跳跃（按住跳更高），↓ / S 下蹲躲避中空无人机或空中速降；从上方踩踏无人机可弹跳反杀并连踩！<br>吃星星、踩无人机或擦肩躲避可叠连击（最高 ×5）并充能护盾；按 X / → / Shift 开护盾撞碎障碍，躲过 Reviewer 2 审稿弹幕后踩头 Rebuttal 或开盾直接 Accept！</p>
 </div>
 
 <script src="{{ '/assets/js/relax-runner.js' | relative_url }}" defer></script>
