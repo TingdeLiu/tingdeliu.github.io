@@ -48,6 +48,7 @@
   .relax-perk[hidden] { display: none; }
 
   .relax-shield,
+  .relax-roster,
   .relax-mode,
   .relax-mute {
     position: relative;
@@ -99,6 +100,12 @@
     &:hover { opacity: .92; color: var(--paper); background: var(--accent); }
   }
 
+  .relax-roster {
+    color: var(--ink);
+    &.is-rare { border-color: var(--accent); color: var(--accent); }
+    &.is-ur { border-color: #c08a1e; color: #c08a1e; font-weight: 500; }
+  }
+
   .relax-mute.is-muted {
     opacity: .68;
   }
@@ -111,6 +118,11 @@
     cursor: pointer;
     touch-action: none;
     -webkit-tap-highlight-color: transparent;
+    transition: border-color .2s, box-shadow .2s;
+    &.is-fever {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--selection);
+    }
     &:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   }
 
@@ -215,7 +227,7 @@
     .relax-message { font-size: 12px; width: 84%; }
     .relax-hud { font-size: 12px; }
     .relax-stats { gap: 12px; }
-    .relax-controls { gap: 6px; }
-    .relax-shield, .relax-mode, .relax-mute { padding: 4px 8px; }
+    .relax-controls { gap: 6px; flex-wrap: wrap; }
+    .relax-shield, .relax-roster, .relax-mode, .relax-mute { padding: 4px 8px; }
   }
 }
