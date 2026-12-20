@@ -18,10 +18,6 @@ excerpt: "硅谷知名投资人 Elad Gil 发表于 2026 年 12 月 18 日的长�
 > - **原推导语**：*So much is happening in AI. Some random musings, many probably wrong*（AI 领域正在发生太多事情。随便写点随想，其中不少大概会猜错。）
 > - **译注**：本文为原文完整中文翻译，所有配图均保留英文原图，文内原始超链接悉数保留。
 
-<div align="center">
-<img src="/images/ai-10x-2027/01-cover.jpg" width="95%" />
-</div>
-
 AI 领域的一切仍在持续加速。我们正处于科技史上一场剧烈的动荡期，几乎没有什么事情是确定的。每周都有翻天覆地的变化，[每过一年，体感都像寻常周期里的两三年](https://www.amazon.com/Accelerando-Singularity-Charles-Stross/dp/0441014151)。仅仅一年前的事件或模型能力（[Claude Opus 4.5](https://www.anthropic.com/news/claude-opus-4-5) 居然已经是 1 年前的事了！）如今听起来就像上个时代。有的公司[在两年内从零做到 10 亿美元营收](https://cognition.com/blog/cognition-at-78b)，而世界上绝大多数人却还没有真正感受到 AI 带来的冲击。[数学界已经迎来了](https://github.com/openai/math/tree/main)[属于自己的拐点](https://alpo.ge/remark.pdf)。生物学也在发生转向（只是受限于监管和湿实验室的实体物理世界，见效会更慢一些）。[机器人领域](https://www.pi.website/)也正在涌现很酷的早期进展。弱形式的递归自我改进（RSI）正越来越真实地出现在我们面前。
 
 这是一个非凡的时代。
