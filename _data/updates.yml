@@ -11,6 +11,41 @@
 # 新条目加在最上面；同一篇文章只显示最新的一条，旧条目可以保留。
 
 - slug: RUA-Survey
+  date: "2026-12-18"
+  zh: 新增 StreamRUA 精读：边写计划边执行，下发动作前用最新观测复核目标
+  en: New reading on StreamRUA, which executes plans while still writing them and re-checks targets against fresh observations
+
+- slug: AI-Agent-Survey
+  date: "2026-12-18"
+  zh: 新增 MiniMax Code 精读：同一模型换个编程框架，token 用量减半
+  en: New reading on MiniMax Code, where a different coding harness halves token use for the same model
+
+- slug: VLA-Papers
+  date: "2026-12-18"
+  zh: 新增 π1、Web-VLA、DirectAct、LIBERO-Belt 四篇精读
+  en: New readings on π1, Web-VLA, DirectAct and LIBERO-Belt
+
+- slug: VLN-Papers-Outdoor
+  date: "2026-12-17"
+  zh: 新增 CityLoop、STEMFly、Journey 三篇室外导航精读
+  en: New outdoor navigation readings on CityLoop, STEMFly and Journey
+
+- slug: Agentic-Navigation-Papers
+  date: "2026-12-12"
+  zh: 新增 LoopVLN、PRUDENT-Nav 两篇精读
+  en: New readings on LoopVLN and PRUDENT-Nav
+
+- slug: VLN-Papers
+  date: "2026-12-12"
+  zh: 新增 NavBrain-VLN 精读
+  en: New reading on NavBrain-VLN
+
+- slug: VLN-Papers-Extended
+  date: "2026-12-12"
+  zh: 新增 FireNav 精读
+  en: New reading on FireNav
+
+- slug: RUA-Survey
   date: "2026-12-09"
   zh: 新综述：Robot-Use Agent，大模型像用电脑一样用机器人，梳理 Harness、后训练与评测
   en: "New survey on Robot-Use Agents, where large models operate robots like computers: harnesses, post-training and evaluation"
