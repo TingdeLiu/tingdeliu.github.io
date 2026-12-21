@@ -5,16 +5,16 @@ translation_id: embodied-agent-papers
 permalink: /en/Embodied-Agent-Papers/
 source_path: _posts/research/2026-03-06-Embodied-Agent-Papers.md
 source_url: /Embodied-Agent-Papers/
-source_revision_date: 2026-11-07
-translation_updated: 2026-11-20
+source_revision_date: 2026-12-21
+translation_updated: 2026-12-21
 title: "Embodied Agents: Paper Readings"
-date: 2026-11-07
+date: 2026-12-21
 tags: [Agent, Embodied AI, Robotics, VLA, Deep Learning]
 categories: research
 comments: false
 author: Tingde Liu
 toc: true
-excerpt: "Twenty-one paper entries on embodied runtimes, physical orchestration, scene-graph evaluation, self-evolution, semantic action interfaces, action chunking, AgentOS, inspection systems, navigation-session handovers, navigation-tool orchestration, visual-memory inspection, reasoning-budget allocation, unified embodied reasoning, a unified taxonomy of agentic robots, recursive harness optimization, evaluation of embodied capabilities, weight-harness co-evolution, history-replay-driven evolution of exploration policies, evaluation in evolving physical and social environments, unified robot-use tools for open models, and robot-program evolution with fixed model weights."
+excerpt: "Twenty-two paper entries on embodied runtimes, physical orchestration, scene-graph evaluation, self-evolution, semantic action interfaces, action chunking, AgentOS, inspection systems, navigation-session handovers, navigation-tool orchestration, visual-memory inspection, reasoning-budget allocation, unified embodied reasoning, a unified taxonomy of agentic robots, recursive harness optimization, evaluation of embodied capabilities, weight-harness co-evolution, history-replay-driven evolution of exploration policies, evaluation in evolving physical and social environments, unified robot-use tools for open models, and robot-program evolution with fixed model weights and quadrupedal mobile manipulation."
 ---
 
 
@@ -23,7 +23,7 @@ excerpt: "Twenty-one paper entries on embodied runtimes, physical orchestration,
 # Embodied Agents: Paper Readings
 {: id="具身智能体论文精读"}
 
-This article focuses on a common problem: how robots organize perception, planning, execution, verification, and recovery into a closed loop that can operate sustainably. The twenty-one papers examine runtimes, orchestration, evaluation, evolution mechanisms, action interfaces, training objectives, general AgentOS, inspection-system governance, navigation-session handovers, navigation-tool orchestration, visual-memory inspection, reasoning-budget allocation, unified embodied reasoning, a unified taxonomy of agentic robots, recursive harness optimization, evaluation of embodied capabilities, weight-harness co-evolution, history-replay-driven evolution of exploration policies, evaluation in evolving physical and social environments, unified robot-use tools for open models, and robot-program evolution with fixed model weights. The experiments cover simulation environments, text-interaction environments, interactive visual games, real robots, and professional software tasks. The SuperNav entry provides a brief introduction and links to the full reading in the agentic-navigation collection. Evo² and Dream-RSI are evaluated directly on software tasks, so this article treats them as mechanisms that may transfer to embodied-harness evolution rather than as evidence of robot performance.
+This article focuses on a common problem: how robots organize perception, planning, execution, verification, and recovery into a closed loop that can operate sustainably. The twenty-two papers examine runtimes, orchestration, evaluation, evolution mechanisms, action interfaces, training objectives, general AgentOS, inspection-system governance, navigation-session handovers, navigation-tool orchestration, visual-memory inspection, reasoning-budget allocation, unified embodied reasoning, a unified taxonomy of agentic robots, recursive harness optimization, evaluation of embodied capabilities, weight-harness co-evolution, history-replay-driven evolution of exploration policies, evaluation in evolving physical and social environments, unified robot-use tools for open models, and robot-program evolution with fixed model weights and quadrupedal mobile manipulation. The experiments cover simulation environments, text-interaction environments, interactive visual games, real robots, and professional software tasks. The SuperNav entry provides a brief introduction and links to the full reading in the agentic-navigation collection. Evo² and Dream-RSI are evaluated directly on software tasks, so this article treats them as mechanisms that may transfer to embodied-harness evolution rather than as evidence of robot performance.
 
 |Paper|Main entry points|representative verification|
 |---|---|---|
@@ -48,6 +48,7 @@ This article focuses on a common problem: how robots organize perception, planni
 | [TARSphere](#tarsphere) | Event-driven physical and social execution, hierarchical memory, and paired capability evaluation | 30 indoor scenes, 360 simulated episodes, and 8 frozen MLLMs; embodied NPCs and dynamic task updates |
 | [uni-robot-agent](#uni-robot-agent) | Unified robot-use tools for open models, reliable execution feedback, and reasoning–action pipelining | 42 RoboDojo tasks and 19 dual-arm real-world evaluation entries; primary simulation excludes depth, while real-world agents use depth |
 | [ASENA](#asena) | Execution-grounded program repair, persistent workspace evolution, and an optional navigation policy | R2R/RxR, ObjectNav, EQA, and qualitative Unitree G1 demonstrations; navigation evolution reuses fixed task sets |
+| [ODYSSEY](#odyssey) | Long-horizon mobile manipulation and whole-body control | Unitree Go2 with an Arx5 arm |
 
 The filter bar below supports combining multiple tags; when several tags are selected, only papers matching all of them remain visible.
 
@@ -3446,6 +3447,74 @@ Navigation workspace evolution repeatedly uses the same tasks, scenes, instructi
 
 ---
 
+## 22. ODYSSEY (2025)
+{: id="odyssey"}
+——Open-World Quadrupeds Exploration and Manipulation for Long-Horizon Tasks
+
+📄 **Paper**: [arXiv:2508.08240](https://arxiv.org/abs/2508.08240) · 🏛️ **AAAI 2026**
+
+**Background and problem**
+
+In dynamic, unstructured environments, robots must tightly combine mobility, manipulation, and real-time perception to perform complex tasks. Most existing work is confined to tabletop scenarios and does not address the limited perception and limited actuator reach specific to mobile platforms, and it generalizes poorly to open-world environments.
+
+**Method and innovations**
+
+ODYSSEY proposes a unified mobile-manipulation framework with two core modules, hierarchical planning and whole-body control:
+
+<div align="center">
+  <img src="/images/vln/odyssey-framework-overview.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1163/385" alt="Overall architecture of the ODYSSEY framework" />
+<figcaption>
+Overall architecture of the ODYSSEY framework
+</figcaption>
+</div>
+
+**Long-horizon task planner:**
+- **Global task-level planning**: Fuse RGB and LiDAR streams to build an open-semantic scene representation, and use pre-trained foundation models to map instances into a scene graph
+- Use GPT-4.1 to decompose natural-language instructions into sequences of atomic actions (navigation, grasping, placing, etc.) and output a coarse target waypoint
+- The waypoint is projected onto a 2D occupancy map, and a collision-free target pose is found by local search
+
+**Local manipulation:**
+- Wrist-mounted depth observations guide a vision-language model to generate accurate end-effector poses
+- The Qwen2.5-VL-72B-Instruct model infers task-relevant contact points from RGB observations and text descriptions
+- Geometric constraints based on the principal axis and surface normal of the target object determine the end-effector orientation
+
+<div align="center">
+  <img src="/images/vln/odyssey-whole-body-control.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:995/1427" alt="Training pipeline of the two-stage whole-body control policy" />
+<figcaption>
+Training pipeline of the two-stage whole-body control policy
+</figcaption>
+</div>
+
+**Whole-body control policy:**
+- A single network maps the observation vector (motion commands, end-effector targets, ground height map, gravity vector, proprioceptive state, etc.) to target actions
+- **Two-stage training**: The first stage trains locomotion with the arm joints fixed; the second stage controls all 18 joints and uses a terrain-invariant end-effector sampling strategy
+- Gait, frequency, and end-effector tracking reward terms are introduced, and domain randomization improves adaptability
+
+**Simulation benchmark:**
+- A diverse asset library is built, containing 50 rigid objects, 15 containers, 30 articulated structures, and 10 draggable objects
+- The benchmark includes 10 real scenes (indoor homes, supermarkets, restaurants, outdoor courtyards, etc.)
+- The long-horizon tasks comprise 246 indoor and 58 outdoor variants involving skills such as grasping, reorientation, container placement, and articulated-object manipulation
+
+<div align="center">
+  <img src="/images/vln/odyssey-results-comparison.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:677/343" alt="Performance comparison with baseline methods" />
+<figcaption>
+Performance comparison with baseline methods
+</figcaption>
+</div>
+
+**Results and findings**
+
+- **Short-horizon tasks**: Outperforms the PerAct baseline on the ARNOLD benchmark; relying on a single egocentric camera, it generalizes better and stays stable on unseen datasets
+- **Long-horizon tasks**: Achieves an overall success rate above 40% on 8 long-horizon mobile-manipulation tasks and above 60% for each atomic skill category, demonstrating reliable coordination
+- **Low-level policy**: Beats the RoboDuet baseline in base velocity tracking, matches it in end-effector pose tracking, and adapts better to different terrains
+- **Sim-to-real transfer**: Deployed successfully in the real world on a Unitree Go2 + Arx5 platform, validating the framework on the "Navigate to Fetch" and "Fetch and Place" tasks
+
+**Limitations**
+
+The model's spatial reasoning about object geometry is limited, leading to poor gripper alignment and inaccurate localization of slender handles or partially occluded items. In addition, grasping small objects occasionally fails, mainly because of insufficient end-effector tracking and visual perception accuracy.
+
+---
+
 # References
 {: id="参考资料"}
 
@@ -3476,6 +3545,7 @@ Navigation workspace evolution repeatedly uses the same tasks, scenes, instructi
 
 20. **uni-robot-agent** (2026). Democratizing Robot-Use Agents: A Unified Harness with Open Models. arXiv: [2611.01560](https://arxiv.org/abs/2611.01560) · Code: [Open-RUA/uni-robot-agent](https://github.com/Open-RUA/uni-robot-agent) · Project Page: [uni-robot-agent.com](https://uni-robot-agent.com)
 21. **ASENA** (2026). ASENA: Self-evolving Agents for Embodied Navigation. arXiv: [2609.39207v2](https://arxiv.org/abs/2609.39207v2) · Project Page: [ASENA](https://research.nvidia.com/labs/gear/asena/)
+22. **ODYSSEY** (2025). Open-World Quadrupeds Exploration and Manipulation for Long-Horizon Tasks. arXiv: [2508.08240](https://arxiv.org/abs/2508.08240) · AAAI 2026
 
 <script>
 (function () {

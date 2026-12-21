@@ -5,10 +5,10 @@ translation_id: vla-papers
 permalink: /en/VLA-Papers/
 source_path: _posts/research/2026-10-01-VLA-Papers.md
 source_url: /VLA-Papers/
-source_revision_date: 2026-12-18
-translation_updated: 2026-12-18
+source_revision_date: 2026-12-21
+translation_updated: 2026-12-21
 title: "Vision-Language-Action: Paper Readings"
-date: 2026-12-18
+date: 2026-12-21
 tags: [VLA, VLM, Robotics, Manipulation, Deep Learning]
 categories: research
 comments: false
@@ -4073,5 +4073,209 @@ The **13.7 percentage point** gain from the upper left to the lower right has tw
 {: id="4-局限性-13"}
 
 Simulation assumes fixed inference latency and omits jitter between calls, sensor transmission delays, and actuator latency. The authors also selected the frame-difference windows using held-out test scenes. That choice may affect the reported extrapolation scores.
+
+---
+
+## 44. Qwen-Drive (2026)
+{: id="qwen-drive"}
+——The first end-to-end autonomous driving foundation model to unify 3D perception, question answering, and trajectory planning without changing the VLM architecture
+
+📄 **Paper**: [arXiv:2609.00111](https://arxiv.org/abs/2609.00111) · [Code](https://github.com/QwenLM/Qwen-Drive-1.0) · [Model](https://huggingface.co/Qwen/Qwen-Drive-1.0-4B)
+
+---
+
+### Key takeaways
+{: id="qwen-drive-精华-10"}
+
+- **A non-intrusive architecture that unifies three driving capabilities**: without modifying the architecture of a general-purpose vision-language model (VLM) backbone, it attaches a lightweight BEV perception head and a planning expert based on a diffusion Transformer (DiT), natively unifying 3D perception, driving visual question answering, and future trajectory planning in a single framework for the first time.
+- **A perception probe that shapes implicit spatial representations**: a BEV perception head with dual-stream feature fusion lifts low-level image features into a 3D voxel space through a depth network, extracts high-level semantic features from the VLM, and fuses them with a BEV Transformer. As a probe, it outputs interpretable 3D detections, occupancy, and vector maps, and through backpropagation along both streams it also teaches the general-purpose VLM accurate 3D geometry.
+- **Continuous flow-matching planning driven by the GQA key-value cache**: instead of discretizing trajectories into autoregressive text tokens, the planning expert reuses the key-value cache of the VLM's 8 grouped-query attention (GQA) layers as cross-attention conditions and uses flow matching to decode smooth, physically consistent spatiotemporal waypoints directly in continuous space.
+- **The first policy-gradient reinforcement learning for continuous flow matching**: diffusion and flow models normally cannot optimize non-differentiable driving metrics. Here, orthogonal low-frequency cosine-subspace perturbations and a restoring-score term are injected in the last three integration steps and combined with critic-free group-relative advantages, so collisions, traffic rules, and ride comfort are optimized directly on the continuous diffusion manifold.
+- **No catastrophic forgetting, top results on several benchmarks**: four-stage progressive training on mixed driving and general image-text data gives leading 3D geometry and planning (NAVSIM PDMS up to 90.7, WOD-E2E RFS up to 7.91) with no loss on general multimodal question-answering benchmarks.
+
+---
+
+### 1. Background and problem
+{: id="qwen-drive-1-研究背景问题-10"}
+
+Existing driving VLMs face a dilemma. Modifying the backbone to output discrete coordinates or generate decisions autoregressively often causes severe catastrophic forgetting, destroying the model's native general visual reasoning and instruction following. Relying on a multimodal model to output only high-level textual explanations, on the other hand, leaves it without precise 3D geometric perception or executable continuous control.
+
+The Alibaba Cloud Qwen team and Huazhong University of Science and Technology introduce **Qwen-Drive-1.0**, a unified foundation combining general multimodal understanding with specialized end-to-end geometric planning for autonomous driving. **Without changing the pretrained VLM architecture or parameter format**, attached probes extract 3D spatial structure from general features. Continuous flow matching and reinforcement learning then integrate end-to-end 3D perception, commonsense reasoning, and closed-loop trajectory planning.
+
+---
+
+### 2. Method and innovations
+{: id="qwen-drive-2-主要方法创新点-10"}
+
+<div align="center">
+  <img src="/images/si/Qwen-Drive-unified-architecture.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1277/741" alt="Qwen-Drive-1.0 overall unified multi-task architecture: the shared visual encoder and VLM backbone support text generation, and the plug-in BEV sensing head and planning experts are respectively responsible for 3D geometry prediction and future trajectory generation" />
+<figcaption>
+Qwen-Drive-1.0's unified multi-task architecture: a shared vision encoder and VLM backbone handle text generation, while the attached BEV perception head and planning expert produce 3D geometry and future trajectories respectively
+</figcaption>
+</div>
+
+#### 2.1 Overall framework
+{: id="qwen-drive-21-整体框架概述"}
+
+Qwen-Drive-1.0 has three cooperating modules:
+1. **Shared VLM backbone**: the standard Qwen3.5-4B architecture and its native vision encoder take multi-view surround images, video frames, or a single general image, and handle scene semantics and multi-turn question answering;
+2. **BEV perception head**: an attached lightweight spatial decoder that fuses low-level texture features from the vision encoder with top-level semantic features from the VLM and explicitly decodes 3D object detection, 3D semantic occupancy, and HD vector-map segmentation in the ego-vehicle frame;
+3. **Planning expert**: a 1.1-billion-parameter, 32-layer diffusion Transformer (DiT) that reads the VLM's cached key-value representations (KV cache) as conditions and uses flow matching to generate a smooth ego trajectory for the next 5 seconds (10 Hz, 50 waypoints).
+
+For input serialization, the model uses two token orderings tailored to the downstream task:
+- **Question answering (frame-major)**: iterate over views within each time step, i.e. `frame: 0 <FRONT VIEW> <image> ... frame: 1 ...`, which helps the model align views into a global picture of each frame;
+- **Planning (view-major)**: iterate over time steps within each view, i.e. `<FRONT VIEW> frame: 0 <image> frame: 1 <image> ...`, placing consecutive observations from the same camera next to each other, which markedly improves perception of the speed and motion of dynamic obstacles.
+
+---
+
+#### 2.2 The attached dual-stream BEV perception probe
+{: id="qwen-drive-22-外挂双流-bev-感知探针与自制架构解析"}
+
+To test whether a pretrained VLM holds implicit 3D spatial structure, and to give driving decisions geometric outputs that can be inspected explicitly, the paper designs a BEV perception head that leaves the backbone untouched.
+
+<div align="center">
+  <img src="/images/si/Qwen-Drive-module-architectures.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1277/573" alt="Plug-in module fine structure: (a) BEV sensing head with dual-stream feature fusion; (b) Planning expert based on VLM group query attention (GQA) key value cache cross condition DiT" />
+<figcaption>
+Attached modules in detail: (a) the BEV perception head with dual-stream feature fusion; (b) the planning expert, a DiT conditioned through cross-attention on the VLM's grouped-query attention (GQA) key-value cache
+</figcaption>
+</div>
+
+Data flow and spatial projection inside the module:
+- **Input**: the current $N_v$ surround-camera images (e.g. 6 or 8 views) and their intrinsic and extrinsic calibration matrices.
+- **Processing (dual-stream fusion)**:
+  1. **Low-level geometry stream**: extract low-level image features $F_v$ from the vision encoder before they enter the language model. A lightweight depth network predicts a discrete depth distribution $D_i$ along each ray, the features are lifted into 3D following classic ray projection, and a 3D voxel volume with a height dimension is built: $V(p) = \sum_{i \in \Omega(p)} D_i(u_i, v_i, d_i) F_v^i(u_i, v_i)$;
+  2. **High-level semantic stream**: after the image tokens pass through the whole VLM, top-level features $F_m$ rich in full-image context are extracted and upsampled through a feature pyramid (FPN) into multi-scale semantic maps;
+  3. **BEV aggregation**: the voxel volume $V$ is collapsed along height into a geometric prior query $\bar{V}$ and fed to a BEV Transformer, which alternates self-attention on the BEV grid with deformable cross-attention to the multi-scale $F_m$, producing an ego-frame BEV representation $B$ that combines geometric depth with high-level semantics.
+- **Output**: three dedicated heads decode in parallel: a DETR-style deformable-attention decoder predicts 3D object boxes; a 3D UNet, also using the initial voxels $V$, predicts voxel-level semantic occupancy; and a lightweight convolutional head outputs rasterized vector-map elements on a local $400 \times 200$ grid.
+
+```mermaid
+graph TD
+    A["Surround-view images (Nv views)"] --> B["Vision encoder extracts low-level features Fv"]
+    A --> C["Qwen3.5 VLM backbone extracts high-level semantics Fm"]
+    B --> D["Depth network predicts ray-depth distribution Di"]
+    D --> E["Lift and aggregate into 3D voxel representation V"]
+    E --> F["Collapse along height to obtain geometry prior V_bar"]
+    C --> G["FPN builds multiscale semantics"]
+    F --> H["BEV transformer cross-attention fusion"]
+    G --> H
+    H --> I["Unified ego-centric BEV features B"]
+    I --> J["3D object detection (DETR query decoding)"]
+    I --> K["Semantic occupancy prediction (using 3D voxels V)"]
+    I --> L["HD-map vector segmentation (BEV UNet)"]
+```
+
+- **Perception objective**: the total perception loss jointly supervises detection, occupancy, and map segmentation:
+  $$L_{perc} = L_{det} + L_{occ} + L_{map}$$
+where $L_{det}$ uses focal loss under Hungarian matching plus $\ell_1$ box regression; $L_{occ}$ combines class-balanced focal loss, geometric and semantic affinity losses, and Lovász-softmax; and $L_{map}$ uses focal and Lovász losses. During backpropagation, the perception loss updates not only the BEV head but also, through $F_m$, injects strong 3D spatial supervision into the VLM and vision encoder.
+
+---
+
+#### 2.3 The flow-matching planning expert
+{: id="qwen-drive-23-基于流匹配flow-matching的规划专家"}
+
+Traditional driving systems either cascade perception and prediction modules, creating severe information bottlenecks, or force a language model to output discrete trajectory tokens, which is slow and easily violates vehicle kinematics.
+
+| Dimension | Traditional end-to-end perceptual planning (such as UniAD) | Pure autoregressive language model planning (such as DriveVLM / EMMA) | This article Qwen-Drive-1.0 architecture |
+|---|---|---|---|
+| Backbone model architecture | Dedicated CNN/BEV network, no general inference and common sense understanding capabilities | Modifying or fully fine-tuning VLM, prone to catastrophic forgetting and generalization degradation | Freezing the native pre-trained VLM architecture, no intrusive plug-in extensions |
+| Planning trajectory representation | Dense sensing results are cascaded into the quadratic low-level trajectory optimizer | Text or discrete grid Token autoregressive point-by-point decoding | 32-layer continuous diffusion transformer (DiT) combined with flow matching decoding |
+| Geometric common sense interaction mechanism | Only relies on prediction box geometric interaction, lacking deep semantic reasoning | Relying purely on discrete language prompts to derive coordinates, poor dynamic smoothness | Directly reuse VLM 8-layer GQA key value cache and dynamic state across modules |
+| Post-policy training capability | Only supports imitation learning or simple cost function scoring | Discrete reinforcement learning (PPO) is difficult to smoothly explore continuous control manifolds | Continuous flow matching policy gradient (low-frequency cosine subspace perturbation and score recovery) |
+
+- **Inputs and conditioning**:
+Planning is modeled as conditional continuous trajectory generation:
+  $$\tau \sim p(\tau \mid s, \ell, \tau_{hist}, n, e, r)$$
+where $$\tau = \{ (x_k, y_k, \theta_k) \} _{k=1}^{50}$$ gives the longitudinal position, lateral position, and heading at 50 time steps over the next 5 seconds. After the VLM backbone processes the sensor images, the model extracts the RoPE-encoded key and value caches (KV cache) from all 8 grouped-query attention (GQA) layers. The 32 DiT layers are split into 8 groups of 4, and each group cross-attends jointly to the concatenated KV of its corresponding GQA layer. The ego vehicle's past trajectory $$\tau_{hist}$$, the navigation intent $n$ (such as turn left or go straight), the ego state $e$ (speed and acceleration), and the flow time step $t$ are injected into every DiT block through adaptive layer normalization (AdaLN).
+- **Flow-matching objective**:
+Flow matching with endpoint prediction is used, plus first- and second-order temporal difference penalties to suppress trajectory jitter:
+  $$L_{plan} = L_{fm} + 0.1 L_{\Delta 1} + 0.05 L_{\Delta 2}$$
+where $L_{fm}$ is the mean squared error between predicted and true flow velocity, and $L_{\Delta 1}$ and $L_{\Delta 2}$ are Huber penalties on abrupt changes in trajectory velocity and acceleration, keeping outputs comfortable and dynamically continuous. At inference, a 10-step Euler integrator quickly produces a deterministic smooth trajectory.
+
+---
+
+#### 2.4 Policy-gradient reinforcement learning for continuous flow matching (flow-matching RL)
+{: id="qwen-drive-24-连续流匹配的策略梯度强化学习flow-matching-rl"}
+
+**The difficulty**: a planning expert trained by imitation (SFT) can only approximate individual human demonstrations, which may be suboptimal, and it cannot perceive non-differentiable metrics such as collision risk, boundary violations, and traffic efficiency. Standard policy-gradient RL (such as PPO/GRPO) needs action log-probabilities $\log \pi(a \mid s)$, but flow matching runs a deterministic 10-step Euler integration of an ODE at inference, with no likelihood to differentiate.
+
+Qwen-Drive-1.0 addresses this challenge with **a smooth policy-gradient optimization algorithm operating on the continuous diffusion / flow integration process**:
+1. **Controlled randomness only at the end**: of the 10 Euler steps (step size $\Delta t = 0.1$), the first 7 stay fully deterministic to lock in the overall decision, and only the last 3, $W = \{7, 8, 9\}$, add controlled random perturbations. Perturbations near the endpoint map directly onto trajectory changes, so this keeps exploration diverse while preventing early perturbations from being washed out by later integration;
+2. **Projection onto a low-frequency orthogonal cosine subspace**: independent Gaussian noise on 50 waypoints would create chaotic high-frequency jitter from which the model could learn no meaningful avoidance behavior. Perturbations are therefore confined to the smooth low-frequency subspace ($\Phi^\top \Phi = I_M$) spanned by the first $M=6$ orthogonal cosine bases $\Phi \in \mathbb{R}^{50 \times 6}$, so random variation shows up as smooth lane-change adjustments or longitudinal gap changes;
+3. **Restoring score**: random exploration can push intermediate trajectories off the high-density manifold. Using a Gaussian conditional probability, the algorithm derives an analytic restoring-score term:
+   $$s_\theta(\tau^{(k)}, t_k) = -\frac{\tau^{(k)} - t_k \hat{\tau} _1^{(k)}}{(1 - t_k)^2}$$
+and corrects the per-step mean to $\mu^{(k)} = \tau^{(k)} + v_\theta \Delta t + \frac{\sigma_k^2}{2} s_\theta$, which acts like a virtual damper that keeps pulling the trajectory back toward the center of the pretrained flow field;
+4. **Discounted group-relative advantages**: sample $G=8$ trajectory candidates in the same scene, compute rewards from non-differentiable metrics (NAVSIM's PDMS, Waymo's RFS, and displacement error ADE), and backpropagate a policy gradient using within-group standardized advantages $A_i = \frac{R_i - \bar{R}}{\sigma_R + \epsilon_R}$ with a time discount $\gamma = 0.6$:
+   $$L_{rl} = -\frac{1}{G \lvert W \rvert} \sum_{i=1}^G \sum_{w=0}^{\lvert W \rvert - 1} \gamma^{\lvert W \rvert - 1 - w} A_i \log \pi_\theta\left(\tau_i^{(k_w+1)} \,\middle\vert\, \tau_i^{(k_w)}\right)$$
+
+
+> **Worked example**: suppose the planning expert uses 10 Euler steps ($K=10$) to denoise a 5-second (50-waypoint) trajectory from pure noise.
+> 1. **The first 7 steps (time steps 0 to 6)**: integrate the deterministic flow velocity with no added noise, preserving the macro driving intent learned in pretraining;
+> 2. **The last 3 steps (time steps 7 to 9, $W=\{7,8,9\}$)**: near the endpoint, small perturbations affect the actual trajectory most directly, so exploration noise is injected here. To keep the 50 waypoints from jittering independently into a jagged line, the perturbation is confined to the low-frequency subspace spanned by 6 smooth orthogonal cosine bases ($\Phi \in \mathbb{R}^{50 \times 6}$);
+> 3. **Pulling back against drift**: after Gaussian perturbation, the intermediate state may stray from the pretrained flow. A conditional Gaussian gives a restoring-score term $s_\theta = -\frac{\tau - t \hat{\tau} _1}{(1-t)^2}$ that, like a rubber band, pulls the perturbed point steadily back to the center of the safe manifold;
+> 4. **Advantage estimation without a value network**: a full set of $G=8$ trajectories is sampled in the same driving scene, each scored with non-differentiable rewards based on driving performance (such as NAVSIM's PDMS, which combines collision and compliance). The discounted policy gradient is computed from within-group relative advantages $A_i = \frac{R_i - \bar{R}}{\sigma_R}$, giving RL updates for a continuous diffusion flow.
+
+---
+
+#### 2.5 Four-stage progressive training recipe
+{: id="qwen-drive-25-四阶段递进式训练配方"}
+
+<div align="center">
+  <img src="/images/si/Qwen-Drive-training-recipe.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1277/552" alt="Four-stage progressive training process: from sensor head preheating, multi-task joint representation fine-tuning, to planning expert pre-training and policy gradient reinforcement learning" />
+<figcaption>
+Four-stage progressive training: perception-head warm-up, joint multi-task representation fine-tuning, planning-expert pretraining, and policy-gradient reinforcement learning
+</figcaption>
+</div>
+
+To balance conflicts between tasks and avoid catastrophic forgetting, the paper uses a four-stage progressive training process:
+- **Stage 1 (perception-head pretraining)**: freeze the vision encoder and VLM backbone and pretrain only the attached BEV perception head with the perception loss $L_{perc}$, so it quickly learns projection and decoding priors from images to 3D voxels and BEV coordinates;
+- **Stage 2 (joint perception and VQA fine-tuning)**: unfreeze the vision encoder, VLM, and BEV head, and train jointly with $L_{perc} + L_{ntp}$ on a mix of 3D perception data, 3.09 million driving image-text samples (multi-view image-text and video data), and general vision-language data. The BEV head's learning rate is 20 times the VLM's, which lets the language model's representations absorb 3D spatial understanding while preserving general question answering and commonsense reasoning;
+- **Stage 3 (planning-expert pretraining, SFT)**: freeze all multimodal representations from Stage 2 and train only the attached 1.1-billion-parameter planning DiT on demonstration trajectories from each driving dataset with the flow-matching loss $L_{plan}$;
+- **Stage 4 (planning-expert RL)**: build a mixed reward from NAVSIM, Waymo E2E, and PhysicalAI-AV and post-train the planning expert directly with the flow-matching policy gradient above, yielding the final Qwen-Drive-1.0-RL.
+
+---
+
+### 3. Results and findings
+{: id="qwen-drive-qwen-drive-3-核心结果发现-10"}
+
+<div align="center">
+  <img src="/images/si/Qwen-Drive-performance-overview.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1282/791" alt="Comprehensive performance radar chart of Qwen-Drive-1.0 in the four dimensions of driving scene question and answer, general visual question and answer, 3D perception and motion planning" />
+<figcaption>
+Radar chart of Qwen-Drive-1.0 across driving question answering, general visual question answering, 3D perception, and motion planning
+</figcaption>
+</div>
+
+#### 3.1 3D perception
+{: id="qwen-drive-31-3d-感知性能探测"}
+
+Unified multi-task evaluation on the nuScenes and OpenScene validation sets shows:
+- **Leading 3D detection and map segmentation**: 43.95% mAP and 42.83% NDS on nuScenes, with 60.99% mIoU for BEV vector-map segmentation; on the OpenScene validation set, which spans cities and times, detection mAP reaches 38.65% and map mIoU 57.07%;
+- **Eliciting implicit spatial representations**: ablations show that without the Stage 2 joint training (training only the attached head on a frozen backbone, as in Stage 1), perception lags badly (nuScenes mAP only 36.46%). A general VLM does not expose explicit 3D coordinates directly, and Stage 2's joint backpropagation successfully injects 3D geometric features into its deep representations.
+
+#### 3.2 No forgetting of general visual understanding, top results on driving QA
+{: id="qwen-drive-32-通用视觉理解零遗忘与驾驶场景问答登顶"}
+
+- **General capabilities stay intact**: across 11 general multimodal benchmarks, including MMBench (87.07%), MMStar (75.87%), MMMU (72.67%), and RealWorldQA (78.95%), Qwen-Drive-1.0-SFT averages 66.82%, essentially the same as the original Qwen3.5-4B without driving fine-tuning (67.40%), avoiding the catastrophic forgetting common in driving fine-tuning;
+- **Driving VQA ahead of leading models across the board**: 77.80% on LingoQA (well ahead of the 32B Cosmos-Reason2 at 72.00%), 66.52% on VLADBench (ahead of InternVL3.5-8B at 54.47%), and first place on WaymoQA (74.47%) and SURDS (66.13%).
+
+#### 3.3 Leading motion planning in every setting (open loop, pseudo-closed loop, and simulated closed loop)
+{: id="qwen-drive-33-运动规划全场景领先开环伪闭环与仿真闭环"}
+
+<div align="center">
+  <img src="/images/si/Qwen-Drive-qualitative-planning.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1274/1090" alt="Qualitative visualization of dynamic road scene trajectory planning: (a) open-loop prediction on WOD-E2E and PhysicalAI-AV; (b) closed-loop long-term trajectory tracking in AlpaSim simulator" />
+<figcaption>
+Qualitative trajectory planning in dynamic road scenes: (a) open-loop predictions on WOD-E2E and PhysicalAI-AV; (b) long-horizon closed-loop tracking in the AlpaSim simulator
+</figcaption>
+</div>
+
+- **A new record on NAVSIM (pseudo-closed loop)**: on the NAVSIM v1.1 navtest leaderboard, Qwen-Drive-1.0-RL's PDMS reaches **90.7** (no-collision rate 98.3%, drivable-area compliance 96.8%, comfort 100.0%), well ahead of TransFuser (84.0), DRAMA (85.5), and Hydra-MDP (86.5); RL post-training adds up to +3.9 points over imitation learning alone (86.8);
+- **Top of the Waymo E2E test set**: on the Waymo end-to-end planning benchmark (WOD-E2E) test set, Qwen-Drive-1.0-RL scores **7.91** RFS (rater feedback score, close to the 8.13 of a human driver), with 3- and 5-second average displacement errors (ADE) of just 1.19 m and 2.67 m, beating MindVLA-U1 (7.87) and AutoVLA (7.56) on the public leaderboard; on the validation set, RFS reaches 8.45, above the human reference score;
+- **Long-horizon closed-loop simulation in AlpaSim**: across NVIDIA's 916 complex long-horizon closed-loop scenarios, Qwen-Drive-1.0-RL keeps both its close-encounter rate and off-road rate low, with a final AlpaSim score of 0.37, confirming its closed-loop safety and agile obstacle avoidance in dynamic interactive traffic.
+
+---
+
+### 4. Limitations
+{: id="qwen-drive-qwen-drive-4-局限性-10"}
+
+Although Qwen-Drive-1.0 is a breakthrough in unifying tasks, its BEV perception head and planning expert are still separate branches attached to the VLM. The explicit geometric outputs of perception (such as 3D boxes and occupancy grids) cannot be fed back to the language model as structured prompts for multi-step symbolic chain-of-thought reasoning. In closed-loop simulation, it also occasionally yields too conservatively to vehicles that cut in suddenly in long-tail, dense interactive situations.
 
 ---

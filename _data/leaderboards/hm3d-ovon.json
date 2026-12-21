@@ -40,6 +40,7 @@
     {"model": "SuperNav-Learned (四视角)", "link": "supernav", "api": true, "flag": "120 条子集，1 m", "year": 2026, "paradigm": "训练", "base": "GPT-5.6 Terra (high)", "SR": "70.83", "SPL": "14.43", "code": "–"},
     {"model": "SuperNav-Geo (四视角)", "link": "supernav", "api": true, "flag": "120 条子集，0.25 m", "year": 2026, "paradigm": "免训练", "base": "GPT-5.6 Terra (high)", "SR": "68.33", "SPL": "38.37", "code": "–"},
     {"model": "Hydra-Nav (单目)", "link": "hydra-nav", "year": 2026, "paradigm": "训练", "base": "Qwen2.5-VL-7B", "SR": "66.3", "SPL": "37.4", "code": "否"},
+    {"model": "ATHENA", "link": "athena", "year": 2026, "paradigm": "免训练", "base": "GPT-6-Astra", "code": "–", "api": true, "flag": "300 条子集", "flag_en": "300-episode subset", "SR": "66.0", "SPL": "34.0"},
     {"model": "SuperNav-Learned (四视角)", "link": "supernav", "api": true, "flag": "120 条子集，0.25 m", "year": 2026, "paradigm": "训练", "base": "GPT-5.6 Terra (high)", "SR": "65.00", "SPL": "13.55", "code": "–"},
     {"model": "HarnessVLN (单目)", "link": "harnessvln", "api": true, "year": 2026, "paradigm": "免训练", "base": "GPT-5.6-luna", "SR": "59.3", "SPL": "36.6", "code": "否"},
     {"model": "OmniNav (多目)", "link": "omninav", "year": 2026, "paradigm": "训练", "base": "Qwen2.5-VL-3B", "SR": "59.2", "SPL": "33.2", "code": "https://github.com/amap-cvlab/OmniNav"},

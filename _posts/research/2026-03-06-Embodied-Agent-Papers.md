@@ -3,20 +3,20 @@ layout: post
 lang: zh-CN
 translation_id: embodied-agent-papers
 title: "Embodied Agent 论文精读"
-date: 2026-11-07
+date: 2026-12-21
 tags: [Agent, Embodied AI, Robotics, VLA, Deep Learning]
 categories: research
 comments: true
 author: Tingde Liu
 toc: true
-excerpt: "本文按系统运行时、物理编排、场景图评估、自演化治理、语义动作接口、动作分块、AgentOS、巡检系统治理、导航会话交接、导航工具编排、视觉记忆检视、推理预算分配、统一具身推理、统一分类、递归 Harness 优化、具身能力边界评测、权重—Harness 协同进化、历史回放驱动的探索策略演化、动态物理和社会环境评测、开源机器人统一工具接口与固定权重的机器人程序进化二十一条路线，收录 Embodied Agent 领域的代表性论文及可迁移机制。"
+excerpt: "本文按系统运行时、物理编排、场景图评估、自演化治理、语义动作接口、动作分块、AgentOS、巡检系统治理、导航会话交接、导航工具编排、视觉记忆检视、推理预算分配、统一具身推理、统一分类、递归 Harness 优化、具身能力边界评测、权重—Harness 协同进化、历史回放驱动的探索策略演化、动态物理和社会环境评测、开源机器人统一工具接口与固定权重的机器人程序进化及四足移动操作二十二条路线，收录 Embodied Agent 领域的代表性论文及可迁移机制。"
 ---
 
 > 本文是 [AI Agent 综述](/AI-Agent-Survey/) 与底层系统架构指南 [Embodied Agent 综述](/Embodied-Agent-Harness-Survey/) 的配套具身论文精读，系统收录 Embodied Agent（具身智能体）领域的代表性工作与前沿突破。
 
 # 具身智能体论文精读
 
-本文关注一个共同问题：机器人如何把感知、规划、执行、验证和恢复组织成可持续运行的闭环。二十一篇论文分别从运行时、编排器、评估器、演化机制、动作接口、训练目标、通用 AgentOS、巡检系统治理、导航会话交接、导航工具编排、视觉记忆检视、推理预算分配、统一具身推理、统一分类、递归 Harness 优化、具身能力边界评测、权重—Harness 协同进化、历史回放驱动的探索策略演化、动态物理与社会环境评测、开源机器人统一工具接口和固定权重的机器人程序进化切入，实验覆盖仿真环境、文本交互环境、交互式视觉游戏、真实机器人和软件专业任务；其中 SuperNav 提供简要导读，完整解析链接到 Agentic 导航篇。Evo² 与 Dream-RSI 的直接证据来自软件任务，本文将它们作为可迁移到具身 Harness 的机制参考，不把软件基准增益外推为机器人性能。
+本文关注一个共同问题：机器人如何把感知、规划、执行、验证和恢复组织成可持续运行的闭环。二十二篇论文分别从运行时、编排器、评估器、演化机制、动作接口、训练目标、通用 AgentOS、巡检系统治理、导航会话交接、导航工具编排、视觉记忆检视、推理预算分配、统一具身推理、统一分类、递归 Harness 优化、具身能力边界评测、权重—Harness 协同进化、历史回放驱动的探索策略演化、动态物理与社会环境评测、开源机器人统一工具接口和固定权重的机器人程序进化及四足移动操作切入，实验覆盖仿真环境、文本交互环境、交互式视觉游戏、真实机器人和软件专业任务；其中 SuperNav 提供简要导读，完整解析链接到 Agentic 导航篇。Evo² 与 Dream-RSI 的直接证据来自软件任务，本文将它们作为可迁移到具身 Harness 的机制参考，不把软件基准增益外推为机器人性能。
 
 | 论文 | 主要切入点 | 代表性验证 |
 |---|---|---|
@@ -41,6 +41,7 @@ excerpt: "本文按系统运行时、物理编排、场景图评估、自演化�
 | [TARSphere](#tarsphere) | 事件驱动的物理与社会执行闭环、分层记忆与成对能力评测 | 30 个室内场景、360 个仿真回合、8 个冻结 MLLM；含具身 NPC 与动态任务更新 |
 | [uni-robot-agent](#uni-robot-agent) | 开源模型统一工具接口、可靠执行反馈与推理—动作流水线 | RoboDojo 42 项任务、双臂真机 19 个评测条目；主仿真无深度，真机使用深度 |
 | [ASENA](#asena) | 执行证据驱动的程序修复、持久工作区进化与可选导航策略 | R2R/RxR、ObjectNav、具身问答与 Unitree G1 定性演示；导航进化复用固定任务集 |
+| [ODYSSEY](#odyssey) | 长程移动操作与全身控制 | Unitree Go2 搭载 Arx5 机械臂 |
 
 下方筛选栏支持多标签组合；同时选中多个标签时，页面只保留同时满足这些标签的论文。
 
@@ -3302,6 +3303,74 @@ Claude Sonnet 5 在两个基准上均提高 11 个百分点 SR，调用量分别
 
 ---
 
+## 22. ODYSSEY (2025)
+{: id="odyssey"}
+——Open-World Quadrupeds Exploration and Manipulation for Long-Horizon Tasks
+
+📄 **Paper**: [arXiv:2508.08240](https://arxiv.org/abs/2508.08240) · 🏛️ **AAAI 2026**
+
+**研究背景/问题**
+
+在动态、非结构化环境中，机器人需要将移动性、操作和实时感知紧密结合才能执行复杂任务。现有研究大多局限于桌面场景，未能解决移动平台特有的感知受限和执行器范围有限的问题，且在开放世界环境中的泛化能力不足。
+
+**主要方法/创新点**
+
+ODYSSEY提出了一个统一的移动操作框架，包含分层规划和全身控制两大核心模块：
+
+<div align="center">
+  <img src="/images/vln/odyssey-framework-overview.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1163/385" />
+<figcaption>
+ODYSSEY框架整体架构
+</figcaption>
+</div>
+
+**长期任务规划器：**
+- **全局任务级规划**：融合RGB和LiDAR流构建场景的空-语义表示，利用预训练基础模型将实例图映射到场景中
+- 使用GPT-4.1将自然语言指令分解为原子动作序列（导航、抓取、放置等），并输出粗略目标航路点
+- 航路点投影到2D占用图，通过局部搜索确定无碰撞目标姿态
+
+**局部操作：**
+- 使用腕部安装的深度观测数据指导视觉-语言模型生成精确末端执行器姿态
+- Qwen2.5-VL-72B-Instruct模型根据RGB观测和文本描述推断任务相关接触点
+- 根据目标物体主轴和表面法线施加几何约束，确定末端执行器朝向
+
+<div align="center">
+  <img src="/images/vln/odyssey-whole-body-control.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:995/1427" />
+<figcaption>
+两阶段全身控制策略训练流程
+</figcaption>
+</div>
+
+**全身控制策略：**
+- 单一网络将观测向量（运动指令、末端执行器目标、地面高度图、重力向量、本体感知状态等）映射到目标动作
+- **两阶段训练**：第一阶段固定机械臂关节训练运动；第二阶段控制全部18个关节，采用地形不变末端执行器采样策略
+- 引入步态奖励、频率奖励和末端执行器跟踪项，运用领域随机化增强适应性
+
+**模拟基准测试：**
+- 构建包含50个刚体物体、15个容器、30个关节结构、10个可拖动物体的多样化资产库
+- 基准测试包括10个真实场景（室内家居、超市、餐厅、室外庭院等）
+- 长期任务包含246个室内和58个室外变化，涉及抓取、重新定向、容器放置、关节操作等多种技能
+
+<div align="center">
+  <img src="/images/vln/odyssey-results-comparison.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:677/343" />
+<figcaption>
+与基线方法的性能对比
+</figcaption>
+</div>
+
+**核心结果/发现**
+
+- **短期任务**：在ARNOLD基准测试上优于PerAct基线，仅依赖单个自我中心摄像头实现更强的泛化能力，在未见数据集上性能保持稳定
+- **长期任务**：在8个长期移动操作任务上实现40%以上整体成功率，每个原子技能类别保持60%以上成功率，展现出可靠的协调能力
+- **低层策略**：在基座速度跟踪方面优于RoboDuet基线，末端执行器姿态跟踪性能相当，且在不同地形上具有更强的适应性
+- **Sim-to-Real迁移**：成功在Unitree Go2+Arx5平台上实现现实世界部署，在"导航到抓取"和"抓取和放置"任务中验证了框架的实用性
+
+**局限性**
+
+模型在物体几何形状的空间推理方面存在局限，导致夹爪对齐不佳和细长手柄或部分遮挡物品的定位不准确。此外，抓取小物体时偶尔失败，主要由于末端执行器跟踪和视觉感知精度不足。
+
+---
+
 # 参考资料
 
 ## 论文引用
@@ -3330,6 +3399,7 @@ Claude Sonnet 5 在两个基准上均提高 11 个百分点 SR，调用量分别
 
 20. **uni-robot-agent** (2026). Democratizing Robot-Use Agents: A Unified Harness with Open Models. arXiv: [2611.01560](https://arxiv.org/abs/2611.01560) · Code: [Open-RUA/uni-robot-agent](https://github.com/Open-RUA/uni-robot-agent) · Project Page: [uni-robot-agent.com](https://uni-robot-agent.com)
 21. **ASENA** (2026). ASENA: Self-evolving Agents for Embodied Navigation. arXiv: [2609.39207v2](https://arxiv.org/abs/2609.39207v2) · Project Page: [ASENA](https://research.nvidia.com/labs/gear/asena/)
+22. **ODYSSEY** (2025). Open-World Quadrupeds Exploration and Manipulation for Long-Horizon Tasks. arXiv: [2508.08240](https://arxiv.org/abs/2508.08240) · AAAI 2026
 
 <script>
 (function () {

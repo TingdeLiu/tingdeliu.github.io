@@ -5,22 +5,22 @@ translation_id: agentic-navigation-papers
 permalink: /en/Agentic-Navigation-Papers/
 source_path: _posts/research/2026-11-07-VLN-Papers-AgenticNav.md
 source_url: /Agentic-Navigation-Papers/
-source_revision_date: 2026-12-12
-translation_updated: 2026-12-17
+source_revision_date: 2026-12-21
+translation_updated: 2026-12-21
 title: "VLN Papers: Agentic Navigation"
-date: 2026-12-12
+date: 2026-12-21
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: false
 author: Tingde Liu
 toc: true
 toc_expand: 2
-excerpt: "32 readings on tool use, active interaction, spatial memory, and continuing navigation."
+excerpt: "31 readings on tool use, active interaction, spatial memory, and continuing navigation."
 ---
 
 
 
-> This collection covers 32 works on how LLM/VLM agents call perception and movement tools, request help, read and write spatial memory, and replan or resume tasks using execution feedback. It includes supporting work on mobile manipulation and spatial mapping; individual papers need not implement every mechanism.
+> This collection covers 31 works on how LLM/VLM agents call perception and movement tools, request help, read and write spatial memory, and replan or resume tasks using execution feedback. It includes supporting work on mobile manipulation and spatial mapping; individual papers need not implement every mechanism.
 >
 > Papers are grouped by research focus. Agent systems evaluated on goal navigation, such as SuperNav, NavHarness, and EvoLife, are read here. See [Goal Navigation](/en/VLN-Papers-Extended/) for goal-navigation methods and leaderboards, and [Instruction Following](/en/VLN-Papers/) for instruction-following methods and results. Results that papers here report on standard benchmarks appear in those leaderboards, and all leaderboards are collected on the [Embodied Navigation Leaderboard](/en/VLN-Leaderboard/).
 
@@ -28,7 +28,8 @@ excerpt: "32 readings on tool use, active interaction, spatial memory, and conti
 
 # Agentic-navigation readings
 {: id="agentic-navigation-readings"}
-{: id="agentic-navigation-readings"}
+
+**Further reading** <span id="harness-robotic-os"></span>[Harness Robotic OS](/en/Embodied-Agent-Papers/#harness-robotic-os) · <span id="navharness"></span>[NavHarness](/en/Embodied-Agent-Papers/#navharness) · <span id="odyssey"></span>[ODYSSEY](/en/Embodied-Agent-Papers/#odyssey)
 
 ## 1. PanoNav (2025)
 {: id="panonav"}
@@ -103,75 +104,7 @@ Although PanoNav substantially improves mapless zero-shot navigation, future wor
 
 ---
 
-## 2. ODYSSEY (2025)
-{: id="odyssey"}
-——Open-World Quadrupeds Exploration and Manipulation for Long-Horizon Tasks
-
-📄 **Paper**: [arXiv:2508.08240](https://arxiv.org/abs/2508.08240) · 🏛️ **AAAI 2026**
-
-**Background and problem**
-
-In dynamic, unstructured environments, robots must tightly combine mobility, manipulation, and real-time perception to perform complex tasks. Most existing work is confined to tabletop scenarios and does not address the limited perception and limited actuator reach specific to mobile platforms, and it generalizes poorly to open-world environments.
-
-**Method and innovations**
-
-ODYSSEY proposes a unified mobile-manipulation framework with two core modules, hierarchical planning and whole-body control:
-
-<div align="center">
-  <img src="/images/vln/odyssey-framework-overview.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1163/385" alt="Overall architecture of the ODYSSEY framework" />
-<figcaption>
-Overall architecture of the ODYSSEY framework
-</figcaption>
-</div>
-
-**Long-horizon task planner:**
-- **Global task-level planning**: Fuse RGB and LiDAR streams to build an open-semantic scene representation, and use pre-trained foundation models to map instances into a scene graph
-- Use GPT-4.1 to decompose natural-language instructions into sequences of atomic actions (navigation, grasping, placing, etc.) and output a coarse target waypoint
-- The waypoint is projected onto a 2D occupancy map, and a collision-free target pose is found by local search
-
-**Local manipulation:**
-- Wrist-mounted depth observations guide a vision-language model to generate accurate end-effector poses
-- The Qwen2.5-VL-72B-Instruct model infers task-relevant contact points from RGB observations and text descriptions
-- Geometric constraints based on the principal axis and surface normal of the target object determine the end-effector orientation
-
-<div align="center">
-  <img src="/images/vln/odyssey-whole-body-control.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:995/1427" alt="Training pipeline of the two-stage whole-body control policy" />
-<figcaption>
-Training pipeline of the two-stage whole-body control policy
-</figcaption>
-</div>
-
-**Whole-body control policy:**
-- A single network maps the observation vector (motion commands, end-effector targets, ground height map, gravity vector, proprioceptive state, etc.) to target actions
-- **Two-stage training**: The first stage trains locomotion with the arm joints fixed; the second stage controls all 18 joints and uses a terrain-invariant end-effector sampling strategy
-- Gait, frequency, and end-effector tracking reward terms are introduced, and domain randomization improves adaptability
-
-**Simulation benchmark:**
-- A diverse asset library is built, containing 50 rigid objects, 15 containers, 30 articulated structures, and 10 draggable objects
-- The benchmark includes 10 real scenes (indoor homes, supermarkets, restaurants, outdoor courtyards, etc.)
-- The long-horizon tasks comprise 246 indoor and 58 outdoor variants involving skills such as grasping, reorientation, container placement, and articulated-object manipulation
-
-<div align="center">
-  <img src="/images/vln/odyssey-results-comparison.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:677/343" alt="Performance comparison with baseline methods" />
-<figcaption>
-Performance comparison with baseline methods
-</figcaption>
-</div>
-
-**Results and findings**
-
-- **Short-horizon tasks**: Outperforms the PerAct baseline on the ARNOLD benchmark; relying on a single egocentric camera, it generalizes better and stays stable on unseen datasets
-- **Long-horizon tasks**: Achieves an overall success rate above 40% on 8 long-horizon mobile-manipulation tasks and above 60% for each atomic skill category, demonstrating reliable coordination
-- **Low-level policy**: Beats the RoboDuet baseline in base velocity tracking, matches it in end-effector pose tracking, and adapts better to different terrains
-- **Sim-to-real transfer**: Deployed successfully in the real world on a Unitree Go2 + Arx5 platform, validating the framework on the "Navigate to Fetch" and "Fetch and Place" tasks
-
-**Limitations**
-
-The model's spatial reasoning about object geometry is limited, leading to poor gripper alignment and inaccurate localization of slender handles or partially occluded items. In addition, grasping small objects occasionally fails, mainly because of insufficient end-effector tracking and visual perception accuracy.
-
----
-
-## 3. Agentic Embodied Control (2026)
+## 2. Agentic Embodied Control (2026)
 {: id="agentic-embodied-control"}
 ——A general agent under a minimalist interface directly controls the embodied interaction loop, with zero-shot performance comparable to industrial-scale trained policies
 
@@ -361,7 +294,7 @@ Thirty-one exploratory experiments in a real office building showed:
 
 ---
 
-## 4. ReMEmbR (2024)
+## 3. ReMEmbR (2024)
 {: id="remembr"}
 ——Robot question answering and physical goal generation based on retrieval-augmented long-horizon spatiotemporal memory
 
@@ -508,7 +441,7 @@ Deployment of the Nova Carter mobile robot in a real office: after building memo
 
 ---
 
-## 5. SuperMap (2026)
+## 4. SuperMap (2026)
 {: id="supermap"}
 ——Real-time 4D spatiotemporal semantic SLAM and dynamic scene graphs for vision-language navigation
 
@@ -700,7 +633,7 @@ SuperMap's dense trajectory tracking is still limited for extremely fast-moving 
 
 ---
 
-## 6. GSMem (2026)
+## 5. GSMem (2026)
 {: id="gsmem"}
 ——3D Gaussian Splatting as persistent spatial memory for embodied exploration and reasoning
 
@@ -817,7 +750,7 @@ The current system relies on RGB-D input, and depth noise or heavily occluded sc
 
 ---
 
-## 7. CGFM-Nav (2026)
+## 6. CGFM-Nav (2026)
 {: id="cgfm-nav"}
 ——Lifelong multimodal embodied navigation by coupling explicit relational graph memory with an implicit continuous semantic field
 
@@ -974,7 +907,7 @@ The evaluation results on the extremely challenging lifelong cross-modal navigat
 
 ---
 
-## 8. NavMCP (2026)
+## 7. NavMCP (2026)
 {: id="navmcp"}
 ——The first long-horizon embodied navigation framework that scaffolds a Navigation Foundation Model (NFM) into an agent's executor
 
@@ -1193,7 +1126,7 @@ In a real office building, facing unstructured obstacles, odometry drift, and se
 
 ---
 
-## 9. SysNav (2026)
+## 8. SysNav (2026)
 {: id="sysnav"}
 ——Multi-Level Systematic Cooperation Enables Real-World, Cross-Embodiment Object Navigation
 
@@ -1287,7 +1220,7 @@ The SPL gain in simulation is smaller than the SR gain, because the strict cover
 
 ---
 
-## 10. EvoMemNav (2026)
+## 9. EvoMemNav (2026)
 {: id="evomemnav"}
 ——An efficient self-evolving fine-grained topological memory framework based on a lightweight graph prior and multi-view reflection for zero-shot embodied navigation
 
@@ -1418,17 +1351,7 @@ On the HM3D pure goal-navigation task (ObjectGoal), EvoMemNav sets or approaches
 
 ---
 
-## 11. Harness Robotic OS (2026)
-{: id="harness-robotic-os"}
-——Upgrading quadruped inspection from a navigation stack to an embodied agent runtime
-
-📄 **Paper**: [arXiv:2609.11225](https://arxiv.org/abs/2609.11225)
-
-The paper focuses on the embodied agent runtime, skill orchestration, hierarchical memory, and self-evolution management. The full reading has been moved to {% include content-link.html path='/Embodied-Agent-Papers/' fragment='#harness-robotic-os' label='Embodied Agents: Paper Readings — Harness Robotic OS' %}.
-
----
-
-## 12. SparseNav (2026)
+## 10. SparseNav (2026)
 {: id="sparsenav"}
 ——Less is more: training-free VLN with instruction-driven "on-demand" semantic perception
 
@@ -1587,7 +1510,7 @@ Candidate points are generated by rules, and the VLM can only choose among the p
 
 ---
 
-## 13. Talk2Escape (2026)
+## 11. Talk2Escape (2026)
 {: id="talk2escape"}
 ——When lost, just ask: turning multi-turn dialogue into a closed-loop error-correction channel for VLN
 
@@ -1744,215 +1667,7 @@ The Oracle prompts and Deviation triggers in simulation directly use the target'
 
 ---
 
-## 14. SuperNav (2026)
-{: id="supernav"}
-——Turn a general-purpose multimodal model into a continuing navigation agent through navigation skills, visual-point tools, and context management
-
-📄 **Paper**: [arXiv:2610.12126](https://arxiv.org/abs/2610.12126) · [Project Page](https://zju3dv.github.io/SuperNav/)
-
-### Key takeaways
-{: id="精华-26"}
-
-SuperNav separates responsibilities: a general-purpose multimodal model interprets requests, understands scenes, and selects destinations, while tools handle path planning and motion control.
-Navigation performance also depends on the surrounding execution framework: readable skills, convenient destination-selection tools, task-progress records, and context management support search, verification, and recovery.
-A shared image-point interface connects the same high-level decision loop to geometric or learned motion backends, although their sensing and geometric resources differ, and similar success rates can conceal different path efficiency.
-“No navigation-specific fine-tuning” applies to the high-level MLLM; the learned executor is trained on simulator expert trajectories, while geometric execution uses depth and navigable geometry.
-
----
-
-### 1. Background and problem
-{: id="1-研究背景问题-25"}
-
-Service robots must interpret requests such as “find the specified sofa” and “visit several objects in order,” infer suitable targets from needs such as “find somewhere to rest,” and keep exploring and verifying in unfamiliar scenes.
-Fixed modular workflows usually prescribe when a model participates, rechecks a candidate, or stops, requiring workflow changes for new tasks; directly fine-tuning a VLM to predict navigation actions is constrained by training-task and scene coverage.
-SuperNav therefore preserves the pretrained MLLM's general capabilities and uses an agent harness to organize tool calls, skill reading, and history management, allowing feedback to guide each subsequent decision.
-
----
-
-### 2. Method and innovations
-{: id="2-主要方法创新点-25"}
-
-<div align="center">
-  <img src="/images/vln/SuperNav-architecture.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1118/943" alt="SuperNav agent loop, navigation skills, and visual-point tools with geometric and learned motion backends" />
-<figcaption>Figure 2: SuperNav's overall framework. The agent loop maintains context; Navigation Skills guide search, rechecking, recovery, and completion; tools execute observation and motion through a shared image-point interface for two motion backends.</figcaption>
-</div>
-
-**Overall framework.** SuperNav combines an agent loop, Navigation Skills, and agent-oriented navigation tools: the loop presents requests, history, and feedback to the MLLM; skills provide readable procedural experience; tools translate selected destinations into movement and return fresh observations.
-
-**① Agent loop: connect each action to earlier evidence.** Inputs are the task instruction, current images, textual interaction history, and pending-goal records. The MLLM chooses to observe, move, read a skill, update goal state, or close the session, and tool results enter the next decision context.
-For example, when approaching a presumed sofa reveals a bed, the model should continue searching using the new images.
-The implementation uses Codex CLI for the loop and MCP for environment tools. The high-level model receives RGB observations and execution feedback rather than absolute poses, maps, or evaluator target information.
-
-Long tasks use **media-only pruning**: once newer observations supersede old images, their media payloads are omitted from subsequent requests while textual history, task state, and image paths remain; earlier images can be reread when needed.
-This reduces repeated image input while preserving inspected areas, failed attempts, and unfinished goals. Returning to an earlier area relies on visual recognition and records, rather than a stored executable return path.
-
-**② Navigation Skills: experience as readable procedural guidance.** Each skill is a Markdown package specifying applicable situations, evidence to inspect, recommended steps, and references. The model sees names and descriptions first and reads relevant instructions on demand.
-Search guidance asks it to record inspected areas, visible entrances, and uncertain branches; recovery guidance suggests changing a point or route, stepping back, or finding an entrance; completion guidance asks it to verify appearance, requested relations, and surrounding context before updating goal records.
-Skills influence reasoning by entering the context, while the MLLM chooses each action.
-
-| Dimension | Fixed modular navigation workflow | SuperNav skills and loop |
-|---|---|---|
-| Decision order | Program logic prescribes transitions between exploration, verification, and termination | The model selects the next operation from the request and feedback |
-| Adding experience | Implement workflow branches or dedicated modules | Read written guidance for search, recovery, and completion |
-| Effect of guidance | Program logic executes prescribed procedures | Skills recommend procedures without enforcing action sequences |
-
-**③ Visual-point tools: specify the destination in an image and delegate movement to the backend.** Observations provide front, right, back, and left RGB images relative to the robot's heading when captured. The model selects a view and coordinates normalized from the top-left corner:
-
-$$
-\operatorname{PointNav}(d,[u,v]),\qquad u,v\in[0,1].
-$$
-
-Here $d$ identifies the view, and $u$ and $v$ are horizontal and vertical coordinates. A selected point can lie on a candidate object or visible floor, allowing the robot to approach a target or obtain a better view.
-After movement or turning, the tool returns fresh four-view images, execution status, and concise diagnostics, allowing immediate rechecking without a separate observation call after every movement.
-
-> **Example:** Selecting $[0.5,0.75]$ in a 640 × 480 right-view image approximately identifies horizontal pixel 320 and vertical pixel 360.
-> This specifies a visual destination, without supplying a heading change or travel distance, or guaranteeing direct reachability; the motion tool handles those questions.
-
-The same pointing interface connects two backends:
-
-| Backend | Inputs and processing | Output and role |
-|---|---|---|
-| Geo-based Executor | Uses depth, camera calibration, and pose to back-project the pixel, select a reachable position, and plan and follow a path | Completes a movement and returns observations; simulation uses a precomputed navigation mesh, while deployment uses LiDAR mapping and odometry |
-| Learned Executor | Reads a marked reference RGB image and subsequent RGB history, predicts short displacement sequences and a local stop signal, and repeatedly executes and replans | Completes a local movement and returns observations; policy inference requires no depth back-projection or navigation-mesh planning |
-
-A shared high-level interface therefore does not imply shared low-level resources: geometric execution uses geometry internally, while the simulated learned backend still uses position changes and collision reports to monitor progress.
-
-<div align="center">
-  <img src="/images/vln/SuperNav-demand-driven-navigation.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1118/614" alt="SuperNav infers a workspace, identifies a vase to clear, and finds a suitable shelf" />
-<figcaption>Figure 4: Demand-driven navigation. For a request to make a workspace clear and usable, the agent finds a table, identifies a vase to clear, and finds a suitable shelf; the example demonstrates navigation and target judgments.</figcaption>
-</div>
-
-**④ Learned Executor: a fixed goal reference with a changing current view.** After the high-level model selects a reference image and pixel, the executor draws a red ring and central dot at that point. The reference image and point remain fixed throughout the local request, while current RGB observations change with movement.
-A shared DINOv2 ViT-S/14 encodes 224 × 224 images into 384-dimensional global features. History features are projected into 256-dimensional observation tokens; concatenated current-image and marked-reference features pass through a 768 → 256 → 256 MLP to form the goal token.
-This goal token relates the initially selected destination to the current scene for motion prediction.
-
-<div align="center">
-  <img src="/images/vln/SuperNav-learned-executor.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1118/559" alt="Learned Executor with shared visual encoding, age-aware history fusion, flow action head, and local stopping" />
-<figcaption>Figure 6: Learned Executor. A shared visual encoder processes the marked reference and RGB history. An age-aware Transformer fuses the inputs, a flow action head generates displacement increments, and a stop head decides whether the current movement request should end.</figcaption>
-</div>
-
-**Variable-length visual history** preserves the starting frame and emphasizes recent observations, with at most 12 frames per fusion pass.
-Selection starts from stride-two history frames plus the current frame. When over budget, it repeatedly thins the older half while preserving the start and current frames. Each frame receives an age encoding indicating how many observations have elapsed; a four-layer, four-head Transformer fuses these tokens with the goal token, and valid-token mean pooling produces the condition $c_t$.
-Cached image features can be reused, while their age encodings update at the current time, preserving temporal information for unevenly spaced observations.
-
-> **Frame-index example:** At $t=8$, the paper selects $[0,2,4,6,8]$; at $t=60$, it selects $[0,30,42,46,48,50,52,54,56,58,60]$.
-> The latter uses only 11 frames while retaining the initial view and dense recent observations. Omitted frames can remain in history and the feature cache; the 12-frame limit applies to a single fusion pass.
-
-**⑤ Motion prediction and training objectives.** Conditioned on $c_t$, a one-dimensional U-Net generates 8 two-dimensional displacement increments, all expressed in the robot's fixed coordinate frame at prediction time, with forward and left axes. Multiplying by 0.25 m converts normalized predictions to physical displacements.
-Training uses Habitat greedy-follower expert trajectories. Future positions are projected into the initial image to form goal points, with depth checking occlusion during data generation; for object-surface markers, the corresponding ground-level approach position supplies the trajectory.
-Normalized increments are clipped componentwise to $[-1,1]$, with zero increments after the expert endpoint.
-
-> **Example:** Simplify to 3 normalized increments $[(1,0),(1,1),(0,1)]$. Scaling by 0.25 m gives $(0.25,0)$, $(0.25,0.25)$, and $(0,0.25)$.
-> Accumulating in the same prediction-time frame gives waypoints $(0.25,0)$, $(0.50,0.25)$, and $(0.50,0.50)$. The actual policy predicts 8 increments and normally executes only the first 3 before observing and replanning to correct deviations.
-
-The action head uses **flow matching** to learn how noise becomes an expert displacement sequence: it interpolates between the expert sequence $A$ and Gaussian noise $\epsilon$ and learns the interpolation's velocity.
-
-$$
-x_\tau=(1-\tau)A+\tau\epsilon,\qquad
-\mathcal L_{\mathrm{flow}}=\frac{1}{16}\mathbb E\left[\lVert v_\theta(x_\tau,\tau,c_t)-(\epsilon-A)\rVert_F^2\right].
-$$
-
-Here $\tau$ is uniform on $[0,1]$, $\epsilon$ is standard Gaussian noise, and $1/16$ averages over the 8 × 2 sequence components.
-A stop head predicts $p_t$, and an auxiliary head estimates the remaining expert-observation steps. The stop label is positive when at most 2 steps remain; the step count includes turning primitives.
-The total objective is:
-
-$$
-\mathcal L=\mathcal L_{\mathrm{flow}}+0.5\mathcal L_{\mathrm{stop}}+0.002\mathcal L_{\mathrm{remaining}}.
-$$
-
-Stopping uses binary cross-entropy with positive-label weight 3, and remaining-step estimation uses squared error.
-For classifier-free guidance, 10% of samples replace the goal token with a learned null token while retaining observation history. The latter two losses apply only to samples retaining the goal token.
-The executor trains for 45,000 updates with global batch size 256 and jointly fine-tunes the visual encoder. This training is separate from preserving the high-level MLLM without navigation fine-tuning.
-
-**⑥ Inference and termination: a local stop still requires a task-level decision.** Inference starts from Gaussian noise and generates an increment sequence with 4 Euler updates, using $v_{\mathrm{guided}}=v_u+2(v_c-v_u)$ to combine goal-conditioned and null-goal predictions. It selects one of 16 samples by endpoint-direction agreement and path straightness.
-The executor normally follows the first three increments, translates them into turning and forward primitives, acquires RGB, and replans. A local stop requires $p_t\geq0.1$ on two consecutive replanning calls plus a motion-progress condition; the auxiliary remaining-step prediction does not gate stopping.
-That progress condition requires at least 4 executed primitives overall and at least 3 since the current streak's first above-threshold prediction, or no executed primitives in the previous cycle. Failures and budget exhaustion are reported separately.
-
-> **Two levels of stopping:** After selecting a doorway, the executor may confirm that the movement to it has ended. The sofa remains unfound, so the MLLM must inspect the new views and choose another destination.
-> Even when the MLLM closes the session and declares achieved, successful closure only confirms that the session ended; an independent evaluator determines task success.
-
-End to end, a request follows a loop of interpreting goals, inspecting four views, reading relevant skills, selecting a visual point, executing movement and receiving feedback, and rechecking and updating goals until the model decides to terminate. Within one learned-backend tool call, multiple short movement and replanning cycles can occur.
-
----
-
-### 3. Results and findings
-{: id="3-核心结果发现-25"}
-
-**Instance and demand-driven navigation (Table 1).** Main experiments use GPT-5.6 Terra. SR measures success rate, while SPL combines success and path efficiency; each cell below reports **SR (%) / SPL**.
-
-| Method | Single-object (150 tasks) | Ordered multi-object (150 tasks) | Demand-driven (200 tasks) |
-|---|---|---|---|
-| NaVid | 24.67 / 0.1599 | 2.67 / 0.0216 | 17.00 / 0.0920 |
-| UniNaVid | 34.00 / 0.1833 | 1.33 / 0.0131 | 25.00 / 0.0943 |
-| StreamVLN | 13.33 / 0.1036 | 0.00 / 0.0000 | 25.50 / 0.0775 |
-| OmniNav (Action Former) | 27.33 / 0.2133 | 4.00 / 0.0275 | 37.50 / 0.1213 |
-| SuperNav + Geo-based Executor | **78.00 / 0.4127** | **34.00 / 0.1388** | **59.50 / 0.1801** |
-| SuperNav + Learned Executor | 68.00 / 0.2059 | **34.00** / 0.0862 | 45.00 / 0.1603 |
-
-The geometric backend exceeds the strongest single-object baseline, UniNaVid, by **44 percentage points**, and OmniNav Action Former on demand-driven navigation by **22 percentage points**. Both SuperNav backends achieve 34% on multi-object tasks, with more efficient paths from geometric execution.
-Multi-object tasks contain 2–5 targets. Single-object scoring checks the final position; multi-object scoring checks ordered trajectory arrivals within 1 m of approved viewpoints. Both require explicit STOP.
-Demand-driven tasks adapt Demand-Bench's 1–8-stage requests to ordered arrivals within 2 m of admissible objects' horizontal bounding boxes, without object reuse and with explicit STOP, but without additional visibility or line-of-sight checks. These scores are not directly comparable to DemandAgent's original protocol.
-Baselines retain native observations and history mechanisms, without fully matching camera counts, fields of view, or low-level geometric resources; the comparison evaluates complete system configurations.
-
-**Category-level navigation (Table 2).** HM3D-OVON uses a shared 120-episode val-unseen subset; HM3Dv2 uses 1,000 validation episodes. Thresholds apply to the shortest navigable distance from the final position to the nearest goal viewpoint; cells report **SR (%) / SPL**.
-
-| SuperNav backend | OVON, 0.25 m | OVON, 1 m | HM3Dv2, 0.2 m | HM3Dv2, 1 m |
-|---|---|---|---|---|
-| Geo-based Executor | 68.33 / 0.3837 | 73.33 / 0.4105 | 80.30 / 0.3338 | 86.50 / 0.3638 |
-| Learned Executor | 65.00 / 0.1355 | 70.83 / 0.1443 | 79.00 / 0.1288 | 85.40 / 0.1383 |
-
-The learned backend retains most success rates but substantially lowers SPL, showing why arrival capability and path efficiency should be evaluated separately.
-Published comparison methods differ in episode subsets, action budgets, STOP rules, and execution resources; their reported scores do not establish a ranking under one shared protocol.
-SuperNav's OVON scoring neither additionally requires Habitat STOP nor uses the model's verbal judgment. Two designated unreachable-goal episodes per configuration receive SR and SPL contributions of one under the adopted rule.
-
-**Skill, tool, and model ablations (Table 3).** Geo-based Executor, the 120 OVON episodes, and GPT-5.6 Terra (high) are fixed, except the last row changes both model and reasoning setting:
-
-| Configuration | SR, 0.25 m (%) | SPL, 0.25 m | SR, 1 m (%) | SPL, 1 m |
-|---|---|---|---|---|
-| Full SuperNav | 68.33 | 0.3837 | 73.33 | 0.4105 |
-| Without Navigation Skills | 35.00 | 0.2460 | 54.17 | 0.3894 |
-| Front-only interaction | 52.50 | 0.2230 | 65.83 | 0.2855 |
-| Without skills and tool design | 31.67 | 0.1870 | 54.17 | 0.3417 |
-| External language grounding and candidate selection | 55.83 | 0.3201 | 62.50 | 0.3624 |
-| GPT-6 Astra (medium) + full harness | **71.67** | **0.4579** | **79.17** | **0.4974** |
-
-At the stricter 0.25 m threshold, removing skills lowers SR by **33.33 percentage points**. Front-only interaction lowers it by **15.83 percentage points** and increases mean turning-tool calls from 0.41 to 17.56 (Table 6).
-Replacing direct pointing with LocateAnything language grounding and candidate selection does not improve performance. Astra (medium) improves SR and SPL, although changing both model and reasoning setting prevents attributing the gain to either alone.
-
-**Long sequences and robot deployment.** On eligible five-goal multi-object tasks, the geometric backend completes the first five goals with a 39.47% stage success rate; five-stage demand-driven success is only 9.09%. No method completes six or more demand stages, for which only 3, 2, and 1 tasks qualify at stages six, seven, and eight respectively (Table 4), leaving long sequences a clear challenge.
-Stage success uses tasks with at least that many goals and does not require STOP; it is distinct from complete-task success.
-Unitree Go2 demonstrations use four-view RGB and LiDAR geometric execution to find a basketball, find another Go2, and visit a printer followed by a bin. The paper provides qualitative demonstrations rather than a large-scale real-robot success rate.
-
-<div align="center">
-  <img src="/images/vln/SuperNav-real-world-navigation.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1118/665" alt="Unitree Go2 finding a basketball and another robot, and visiting a printer followed by a bin" />
-<figcaption>Figure 5: Unitree Go2 demonstrations show single-goal search, route revision after blockage, close-range verification, and transitions from a printer to a bin.</figcaption>
-</div>
-
----
-
-### 4. Limitations
-{: id="4-局限性-25"}
-
-Semantic and completion judgments depend on the MLLM, and inference cost and latency variation affect execution efficiency. Geometric execution requires maps or scene geometry, while learned-backend path efficiency and long-sequence reliability need improvement.
-Demand-driven evaluation measures ordered arrivals at relevant targets rather than carrying out activities such as moving objects or organizing a workspace. External benchmark comparisons differ in protocol, and robot validation is mainly qualitative.
-
-The follow-up adds map-grounded memory and cross-session relocalization. See [SuperNav-1.5](#supernav-1-5).
-
----
-
-## 15. NavHarness (2026)
-{: id="navharness"}
-——Sustain navigation through cross-session handovers, external memory, and two-stage verification
-
-📄 **Paper**: [arXiv:2609.34276](https://arxiv.org/abs/2609.34276) · [Code](https://github.com/billzhao1030/NavHarness) · [Project Page](https://billzhao1030.github.io)
-
-NavHarness is an embodied-agent harness centered on continuing navigation. It keeps spatial maps, task records, and experiential memory outside reasoning sessions so that fresh sessions can inherit searched areas, pending branches, and failure evidence, with recovery handovers, pre-stop verification, and post-stop certification supporting further navigation. Evaluations cover GOAT-Bench multimodal-goal navigation, IR2R-CE instruction navigation, and simulated continuous deployment across 36 houses, making the paper relevant to navigation tasks and long-term memory.
-
-**Full analysis and experimental results**: [NavHarness: session handovers, memory reuse, and continuing navigation (Embodied Agents: Paper Readings, entry 9)](/en/Embodied-Agent-Papers/#navharness).
-
----
-
-## 16. EvoLife (2026)
+## 12. EvoLife (2026)
 {: id="evolife"}
 ——Turn directions into place memories so that the next navigation task can build on experience
 
@@ -2100,7 +1815,7 @@ The main results rely on strong multimodal backbones, RGB-D geometry, simulator 
 
 ---
 
-## 17. Open-Nav (2025)
+## 13. Open-Nav (2025)
 {: id="open-nav"}
 ——Zero-Shot VLN in Continuous Environments with Open-Source LLMs
 
@@ -2224,7 +1939,7 @@ The inference speed of open-source LLMs is currently slow, so computational effi
 
 ---
 
-## 18. AgentVLN (2026)
+## 14. AgentVLN (2026)
 {: id="agentvln"}
 ——Towards Agentic Vision-and-Language Navigation
 
@@ -2322,7 +2037,7 @@ AgentVLN currently relies on a depth sensor (RGB-D) for accurate 3D back-project
 
 ---
 
-## 19. CA-VLN (2026)
+## 15. CA-VLN (2026)
 {: id="ca-vln"}
 ——A multimodal large-model embodied navigation framework based on dual-agent collaboration
 
@@ -2432,7 +2147,7 @@ The model uses two-stage fine-tuning. First, LoRA is used to instruction-tune LL
 
 ---
 
-## 20. ReflectVLN (2026)
+## 16. ReflectVLN (2026)
 {: id="reflectvln"}
 ——Embodied vision-language navigation based on reflective reasoning and a two-way interaction mechanism
 
@@ -2567,7 +2282,7 @@ Qualitative comparison on R2R Val-Unseen. Top: sub-goal grounding and progress t
 
 ---
 
-## 21. AgenticNav (2026)
+## 17. AgenticNav (2026)
 {: id="agenticnav"}
 ——Reconstructing zero-shot navigation in continuous environments (VLN-CE) as a VLM tool-calling architecture
 
@@ -2703,7 +2418,7 @@ Deployed on a four-wheeled omnidirectional robot in 30 complex real-world scenar
 
 ---
 
-## 22. HarnessVLN (2026)
+## 18. HarnessVLN (2026)
 {: id="harnessvln"}
 ——An agent harness that compresses the two navigation tasks, "instruction following" and "object search", into a single tool-calling protocol
 
@@ -2963,7 +2678,7 @@ As the paper states, the current orchestration and verification rules of the har
 
 ---
 
-## 23. GPT-6-Astra (2026)
+## 19. GPT-6-Astra (2026)
 {: id="gpt-6-astra"}
 ——A general foundation model, using only monocular RGB and primitive movements, can complete vision-language navigation in continuous environments zero-shot
 
@@ -3202,7 +2917,7 @@ The authors plan to extend the evaluation to RxR-CE, NavRAG-CE, and other datase
 
 ---
 
-## 24. NavGPT-3 (2026)
+## 20. NavGPT-3 (2026)
 {: id="navgpt-3"}
 ——Asynchronous planning, action, and monitoring, closed through inspectable execution evidence
 
@@ -3375,7 +3090,7 @@ The system depends on a remote Planner, a large vision-language model, and conti
 
 ---
 
-## 25. HSGNav (2026)
+## 21. HSGNav (2026)
 {: id="hsgnav"}
 ——Revisable hypotheses for small tabletop objects, supporting multi-scale lifelong object search
 
@@ -3525,7 +3240,7 @@ All experiments are in simulation, with no real-robot relocation test and no rep
 
 ---
 
-## 26. H2E (2026)
+## 22. H2E (2026)
 {: id="h2e"}
 ———Distilling the successful experience of the LLM agent that calls a VLA back into the VLA, so no planner is needed at test time
 
@@ -3667,7 +3382,7 @@ Only one benchmark, one VLA, and one agent are studied, all in simulation. The d
 
 ---
 
-## 27. AgenticJevNav (2026)
+## 23. AgenticJevNav (2026)
 {: id="agenticjevnav"}
 ———Trigger review on execution anomalies and discard stale decisions
 
@@ -3743,7 +3458,7 @@ Version and authorization checks determine whether a decision is still eligible 
 
 ---
 
-## 28. SuperNav-1.5 (2026)
+## 24. SuperNav-1.5 (2026)
 {: id="supernav-1-5"}
 ———Grounding semantic memory in an occupancy map for repeat visits
 
@@ -3822,7 +3537,18 @@ Executable memory depends on map and pose accuracy. Depth or LiDAR noise and odo
 
 ---
 
-## 29. Navigent (2026)
+### SuperNav (2026)
+{: id="supernav"}
+
+<span id="精华-26"></span><span id="1-研究背景问题-25"></span><span id="2-主要方法创新点-25"></span><span id="3-核心结果发现-25"></span><span id="4-局限性-25"></span>**SuperNav** (2026). Organize a general navigation agent through navigation skills, visual-point tools, and context management. arXiv: [2610.12126](https://arxiv.org/abs/2610.12126)
+
+**How did the original agent execute a visual goal?** The model picks a destination in a set of views and calls a motion skill. SuperNav-Geo uses geometric planning and SuperNav-Learned uses a trained controller. Their shared visual interface allows a comparison of execution efficiency.
+
+On the 120-episode HM3D-OVON subset with GPT-5.6 Terra and a 1 m threshold, Geo achieves 73.33 / 41.05 SR / SPL and Learned achieves 70.83 / 14.43. Tightening the threshold to 0.25 m reduces SR to 68.33% and 65.00% respectively. Version 1.5 keeps the visual interface and adds mapped destinations and cross-session relocalization.
+
+---
+
+## 25. Navigent (2026)
 {: id="navigent"}
 ———Checking navigation execution against measured motion and landmark position
 
@@ -3913,7 +3639,7 @@ The simulator supplies Habitat ground-truth pose. The real-world evaluation uses
 
 ---
 
-## 30. ScoutNav (2026)
+## 26. ScoutNav (2026)
 {: id="scoutnav"}
 ———A local model gathers the evidence and the API model picks the action, halving the API cost of training-free agentic VLN
 
@@ -4078,7 +3804,7 @@ All numbers come from single runs on 100 episodes, where a 4-point SR gap equals
 
 ---
 
-## 31. LoopVLN (2026)
+## 27. LoopVLN (2026)
 {: id="loopvln"}
 ——A closed-loop local executor for agentic vision-and-language navigation
 
@@ -4127,7 +3853,7 @@ The local executor is trained in MP3D scenes, and cross-environment results stil
 
 ---
 
-## 32. PRUDENT-Nav (2026)
+## 28. PRUDENT-Nav (2026)
 {: id="prudent-nav"}
 ——Using arrival verification to update lifelong navigation search state
 
@@ -4176,52 +3902,204 @@ Experiments use simulator localization and path planning with a frozen GPT-4o ba
 
 ---
 
+## 29. TERN (2026)
+{: id="tern"}
+———One pixel selects an entire leg of the route
+
+📄 **Paper**: [arXiv:2612.18284v2](https://arxiv.org/abs/2612.18284v2) · [Project Page](https://genie-universal-algorithm.github.io/TERN/)
+
+### Key takeaways
+{: id="精华-56"}
+
+The vision-language model chooses where to look next. A geometric planner handles the intervening motion. The pixel tool saves calls even as path efficiency slips.
+
+---
+
+### 1. Background
+{: id="1-研究背景问题-55"}
+
+A doorway is visible at the end of a corridor. Repeated forward commands force a model to process nearly identical views. How can it specify the destination once and still control corrections and stopping?
+
+---
+
+### 2. Method
+{: id="2-主要方法创新点-53"}
+
+<div align="center">
+  <img src="/images/vln/weekly-20261219-tern.webp" width="100%" alt="Figure 2. Four-view pixel selection and stepwise control on the same route" loading="lazy" decoding="async" />
+<figcaption>Figure 2. Four-view pixel selection and stepwise control on the same route</figcaption>
+</div>
+
+**Observation.** A frozen model calls `observe4` to collect four views. It uses the instruction and history to pick a view and pixel, queries individual depths when needed, and retains discrete adjustments and STOP.
+
+**Execution.** `goto_pixel` back-projects the pixel using depth, camera intrinsics and pose. The executor snaps floor targets to navigable space and follows an A* path through incremental pose updates. In simulation it can query the scene navigation mesh, while the model sees a costmap of observed space. The robot builds its own map with LiDAR–inertial odometry.
+
+> A click on a door panel resolves to free floor in front of it. A ceiling click is rejected. The executor checks whether the visual target admits a standing position.
+
+---
+
+### 3. Results
+{: id="3-核心结果发现-54"}
+
+Table 3 fixes GPT-6-Astra, a short prompt and the 100 Open-Nav episodes. Adding pixel execution to the costmap setup cuts calls from 17.6 to 10.1 per episode and raises SR from 85.0% to 88.0%, while SPL falls from 75.5 to 73.2. The reported 62% reduction starts at 26.3 calls with the minimal interface and includes other changes such as four-view sensing.
+
+Table 1 uses GPT-6.1-Sol with the long prompt. Full R2R-CE val-unseen yields 87.8% SR, 72.1 SPL and 1.97 m final error. Table S3 identifies the RxR-CE run with 93.9% SR as the English split.
+
+---
+
+### 4. Limitations
+{: id="4-局限性-54"}
+
+The simulator supplies shortest-path queries on a scene mesh. Robot demonstrations establish feasibility but leave the cost of online mapping errors unquantified.
+
+---
+
+## 30. ATHENA (2026)
+{: id="athena"}
+———How one perception and motion interface serves six benchmarks
+
+📄 **Paper**: [arXiv:2612.27944v1](https://arxiv.org/abs/2612.27944v1)
+
+### Key takeaways
+{: id="精华-57"}
+
+The model decides when to look, search and move. Replacing tools one at a time identifies target recognition as the main opportunity in open-vocabulary search.
+
+---
+
+### 1. Background
+{: id="1-研究背景问题-56"}
+
+Following directions to a corner and finding a photographed room require different judgments. Changing the entire pipeline for each task obscures the effects of model, tools and evaluation settings.
+
+---
+
+### 2. Method
+{: id="2-主要方法创新点-54"}
+
+<div align="center">
+  <img src="/images/vln/weekly-20261219-athena.webp" width="100%" alt="Figure 2. Observation, detection and movement tools shared across tasks" loading="lazy" decoding="async" />
+<figcaption>Figure 2. Observation, detection and movement tools shared across tasks</figcaption>
+</div>
+
+**Perception.** Depth observations build a top-down map with explored areas and frontiers. The model can turn for four views with `observe` or search older frames by name with `detect`.
+
+**Motion.** The model can move straight to a visible waypoint, use A* to approach an object or frontier, or issue short action sequences. These actions share state and the model decides when to stop.
+
+> When searching for a chair, a reliable past detection supports a direct approach. A doorway into unexplored space instead invites a move to the threshold and a fresh scan.
+
+---
+
+### 3. Results
+{: id="3-核心结果发现-55"}
+
+Table 5 holds GPT-6-Astra fixed on HM3D-OVON. SR is 66.0% with standard tools, 64.7% with oracle movement, 83.3% with oracle perception and 86.3% with both. Better motion cannot recover a missed chair.
+
+On OpenNav-100 for R2R-CE, SR is 86.0% and SPL is 70.0. Four views at every step leave SR unchanged and raise SPL to 71.1. Across 278 GOAT-Bench subtasks in 36 episodes, subtask success is 73.0% and episode success is only 25.0%.
+
+---
+
+### 4. Limitations
+{: id="4-局限性-55"}
+
+All six evaluations use subsets. The 12-point drop in Table 7 occurs when MIP with GPT-6-Astra returns to official HM3D ObjectNav v2 settings. Camera and turn settings change together.
+
+---
+
+## 31. Nav-RUA (2026)
+{: id="nav-rua"}
+———Reusing observations on the next visit
+
+📄 **Paper**: [arXiv:2612.20497v1](https://arxiv.org/abs/2612.20497v1) · [Code](https://github.com/leilegelei1/nav-rua)
+
+### Key takeaways
+{: id="精华-58"}
+
+Nav-RUA stores spatial memory in a reloadable scene database. On matched tasks, its clearest benefit is a reduction in exploratory actions.
+
+---
+
+### 1. Background
+{: id="1-研究背景问题-57"}
+
+A kettle seen in the kitchen on a previous visit must be recovered both as an image and as a destination in the current map frame.
+
+---
+
+### 2. Method
+{: id="2-主要方法创新点-55"}
+
+<div align="center">
+  <img src="/images/vln/weekly-20261219-nav-rua.webp" width="100%" alt="Figure 1. Mapping, recall, search and instruction following share a scene atlas" loading="lazy" decoding="async" />
+<figcaption>Figure 1. Mapping, recall, search and instruction following share a scene atlas</figcaption>
+</div>
+
+**Writing.** A frozen DeepSeek-V4.1-Flash calls navigation tools via MCP. A per-scene SQLite database stores occupancy, exploration frontiers on a generalized Voronoi diagram and RGB-D keyframes in the initial base frame. Asynchronous labels make frames searchable.
+
+**Reading.** The agent retrieves candidates with `search_kf_poi`, inspects images and picks a pixel. Then `get_point3d_from_kf` uses stored depth and pose to recover its 3D location. Weak evidence prompts fresh exploration with `explore_next_frontier`.
+
+> Moving the kettle leaves the original photo intact. Retrieval, current localization and successful arrival are separate events.
+
+---
+
+### 3. Results
+{: id="3-核心结果发现-56"}
+
+The paired analysis around Table 7 excludes first visits to 11 scenes. In the remaining 89 episodes, cleared and retained maps yield 53 and 56 successes. Mean action count drops from 289.31 to 184.30 and episodes using frontier exploration fall from 55 to 15.
+
+With maps cleared, SR/SPL is 63.0/40.2 on OpenNav-100 and 58.0/24.8 on a custom 100-episode MP3D ObjectNav subset. Both measure cold starts.
+
+---
+
+### 4. Limitations
+{: id="4-局限性-56"}
+
+The agent inspected frames in 81 of 89 mapped episodes. Logs cannot establish that each frame came from an earlier episode or measure retrieval accuracy after objects move.
+
+---
+
 # References
-{: id="navigation-references"}
 {: id="navigation-references"}
 
 ## Paper citations
 {: id="paper-citations"}
-{: id="paper-citations"}
 
 1. **PanoNav** (2025). Mapless Zero-Shot Object Navigation. arXiv: [2511.06840](https://arxiv.org/abs/2511.06840) · AAAI 2026 (Poster)
-2. **ODYSSEY** (2025). Open-World Quadrupeds Exploration and Manipulation for Long-Horizon Tasks. arXiv: [2508.08240](https://arxiv.org/abs/2508.08240) · AAAI 2026
-3. **Agentic Embodied Control** (2026). The general agent under the minimalist interface directly controls the embodied interaction loop, and the zero-shot performance is comparable to the industrial-grade training strategy. arXiv: [2607.26148](https://arxiv.org/abs/2607.26148)
-4. **ReMEmbR** (2024). Robot navigation question answering and physical target generation based on retrieval-enhanced long-range spatiotemporal memory. arXiv: [2409.13682](https://arxiv.org/abs/2409.13682) · ICRA 2025
-5. **SuperMap** (2026). Real-time 4D spatiotemporal semantic SLAM and dynamic scene graph system for vision-language navigation. RSS 2026 · Code (to be released): [superxslam/SuperMap](https://github.com/superxslam/SuperMap)
-6. **GSMem** (2026). 3D Gaussian Splatting as persistent spatial memory for embodied exploration and inference. arXiv: [2603.19137](https://arxiv.org/abs/2603.19137)
-7. **CGFM-Nav** (2026). Lifelong multimodal embodied navigation by coupling explicit relational graph memory and implicit continuous semantic fields. arXiv: [2608.29114](https://arxiv.org/abs/2608.29114)
-8. **NavMCP** (2026). The first long-range embodied navigation framework that scaffolds the Navigation Foundation model (NFM) into an agent actuator. arXiv: [2608.30396](https://arxiv.org/abs/2608.30396)
-9. **SysNav** (2026). Multi-Level Systematic Cooperation Enables Real-World, Cross-Embodiment Object Navigation. arXiv: [2603.06914](https://arxiv.org/abs/2603.06914) · Code: [zwandering/SysNav](https://github.com/zwandering/SysNav)
-10. **EvoMemNav** (2026). An efficient self-evolving fine-grained topological memory framework based on lightweight graph priors and multi-view reflection in zero-shot embodied navigation. arXiv: [2606.03509v1](https://arxiv.org/abs/2606.03509v1) · Code (to be released): [caicaiya123/EvoMemNav](https://github.com/caicaiya123/EvoMemNav)
-11. **Harness Robotic OS** (2026). Upgrading quadruped inspection from a navigation stack to an embodied agent runtime. arXiv: [2609.11225](https://arxiv.org/abs/2609.11225)
-12. **SparseNav** (2026). Less is more: training-free VLN with semantics-aware “on demand” instruction. arXiv: [2609.26408](https://arxiv.org/abs/2609.26408)
-13. **Talk2Escape** (2026). Ask when you are lost: turning multi-round conversations into a closed-loop error correction channel for VLN. arXiv: [2609.28296](https://arxiv.org/abs/2609.28296)
-14. **SuperNav** (2026). Organize a general navigation agent through navigation skills, visual-point tools, and context management. arXiv: [2610.12126](https://arxiv.org/abs/2610.12126)
-15. **NavHarness** (2026). Sustain navigation through cross-session handovers, external memory, and two-stage verification. arXiv: [2609.34276](https://arxiv.org/abs/2609.34276)
-16. **EvoLife** (2026). Turn directions into place memories so that the next navigation task can build on experience. arXiv: [2610.39446](https://arxiv.org/abs/2610.39446)
-17. **Open-Nav** (2025). Zero-Shot VLN in Continuous Environment with Open-Source LLMs. arXiv: [2409.18794](https://arxiv.org/abs/2409.18794) · ICRA 2025
-18. **AgentVLN** (2026). Towards Agentic Vision-and-Language Navigation. arXiv: [2603.17670](https://arxiv.org/abs/2603.17670) · ECCV 2026 · Code: [Allenxinn/AgentVLN](https://github.com/Allenxinn/AgentVLN)
-19. **CA-VLN** (2026). Multimodal large model embodied navigation framework based on dual-agent collaboration. DOI: [10.3390/s26041254](https://doi.org/10.3390/s26041254) · Sensors 2026
-20. **ReflectVLN** (2026). Embodied vision-language navigation based on reflective reasoning and two-way interaction mechanism. arXiv: [2607.12680](https://arxiv.org/abs/2607.12680) · IROS 2026
-21. **AgenticNav** (2026). Refactoring zero-shot continuous environment navigation (VLN-CE) into a VLM callable Tool-Calling architecture. arXiv: [2606.10577](https://arxiv.org/abs/2606.10577)
-22. **HarnessVLN** (2026). A set of Agent Harness that compresses the two types of navigation "instruction following" and "finding objects" into the same tool calling protocol. arXiv: [2609.15195](https://arxiv.org/abs/2609.15195)
-23. **GPT-6-Astra** (2026). The general foundation model only relies on monocular RGB and primitive actions, and runs through the continuous environment vision-language navigation with zero-shot. arXiv: [2609.29861v2](https://arxiv.org/abs/2609.29861v2)
-24. **NavGPT-3** (2026). Asynchronous planning, action, and monitoring, closed through inspectable execution evidence. arXiv: [2610.10787](https://arxiv.org/abs/2610.10787)
-25. **HSGNav** (2026). Revisable hypotheses for small tabletop objects, supporting multi-scale lifelong object search. arXiv: [2611.10547](https://arxiv.org/abs/2611.10547)
-26. **H2E** (2026). Distilling the successful experience of the LLM agent that calls a VLA back into the VLA, so no planner is needed at test time. arXiv: [2611.16246](https://arxiv.org/abs/2611.16246)
-27. **AgenticJevNav** (2026). Trigger review on execution anomalies and discard stale decisions. arXiv: [2611.19912v1](https://arxiv.org/abs/2611.19912v1)
-28. **SuperNav-1.5** (2026). Structured Spatial Memory For Agentic Navigation Systems. arXiv: [2611.29912v2](https://arxiv.org/abs/2611.29912v2)
-29. **Navigent** (2026). Navigent: A Geometry-Grounded Agentic Framework for Vision Language Navigation. arXiv: [2611.34249](https://arxiv.org/abs/2611.34249)
-30. **ScoutNav** (2026). ScoutNav: Look–Act Decoupling for Cost-Efficient Agentic Vision-and-Language Navigation. arXiv: [2611.41535](https://arxiv.org/abs/2611.41535) · Code: [BBYL9413/ScoutNav](https://github.com/BBYL9413/ScoutNav)
-31. **LoopVLN** (2026). *LoopVLN: A Dual-Brain Harness Coupling Reasoning and VLA Execution Loops for Agentic Vision-and-Language Navigation*. arXiv: [2612.08956](https://arxiv.org/abs/2612.08956)
-32. **PRUDENT-Nav** (2026). *PRUDENT-Nav: A Deliberative Harness for Reliable Lifelong Embodied Navigation*. arXiv: [2612.14496](https://arxiv.org/abs/2612.14496)
+2. **Agentic Embodied Control** (2026). The general agent under the minimalist interface directly controls the embodied interaction loop, and the zero-shot performance is comparable to the industrial-grade training strategy. arXiv: [2607.26148](https://arxiv.org/abs/2607.26148)
+3. **ReMEmbR** (2024). Robot navigation question answering and physical target generation based on retrieval-enhanced long-range spatiotemporal memory. arXiv: [2409.13682](https://arxiv.org/abs/2409.13682) · ICRA 2025
+4. **SuperMap** (2026). Real-time 4D spatiotemporal semantic SLAM and dynamic scene graph system for vision-language navigation. RSS 2026 · Code (to be released): [superxslam/SuperMap](https://github.com/superxslam/SuperMap)
+5. **GSMem** (2026). 3D Gaussian Splatting as persistent spatial memory for embodied exploration and inference. arXiv: [2603.19137](https://arxiv.org/abs/2603.19137)
+6. **CGFM-Nav** (2026). Lifelong multimodal embodied navigation by coupling explicit relational graph memory and implicit continuous semantic fields. arXiv: [2608.29114](https://arxiv.org/abs/2608.29114)
+7. **NavMCP** (2026). The first long-range embodied navigation framework that scaffolds the Navigation Foundation model (NFM) into an agent actuator. arXiv: [2608.30396](https://arxiv.org/abs/2608.30396)
+8. **SysNav** (2026). Multi-Level Systematic Cooperation Enables Real-World, Cross-Embodiment Object Navigation. arXiv: [2603.06914](https://arxiv.org/abs/2603.06914) · Code: [zwandering/SysNav](https://github.com/zwandering/SysNav)
+9. **EvoMemNav** (2026). An efficient self-evolving fine-grained topological memory framework based on lightweight graph priors and multi-view reflection in zero-shot embodied navigation. arXiv: [2606.03509v1](https://arxiv.org/abs/2606.03509v1) · Code (to be released): [caicaiya123/EvoMemNav](https://github.com/caicaiya123/EvoMemNav)
+10. **SparseNav** (2026). Less is more: training-free VLN with semantics-aware “on demand” instruction. arXiv: [2609.26408](https://arxiv.org/abs/2609.26408)
+11. **Talk2Escape** (2026). Ask when you are lost: turning multi-round conversations into a closed-loop error correction channel for VLN. arXiv: [2609.28296](https://arxiv.org/abs/2609.28296)
+12. **EvoLife** (2026). Turn directions into place memories so that the next navigation task can build on experience. arXiv: [2610.39446](https://arxiv.org/abs/2610.39446)
+13. **Open-Nav** (2025). Zero-Shot VLN in Continuous Environment with Open-Source LLMs. arXiv: [2409.18794](https://arxiv.org/abs/2409.18794) · ICRA 2025
+14. **AgentVLN** (2026). Towards Agentic Vision-and-Language Navigation. arXiv: [2603.17670](https://arxiv.org/abs/2603.17670) · ECCV 2026 · Code: [Allenxinn/AgentVLN](https://github.com/Allenxinn/AgentVLN)
+15. **CA-VLN** (2026). Multimodal large model embodied navigation framework based on dual-agent collaboration. DOI: [10.3390/s26041254](https://doi.org/10.3390/s26041254) · Sensors 2026
+16. **ReflectVLN** (2026). Embodied vision-language navigation based on reflective reasoning and two-way interaction mechanism. arXiv: [2607.12680](https://arxiv.org/abs/2607.12680) · IROS 2026
+17. **AgenticNav** (2026). Refactoring zero-shot continuous environment navigation (VLN-CE) into a VLM callable Tool-Calling architecture. arXiv: [2606.10577](https://arxiv.org/abs/2606.10577)
+18. **HarnessVLN** (2026). A set of Agent Harness that compresses the two types of navigation "instruction following" and "finding objects" into the same tool calling protocol. arXiv: [2609.15195](https://arxiv.org/abs/2609.15195)
+19. **GPT-6-Astra** (2026). The general foundation model only relies on monocular RGB and primitive actions, and runs through the continuous environment vision-language navigation with zero-shot. arXiv: [2609.29861v2](https://arxiv.org/abs/2609.29861v2)
+20. **NavGPT-3** (2026). Asynchronous planning, action, and monitoring, closed through inspectable execution evidence. arXiv: [2610.10787](https://arxiv.org/abs/2610.10787)
+21. **HSGNav** (2026). Revisable hypotheses for small tabletop objects, supporting multi-scale lifelong object search. arXiv: [2611.10547](https://arxiv.org/abs/2611.10547)
+22. **H2E** (2026). Distilling the successful experience of the LLM agent that calls a VLA back into the VLA, so no planner is needed at test time. arXiv: [2611.16246](https://arxiv.org/abs/2611.16246)
+23. **AgenticJevNav** (2026). Trigger review on execution anomalies and discard stale decisions. arXiv: [2611.19912v1](https://arxiv.org/abs/2611.19912v1)
+24. **SuperNav-1.5** (2026). Structured Spatial Memory For Agentic Navigation Systems. arXiv: [2611.29912v2](https://arxiv.org/abs/2611.29912v2)
+25. **Navigent** (2026). Navigent: A Geometry-Grounded Agentic Framework for Vision Language Navigation. arXiv: [2611.34249](https://arxiv.org/abs/2611.34249)
+26. **ScoutNav** (2026). ScoutNav: Look–Act Decoupling for Cost-Efficient Agentic Vision-and-Language Navigation. arXiv: [2611.41535](https://arxiv.org/abs/2611.41535) · Code: [BBYL9413/ScoutNav](https://github.com/BBYL9413/ScoutNav)
+27. **LoopVLN** (2026). *LoopVLN: A Dual-Brain Harness Coupling Reasoning and VLA Execution Loops for Agentic Vision-and-Language Navigation*. arXiv: [2612.08956](https://arxiv.org/abs/2612.08956)
+28. **PRUDENT-Nav** (2026). *PRUDENT-Nav: A Deliberative Harness for Reliable Lifelong Embodied Navigation*. arXiv: [2612.14496](https://arxiv.org/abs/2612.14496)
+29. **TERN** (2026). Yuhan Xiao et al. *TERN: Training-Free, Interaction-Efficient Reasoning and Execution for Agentic Navigation*. [arXiv:2612.18284v2](https://arxiv.org/abs/2612.18284v2)
+30. **ATHENA** (2026). Zeyuan Yang et al. *ATHENA: A Task-agnostic Harness for Embodied Navigation Agents*. [arXiv:2612.27944v1](https://arxiv.org/abs/2612.27944v1)
+31. **Nav-RUA** (2026). Lei Zhang *Nav-RUA: A Robot-Use Agent for Generalized Navigation Tasks*. [arXiv:2612.20497v1](https://arxiv.org/abs/2612.20497v1)
 
 <script>
 (function () {
   var TAG_MAP = [
     { m: "PanoNav", t: ['Agentic', 'Zero-shot', 'Discrete environments'] },
-    { m: "ODYSSEY", t: ['Agentic', 'Real-robot deployment'] },
     { m: "Agentic Embodied Control", t: ['Agentic', 'Zero-shot', 'Continuous environments', 'Real-robot deployment'] },
     { m: "ReMEmbR", t: ['Agentic', 'Real-robot deployment', 'Datasets', 'Continuous environments'] },
     { m: "SuperMap", t: ['SLAM', 'Topological maps', 'Zero-shot', 'Real-robot deployment', 'Agentic'] },
@@ -4230,12 +4108,9 @@ Experiments use simulator localization and path planning with a frozen GPT-4o ba
     { m: "NavMCP", t: ['Agentic', 'Zero-shot', 'Real-robot deployment', 'Continuous environments'] },
     { m: "SysNav", t: ['Agentic', 'Topological maps'] },
     { m: "EvoMemNav", t: ['Agentic', 'Topological maps', 'Zero-shot'] },
-    { m: "Harness Robotic OS", t: ['Agentic', 'Real-robot deployment'] },
     { m: "SparseNav", t: ['Agentic', 'Zero-shot', 'Continuous environments', 'Real-robot deployment'] },
     { m: "Talk2Escape", t: ['Agentic', 'Zero-shot', 'Continuous environments', 'Real-robot deployment'] },
     { m: "SuperNav-1.5", t: ['Agentic', 'SLAM', 'Zero-shot', 'Real-robot deployment'] },
-    { m: "SuperNav", t: ['Agentic', 'Zero-shot', 'Real-robot deployment', 'Datasets'] },
-    { m: "NavHarness", t: ['Agentic', 'Zero-shot', 'SLAM', 'Continuous environments'] },
     { m: "EvoLife", t: ['Agentic', 'Zero-shot', 'Continuous environments', 'Real-robot deployment'] },
     { m: "Open-Nav", t: ['Agentic', 'Zero-shot', 'Continuous environments'] },
     { m: "AgentVLN", t: ['Agentic', 'Continuous environments', 'Real-robot deployment'] },
@@ -4252,6 +4127,9 @@ Experiments use simulator localization and path planning with a frozen GPT-4o ba
     { m: "ScoutNav", t: ['Agentic', 'Zero-shot', 'Continuous environments', 'Inference optimization', 'Real-robot deployment'] },
     { m: "LoopVLN", t: ['Agentic', 'Continuous environments', 'Inference optimization'] },
     { m: "PRUDENT-Nav", t: ['Agentic', 'Zero-shot', 'Datasets'] },
+    { m: "TERN", t: ['Agentic', 'Continuous environments', 'Real-robot deployment', 'Zero-shot'] },
+    { m: "ATHENA", t: ['Agentic', 'BEV', 'Zero-shot', 'Real-robot deployment'] },
+    { m: "Nav-RUA", t: ['Agentic', 'Topological maps', 'Zero-shot', 'Continuous environments'] },
   ];
 
 
@@ -4266,7 +4144,8 @@ Experiments use simulator localization and path planning with a frozen GPT-4o ba
     { n: "9. ROAM (2026)", a: "roam", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Reinforcement learning', 'Continuous environments', 'Real-robot deployment'] },
     { n: "10. CityLoop (2026)", a: "cityloop", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Datasets', 'Continuous environments', 'Real-robot deployment'] },
     { n: "11. STEMFly (2026)", a: "stemfly", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Datasets', 'Continuous environments'] },
-    { n: "12. Journey (2026)", a: "journey", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['SLAM', 'Datasets', 'Continuous environments'] },
+    { n: "12. WorldVLN (2026)", a: "worldvln", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['World models', 'Reinforcement learning', 'End-to-end', 'Real-robot deployment'] },
+    { n: "13. RAC-Nav (2026)", a: "rac-nav", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Real-robot deployment', 'Datasets', 'Continuous environments'] },
     { n: "1. R2R (2018)", a: "r2r", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Discrete environments', 'Datasets'] },
     { n: "2. VLN-CE (2020)", a: "vln-ce", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Datasets', 'Continuous environments', 'Foundational work'] },
     { n: "3. DUET (2022)", a: "duet", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Topological maps', 'End-to-end', 'Discrete environments'] },
@@ -4283,41 +4162,44 @@ Experiments use simulator localization and path planning with a frozen GPT-4o ba
     { n: "14. Goal2Pixel (2025)", a: "goal2pixel", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'Continuous environments', 'Real-robot deployment', 'Inference optimization'] },
     { n: "15. AstraNav-World (2025)", a: "astranav-world", url: "/en/VLN-Papers/", label: "Instruction following", t: ['World models', 'Diffusion models', 'End-to-end', 'Continuous environments', 'Real-robot deployment'] },
     { n: "16. CorrectNav (2025)", a: "correctnav", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'Continuous environments', 'Real-robot deployment'] },
-    { n: "17. Slow4fast-VLN (2026)", a: "slow4fast-vln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Dual systems', 'Topological maps', 'Discrete environments'] },
-    { n: "18. DGNav (2026)", a: "dgnav", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Topological maps', 'SLAM', 'Continuous environments'] },
-    { n: "19. VLN-Cache (2026)", a: "vln-cache", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Inference optimization'] },
-    { n: "20. R³: Run, Ruminate, and Regulate (2026)", a: "r3", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Dual systems', 'Inference optimization', 'CoT'] },
-    { n: "21. AwareVLN (2026)", a: "awarevln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'Continuous environments', 'Real-robot deployment', 'Data augmentation', 'CoT'] },
-    { n: "22. Dual-Anchoring (2026)", a: "dual-anchoring", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'World models', 'Continuous environments', 'Real-robot deployment'] },
-    { n: "23. JanusVLN (2026)", a: "janusvln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Dual systems', 'Continuous environments', 'Real-robot deployment', 'Inference optimization'] },
-    { n: "24. HSGM (2026)", a: "hsgm", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Agentic', 'Topological maps', 'Zero-shot', 'Continuous environments', 'BEV'] },
-    { n: "25. OneVLA (2026)", a: "onevla-a-unified-framework-for-embodied-tasks", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'Diffusion models', 'Continuous environments', 'Real-robot deployment'] },
-    { n: "26. RynnBrain (2026)", a: "rynnbrain", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Foundational work'] },
-    { n: "27. OmniNav (2026)", a: "omninav", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Dual systems', 'Agentic', 'CoT', 'Diffusion models', 'Real-robot deployment'] },
-    { n: "28. Qwen-RobotNav (2026)", a: "qwen-robotnav", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Agentic', 'End-to-end', 'Continuous environments', 'Real-robot deployment'] },
-    { n: "29. GA-VLN (2026)", a: "ga-vln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'Continuous environments', 'Real-robot deployment', 'Inference optimization', 'BEV'] },
-    { n: "30. SEDualVLN (2026)", a: "sedualvln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Dual systems', 'Agentic', 'Continuous environments'] },
-    { n: "31. Robostral Navigate (2026)", a: "robostral-navigate", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'Reinforcement learning', 'Continuous environments', 'Inference optimization'] },
-    { n: "32. ABot-N1 (2026)", a: "abot-n1", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Dual systems', 'CoT', 'Reinforcement learning', 'Real-robot deployment', 'Datasets'] },
-    { n: "33. TuckerNav (2026)", a: "tuckernav", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Continuous environments', 'Inference optimization'] },
-    { n: "34. MemVLN (2026)", a: "memvln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'Continuous environments', 'Inference optimization'] },
-    { n: "35. Image2Sim (2026)", a: "image2sim", url: "/en/VLN-Papers/", label: "Instruction following", t: ['World models', 'Data augmentation', 'Gaussian representations', 'Continuous environments', 'Real-robot deployment', 'Zero-shot'] },
-    { n: "36. DecoVLN (2026)", a: "decovln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'Continuous environments', 'Real-robot deployment', 'Inference optimization', 'Error correction'] },
-    { n: "37. TAMP-Nav (2026)", a: "tamp-nav", url: "/en/VLN-Papers/", label: "Instruction following", t: ['CoT', 'Reinforcement learning', 'Continuous environments', 'Real-robot deployment'] },
-    { n: "38. LightNav-0 (2026)", a: "lightnav-0", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'Continuous environments', 'Real-robot deployment', 'Reinforcement learning', 'Zero-shot', 'CoT', 'Datasets'] },
-    { n: "39. Uncertainty-Aware Gaussian Map for VLN (2026)", a: "uncertainty-aware-gaussian-map", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Gaussian representations', 'Topological maps', 'Discrete environments'] },
-    { n: "40. GroundingVLN (2026)", a: "groundingvln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Dual systems', 'CoT', 'Reinforcement learning', 'Continuous environments', 'Real-robot deployment', 'Datasets'] },
-    { n: "41. BudVLN (2026)", a: "budvln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'Reinforcement learning', 'Continuous environments'] },
-    { n: "42. Route2Step (2026)", a: "route2step", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Dual systems', 'Continuous environments', 'Real-robot deployment'] },
-    { n: "43. PROSPECT (2026)", a: "prospect", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'World models', 'Continuous environments', 'Real-robot deployment'] },
-    { n: "44. MacroAction-VLN (2026)", a: "macroaction-vln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Topological maps', 'Reinforcement learning', 'Continuous environments'] },
-    { n: "45. HumanoidVLN (2026)", a: "humanoidvln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Datasets', 'Reinforcement learning', 'Real-robot deployment', 'Gaussian representations'] },
-    { n: "46. AdaGeoVLN (2026)", a: "adageovln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'Continuous environments', 'Real-robot deployment', 'Inference optimization'] },
-    { n: "47. SeekVLN (2026)", a: "seekvln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['CoT', 'Reinforcement learning', 'Continuous environments', 'Real-robot deployment'] },
-    { n: "48. RSI-Nav (2026)", a: "rsi-nav", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'Data augmentation', 'Continuous environments', 'Real-robot deployment'] },
-    { n: "49. SimpleVLN (2026)", a: "simplevln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'Reinforcement learning', 'Continuous environments', 'Real-robot deployment'] },
-    { n: "50. Efficient-VLN (2025)", a: "efficient-vln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'Inference optimization', 'Continuous environments'] },
-    { n: "51. NavBrain-VLN (2026)", a: "navbrain-vln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Reinforcement learning', 'Continuous environments', 'Real-robot deployment'] },
+    { n: "17. DGNav (2026)", a: "dgnav", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Topological maps', 'SLAM', 'Continuous environments'] },
+    { n: "18. R³: Run, Ruminate, and Regulate (2026)", a: "r3", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Dual systems', 'Inference optimization', 'CoT'] },
+    { n: "19. AwareVLN (2026)", a: "awarevln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'Continuous environments', 'Real-robot deployment', 'Data augmentation', 'CoT'] },
+    { n: "20. Dual-Anchoring (2026)", a: "dual-anchoring", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'World models', 'Continuous environments', 'Real-robot deployment'] },
+    { n: "21. JanusVLN (2026)", a: "janusvln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Dual systems', 'Continuous environments', 'Real-robot deployment', 'Inference optimization'] },
+    { n: "22. HSGM (2026)", a: "hsgm", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Agentic', 'Topological maps', 'Zero-shot', 'Continuous environments', 'BEV'] },
+    { n: "23. OneVLA (2026)", a: "onevla-a-unified-framework-for-embodied-tasks", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'Diffusion models', 'Continuous environments', 'Real-robot deployment'] },
+    { n: "24. RynnBrain (2026)", a: "rynnbrain", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Foundational work'] },
+    { n: "25. OmniNav (2026)", a: "omninav", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Dual systems', 'Agentic', 'CoT', 'Diffusion models', 'Real-robot deployment'] },
+    { n: "26. Qwen-RobotNav (2026)", a: "qwen-robotnav", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Agentic', 'End-to-end', 'Continuous environments', 'Real-robot deployment'] },
+    { n: "27. GA-VLN (2026)", a: "ga-vln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'Continuous environments', 'Real-robot deployment', 'Inference optimization', 'BEV'] },
+    { n: "28. Robostral Navigate (2026)", a: "robostral-navigate", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'Reinforcement learning', 'Continuous environments', 'Inference optimization'] },
+    { n: "29. ABot-N1 (2026)", a: "abot-n1", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Dual systems', 'CoT', 'Reinforcement learning', 'Real-robot deployment', 'Datasets'] },
+    { n: "30. TuckerNav (2026)", a: "tuckernav", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Continuous environments', 'Inference optimization'] },
+    { n: "31. MemVLN (2026)", a: "memvln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'Continuous environments', 'Inference optimization'] },
+    { n: "32. Image2Sim (2026)", a: "image2sim", url: "/en/VLN-Papers/", label: "Instruction following", t: ['World models', 'Data augmentation', 'Gaussian representations', 'Continuous environments', 'Real-robot deployment', 'Zero-shot'] },
+    { n: "33. DecoVLN (2026)", a: "decovln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'Continuous environments', 'Real-robot deployment', 'Inference optimization', 'Error correction'] },
+    { n: "34. TAMP-Nav (2026)", a: "tamp-nav", url: "/en/VLN-Papers/", label: "Instruction following", t: ['CoT', 'Reinforcement learning', 'Continuous environments', 'Real-robot deployment'] },
+    { n: "35. LightNav-0 (2026)", a: "lightnav-0", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'Continuous environments', 'Real-robot deployment', 'Reinforcement learning', 'Zero-shot', 'CoT', 'Datasets'] },
+    { n: "36. Uncertainty-Aware Gaussian Map for VLN (2026)", a: "uncertainty-aware-gaussian-map", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Gaussian representations', 'Topological maps', 'Discrete environments'] },
+    { n: "37. GroundingVLN (2026)", a: "groundingvln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Dual systems', 'CoT', 'Reinforcement learning', 'Continuous environments', 'Real-robot deployment', 'Datasets'] },
+    { n: "38. BudVLN (2026)", a: "budvln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'Reinforcement learning', 'Continuous environments'] },
+    { n: "39. Route2Step (2026)", a: "route2step", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Dual systems', 'Continuous environments', 'Real-robot deployment'] },
+    { n: "40. PROSPECT (2026)", a: "prospect", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'World models', 'Continuous environments', 'Real-robot deployment'] },
+    { n: "41. MacroAction-VLN (2026)", a: "macroaction-vln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Topological maps', 'Reinforcement learning', 'Continuous environments'] },
+    { n: "42. HumanoidVLN (2026)", a: "humanoidvln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Datasets', 'Reinforcement learning', 'Real-robot deployment', 'Gaussian representations'] },
+    { n: "43. AdaGeoVLN (2026)", a: "adageovln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'Continuous environments', 'Real-robot deployment', 'Inference optimization'] },
+    { n: "44. SeekVLN (2026)", a: "seekvln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['CoT', 'Reinforcement learning', 'Continuous environments', 'Real-robot deployment'] },
+    { n: "45. RSI-Nav (2026)", a: "rsi-nav", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'Data augmentation', 'Continuous environments', 'Real-robot deployment'] },
+    { n: "46. SimpleVLN (2026)", a: "simplevln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'Reinforcement learning', 'Continuous environments', 'Real-robot deployment'] },
+    { n: "47. Efficient-VLN (2025)", a: "efficient-vln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'Inference optimization', 'Continuous environments'] },
+    { n: "48. NavBrain-VLN (2026)", a: "navbrain-vln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Reinforcement learning', 'Continuous environments', 'Real-robot deployment'] },
+    { n: "49. HeadFreeVLN (2026)", a: "headfreevln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Data augmentation', 'Continuous environments', 'Real-robot deployment'] },
+    { n: "50. NAVCON (2024)", a: "navcon", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Datasets', 'Continuous environments', 'Discrete environments'] },
+    { n: "51. CONDVLN (2026)", a: "condvln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Datasets', 'Continuous environments', 'Topological maps'] },
+    { n: "52. FantasyVLN (2026)", a: "fantasyvln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['World models', 'Data augmentation', 'Continuous environments', 'CoT'] },
+    { n: "53. LookStep (2026)", a: "lookstep", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'Continuous environments', 'Inference optimization', 'Real-robot deployment'] },
+    { n: "54. VLingNav (2026)", a: "vlingnav", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Dual systems', 'Continuous environments', 'CoT'] },
     { n: "1. VLFM (2023)", a: "vlfm", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['SLAM', 'Zero-shot', 'Real-robot deployment'] },
     { n: "2. NoMaD (2023)", a: "nomad", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['End-to-end', 'Diffusion models', 'Zero-shot', 'Real-robot deployment'] },
     { n: "3. VL-Nav (2025)", a: "vl-nav", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['End-to-end', 'Zero-shot', 'Real-robot deployment'] },
@@ -4332,21 +4214,15 @@ Experiments use simulator localization and path planning with a frozen GPT-4o ba
     { n: "12. AECNav (2026)", a: "aecnav", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Zero-shot', 'Agentic', 'Real-robot deployment', 'Inference optimization'] },
     { n: "13. VNT-PA (2026)", a: "vnt-pa", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['End-to-end', 'Continuous environments'] },
     { n: "2. CausalNav (2026)", a: "causalnav", url: "/VLN-Papers-Outdoor/", label: "Outdoor navigation (Chinese)", t: ['Agentic', 'Topological maps'] },
-    { n: "14. NAVCON (2024)", a: "navcon", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Datasets', 'Continuous environments', 'Discrete environments'] },
-    { n: "15. LoGoPlanner (2025)", a: "logoplanner", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['End-to-end', 'Diffusion models', 'Continuous environments', 'Real-robot deployment'] },
-    { n: "16. Skill-Nav (2025)", a: "skill-nav", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['End-to-end', 'Reinforcement learning', 'Real-robot deployment'] },
-    { n: "17. FantasyVLN (2026)", a: "fantasyvln", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['World models', 'Data augmentation', 'Continuous environments', 'CoT'] },
+    { n: "14. Frontier-as-Token (2026)", a: "frontier-as-token", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Zero-shot', 'BEV'] },
+    { n: "15. LoopNav (2026)", a: "loopnav", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Agentic', 'BEV', 'Real-robot deployment'] },
+    { n: "16. LoGoPlanner (2025)", a: "logoplanner", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['End-to-end', 'Diffusion models', 'Continuous environments', 'Real-robot deployment'] },
+    { n: "17. Skill-Nav (2025)", a: "skill-nav", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['End-to-end', 'Reinforcement learning', 'Real-robot deployment'] },
     { n: "18. SparseVideoNav (2026)", a: "sparsevideonav", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['End-to-end', 'Diffusion models', 'World models'] },
-    { n: "19. WorldVLN (2026)", a: "worldvln", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['World models', 'Reinforcement learning', 'End-to-end', 'Real-robot deployment'] },
-    { n: "20. CONDVLN (2026)", a: "condvln", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Datasets', 'Continuous environments', 'Topological maps'] },
-    { n: "21. Qwen-Drive (2026)", a: "qwen-drive", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['End-to-end', 'Diffusion models', 'Reinforcement learning', 'Continuous environments'] },
-    { n: "22. LookStep (2026)", a: "lookstep", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['End-to-end', 'Continuous environments', 'Inference optimization', 'Real-robot deployment'] },
-    { n: "23. OccPlanner (2026)", a: "occplanner", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Diffusion models', 'End-to-end', 'Data augmentation', 'Continuous environments'] },
-    { n: "24. EgoPathBench (2026)", a: "egopathbench", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Datasets', 'Zero-shot', 'CoT', 'Continuous environments'] },
-    { n: "25. VLingNav (2026)", a: "vlingnav", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Dual systems', 'Continuous environments', 'CoT'] },
-    { n: "26. X-NavDP (2026)", a: "x-navdp", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Diffusion models', 'Reinforcement learning', 'Continuous environments', 'Real-robot deployment'] },
-    { n: "27. Frontier-as-Token (2026)", a: "frontier-as-token", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Zero-shot', 'BEV'] },
-    { n: "28. FireNav (2026)", a: "firenav", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Datasets', 'Real-robot deployment', 'Foundational work'] },
+    { n: "19. OccPlanner (2026)", a: "occplanner", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Diffusion models', 'End-to-end', 'Data augmentation', 'Continuous environments'] },
+    { n: "20. EgoPathBench (2026)", a: "egopathbench", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Datasets', 'Zero-shot', 'CoT', 'Continuous environments'] },
+    { n: "21. X-NavDP (2026)", a: "x-navdp", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Diffusion models', 'Reinforcement learning', 'Continuous environments', 'Real-robot deployment'] },
+    { n: "22. FireNav (2026)", a: "firenav", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Datasets', 'Real-robot deployment', 'Foundational work'] },
   ];
 
   var ALL_TAGS = ['Dual systems', 'End-to-end', 'Agentic', 'CoT', 'Diffusion models', 'Topological maps', 'SLAM', 'Gaussian representations',

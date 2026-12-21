@@ -1,10 +1,10 @@
 {
   "source": "_posts/research/2026-10-01-VLA-Papers.md",
   "translation": "_translations/en/research/VLA-Papers.md",
-  "reviewed_on": "2026-12-18",
-  "source_revision_date": "2026-12-18",
+  "reviewed_on": "2026-12-21",
+  "source_revision_date": "2026-12-21",
   "sections": {
-    "metadata": "4b9178ffb379331ca692c8e8ab59cbed35f690883e6734b86a65100e67534be6",
+    "metadata": "8b3b18a82cb8ae06dfc52654635df4d6d1aab26f6d2c778d4d8076c2d8214aea",
     "introduction": "bdcd0bba0a1fa15f804c184755b20c1aba4416a61f7573014534716cbcb5ed55",
     "RoboDojo 官方统一评测榜": "8bfe5339d859ff077b7252dd6112f8cd2d8e45f7ccbafc5fdf8e7d8ebaba6a1d",
     "论文精读": "d31b07da1606152ef289521281b75cc450a2b0f9e026fea7e146dd411b0ace2e",
@@ -254,6 +254,20 @@
     "paper:43-libero-belt-2026 / 1. 研究背景/问题": "851cc07850aa0f7a5b7e1fa7365cccb828ebccbd652192e40815437e259d22e2",
     "paper:43-libero-belt-2026 / 2. 主要方法/创新点": "830ee1b6bf8aa9ecc98a6b47154807940e72c5af3d863c621d267f8e7fa6adc0",
     "paper:43-libero-belt-2026 / 3. 核心结果/发现": "3fa8bbc3e00bed6573f5804a35619a7f8a27879d180f2afb8b455cadc38cd553",
-    "paper:43-libero-belt-2026 / 4. 局限性": "d99b45e8f5279ff0eb3ddc8254211cbaf439e1d3e0576ac280c88d27b28ddf60"
+    "paper:43-libero-belt-2026 / 4. 局限性": "d99b45e8f5279ff0eb3ddc8254211cbaf439e1d3e0576ac280c88d27b28ddf60",
+    "paper:qwen-drive / 44. Qwen-Drive (2026)": "3868c996e78e4c129e5f3afed0e9337abd418f6f9d5299d8875e1b1d66ddcad0",
+    "paper:qwen-drive / 精华": "e799f3ae806463f140e96bac422421d3341a47891d70da665b10c55ef51c2532",
+    "paper:qwen-drive / 1. 研究背景/问题": "86431bd7a4dd35e78af34586f1a0ca06da22f8ac51961dfe194e9a7774b96c82",
+    "paper:qwen-drive / 2. 主要方法/创新点": "9d99bd3aa175202b0c047a4f4f9ea1b959967eab3db65d38ee76ec5d00bea6d3",
+    "paper:qwen-drive / 2.1 整体框架概述": "66249caa7426df8cccbbfb664f0979dd5f3a37b6c6f761c53888a1fa58f74ddc",
+    "paper:qwen-drive / 2.2 外挂双流 BEV 感知探针与自制架构解析": "b156afe5e725d6e5ce6dcded729b35a7f9593cd900d3eef87532e1ee5282bd26",
+    "paper:qwen-drive / 2.3 基于流匹配（Flow Matching）的规划专家": "edd7f6d7ae88ba4dbb70e77f163901e51676fb809a831230e5ef34e193efa87b",
+    "paper:qwen-drive / 2.4 连续流匹配的策略梯度强化学习（Flow Matching RL）": "d694427aa68d8b715310baab37ee65279cf8a44176052b83e42773013a97f28d",
+    "paper:qwen-drive / 2.5 四阶段递进式训练配方": "bad5bbfcb26c5df08d04950f851797d35aeeb3d29bfd1f6b9d5c54ab8e7ca870",
+    "paper:qwen-drive / 3. 核心结果/发现": "78bab06f2be1e9bb627f5d2aba0b8e7985ad9b280af14e17810da99b6e689395",
+    "paper:qwen-drive / 3.1 3D 感知性能探测": "9e3f346792a594532369603298269d71e5c87095e56c6d6996c5c0ea4b71c2ac",
+    "paper:qwen-drive / 3.2 通用视觉理解零遗忘与驾驶场景问答登顶": "cc72f6f9b3691395f5292573380fa176c5b66d29d4f010cee48b4fbb35cbc195",
+    "paper:qwen-drive / 3.3 运动规划全场景领先（开环、伪闭环与仿真闭环）": "72acc7daa9789fdbf6fe06053bb50233d0d5ac6f8e24764d38d5dc34fc3ead02",
+    "paper:qwen-drive / 4. 局限性": "63938dbc8cb6728811576f3cb77f48454fcd9c5eda5ea7aa3c1a8f70dcc40fbd"
   }
 }

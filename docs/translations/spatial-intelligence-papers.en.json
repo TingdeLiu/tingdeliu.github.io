@@ -1,10 +1,10 @@
 {
   "source": "_posts/research/2026-11-14-Spatial-Intelligence-Papers.md",
   "translation": "_translations/en/research/Spatial-Intelligence-Papers.md",
-  "reviewed_on": "2026-12-18",
-  "source_revision_date": "2026-12-16",
+  "reviewed_on": "2026-12-21",
+  "source_revision_date": "2026-12-21",
   "sections": {
-    "metadata": "0a6b9e6d12621125b1627863abc8d142a5dbe395aecb87050adba9137d9e8b40",
+    "metadata": "237b7d6ddfb12ca1a9b60442e3f3b87ccac0c6cad51e85dc1ce58e107c24ab43",
     "introduction": "1ba29360b79231505db895efadc8680b2bf1d55c4c5abec0ec9a87b7d29b94bb",
     "一、神经渲染与语言场": "957588c31b32e2a5eff01cea4649800364173bc63633c074575c396958912148",
     "paper:nerf / 1. NeRF (2020)": "a02157a604d2fd0ced5edadecb7b6ea5244b249a772afc1f9c7ccc3aaab9ffa0",
@@ -268,6 +268,11 @@
     "paper:journey / 1. 研究背景/问题": "0017b0a0a157c33280f7169e12f11ae4b3027b1628c82bf360c8b3362dcfcbad",
     "paper:journey / 2. 主要方法/创新点": "d5fa40fb8e49159da7302251436c0d60372da7263d0800c03fb4471242afe373",
     "paper:journey / 3. 核心结果/发现": "b8da0d3ca52ba4d57121d358664fe953805e4158b0df033d79940b9f8ca0d52f",
+    "paper:journey / 户外评测细节": "fd88c4be49ab78e9308ce599801afafe5d2d9c1daa8bdfbd3fb5c10e4830c93f",
+    "paper:journey / 应用一：地理锚定的世界模型（Journey-WorldBench）": "856381dcc561f7640108d5e65d89789b8f2b14026e937aeb4efbae557140cbb2",
+    "paper:journey / 应用二：长距离 SLAM 评测（Journey-SlamBench）": "b38101287a676714aac4c9d4401613256c79bbfd8dca10f7c4ffa36ba71eb159",
+    "paper:journey / 应用三：非道路场景的跨视角定位（Journey-CVL）": "b8e7943de83b66ba38217741e206aa1477dc5dada0d2d58e6c14281f4d103d3a",
+    "paper:journey / 实验结果对照": "f113bb3681461a7b8aa9085d1022239f26c8abe25992a9511ca2be8c97e059ae",
     "paper:journey / 4. 局限性": "72182c39ad02960811f2cfc26121e21e3cc365021da5ddda293b41b045742cef",
     "paper:journey / 参考": "8c96bb1ea5a2476668dc101c876c2f3e145d7ca2be968d5f02a834425695eea6"
   }

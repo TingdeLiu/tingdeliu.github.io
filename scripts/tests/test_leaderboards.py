@@ -13,6 +13,13 @@ def board(rows, group=None, metrics=('SR', 'SPL')):
 
 
 class LeaderboardTests(unittest.TestCase):
+    def test_comparison_sections_keep_their_own_links(self):
+        anchors = L.paper_anchors()
+        for slug in ('sedualvln', 'slow4fast-vln', 'vln-cache'):
+            self.assertEqual(anchors[slug], 'main')
+        self.assertEqual(anchors['supernav'], 'agentic')
+        self.assertNotIn('odyssey', anchors)
+
     def test_pages_match_data(self):
         self.assertEqual(L.regenerate_all(check=True), [],
                          'run python scripts/leaderboards.py to regenerate the tables')

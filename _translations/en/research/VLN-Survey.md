@@ -5,10 +5,10 @@ translation_id: vln-survey
 permalink: /en/VLN-Survey/
 source_path: _posts/research/2026-01-04-VLN-Survey.md
 source_url: /VLN-Survey/
-source_revision_date: 2026-12-16
-translation_updated: 2026-12-16
+source_revision_date: 2026-12-21
+translation_updated: 2026-12-21
 title: "Vision-Language Navigation: A Survey"
-date: 2026-12-16
+date: 2026-12-21
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: false
@@ -374,6 +374,9 @@ flowchart LR
 
 Spatial representation answers "how are objects and traversable regions in the environment related", and historical memory answers "which past information should influence the current decision". The two can be combined in a map, or shared among geometric features, hidden states, keyframes, or a retrieval store. Extracting 3D geometric features from RGB alone does not amount to building a global map that a planner can query.
 
+**How useful is memory?** In 89 episodes with a prior map, retaining the atlas in [Nav-RUA](/en/Agentic-Navigation-Papers/#nav-rua) raises successes from 53 to 56 and reduces mean actions from 289.31 to 184.30. [LoopNav](/en/VLN-Papers-Extended/#loopnav) distinguishes revisiting a corridor from repeatedly switching goals. A route may require backtracking even when decisions are stable.
+
+
 <div align="center">
   <img loading="lazy" decoding="async" src="/images/vln/HSGM-framework-overview.webp" width="100%" alt="HSGM hierarchical scene graph organizing semantic and geometric state into queryable memory" />
 <figcaption>HSGM is one implementation of explicit spatial state: hierarchical semantic and geometric representations connect scene understanding and navigation. See <a href="https://arxiv.org/abs/2606.00095">the original paper</a>.</figcaption>
@@ -462,6 +465,9 @@ Suppose the instruction is "pass the sofa, turn left, and stop before the second
 
 This section limits agent orchestration to an upper layer that selects and calls perception, memory, planning, or navigation capabilities based on task state, and reads execution results to update later decisions. It can call a unified navigation policy or connect to a hierarchical control system. Evaluation should separate "what the tool itself can do" from "what the upper layer gains by deciding when to call it".
 
+**How far can one call go?** [TERN](/en/Agentic-Navigation-Papers/#tern) follows a simulator mesh after a pixel selection. [ATHENA](/en/Agentic-Navigation-Papers/#athena) builds a map from depth and offers waypoints, frontiers and short actions. Report map access, calls per episode and path efficiency together. On 100 episodes, pixel execution cuts TERN calls from 17.6 to 10.1 while SPL falls from 75.5 to 73.2.
+
+
 | Organization | Representative work | Main interface | What to verify separately |
 |:---|:---|:---|:---|
 | VLM collaborates with callable skills | {% include content-link.html path='/Agentic-Navigation-Papers/' fragment='#open-nav' label='Open-Nav' %}, {% include content-link.html path='/Agentic-Navigation-Papers/' fragment='#agentvln' label='AgentVLN' %} | Perception, candidate points, planning, and local execution | Gains from tool selection over a fixed pipeline |
@@ -535,7 +541,7 @@ Prediction mechanisms should first be distinguished by **what is predicted, whet
 | Latent prediction during training | Future features supervise the policy representation; the prediction branch is removed at execution | {% include content-link.html path='/VLN-Papers/' fragment='#prospect' label='PROSPECT' %} | Whether it beats training without predictive supervision under the same deployment interface |
 | Visual imagination and future prediction assist decisions | Generates visual cues, or predicts consequences of candidate actions for a policy / planner | {% include content-link.html path='/VLN-Papers/' fragment='#vln-imagine' label='VLN-Imagine' %}, [NWM](https://arxiv.org/abs/2412.03572v2) | Gain of extra prediction over direct decisions at the same budget |
 | Joint visual-action generation | Couples future visuals and actions under shared conditions | {% include content-link.html path='/VLN-Papers/' fragment='#astranav-world' label='AstraNav-World' %} | Whether consistency and closed-loop control improve together |
-| Actions from predicted states | Predicts short-horizon latent states, then decodes executable waypoints | {% include content-link.html path='/VLN-Papers-Extended/' fragment='#worldvln' label='WorldVLN' %} (aerial VLN) | State error, execution results, and correction from real observations |
+| Actions from predicted states | Predicts short-horizon latent states, then decodes executable waypoints | {% include content-link.html path='/VLN-Papers-Outdoor/' fragment='#worldvln' label='WorldVLN' %} (aerial VLN) | State error, execution results, and correction from real observations |
 | Joint observations, values, and action chunks | Puts future observations, goal progress, and actions into a shared representation | {% include content-link.html path='/VLN-Papers-Extended/' fragment='#navwam' label='NavWAM' %} (image-goal navigation) | Control gains and costs relative to prediction plus external search |
 
 [PROSPECT](https://arxiv.org/html/2603.03739v1) predicts next-step semantic and spatial latent features, and the prediction branch is removed at inference. It is therefore predictive representation learning, and cannot be cited as unrolling candidate futures or searching actions at runtime. Its "no extra prediction overhead" applies only to the removed branch; the full system still includes perception fusion and streaming-policy computation.
@@ -1854,6 +1860,9 @@ For example, if $\lvert R\rvert=4$, $d_{th}=3$ m, and DTW is 6 m, nDTW is $e^{-0
 
 ### 8.4.1 Collision and social safety
 {: id="841-避障与社交安全"}
+
+**Do pedestrians move during inference?** In the blocking experiment in [RAC-Nav](/en/VLN-Papers-Outdoor/#rac-nav), keeping the clock running reduces pooled safe arrival from 17.2% to 6.3%. SafeSR excludes robot-initiated contact. The hardware trials in [HeadFreeVLN](/en/VLN-Papers/#headfreevln) also count manual safety stops as failures. Report timing, contact attribution and intervention rules.
+
 
 Collisions can be counted per action step, contact event, or episode, yielding different denominators. Define Collision Rate / Human Collision Rate explicitly and report completion alongside them, avoiding apparent safety from remaining stationary. Personal-space violations are also broader than physical contact.
 

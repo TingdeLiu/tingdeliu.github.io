@@ -10,6 +10,26 @@
 #
 # 新条目加在最上面；同一篇文章只显示最新的一条，旧条目可以保留。
 
+- slug: Agentic-Navigation-Papers
+  date: "2026-12-21"
+  zh: 新增 TERN、ATHENA 和 Nav-RUA 精读，比较像素选点、工具调用与跨回合记忆
+  en: "New readings on TERN, ATHENA and Nav-RUA cover pixel goals, tool use and persistent maps"
+
+- slug: VLN-Papers-Outdoor
+  date: "2026-12-21"
+  zh: 新增 RAC-Nav 精读，比较暂停仿真和实时人流中的安全到达率
+  en: "RAC-Nav compares safe arrival with paused and real-time crowds"
+
+- slug: VLN-Papers
+  date: "2026-12-21"
+  zh: 新增 HeadFreeVLN 精读，分析绕障训练和虚拟航向
+  en: "HeadFreeVLN teaches detours and separates viewing direction from chassis yaw"
+
+- slug: VLN-Papers-Extended
+  date: "2026-12-21"
+  zh: 新增 LoopNav 精读，解释机器人如何利用近期决策减少折返
+  en: "LoopNav uses recent decisions to reduce repeated changes of target"
+
 - slug: RUA-Survey
   date: "2026-12-18"
   zh: 新增 StreamRUA 精读：边写计划边执行，下发动作前用最新观测复核目标

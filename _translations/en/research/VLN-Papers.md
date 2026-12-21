@@ -5,17 +5,17 @@ translation_id: vln-papers
 permalink: /en/VLN-Papers/
 source_path: _posts/research/2026-01-05-VLN-Papers-InstructionFollowing.md
 source_url: /VLN-Papers/
-source_revision_date: 2026-12-12
-translation_updated: 2026-12-17
+source_revision_date: 2026-12-21
+translation_updated: 2026-12-21
 title: "VLN Papers: Instruction Following"
-date: 2026-12-12
+date: 2026-12-21
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: false
 author: Tingde Liu
 toc: true
 toc_expand: 2
-excerpt: "51 detailed readings on instruction-following VLN, with benchmark leaderboards, technical comparisons, methods, experiments, and limitations."
+excerpt: "54 detailed readings on instruction-following VLN, with benchmark leaderboards, technical comparisons, methods, experiments, and limitations."
 ---
 
 
@@ -49,7 +49,10 @@ Continuous environment · English commands · val-unseen (1839 items in total)
 
 | Model | Year | Paradigm | Base model | SR ↑ | SPL ↑ | NE ↓ | OSR ↑ | Open source |
 |:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
+| [TERN (four views)](/en/Agentic-Navigation-Papers/#tern) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">100 episodes · simulator navmesh</span> | 2026 | Training-free | GPT-6-Astra | 90.0 | 75.5 | 1.80 | 93.0 | – |
+| [TERN (four views)](/en/Agentic-Navigation-Papers/#tern) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">Full split · simulator navmesh</span> | 2026 | Training-free | GPT-6.1-Sol | 87.8 | 72.1 | 1.97 | 90.8 | – |
 | [ScoutNav (four views · Astra)](/en/Agentic-Navigation-Papers/#scoutnav) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">100-episode subset</span> | 2026 | Training-free | GPT-6-Astra + Qwen3.8-27B | 86.0 | 66.1 | 2.8 | 88.0 | [Yes](https://github.com/BBYL9413/ScoutNav) |
+| [ATHENA](/en/Agentic-Navigation-Papers/#athena) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">100-episode subset</span> | 2026 | Training-free | GPT-6-Astra | 86.0 | 70.0 | – | – | – |
 | [Navigent (multi-view)](/en/Agentic-Navigation-Papers/#navigent) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | Training-free | GPT-6 | **84.0** | 72.9 | 2.22 | 86.1 | [Yes](https://github.com/MarsLab-Navigent/Navigent) |
 | [NavBrain-VLN (panoramic)](#navbrain-vln) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span><sup>†</sup> | 2026 | Trained | Qwen3.5-9B | 82.5 | **75.9** | **1.55** | 86.4 | No |
 | [NavGPT-3 (four views · Astra)](/en/Agentic-Navigation-Papers/#navgpt-3) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | Trained | GPT-6-Astra/Qwen3-VL-8B | 81.51 | 70.42 | 2.18 | **86.99** | [Yes](https://github.com/metacognitionai/NavGPT-3) |
@@ -60,6 +63,7 @@ Continuous environment · English commands · val-unseen (1839 items in total)
 | [Robostral Navigate (monocular)](#robostral-navigate) | 2026 | Trained | Mistral-8B | 77.4 | 74.2 | 3.20 | 81.3 | No |
 | [SimpleVLN (monocular)](#simplevln) | 2026 | Trained | Qwen3.5-9B | 76.7 | 72.6 | 2.63 | 84.1 | No |
 | [NavBrain-VLN (monocular)](#navbrain-vln) | 2026 | Trained | Qwen3.5-9B | 76.5 | 67.0 | 2.82 | 83.0 | No |
+| [HeadFreeVLN (panoramic)](#headfreevln) <span class="lb-flag">Virtual heading</span> | 2026 | Trained | PanoVLN | 75.9 | 69.6 | 2.80 | 81.5 | – |
 | [GPT-6-Astra (monocular · medium)](/en/Agentic-Navigation-Papers/#gpt-6-astra) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">100-episode subset</span> | 2026 | Training-free | GPT-6-Astra | 75.7 | 65.6 | 3.0 | 80.7 | No |
 | [NavGPT VLA 8B (four views)](/en/Agentic-Navigation-Papers/#navgpt-3) | 2026 | Trained | Qwen3-VL-8B | 74.51 | 68.54 | 3.29 | 80.19 | [Yes](https://github.com/metacognitionai/NavGPT-3) |
 | [Efficient-VLN (monocular)](#efficient-vln) | 2025 | Trained | Qwen3-VL-8B | 73.2 | 65.0 | 3.29 | 78.2 | No |
@@ -84,6 +88,7 @@ Continuous environment · English commands · val-unseen (1839 items in total)
 | [DualVLN (monocular)](#dualvln) | 2025 | Trained | Qwen2.5-VL-7B | 64.3 | 58.5 | 4.05 | 70.7 | [Yes](https://github.com/InternRobotics/InternNav) |
 | [Talk2Escape + NavGPT (four views)](/en/Agentic-Navigation-Papers/#talk2escape) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">100-episode subset</span> | 2026 | Training-free | Gemini 3.1 Pro | 64.0 | 46.4 | 4.84 | 60.0 | No |
 | [VLN-Cache (monocular)](#vln-cache) | 2026 | Trained | Qwen2.5-VL-7B | 63.1 | 57.6 | – | – | No |
+| [Nav-RUA](/en/Agentic-Navigation-Papers/#nav-rua) <span class="lb-flag">100-episode subset</span> | 2026 | Training-free | DeepSeek-V4.1-Flash | 63.0 | 40.2 | 3.84 | – | [Yes](https://github.com/leilegelei1/nav-rua) |
 | [ReflectVLN (monocular)](/en/Agentic-Navigation-Papers/#reflectvln) | 2026 | Trained | Qwen2.5-VL-3B | 62.8 | 58.5 | 4.19 | 67.3 | No |
 | [NavFoM (multi-view)](#navfom) | 2025 | Trained | Qwen2-7B | 61.7 | 55.3 | 4.61 | 72.1 | No |
 | [GA-VLN (monocular)](#ga-vln) | 2026 | Trained | LLaVA-Video-7B | 61.0 | 55.2 | 4.80 | 67.6 | [Yes](https://github.com/jahhaoyang/GA-VLN) |
@@ -134,15 +139,18 @@ Continuous environment · Multilingual commands (English/Hindi/Telugu) · val-un
 
 | Model | Year | Paradigm | Base model | SR ↑ | SPL ↑ | NE ↓ | OSR ↑ | Open source |
 |:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
+| [TERN (four views)](/en/Agentic-Navigation-Papers/#tern) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">English · simulator navmesh</span> | 2026 | Training-free | GPT-6.1-Sol | 93.9 | 69.2 | 1.41 | – | – |
 | [NavGPT-3 (four views · Astra)](/en/Agentic-Navigation-Papers/#navgpt-3) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | Trained | GPT-6-Astra/Qwen3-VL-8B | **90.43** | 74.31 | **1.56** | – | [Yes](https://github.com/metacognitionai/NavGPT-3) |
 | [NavBrain-VLN (panoramic)](#navbrain-vln) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span><sup>†</sup> | 2026 | Trained | Qwen3.5-9B | 87.7 | 74.7 | 1.65 | – | No |
 | [Navigent (multi-view)](/en/Agentic-Navigation-Papers/#navigent) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | Training-free | GPT-6 | 86.0 | 69.1 | 1.92 | – | [Yes](https://github.com/MarsLab-Navigent/Navigent) |
 | [NavBrain-VLN (panoramic)](#navbrain-vln) | 2026 | Trained | Qwen3.5-9B | 83.8 | **75.9** | 2.08 | – | No |
 | [NavBrain-VLN (monocular)](#navbrain-vln) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span><sup>†</sup> | 2026 | Trained | Qwen3.5-9B | 82.2 | 63.5 | 2.14 | – | No |
+| [ATHENA](/en/Agentic-Navigation-Papers/#athena) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">MIP 100-episode subset</span> | 2026 | Training-free | GPT-6-Astra | 82.0 | 59.9 | 2.47 | 87.0 | – |
 | [SimpleVLN (monocular)](#simplevln) | 2026 | Trained | Qwen3.5-9B | 80.1 | 69.9 | 2.51 | – | No |
 | [NavBrain-VLN (monocular)](#navbrain-vln) | 2026 | Trained | Qwen3.5-9B | 78.7 | 61.0 | 2.60 | – | No |
 | [NavGPT VLA 8B (four views)](/en/Agentic-Navigation-Papers/#navgpt-3) | 2026 | Trained | Qwen3-VL-8B | 78.19 | 68.98 | 3.05 | – | [Yes](https://github.com/metacognitionai/NavGPT-3) |
 | [Qwen-RobotNav (panoramic)](#qwen-robotnav) | 2026 | Trained | Qwen3-VL-8B | 76.5 | 65.7 | 3.58 | – | No |
+| [HeadFreeVLN (panoramic)](#headfreevln) <span class="lb-flag">Virtual heading</span> | 2026 | Trained | PanoVLN | 75.9 | 65.9 | 2.90 | – | – |
 | [Efficient-VLN (monocular)](#efficient-vln) | 2025 | Trained | Qwen3-VL-8B | 75.6 | 60.0 | 3.18 | – | No |
 | [Robostral Navigate (monocular)](#robostral-navigate) | 2026 | Trained | Mistral-8B | 75.1 | 68.7 | 3.47 | – | No |
 | [GroundingVLN (three cameras)](#groundingvln) | 2026 | Trained | Qwen3.5-4B | 75.1 | 62.0 | 3.54 | – | No |
@@ -1452,6 +1460,39 @@ Layerwise Qwen-VL attention during autoregressive generation shows:
 
 ---
 
+### Slow4fast-VLN (2026)
+{: id="slow4fast-vln"}
+
+<span id="精华-10"></span><span id="1-研究背景问题-9"></span><span id="2-主要方法创新点-core-content-most-detailed"></span><span id="3-核心结果发现-key-findings"></span><span id="4-局限性-brief-1-2-sentences"></span>**Slow4fast-VLN** (2026). General Vision-Language Navigation via Fast-Slow Interactive Reasoning. arXiv: [2601.09111v1](https://arxiv.org/abs/2601.09111v1) · CVPR 2026 · Code: [yl6017339/Slow4Fast-VLN](https://github.com/yl6017339/Slow4Fast-VLN)
+
+**Slow reasoning turns past trajectories into reusable experience.** A fast DUET policy records observations and actions. A language model reviews those traces and stores spatial rules, scene cues and strategies for retrieval in similar settings. This adds a role for slow reasoning across trajectories beyond the online division of labor in DualVLN.
+
+With basic GSA-R2R instructions, residential SR / SPL is 70.8 / 65.0 and nonresidential SR / SPL is 58.4 / 52.9. The success gains over GR-DUET are 1.5 and 2.2 percentage points on this discrete navigation benchmark.
+
+---
+
+### SEDualVLN (2026)
+{: id="sedualvln"}
+
+<span id="精华-26"></span><span id="1-研究背景问题-25"></span><span id="2-主要方法创新点-23"></span><span id="-双系统整体框架"></span><span id="-系统-1空间增强的-vlm-模型"></span><span id="-系统-2基于建图-渲染-推理的-mllm-规划器"></span><span id="3-核心结果发现-24"></span><span id="4-局限性-24"></span><span id="附录系统-2-推理过程案例与-prompt-模板"></span>**SEDualVLN** (2026). Spatially enhanced dual-system continuous environment vision-language navigation framework. arXiv: [2605.17249](https://arxiv.org/abs/2605.17249) · Project Page: [kim-os.github.io/SEDualVLN](https://kim-os.github.io/SEDualVLN/)
+
+**Slow reasoning supplies global spatial cues.** The fast policy predicts local actions from monocular observations. The slow system maps the scene in 3D and renders candidate paths for a multimodal model to select a frontier. A 20-to-1 decision frequency ratio allows multiple local actions between global decisions.
+
+On val-unseen, SR / SPL reaches 67.3 / 62.5 on R2R-CE and 63.9 / 52.4 on RxR-CE. Success improves by 3.0 and 2.5 percentage points over the paper’s DualVLN baseline. Timing comparisons should include mapping, rendering and remote inference.
+
+---
+
+### VLN-Cache (2026)
+{: id="vln-cache"}
+
+<span id="精华-14"></span><span id="1-研究背景问题-13"></span><span id="2-主要方法创新点-11"></span><span id="3-核心结果发现-12"></span><span id="4-局限性-12"></span>**VLN-Cache** (2026). Enabling Token Caching for VLN Models with Visual/Semantic Dynamics Awareness. arXiv: [2603.07080](https://arxiv.org/abs/2603.07080)
+
+**Inference efficiency depends on which computations remain valid.** A wall shifts in the image as the robot turns. VLN-Cache aligns consecutive views, discards stale features based on instruction progress and assigns a reuse budget per layer. Even if the wall looks unchanged, its importance can change when the instruction switches from following the wall to finding a doorway.
+
+Across 1,839 R2R-CE val-unseen episodes, latency falls from 637 to 419 ms per step and from 114.7 to 75.5 seconds per episode. Mean token reuse is 31% per step. SR falls from 64.3% to 63.1% and SPL from 58.5 to 57.6. The 1.52× speedup costs 1.2 percentage points of success.
+
+---
+
 ## 8. VLN-R1 (2025)
 {: id="vln-r1"}
 ——End-to-end navigation based on GRPO and Time-Decayed Reward
@@ -2493,68 +2534,7 @@ Qualitative results of CorrectNav deployed on a real robot in multiple indoor an
 
 ---
 
-## 17. Slow4fast-VLN (2026)
-{: id="slow4fast-vln"}
-——General Vision-Language Navigation via Fast-Slow Interactive Reasoning
-
-📄 **Paper**: [arXiv:2601.09111](https://arxiv.org/abs/2601.09111v1) · 🏛️ **CVPR 2026** · [Code](https://github.com/yl6017339/Slow4Fast-VLN)
-
-### Key takeaways
-{: id="精华-10"}
-The core value of this paper lies in the dynamic Fast-Slow Interactive Reasoning navigation framework it proposes, which continually refines navigation strategies by imitating human "fast thinking" (intuitive decisions) and "slow thinking" (deliberate reflection). Its highlight is that the slow system extracts generalizable "navigation knowledge" from historical experience and uses it to "empower" the fast system, effectively improving the agent's generalization and decision efficiency in unknown (OOD) environments and addressing the separation of fast and slow systems and the inability to accumulate experience in traditional methods.
-
-### 1. Background and problem
-{: id="1-研究背景问题-9"}
-Traditional vision-language navigation (VLN) methods perform well in closed environments, but generalize poorly in the open world, where environments and instruction styles vary. The GSA-VLN task places higher demands on a model's scene adaptability by introducing diverse scenes and instructions. The main challenge for current methods is letting the agent generate generalizable strategies dynamically during navigation, so it can cope with scenes and instructions it has never seen.
-
-### 2. Method and innovations
-{: id="2-主要方法创新点-core-content-most-detailed"}
-To address vision-language navigation in open environments, the paper proposes a dynamic, interactive fast-slow reasoning framework called **slow4fast-VLN**. The framework has two core modules, fast and slow:
-
-* **Fast Reasoning**: An end-to-end policy network (based on DUET) that quickly generates navigation actions from real-time visual and instruction input. It also records everything that happens during navigation (observations, actions, measurements, etc.) to form a History Repository.
-
-* **Slow Reasoning**: The core innovation of the framework. A large language model (LLM) "reflects" in depth on the history produced by the fast module, extracts structured, generalizable navigation experience (Structured Experience), and stores it in an Experience Library. This experience includes key information such as scene type, spatial context, spatial rules, and navigation strategies.
-
-* **Fast-slow interaction**: This is what distinguishes the work from earlier methods. When making a navigation decision, the fast module retrieves the experiences most relevant to the current scene from the Experience Library and fuses them with real-time visual features through attention, thereby "empowering" the fast system to make more accurate and generalizable decisions. Through this interaction, the experience distilled by the slow system continually improves the fast system.
-
-* **Instruction Style Conversion**: To handle varied instruction styles (such as scenario-based and user-personalized), the paper also designs an LLM-based instruction conversion module. Using CoT prompting, it converts instructions of different styles into a unified "basic style" in real time, reducing the model's sensitivity to changes in instructions.
-
-<div align="center">
-  <img src="/images/vln/slow4fast-VLN-framework.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1118/779" alt="Figure 1: Overview of the slow4fast-VLN framework, showing how the fast and slow reasoning modules interact through historical memory and generalized experience to adapt to different environments." />
-<figcaption>
-Figure 1: Overview of the slow4fast-VLN framework, showing how the fast and slow reasoning modules interact through historical memory and generalized experience to adapt to different environments.
-</figcaption>
-</div>
-
-<div align="center">
-  <img src="/images/vln/slow4fast-VLN-overview.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1118/820" alt="Figure 2: Overview of the method. The policy network (fast reasoning) processes real-time input and stores history; the LLM (slow reasoning) reflects on the history and generates experience, which in turn guides the policy network." />
-<figcaption>
-Figure 2: Overview of the method. The policy network (fast reasoning) processes real-time input and stores history; the LLM (slow reasoning) reflects on the history and generates experience, which in turn guides the policy network.
-</figcaption>
-</div>
-
-### 3. Results and findings
-{: id="3-核心结果发现-key-findings"}
-* **Environmental adaptability**: On the GSA-R2R dataset with basic instructions, slow4fast-VLN improves success rate (SR) by 1.5% in residential (ID) scenes and 2.2% in non-residential (OOD) scenes over the baseline GR-DUET, showing that the fast-slow interaction framework improves scene generalization.
-* **Instruction adaptability**: The method also beats the baseline with user-personalized and scenario-based instructions. For example, in the user-instruction test, its SR and SPL reach SOTA level across personas (such as Child, Keith, and Moira). This is thanks to the instruction style conversion module and the dynamic experience feedback loop.
-* **Ablation study**: Experiments show that both the Fast and Slow Reasoning (FSR) framework and the Instruction Style Conversion (ISC) module are effective. With both working together, the model achieves its best performance on the most challenging Test-N-Scene task.
-* **Case study**: By visualizing navigation trajectories, the paper shows that once the slow system's reflection is introduced, the agent can correct an initially wrong path and complete the navigation more efficiently and accurately by drawing on experience (such as using "look for the blue painting" as a cue), avoiding unnecessary exploration.
-
-<div align="center">
-  <img src="/images/vln/slow4fast-VLN-casestudy.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1118/525" alt="Figure 3: Case study. The left shows the trajectory with fast reasoning only, and the right shows the trajectory refined by slow reasoning, with a better path and more accurate localization." />
-<figcaption>
-Figure 3: Case study. The left shows the trajectory with fast reasoning only, and the right shows the trajectory refined by slow reasoning, with a better path and more accurate localization.
-</figcaption>
-</div>
-
-### 4. Limitations
-{: id="4-局限性-brief-1-2-sentences"}
-One limitation noted in the paper is that the knowledge produced by slow reasoning is encoded implicitly in the policy network's weights. This "black box" form makes the learned experience hard to interpret and to intervene on directly. One future direction is to have the slow system generate an explicit, structured knowledge base (such as a semantic map or knowledge graph) that the fast system can query directly during navigation.
-
-
----
-
-## 18. DGNav (2026)
+## 17. DGNav (2026)
 {: id="dgnav"}
 ——Dynamic topology awareness: breaking the granularity rigidity in vision-language navigation
 
@@ -2689,105 +2669,7 @@ The core parameters of the adaptive strategy ($\gamma_{fix}, \gamma_{min}, \sigm
 
 ---
 
-## 19. VLN-Cache (2026)
-{: id="vln-cache"}
-———Enabling Token Caching for VLN Models with Visual/Semantic Dynamics Awareness
-
-📄 **Paper**: [arXiv:2603.07080](https://arxiv.org/abs/2603.07080)
-
-### Key takeaways
-{: id="精华-14"}
-
-The core insight of VLN-Cache is that existing token-caching schemes fail in VLN for two independent reasons: visual dynamics (viewpoint shifts break spatial position alignment) and semantic dynamics (as the task advances, cached token semantics become stale).
-
-The most instructive part of this paper is its orthogonal design of "view-aligned remapping" and "task-relevance semantic gating" for these two dynamics: geometric correspondence first recovers the reusable set, and semantic relevance then vetoes entries. Both are indispensable.
-
-The layer-adaptive entropy policy ties each layer's reuse budget to the uncertainty of its attention distribution, and also offers a reference paradigm for other inference-optimization work that needs layer-wise differentiated treatment.
-
-The whole framework is training-free and needs no architectural modification. It works as a plug-and-play inference-acceleration wrapper and has strong practical value.
-
----
-
-### 1. Background and problem
-{: id="1-研究背景问题-13"}
-
-Modern VLN systems rely on large vision-language models (VLMs) as planners, and every navigation step requires a full forward pass, so per-step latency becomes a bottleneck for real-time deployment. Token caching is a training-free inference acceleration strategy that skips redundant computation by reusing the KV representations of stable tokens across frames. Existing methods, however, assume a static camera and fixed semantics. In VLN, where the agent continually translates and rotates, two systematic failures occur: viewpoint shifts break position alignment, and the advance of task stages changes semantic relevance abruptly, so cached tokens "look stable" visually but are semantically stale.
-
----
-
-### 2. Method and innovations
-{: id="2-主要方法创新点-11"}
-
-<div align="center">
-  <img src="/images/vln/VLN-Cache-framework-overview.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1408/552" alt="Overview of the VLN-Cache framework: the left shows the two challenges, visual dynamics (position alignment failure) and semantic dynamics (task stage shift); the right shows the two corresponding solution modules" />
-<figcaption>
-Overview of the VLN-Cache framework: the left shows the two challenges, visual dynamics (position alignment failure) and semantic dynamics (task stage shift); the right shows the two corresponding solution modules
-</figcaption>
-</div>
-
-VLN-Cache is a dual-aware token caching framework with orthogonal mechanisms for visual dynamics and semantic dynamics:
-
-**A. Visual-dynamics-aware token caching**
-
-Because the agent moves continuously, the physical surface corresponding to the token at position i in frame t is entirely different from the surface at the same position i in frame t-1. VLN-Cache solves this through **View-Aligned Remapping**:
-- The depth map back-projects each token center $u_t^{(i)}$ into 3D space; combined with the relative camera pose transform $T_{t \to t-1}$, it is re-projected onto the previous frame's image plane to get the corresponding position $\pi_t(i)$
-- The quantization error from continuous coordinates to discrete patch indices is handled by 3×3 neighborhood refinement ($\mathcal{N}$)
-- A token pair is marked reusable only when the cosine similarity of the remapped pair exceeds the threshold $\tau_{vis}$ and the position lies within the valid field of view.
-
-**B. Semantic-dynamics-aware token caching**
-
-Even if tokens in two frames are perfectly aligned geometrically and visually similar, once the agent has completed the current sub-goal and moved to the next stage, the task relevance of that region may have dropped sharply, and reusing its cached state would inject stale attention patterns into the language decoder. VLN-Cache therefore introduces a **Task-Stage Saliency Filter**:
-- An instruction-conditioned relevance score $s_t^{(i)}$ is computed for each token (the Jaccard distance between top-k attention focus regions measures the magnitude of the semantic shift $D_t^{sem}$)
-- A refresh is forced if either condition holds: the current relevance is too high ($s_t^{(i)} > \tau_{abs}$, so the cached version cannot represent the region's importance), or the relevance changes rapidly ($\lvert s_t^{(i)} - s_{t-1}^{(i)} \rvert > \tau_\Delta$, so it is undergoing a semantic change)
-- Semantic gating is a **hard veto**: visual stability is necessary but not sufficient for reuse, and a refresh is forced unconditionally if the semantics are stale.
-
-**C. Dual-aware fusion and layer-adaptive caching strategy**
-
-The final reuse mask takes the multiplicative form $m_t^{(i)} = m_{vis,t}^{(i)} \cdot (1 - m_{sem,t}^{(i)})$, so a token is reused only when the geometry is stable and there is no semantic shift.
-
-<div align="center">
-  <img src="/images/vln/VLN-Cache-architecture.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:691/482" alt="VLN-Cache framework architecture: the left shows the visual reuse mask (visibility + similarity check), and the right shows the layer-wise reuse budget allocation of the dynamics-aware cache" />
-<figcaption>
-VLN-Cache framework architecture: the left shows the visual reuse mask (visibility + similarity check), and the right shows the layer-wise reuse budget allocation of the dynamics-aware cache
-</figcaption>
-</div>
-
-Across Transformer layers, early layers process low-level visual features (which change more slowly), while deeper layers encode task-relevant representations (which change more sharply when instructions transition). VLN-Cache adjusts each layer's reuse budget through a **layer-adaptive entropy strategy**:
-$$\rho_t^\ell = \text{clip}(\rho_{max} - \alpha H_t^\ell, \rho_{min}, \rho_{max})$$
-where $H_t^\ell$ is a layer entropy proxy read from the existing attention softmax: high-entropy (uncertain) layers get a more conservative reuse budget, and low-entropy layers reuse more aggressively.
-
-<div align="center">
-  <img src="/images/vln/VLN-Cache-system-pipeline.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:694/477" alt="The VLN-Cache pipeline works as follows: after visual encoding, the View/Sem dual gates generate a mask; reused tokens read their KV directly from the cache, and new tokens go through the standard forward computation." />
-<figcaption>
-The VLN-Cache pipeline works as follows: after visual encoding, the View/Sem dual gates generate a mask; reused tokens read their KV directly from the cache, and new tokens go through the standard forward computation.
-</figcaption>
-</div>
-
-On the system side, VLN-Cache modifies neither the model weights nor the attention kernels, and plugs into any Transformer-based VLA backbone as a drop-in wrapper: reused tokens take their KV states directly from the view-aligned cache position $\pi_t(i)$, while new tokens are projected normally; RoPE position encoding is updated only for new tokens, and reused tokens keep their original encoding. Each frame's cache takes ~85.8 MB (0.21% of A100 VRAM) without CPU offload.
-
----
-
-### 3. Results and findings
-{: id="3-核心结果发现-12"}
-
-On the R2R-CE `val_unseen` benchmark (1,839 episodes, based on InternVLA-N1 / QwenVL-2.5 7B backbone):
-
-- **Inference speedup**: Per-step latency drops from 637 ms to 419 ms, a **1.52× step-level speedup**, and the episode-level speedup is also **1.52×** (114.7s → 75.5s)
-- **Navigation accuracy maintained**: SR = 63.1 (vs. baseline 64.3), SPL = 57.6 (vs. baseline 58.5), an SR drop of only 1.2%
-- **Token reuse rate**: On average, 31% of VLA tokens per step are reused from the cache; 83% of frames bypass the ViT visual encoder entirely
-- **Ablation analysis**: SR/SPL drops significantly when view-aligned remapping is removed (falling back to position-based alignment), and accuracy also drops when semantic gating is removed (visually similar but semantically stale tokens are reused by mistake); the two are independent, indispensable contributions.
-- **Pareto-optimal efficiency and accuracy**: Among all RGB-only VLN methods (NaVid, MapNav, UniNaVid, NaVILA, StreamVLN, DualVLN), VLN-Cache achieves the lowest NE (3.93) and the highest OS (71.4), while also having the fastest inference.
-
----
-
-### 4. Limitations
-{: id="4-局限性-12"}
-
-VLN-Cache currently targets only RGB-based continuous VLN and does not support settings with depth sensors or maps. Its four hyperparameters ($\tau_v, \tau_s, k, \rho_{max}$) have no automatic tuning method and must be calibrated manually on a small held-out set of trajectories. Automatic hyperparameter selection is left for future work.
-
----
-
-## 20. R³: Run, Ruminate, and Regulate (2026)
+## 18. R³: Run, Ruminate, and Regulate (2026)
 {: id="r3"}
 ———A dual-process thinking framework for vision-language navigation
 
@@ -2916,7 +2798,7 @@ Figure 5: REVERIE visual comparison. GridMM lingers in the starting area until i
 
 ---
 
-## 21. AwareVLN (2026)
+## 19. AwareVLN (2026)
 {: id="awarevln"}
 ———Reasoning with Self-awareness for Vision-Language Navigation
 
@@ -3043,7 +2925,7 @@ The quality of the reasoning supervision is limited by the accuracy of the gener
 
 ---
 
-## 22. Dual-Anchoring (2026)
+## 20. Dual-Anchoring (2026)
 {: id="dual-anchoring"}
 ——Using "instruction progress" and "landmark memory" as dual anchors against State Drift in VLN
 
@@ -3174,7 +3056,7 @@ Figure 5: Performance across trajectory lengths. (a) SR and (b) SPL for the Shor
 
 ---
 
-## 23. JanusVLN (2026)
+## 21. JanusVLN (2026)
 {: id="janusvln"}
 ——— Decoupling semantics and space: vision-language navigation with dual implicit neural memory
 
@@ -3304,7 +3186,7 @@ Visualization of the spatial geometry tokens: the extracted tokens can be render
 
 ---
 
-## 24. HSGM (2026)
+## 22. HSGM (2026)
 {: id="hsgm"}
 ——— Hierarchical semantic-geometric map: bridging the gap between VLM 2D vision and 3D spatial reasoning and motion planning
 
@@ -3462,7 +3344,7 @@ Figure 4. An example of how mapping and navigation evolve in a continuous Habita
 
 ---
 
-## 25. OneVLA (2026)
+## 23. OneVLA (2026)
 {: id="onevla-a-unified-framework-for-embodied-tasks"}
 OneVLA: A Unified Framework for Embodied Tasks
 ——The first VLA model to unify embodied navigation and manipulation in a single network with a single action head
@@ -3636,7 +3518,7 @@ Qualitative results of OneVLA on navigation and manipulation in simulation and t
 
 ---
 
-## 26. RynnBrain (2026)
+## 24. RynnBrain (2026)
 {: id="rynnbrain"}
 ———An Open Spatiotemporal Foundation Model for Embodied Intelligence
 
@@ -3731,7 +3613,7 @@ The MoE architecture (30B-A3B) fails to surpass the 8B Dense model on VLN tasks.
 
 ---
 
-## 27. OmniNav (2026)
+## 25. OmniNav (2026)
 {: id="omninav"}
 ——Unifying point-goal, object-goal, and instruction-following navigation and frontier exploration with a fast-slow dual system
 
@@ -3936,7 +3818,7 @@ Real-world deployment of the complete slow system still requires additional engi
 
 ---
 
-## 28. Qwen-RobotNav (2026)
+## 26. Qwen-RobotNav (2026)
 {: id="qwen-robotnav"}
 ——The first unified, multi-task, spatiotemporally reconfigurable embodied navigation model
 
@@ -4119,7 +4001,7 @@ Figure 10: Real-world long-range, multi-task cooperative closed-loop control wit
 
 ---
 
-## 29. GA-VLN (2026)
+## 27. GA-VLN (2026)
 {: id="ga-vln"}
 ——— Geometry-Aware BEV Representation for Efficient Vision-Language Navigation
 
@@ -4248,151 +4130,7 @@ Figure 4. Real-robot test of GA-VLN on the physical Hello Robot Stretch 3: witho
 
 ---
 
-## 30. SEDualVLN (2026)
-{: id="sedualvln"}
-——A spatially enhanced dual-system vision-language navigation framework for continuous environments
-
-📄 **Paper**: [arXiv:2605.17249](https://arxiv.org/abs/2605.17249)
-
-### Key takeaways
-{: id="精华-26"}
-1. **Fast-slow coordinated decision-making**: The navigation task is decomposed into System 1 (a lightweight VLM atomic-action predictor running at high frequency) and System 2 (a general MLLM global frontier path planner running at low frequency), balancing execution efficiency and global planning.
-2. **Multi-scale spatial enhancement**: For System 1, it applies implicit supervision from global 3D geometry and explicit extraction of local channel connectivity, which markedly reduces the chance of the VLM taking the wrong direction at a fork.
-3. **Physically consistent 3D path rendering**: System 2 gives the general large model high-fidelity spatial perception through online 3D mapping and virtual views rendered by interpolating along the path, effectively reducing the spatial hallucinations caused by pure text or 2D views.
-4. **New performance heights**: It achieves state-of-the-art performance on the continuous vision-language navigation (VLN-CE) benchmarks (R2R-CE and RxR-CE).
-
----
-
-### 1. Background and problem
-{: id="1-研究背景问题-25"}
-Existing vision-language navigation (VLN) methods fall into two main categories. The first is end-to-end vision-language model (VLM) policies fine-tuned on trajectory data, which execute actions quickly but lack dynamic reasoning and easily degrade in long-range navigation as the historical context accumulates. The second is zero-shot modular solutions that use a general multimodal large model (MLLM) as the planner: they generalize well, but lack precise spatial grounding and geometric reasoning, so they are prone to spatial hallucination and incur huge inference latency.
-
-Some dual-system attempts have appeared recently, but most simply piece the two paradigms together and do not fundamentally solve the weak spatial awareness of the underlying model. This paper proposes **SEDualVLN**, which gives the agent strong spatial awareness through global and local multi-scale **spatial enhancement**, improving its long-horizon navigation robustness in unseen continuous environments.
-
----
-
-### 2. Method and innovations
-{: id="2-主要方法创新点-23"}
-
-#### ① Overall dual-system framework
-{: id="-双系统整体框架"}
-SEDualVLN consists of two subsystems and a cooperative scheduler:
-- **System 1 (fast system / action generator)**: A fine-tuned VLM running at high frequency predicts discrete atomic actions (forward, turn left, turn right, stop) directly from the current first-person RGB stream and the instruction.
-- **System 2 (slow system / path planner)**: Running at low frequency, it selects the best frontier waypoint on the global map based on real-time 3D mapping, path-interpolated rendering, and a general MLLM (such as GPT-4o).
-
-The two systems work together: System 2 guides the general direction, and System 1 executes the fine-grained atomic actions needed to reach the waypoint. Typically, System 2 re-plans the global waypoint once for every 20 atomic actions System 1 performs (a frequency ratio of 20:1). This "fast-slow collaboration" design ensures real-time response while also integrating global spatial information.
-
-<div align="center">
-  <img src="/images/vln/SEDualVLN-overview.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1118/906" alt="Figure 1: Overall framework of the SEDualVLN dual system. The orange System 1 generates fast low-level actions with a VLM, and the green System 2 uses online 3D mapping and path-view rendering and plans global frontier points with a general MLLM." />
-<figcaption>
-Figure 1: Overall framework of the SEDualVLN dual system. The orange System 1 generates fast low-level actions with a VLM, and the green System 2 uses online 3D mapping and path-view rendering and plans global frontier points with a general MLLM.
-</figcaption>
-</div>
-
-#### ② System 1: spatially enhanced VLM
-{: id="-系统-1空间增强的-vlm-模型"}
-System 1 is built on the StreamVLN backbone and achieves efficient inference through a multi-turn dialogue mechanism and KV cache. This paper introduces dual **global** and **local** spatial enhancement strategies to overcome the problem that a conventional VLM's spatial representation is implicit and prone to drift over long distances:
-
-- **Global spatial enhancement**:
-Instead of relying on extra depth sensors or an explicit 3D reconstruction model, it uses an implicit alignment strategy. The authors use the pretrained 3D foundation model VGGT to extract 3D spatial structure features of the current frame. A two-layer MLP, attached to the middle attention fusion layer (layer 24) of LLaVA-Video, projects the VLM's visual tokens and aligns them with the 3D spatial features extracted by VGGT.
-
-During training, the VLM is guided to learn 3D spatial geometry and structural information implicitly by minimizing the cosine distance between the two. The joint training loss $L_{\text{SE}}$ is defined as follows:
-  $$L_{\text{SE}} = L_{\text{action}} + \alpha \cdot \frac{1}{N} \sum_{t=1}^{N} \left[ 1 - \cos\left(V_t, S_t + p_t\right) \right]$$
-Here $V_t$ is the projected visual token, $S_t$ is the 3D spatial representation from VGGT, $p_t$ is the position encoding, and $\alpha$ is the loss weight.
-
-- **Local spatial enhancement**:
-In real navigation, passages (such as corridors and doorways) are the key topological structures connecting different areas, and a VLM easily picks the wrong branch at such decision forks. The authors therefore design a **Passage Connectivity Extraction Module**. It first uses the open-vocabulary object detector Grounding DINO to identify passage regions in the current field of view automatically, then uses SAM to segment these regions into a binary mask (passage pixels set to 1, others to 0), and finally projects the mask through an MLP into local topology tokens of the same dimension as the global visual tokens, which are fed to the VLM. This strategy makes the VLM focus explicitly on passage connectivity and significantly reduces decision errors at forks.
-
-<div align="center">
-  <img src="/images/vln/SEDualVLN-system1-framework.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1118/882" alt="Figure 2: Internal workflow of System 1. The VLM's spatial perception is enhanced jointly by global spatial enhancement (implicit supervision by feature alignment with VGGT) and local spatial enhancement (extracting binary passage-connectivity features with Grounding DINO + SAM)." />
-<figcaption>
-Figure 2: Internal workflow of System 1. The VLM's spatial perception is enhanced jointly by global spatial enhancement (implicit supervision by feature alignment with VGGT) and local spatial enhancement (extracting binary passage-connectivity features with Grounding DINO + SAM).
-</figcaption>
-</div>
-
-#### ③ System 2: an MLLM planner based on "mapping, rendering, and reasoning"
-{: id="-系统-2基于建图-渲染-推理的-mllm-规划器"}
-System 2 aims to exploit the strong commonsense reasoning and zero-shot ability of general MLLMs (such as GPT-4o) and to overcome their spatial hallucinations with physically consistent 3D maps. Planning has three steps:
-
-1. **Real-time mapping**:
-Based on the LingBot-Map algorithm, the agent builds a lightweight 3D point cloud map online in real time during navigation and also generates a 2D frontier map to guide exploration of unexplored areas.
-2. **Virtual path rendering**:
-Let the current set of candidate frontier points be $F = \{f_1, ..., f_n\}$. The system first uses A* to compute the collision-free path from the current position to each frontier point on the topological map:
-   $$P_i = \text{A}^*(x_0, F_i)$$
-To present the view along each path to the large model visually, the system linearly interpolates between adjacent nodes on the path (inserting virtual pose points when the Euclidean distance exceeds a threshold $d$) and renders a virtual camera RGB view at each interpolated pose. To reduce the large model's input token consumption, the cosine similarity of CLIP encodings is then used to prune redundant frames, keeping only the key path frames $\{I_1, ..., I_m\}$ with clear scene changes:
-   $$s(I_k, I_{k+1}) = \frac{\langle \phi(I_k), \phi(I_{k+1}) \rangle}{\lVert \phi(I_k) \rVert \lVert \phi(I_{k+1}) \rVert} < \tau \implies \text{keep } I_{k+1}$$
-3. **Two-stage multimodal reasoning**:
-   - **Stage 1 (enhancing environmental self-awareness)**: A 3D top-down map is given to GPT-4o, which summarizes and describes the agent's current location and surroundings (extracting positions, spatial relationships, and feasible directions).
-   - **Stage 2 (evaluating simulated waypoint motion)**: The view sequence rendered along each candidate path is given to GPT-4o, which evaluates how well each fits the instruction and selects the best next frontier waypoint $F_i$.
-
-<div align="center">
-  <img src="/images/vln/SEDualVLN-system2-workflow.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1118/693" alt="Figure 3: The Mapping-Rendering-Reasoning workflow of System 2. Lightweight 3D and 2D frontier maps are first reconstructed in real time, virtual path views are then rendered through A* pathfinding and view interpolation, and finally a general large model determines the best frontier waypoint from the top view and the rendered sequences." />
-<figcaption>
-Figure 3: The Mapping-Rendering-Reasoning workflow of System 2. Lightweight 3D and 2D frontier maps are first reconstructed in real time, virtual path views are then rendered through A* pathfinding and view interpolation, and finally a general large model determines the best frontier waypoint from the top view and the rendered sequences.
-</figcaption>
-</div>
-
----
-
-### 3. Results and findings
-{: id="3-核心结果发现-24"}
-
-- **SOTA performance**:
-On the Val-Unseen split of the continuous vision-language navigation benchmarks R2R-CE and RxR-CE, SEDualVLN improves success rate (SR) by an absolute **3%** and **2.5%**, respectively, over the previous state-of-the-art dual-system method DualVLN, reaching a new level with only monocular RGB input and without any additional depth or global sensor information.
-
-- **Avoiding mistakes at forks**:
-Ablations and qualitative analysis show that at complex forks or room junctions, passage connectivity extraction (LSES) greatly corrects the agent's wrong turns caused by visual confusion.
-
-- **Efficiency of fast-slow collaboration**:
-Running System 2 alone takes extremely long per navigation episode (nearly 300 seconds of average time, AT) because of GPT-4o API latency and heavy computation. With a 20:1 fast-slow frequency ratio, the dual-system collaboration not only achieves a higher success rate than System 1 or System 2 alone but also cuts the average navigation time (AT) by more than 5 times, balancing computational efficiency and decision accuracy.
-
-<div align="center">
-  <img src="/images/vln/SEDualVLN-comparative-experiment.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1118/856" alt="Figure 4: Qualitative comparison with the SOTA method StreamVLN. At an intersection, StreamVLN, lacking explicit passage-connectivity awareness, takes the wrong fork from the start, whereas SEDualVLN chooses the correct path and reaches the goal smoothly." />
-<figcaption>
-Figure 4: Qualitative comparison with the SOTA method StreamVLN. At an intersection, StreamVLN, lacking explicit passage-connectivity awareness, takes the wrong fork from the start, whereas SEDualVLN chooses the correct path and reaches the goal smoothly.
-</figcaption>
-</div>
-
-<div align="center">
-  <img src="/images/vln/SEDualVLN-case-study.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1118/717" alt="Figure 5: Visualization of SEDualVLN's navigation and real-time mapping. The agent renders the observation stream along paths from the 3D/2D maps built in real time, and finally localizes and reaches the goal accurately." />
-<figcaption>
-Figure 5: Visualization of SEDualVLN's navigation and real-time mapping. The agent renders the observation stream along paths from the 3D/2D maps built in real time, and finally localizes and reaches the goal accurately.
-</figcaption>
-</div>
-
----
-
-### 4. Limitations
-{: id="4-局限性-24"}
-1. **Difficulty deploying on real hardware**: The framework relies heavily on the performance of real-time 3D mapping. On real physical robots, the current real-time 3D reconstruction and feature extraction still incur large computational overhead and noisy distortion, and distorted maps may directly degrade the accuracy of System 2's path planning.
-
----
----
-
-### Appendix: System 2 reasoning example and prompt template
-{: id="附录系统-2-推理过程案例与-prompt-模板"}
-
-In System 2's reasoning mechanism, GPT-4o's decision has two stages:
-1. **Environment understanding stage**: The model is guided to extract core spatial information from the 3D top-down view and output the current Location (the surrounding environment), Relationship (the spatial relationships of furniture or obstacles), and Possible directions (the likely correct path orientations).
-2. **Planning and decision stage**: The virtual-camera rendering stream of each frontier-point path is given as input, and the model evaluates which frontier point (F1, F2, F3, etc.) best matches the navigation instruction and generates concrete reasons.
-
-<div align="center">
-  <img src="/images/vln/SEDualVLN-mllm-reasoning-case1.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1107/715" alt="Figure 6: Visualization of System 2's first-stage environment understanding. GPT-4o understands the layout of the current kitchen and the orientation of the tables and chairs from the 3D top view." />
-<figcaption>
-Figure 6: Visualization of System 2's first-stage environment understanding. GPT-4o understands the layout of the current kitchen and the orientation of the tables and chairs from the 3D top view.
-</figcaption>
-</div>
-
-<div align="center">
-  <img src="/images/vln/SEDualVLN-mllm-reasoning-case2.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1107/717" alt="Figure 7: System 2's second stage makes the frontier-point decision from the path-rendering streams. GPT-4o compares multi-frame renderings of the different frontier paths and points out that path F3 best matches the instruction &quot;walk along the main aisle to the table&quot;." />
-<figcaption>
-Figure 7: System 2's second stage makes the frontier-point decision from the path-rendering streams. GPT-4o compares multi-frame renderings of the different frontier paths and points out that path F3 best matches the instruction "walk along the main aisle to the table".
-</figcaption>
-</div>
-
----
-
-## 31. Robostral Navigate (2026)
+## 28. Robostral Navigate (2026)
 {: id="robostral-navigate"}
 ———An 8B vision-language navigation model that needs only a monocular RGB camera: highly efficient simulation training and online reinforcement learning
 
@@ -4610,7 +4348,7 @@ The same set of VLM + Diffusion Policy weights was deployed directly and success
 
 ---
 
-## 32. ABot-N1 (2026)
+## 29. ABot-N1 (2026)
 {: id="abot-n1"}
 ———A universal vision-language navigation foundation model with a dual-system architecture of slow cognition and fast control
 
@@ -4726,7 +4464,7 @@ ABot-N1 breaks the previous SOTA records on five core navigation tasks, and the 
 
 ---
 
-## 33. TuckerNav (2026)
+## 30. TuckerNav (2026)
 {: id="tuckernav"}
 ——Tucker tensor adaptation for all-weather, multi-scene, lifelong embodied vision-language navigation
 
@@ -4875,7 +4613,7 @@ The weights satisfy $$\lambda = 1 - (\lambda_1 + \lambda_2 + \lambda_3)$$ (in th
 
 ---
 
-## 34. MemVLN (2026)
+## 31. MemVLN (2026)
 {: id="memvln"}
 — Efficient continuous vision-language navigation inspired by human dual-memory mechanisms
 
@@ -5008,7 +4746,7 @@ Figure 5. Qualitative navigation results for MemVLN on R2R-CE and RxR-CE in Habi
 
 ---
 
-## 35. Image2Sim (2026)
+## 32. Image2Sim (2026)
 {: id="image2sim"}
 ———A real-time neural simulation engine that decouples 3D spatial anchoring from photorealistic image synthesis
 
@@ -5186,7 +4924,7 @@ Real-robot tests (20 trials) on the Hello Robot Stretch 3 mobile robot showed:
 
 ---
 
-## 36. DecoVLN (2026)
+## 33. DecoVLN (2026)
 {: id="decovln"}
 ———Decoupling Observation, Reasoning, and Correction for Vision-and-Language Navigation
 
@@ -5340,7 +5078,7 @@ DecoVLN evaluated on a real Unitree Go2 robot dog: even on reflective tile floor
 
 ---
 
-## 37. TAMP-Nav (2026)
+## 34. TAMP-Nav (2026)
 {: id="tamp-nav"}
 ———Point, Think, Memorize, and Align for Efficient Navigation
 
@@ -5540,7 +5278,7 @@ Without any real-robot fine-tuning, it is deployed directly on a Unitree Go2 qua
 
 ---
 
-## 38. LightNav-0 (2026)
+## 35. LightNav-0 (2026)
 {: id="lightnav-0"}
 ——"Bringing out" the existing spatial intelligence of a VLM instead of bolting a navigation module onto it
 
@@ -5793,7 +5531,7 @@ The experiments themselves reveal two further weaknesses that the authors do not
 
 ---
 
-## 39. Uncertainty-Aware Gaussian Map for VLN (2026)
+## 36. Uncertainty-Aware Gaussian Map for VLN (2026)
 {: id="uncertainty-aware-gaussian-map"}
 ——Three types of perceptual uncertainty × a Semantic Gaussian Map, giving VLN agents reliable decision-making
 
@@ -5892,7 +5630,7 @@ The inference overhead of SGM construction (especially SAM2 semantic extraction 
 
 ---
 
-## 40. GroundingVLN (2026)
+## 37. GroundingVLN (2026)
 {: id="groundingvln"}
 ——Making visual grounding a shared interface between "thinking" and "walking"
 
@@ -6105,7 +5843,7 @@ The high-level VLM takes only RGB, but the low-level execution module relies on 
 
 ---
 
-## 41. BudVLN (2026)
+## 38. BudVLN (2026)
 {: id="budvln"}
 ———Nipping the Drift in the Bud: Retrospective Rectification for Robust Vision-Language Navigation
 
@@ -6190,7 +5928,7 @@ Although BudVLN performs well in both discrete and continuous environments, its 
 
 ---
 
-## 42. Route2Step (2026)
+## 39. Route2Step (2026)
 {: id="route2step"}
 ——Decoupling semantic progress from local execution: empowering embodied navigation correction through explicit step-level interfaces
 
@@ -6333,7 +6071,7 @@ Figure 4: Real-robot navigation trajectory in a complex indoor real environment.
 
 ---
 
-## 43. PROSPECT (2026)
+## 40. PROSPECT (2026)
 {: id="prospect"}
 ——Streaming VLA + latent-space prediction: previewing the future during training, with zero overhead at inference
 
@@ -6563,7 +6301,7 @@ Autonomy is still limited by the form of the compute: the main results rely on r
 
 ---
 
-## 44. MacroAction-VLN (2026)
+## 41. MacroAction-VLN (2026)
 {: id="macroaction-vln"}
 ——— Closed-loop reinforcement fine-tuning in continuous environments with a topological-graph macro-action hierarchical MDP and an action-aware critic
 
@@ -6705,7 +6443,7 @@ The system is evaluated on the unseen splits (Val-Unseen) of the standard contin
 
 ---
 
-## 45. HumanoidVLN (2026)
+## 42. HumanoidVLN (2026)
 {: id="humanoidvln"}
 ——The first physically realistic VLN simulation platform and benchmark for diverse bipedal humanoid robots
 
@@ -6834,7 +6572,7 @@ The current evaluation scenes are still limited to static indoor environments, w
 
 ---
 
-## 46. AdaGeoVLN (2026)
+## 43. AdaGeoVLN (2026)
 {: id="adageovln"}
 ——Making geometric choices along two axes: "representation depth" and "navigation time"
 
@@ -7095,7 +6833,7 @@ The three retention signals use **equal weights that are not tuned**. The author
 
 ---
 
-## 47. SeekVLN (2026)
+## 44. SeekVLN (2026)
 {: id="seekvln"}
 —Seeking additional evidence before judging progress and choosing the next action
 
@@ -7272,7 +7010,7 @@ FRG depends on heuristic seeking quotas and VLM annotation. C2PO requires a simu
 
 ---
 
-## 48. RSI-Nav (2026)
+## 45. RSI-Nav (2026)
 {: id="rsi-nav"}
 ———Generate instructions, execute them, filter the data, and update immediately so that synthetic supervision evolves with the policy
 
@@ -7420,7 +7158,7 @@ Using the same model to generate instructions and execute verification can reinf
 
 ---
 
-## 49. SimpleVLN (2026)
+## 46. SimpleVLN (2026)
 {: id="simplevln"}
 ———Frontier VLN from a native MLLM, without architectural changes
 
@@ -7569,7 +7307,7 @@ The real-robot experiments are qualitative only, without success rates or other 
 
 ---
 
-## 50. Efficient-VLN (2025)
+## 47. Efficient-VLN (2025)
 {: id="efficient-vln"}
 ———A Simple yet Strong Baseline for Efficient Vision-Language Navigation
 
@@ -7676,7 +7414,7 @@ Evaluation is limited to Habitat simulation, with no real-robot experiments. Usi
 
 ---
 
-## 51. NavBrain-VLN (2026)
+## 48. NavBrain-VLN (2026)
 {: id="navbrain-vln"}
 ———Training navigation from execution errors, with assistance on demand
 
@@ -7759,6 +7497,627 @@ The panoramic Navigation Policy reaches 79.3% SR and 73.1% SPL on R2R-CE val-uns
 
 The robot evaluation covers six fixed English tasks on one platform and does not establish generalization across buildings, robot morphologies, or task distributions. The training data include model-generated instructions and difficulty labels, and correction depends on simulator routes and controller quality. Collaborative Inference has not been evaluated on a physical robot.
 
+## 49. HeadFreeVLN (2026)
+{: id="headfreevln"}
+———Learning detours and decoupling view direction from chassis yaw
+
+📄 **Paper**: [arXiv:2612.18017v1](https://arxiv.org/abs/2612.18017v1)
+
+### Key takeaways
+{: id="精华-54"}
+
+A chair in the way calls for both a detour and reliable execution. Detour supervision addresses planning, while virtual heading addresses actuation.
+
+---
+
+### 1. Background
+{: id="1-研究背景问题-53"}
+
+A simulator that allows sliding can count a collision as part of a successful run. On hardware, turning drift can push a safe plan into an obstacle.
+
+---
+
+### 2. Method
+{: id="2-主要方法创新点-51"}
+
+<div align="center">
+  <img src="/images/vln/weekly-20261219-headfreevln.webp" width="100%" alt="Figure 2. Rendering detour histories and rolling panoramas to a virtual heading" loading="lazy" decoding="async" />
+<figcaption>Figure 2. Rendering detour histories and rolling panoramas to a virtual heading</figcaption>
+</div>
+
+**Changing supervision.** The authors place obstacles on routes, inflate them for clearance and replan. Rendering the entire detour keeps history consistent with current observations. Off-path distractors keep the original actions so the policy learns when to stay on course.
+
+**Changing execution.** The policy still issues turns and forward actions. The system rolls the panorama by the difference between virtual and measured body heading, then translates forward actions into base motion.
+
+> For a 90° left turn followed by forward motion, an omnidirectional base can center the left view and slide left without yawing. A differential drive cannot directly execute that last step.
+
+---
+
+### 3. Results
+{: id="3-核心结果发现-52"}
+
+Table II uses virtual heading on 573 blocked routes. Both the original policy and a clean-data control trained for the same 750 steps achieve 39.6% collision-free success. Detour training reaches 60.6% and cuts the share of episodes with contact from 37.5% to 17.3%.
+
+In Table I, reproduced PanoVLN and the new method score 76.7% and 75.9% SR on noiseless R2R-CE. Table IV repeats only the real scenario starting away from the goal with a mid-route obstacle. Collision-free successes are 0/5 and 4/5.
+
+---
+
+### 4. Limitations
+{: id="4-局限性-52"}
+
+The hardware sample is small. The full method requires panoramic sensing and lateral motion. Differential-drive platforms can test detour training separately.
+
+---
+
+## 50. NAVCON (2024)
+{: id="navcon"}
+——The first large-scale vision-language navigation concept dataset for cognitive elicitation and language grounding
+
+📄 **Paper**: [arXiv:2412.13026](https://arxiv.org/abs/2412.13026)
+
+### Key takeaways
+{: id="navcon-精华"}
+
+1. NAVCON is the first vision-language navigation (VLN) concept dataset grounded in cognitive science and linguistic theory, with 236,000 high-level navigation concept annotations over about 30,000 instructions from R2R and RxR.
+2. It defines four core navigation concepts, situating yourself (SIT), moving along a path (MOVE), changing direction (CD), and changing region (CR), which together form a complete set of navigation language primitives.
+3. Using RxR's timestamps, it aligns 2.7 million frames of images and video clips with navigation concept phrases in time through the Habitat simulator.
+4. NCC, a lightweight sequence-labeling model fine-tuned on this corpus, predicts concepts and text spans with 96.53% accuracy, showing strong generalization and grounding potential.
+5. The work offers a structured semantic parsing tool that opens up the end-to-end black box of VLN, helping make cross-modal alignment more interpretable and efficient at run time.
+
+---
+
+### 1. Background and problem
+{: id="navcon-1-研究背景问题"}
+
+Traditional VLN models are mostly black-box end-to-end architectures, with imbalanced alignment between visual and text tokens and little interpretability. Existing syntactic parsing methods also lean heavily on noisy external dependency parsers, generalizing poorly and offering little interpretability for downstream robot navigation. Defining a complete set of navigation concepts and achieving cheap, precise, fine-grained text-video alignment is therefore a key bottleneck for trustworthy, transparent, and efficient embodied navigation.
+
+---
+
+### 2. Method and innovations
+{: id="navcon-2-主要方法创新点"}
+
+NAVCON provides a fully automated pipeline for building and annotating vision-language navigation concepts, aligning natural-language instructions end to end with core navigation concepts (labels + text spans) and video clips.
+
+<div align="center">
+  <img src="/images/vln/NAVCON-pipeline.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1262/299" alt="NAVCON Overview of the processing steps for navigation concepts and video clip generation" />
+<figcaption>
+Overview of NAVCON's pipeline for navigation concepts and video clip generation
+</figcaption>
+</div>
+
+#### ① Overall framework
+{: id="navcon--整体框架概述"}
+The pipeline has three stages: **defining navigation concepts**, **extracting language concepts with human evaluation**, and **aligning video clips with time-window adjustment**. An NLP pipeline extracts action predicates and their modifying phrases from instructions and links them in time with the agent's first-person video exported from the Habitat simulator.
+
+#### ② Module by module
+{: id="navcon--逐模块讲解"}
+- **Defining navigation concepts**:
+  - **Input**: unlabeled navigation instructions.
+  - **Processing**: drawing on cognitive science research on spatial mapping in animal and human brains (hippocampal place cells, head-direction cells in the limbic system, boundary cells in the entorhinal cortex, and self-motion systems), four core navigation concepts are defined:
+    - **Situate yourself (SIT)**: identifies the current location and its surroundings (e.g. "standing in front of that pillar").
+    - **Move along a path (MOVE)**: movement along a specific physical passage (e.g. "step into this area with a large pool").
+    - **Change direction (CD)**: a change of heading (e.g. "turn around from the bench").
+    - **Change region (CR)**: crossing a physical boundary into a new space (e.g. "enter the room that is in front of you").
+  - **Output**: a taxonomy of navigation concepts.
+  - **Motivation**: provide a complete set of navigation language primitives that is consistent with cognitive science and covers mainstream VLN instructions.
+
+- **Language concept extraction pipeline**:
+  - **Input**: 30,815 training instructions from R2R and RxR.
+  - **Processing**: NLP tools such as the Stanza constituency parser handle tokenization, stemming, part-of-speech tagging, and parsing. From 348 candidate root verbs, manual screening keeps 81 that map unambiguously to the four concepts; all syntactic children of these verbs are then extracted to form complete predicate phrases expressing each concept.
+  - **Output**: 236,316 automatically generated "silver" navigation concept annotations (concept categories with their text spans).
+  - **Motivation**: cut manual annotation cost, while constituency trees keep the extracted phrases syntactically complete (including modifiers and landmark nouns).
+
+- **Video clip alignment and adjustment**:
+  - **Input**: RxR instructions with word-level timestamps, Matterport3D scenes, and agent pose traces.
+  - **Processing**: the Habitat simulator renders the agent's view (320x240 pixels) with 10x temporal downsampling, yielding 7.6 million frames. RxR's word-level timestamps then map each extracted concept phrase onto the matching segment of the agent's motion video. Because some RxR timestamps are inaccurate, clips can cut off before an action starts or ends, so each clip's time window is extended backward by 5% of the video's total length.
+  - **Output**: 2.7 million frames of grounded concept-video aligned images covering 19,074 instructions.
+  - **Motivation**: fix temporal misalignment in fine-grained cross-modal alignment and provide large-scale, high-quality video-language navigation primitive data.
+
+<div align="center">
+  <img src="/images/vln/NAVCON-concept-clip-alignment.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1174/931" alt="NAVCON concept and video clip alignment example (time passes from left to right)" />
+<figcaption>
+Example of NAVCON concepts aligned with video clips (time runs left to right)
+</figcaption>
+</div>
+
+#### ③ Training objective and classifier
+{: id="navcon--训练目标与分类器"}
+On the silver-label data, the paper trains a **navigation concept classifier (NCC)** based on the lightweight `distilbert-base-uncased`. It takes tokenized instructions and labels each token in BIO format (B/I tags for SIT, MOVE, CD, and CR, plus O for other words), trained with the standard cross-entropy loss for sequence labeling:
+$$\mathcal{L} = -\sum_{i=1}^{N} \sum_{j=1}^{C} y_{i,j} \log p_{i,j}$$
+where $N$ is the sequence length, $C$ the number of classes ($C=9$: B- and I- tags plus O), $y_{i,j}$ the true label, and $p_{i,j}$ the predicted probability.
+
+---
+
+### 3. Results and findings
+{: id="navcon-3-核心结果发现"}
+
+- **Dataset composition**: MOVE is the most common concept at 42%, followed by SIT at 28%, CD at 22%, and CR at 9%.
+
+<div align="center">
+  <img src="/images/vln/NAVCON-concept-distribution.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1277/650" alt="NAVCON Distribution statistics of navigation concepts in the dataset" />
+<figcaption>
+Distribution of navigation concepts in NAVCON
+</figcaption>
+</div>
+
+- **Annotation quality**: human evaluation finds 95.82% accuracy for silver concept labels and 95.49% for their text spans, with under 4% missed. Extending the time window by 5% raises the share of precisely aligned clips from 73.63% to 88.62%.
+- **NCC performance**: on the unseen test set, NCC matches both concept category and text span exactly in 96.53% of cases.
+- **LLM few-shot generalization**: 3-shot in-context learning with GPT-4o reaches 82.12% exact match on unseen data, showing that the navigation concepts are highly learnable for LLMs.
+
+---
+
+### 4. Limitations
+{: id="navcon-4-局限性"}
+
+1. **Parser dependence**: concept extraction depends heavily on the accuracy of the Stanza constituency parser; parse errors directly produce incomplete concept spans.
+2. **Cross-modal alignment errors**: video-text alignment is limited by the accuracy of RxR's word-level timestamps, and even with window extension, about 11% of clips remain incompletely aligned.
+
+---
+
+## 51. CONDVLN (2026)
+{: id="condvln"}
+——The first diagnostic benchmark for conditional branching in vision-language navigation, built on hierarchical 3D scene graphs, with a neurosymbolic probe
+
+📄 **Paper**: [arXiv:2608.17318](https://arxiv.org/abs/2608.17318)
+
+### Key takeaways
+{: id="condvln-精华-6"}
+1. **The gap**: traditional VLN evaluation relies heavily on following a linear route to a fixed goal and cannot evaluate the conditional branching decisions common in real life (such as "if there are flowers in the kitchen, go to the living room; otherwise go to the bedroom"), so failures in perception, spatial localization, and symbolic reasoning get mixed together.
+2. **The benchmark**: **CONDVLN**, the first programmatic conditional benchmark built on hierarchical 3D scene graphs, generates over 11,500 conditional navigation tasks across AI2-THOR, Matterport3D, Gibson, and ReplicaCAD, with verifiable ground truth and controllable complexity (logical depth $d$ and branch-chain length $\ell$).
+3. **Diagnostic metrics**: branch selection accuracy (BSA) and conditional success rate (CSR) fix the blind spot of traditional success rate (SR), which cannot tell when an agent took the wrong branch but happened to stop somewhere that counts, and they support fine-grained credit for completing intermediate subgoals.
+4. **Findings**: state-of-the-art VLM navigators (such as NaVid and NaVILA) nearly collapse on conditional branching (CSR close to 0%), while Open-Nav and VLN-Zero, which have explicit reasoning structure, do better, showing that end-to-end black-box training has serious weaknesses in structured conditional decision-making.
+5. **Decoupling probe**: a neurosymbolic oracle probe separates condition evaluation from low-level action execution, giving up to 2× better performance in deeply nested and long-chain scenarios and pointing toward combining neurosymbolic methods with embodied navigation.
+
+---
+
+### 1. Background and problem
+{: id="condvln-1-研究背景问题-6"}
+Existing embodied VLN benchmarks (such as R2R and RxR) mainly test whether an agent can reach a single fixed goal by following instructions. In real homes, however, people's navigation instructions often depend on observing the state of the environment (for example: "If there's a coffee cup on the dining table, go to the bar stool next to the dishwasher; otherwise, go to the light under the bathroom sink"). Existing evaluations offer no explicit control over conditional branch structure, and when an agent fails, they cannot tell whether it got stuck on visual perception, target localization, spatial movement, or high-level logical decision-making.
+
+---
+
+### 2. Method and innovations
+{: id="condvln-2-主要方法创新点-6"}
+
+<div align="center">
+  <img src="/images/vln/CONDVLN-overview.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1107/712" alt="CONDVLN benchmark overall architecture and process: Build a hierarchical 3D scene graph from a multi-source environment, programmatically generate multi-level nested and chained conditional instructions, and implement fully automatic diagnostic evaluation based on branch selection accuracy (BSA) and conditional success rate (CSR)." />
+<figcaption>
+CONDVLN architecture and pipeline: build hierarchical 3D scene graphs from multiple environment sources, programmatically generate nested and chained conditional instructions, and evaluate automatically with branch selection accuracy (BSA) and conditional success rate (CSR).
+</figcaption>
+</div>
+
+CONDVLN has five core modules: **hierarchical 3D scene graphs**, **programmatic conditional instruction synthesis**, **adaptation to VLN-CE-compatible simulation**, **fine-grained diagnostic metrics (BSA/CSR)**, and a **neurosymbolic oracle probe**. Together they form an end-to-end evaluation loop with controllable logical complexity and traceable ground truth.
+
+#### Module 1: unifying environment sources and building hierarchical 3D scene graphs
+{: id="condvln-模块一多源环境统一与分层-3d-场景图构建scene-hierarchy--spatial-semantic-graph"}
+- **Input**: heterogeneous geometry and semantic annotations from AI2-THOR and ReplicaCAD (synthetic) and Matterport3D and Gibson (real scans).
+- **Processing**:
+  1. **A unified room-level abstraction**: every source is mapped into a symbolic hierarchy with rooms at the top, each containing a set of object instances. Each object $o_i$ records its semantic label $\ell_i$ and 3D center $c_i = (x_i, y_i, z_i)$; a 3D axis-aligned bounding box (AABB) is extracted when available, and otherwise the radius of a bounding sphere serves as the geometric basis.
+  2. **Distance with fallbacks**: for each pair of objects $(o_i, o_j)$ in the same room, compute the displacement $\delta_{i \to j} = c_j - c_i$ and choose a distance metric in priority order:
+     $$d_{ij}^{\text{used}} \in \{ d_{ij}^{\text{AABB}}, d_{ij}^{\text{sphere}}, d_{ij}^{\text{center}} \}$$
+Here the AABB surface distance $d_{ij}^{\text{AABB}} = \sqrt{\Delta_x^2 + \Delta_y^2 + \Delta_z^2}$ captures object outlines precisely, the bounding-sphere surface distance $d_{ij}^{\text{sphere}} = \max(0, \lVert \delta_{i \to j} \rVert_2 - (r_i + r_j))$ serves as a smooth approximation, and the center-to-center Euclidean distance $d_{ij}^{\text{center}} = \lVert \delta_{i \to j} \rVert_2$ is the last resort.
+  3. **Canonical directions and semantic predicates**: horizontal azimuth is discretized into 8 compass sectors (east, northeast, north, and so on) and elevation into 3 bands (above, level, below), combined into 3D relative-direction predicates; hard thresholds also produce near-natural-language spatial predicates such as `near`, `far from`, `higher than`, `lower than`, `above`, and `below`.
+- **Output**: a directed spatial-semantic scene graph with traceable geometric attributes (center distance, AABB distance, azimuth sector, and so on).
+- **Motivation**: remove differences in coordinate systems and annotation granularity across simulators, giving later instruction generation a single objective factual basis whose truth can be checked precisely.
+
+#### Module 2: programmatic conditional instruction synthesis and object sampling
+{: id="condvln-模块二程序化条件指令合成与对象采样programmatic-conditional-instruction-synthesis"}
+- **Input**: the 3D scene graph and its spatial predicates.
+- **Processing**:
+  1. **Sampling true and false conditions**: valid entities are sampled from the scene graph as reference objects for the true branch; object categories that exist elsewhere in the scene but are absent from the reference room are sampled to build false-branch conditions whose truth value is unambiguous.
+  2. **Disambiguating same-named objects**: when a room contains several objects of the same type (such as multiple desk lamps), scene-graph relation predicates are added automatically ("the desk lamp next to the bed") to make the reference unique, and samples that cannot be disambiguated are discarded.
+  3. **Instantiating logical templates**: scene-graph predicates are mapped into the basic skeleton `IF [condition] THEN [action] ELSE [action]`, with support for multi-level nesting and chaining of multiple branches.
+- **Output**: a natural-language conditional instruction together with its ground-truth branch, goal point, and subgoal sequence.
+- **Motivation**: make sure every instruction has an unambiguous truth value in 3D space, so the evaluation knows the ground-truth decision path exactly.
+
+#### Module 3: complexity taxonomy and episode realization in VLN-CE
+{: id="condvln-模块三复杂度分类与-vln-ce-仿真适配complexity-taxonomy--episode-realization"}
+To diagnose reasoning bottlenecks systematically along different dimensions, CONDVLN defines 6 instruction complexity levels along two orthogonal axes, **logical depth (depth $d$)** and **branch-chain length (chain length $\ell$)**:
+
+| Complexity category | Logical depth $d$ | Branch chain length $\ell$ | Logical structure form | Typical examples |
+|---|---|---|---|---|
+| **Simple** | 1 | 1 | Single layer IF-ELSE | If there are flowers in the kitchen, go to the living room, otherwise go to the bedroom |
+| **Nested** | 2 | 1 | IF internal nesting IF | If there are flowers in the kitchen, (if the flowers are on the table, go to the living room, otherwise go to the balcony); otherwise, go to the bedroom |
+| **Deep Nested** | 3 | 1 | Three levels of deep nesting | Multi-level conditions to determine the depth step by step |
+| **Chain** | 1 | 2 | IF / ELSE IF / ELSE | If there are flowers in the kitchen, go to the living room, otherwise if there is a coffee machine, go to the study, otherwise go to the bedroom |
+| **Long Chain** | 1 | 3 | Multi-branch series chain | More than 3 sequential exclusive conditional branches |
+| **Nested Chain** | 2 | 2 | Nested + chain combination | Compound high-level complex decision-making |
+
+> **A simpler view: conditional instructions as a state machine**
+>
+> ```mermaid
+> graph TD
+> Start["Start Observation"] --> Q1{"Condition A: Are there flowers in the kitchen?"}
+> Q1 -- "True (branch 1)" --> Q2{"Condition B (depth d=2): Is the flower on the table?"}
+> Q1 -- "False (branch 2)" --> Q3{"Condition C (chain length l=2): Is there a coffee machine?"}
+> Q2 -- "True" --> T1["Target 1: Living room sofa"]
+> Q2 -- "False" --> T2["Target 2: Balcony flower stand"]
+> Q3 -- "True" --> T3["Target 3: Study desk"]
+> Q3 -- "False" --> T4["Target 4: Bedside of bedroom"]
+> ```
+
+All tasks are converted into the standard VLN-CE/Habitat-Sim JSON format, with start coordinates, heading, the ground-truth geodesic shortest path, and multi-stage subgoal waypoints, so existing models can be evaluated without modifying the simulator.
+
+#### Module 4: diagnostic metrics for conditional reasoning (BSA & CSR)
+{: id="condvln-模块四条件推理诊断指标bsa--csr"}
+Traditional success rate (SR) only checks whether the final stopping point is near the goal and cannot tell whether the agent understood the condition correctly and went to the right target or drifted and happened to stop near some target. CONDVLN therefore introduces two diagnostic metrics:
+
+1. **Branch selection accuracy (BSA)**:
+Measures how far the agent progresses along the correct conditional branch. Let the ordered subgoal sequence of the ground-truth branch be $G_i = (g_{i,1}, \dots, g_{i,m_i})$, and let $k_i$ be the length of the longest prefix the agent reaches in order within tolerance radius $\tau$; the per-sample score is:
+   $$BSA_i = \frac{k_i}{m_i} \quad (m_i > 0)$$
+The dataset score is the average over all samples, $BSA = \frac{1}{\lvert I \rvert} \sum_{i \in I} BSA_i$. The metric gives partial credit for partial completion.
+2. **Conditional success rate (CSR)**:
+Measures strict completion of conditional navigation: the agent must visit every subgoal on the branch ($BSA_i = 1$) and also succeed by Habitat's standard at the final goal ($\text{Success}(i) = 1$):
+   $$CSR_i = \mathbf{1}[BSA_i = 1 \land \text{Success}(i) = 1]$$
+The dataset score is $CSR = \frac{1}{\lvert I \rvert} \sum_{i \in I} CSR_i$.
+
+> **Worked example**:
+> Suppose a task's ground-truth branch has 2 ordered waypoints (a corridor corner $g_1$ and the living-room door $g_2$) and an endpoint (the sofa $g_3$), so $m_i = 2$.
+> - **Case A (fully correct)**: the agent passes $g_1, g_2$ in order and stops at $g_3$: $k_i=2, BSA_i=1.0, \text{Success}(i)=1 \implies CSR_i=1, SR_i=1$;
+> - **Case B (lost halfway)**: the agent passes $g_1$, then gets lost and reaches neither $g_2$ nor $g_3$: $k_i=1, BSA_i=0.5, CSR_i=0, SR_i=0$;
+> - **Case C (wrong branch, lucky stop)**: the agent heads straight down the wrong branch toward the bedroom, which happens to have a sofa too, and stops beside it. Traditional SR scores $SR_i=1$ and calls it a success, but because the agent never visited the correct branch's subgoals ($k_i=0, BSA_i=0$), the new metric correctly reports $CSR_i=0$!
+
+#### Module 5: neurosymbolic oracle probe for branch selection
+{: id="condvln-模块五神经符号-oracle-诊断探针neurosymbolic-branch-selection-oracle-model"}
+To find out whether current agents are held back by the upfront logical reasoning about conditions or by the later spatial navigation, the authors build a neurosymbolic oracle probe:
+
+| Comparative dimensions | end-to-end black box agents (NaVid / NaVILA, etc.) | Neural symbolic Oracle probes (Oracle + VLN-Zero) |
+|---|---|---|
+| **instruction input form** | Original conditional text (including IF-ELSE / nested / chained logic) | Pure path instructions rewritten by linearization of truth metadata (such as "first to $g_1$, then to $g_2$, and finally to $g_b$") |
+| **conditional branch decision-making** | Implicit end-to-end guessing and judgment by neural network | Automatic parsing of symbolic priors, peeling off the burden of branch selection |
+| **underlying executor** | remains unchanged | remains completely unchanged (uses the same VLN Navigation model) |
+| **diagnostic function** | Measure the mixed performance including logic, perception and control | As a theoretical upper limit probe, strictly quantify the performance loss caused by wrong selection of logic branches |
+
+---
+
+### 3. Results and findings
+{: id="condvln-3-核心结果发现-6"}
+The paper evaluates four mainstream VLN models (NaVid, NaVILA, Open-Nav, VLN-Zero) and the oracle probe on AI2-THOR, ReplicaCAD, Gibson, and Matterport3D, with these key conclusions:
+
+1. **End-to-end large models generally collapse on conditional branching**:
+   - General end-to-end VLM navigators (such as NaVid and NaVILA) have extremely low conditional success in every environment (NaVILA's CSR is 0.0% on all datasets, and NaVid's is close to 0% on Gibson and MP3D). Implicit end-to-end fine-tuning of pretrained VLMs alone does not generalize to 3D decision tasks with explicit logical branches.
+2. **Explicit structure and LLM reasoning give a clear edge**:
+   - Models with explicit reasoning architectures do much better: Open-Nav, using zero-shot LLM chain-of-thought planning, reaches 33.3% CSR and 39.2% BSA on ReplicaCAD; VLN-Zero, using an explicit 3D scene-graph representation, reaches 21.0% CSR and 31.5% BSA on AI2-THOR. Structured representations and symbolic planning are crucial for conditional embodied decisions.
+3. **Deeper logic and longer branch chains steadily degrade performance**:
+   - As nesting depth grows from $d=1$ to $d=3$, or chain length from $\ell=1$ to $\ell=3$, BSA and CSR fall monotonically for every end-to-end model.
+   - The neurosymbolic oracle probe shines at high complexity: in hard settings such as $d=3, \ell=1$ and $d=1, \ell=2$, it more than doubles the performance of baselines that do not decouple the two (at $d=1, \ell=2$, the oracle reaches 24.63% CSR versus 11.51% for Open-Nav), showing that separating symbolic condition evaluation from low-level navigation is an effective way to tackle complex tasks.
+
+---
+
+### 4. Limitations
+{: id="condvln-4-局限性-6"}
+CONDVLN currently supports only VLN-CE-compatible indoor discrete and continuous simulators, and evaluation quality is limited by noise in the original point-cloud scans and geometric annotations. Geometric predicates also rely on fixed hand-set thresholds, and the oracle probe uses ground-truth metadata rather than scene graphs built by online perception.
+
+---
+
+## 52. FantasyVLN (2026)
+{: id="fantasyvln"}
+——Unified multimodal chain-of-thought reasoning for vision-language navigation
+
+📄 **Paper**: [arXiv:2601.13976](https://arxiv.org/abs/2601.13976)
+
+**Key takeaways**
+This paper shows how to combine textual, visual, and multimodal CoT reasoning in one framework. Ideas worth borrowing: (1) supervise with CoT during training but predict actions directly at inference (implicit reasoning), avoiding the token blow-up of explicit CoT; (2) compress imagined visual observations into a compact latent space with a pretrained VAR model, greatly shortening sequences; (3) unify the reasoning modes with cross-modal alignment constraints to learn modality-invariant reasoning representations; (4) use a gating mechanism so a single model can switch flexibly between reasoning modes. The design keeps reasoning ability while navigating in real time, a practical recipe for embodied AI.
+
+**Background and problem**
+Existing VLN methods face a key dilemma: text-only CoT lacks spatial understanding and easily overfits sparse annotations, while multimodal CoT generates imagined visual observations that inflate token counts so much that inference latency grows by orders of magnitude, ruling out real-time navigation. The problem is especially acute in long-horizon, multi-stage navigation.
+
+<div align="center">
+  <img src="/images/vln/FantasyVLN-overview.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1118/629" alt="FantasyVLN system overview: integrating text and visual CoTinference modes, jointly modeling semantic planning and spatial understanding" />
+<figcaption>
+FantasyVLN overview: textual and visual CoT reasoning combined to model semantic planning and spatial understanding jointly
+</figcaption>
+</div>
+
+**Method and innovations**
+
+FantasyVLN proposes a unified implicit reasoning framework. Its core innovations:
+
+**1. Compact visual CoT (CompV-CoT)**
+- A pretrained Visual AutoRegressive (VAR) model encodes imagined visual observations into a compact latent space
+- VAR's next-scale prediction can reconstruct a 256×256 image accurately from only 30 visual tokens, a compression ratio of 1/2185
+- The VLM generates VAR latents directly during training, and no VAR decoding is needed at inference, which greatly improves efficiency
+
+**2. Unified multimodal CoT (UM-CoT)**
+- Binary gates gT and gV switch textual and visual reasoning on or off
+- Four reasoning modes: (a) Non-CoT (gT=0, gV=0) predicts actions directly; (b) T-CoT (gT=1, gV=0) generates textual reasoning steps; (c) V-CoT (gT=0, gV=1) generates compressed visual imagination; (d) MM-CoT (gT=1, gV=1) generates both jointly
+- One model shares all parameters and is trained end to end on mixed data
+
+<div align="center">
+  <img src="/images/vln/FantasyVLN-architecture.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1118/678" alt="Unified multi-modal CoTinference framework: supports four inference modes, uses CoT supervision during training, and direct action prediction during inference" />
+<figcaption>
+The unified multimodal CoT framework: four reasoning modes, CoT supervision during training, and direct action prediction at inference
+</figcaption>
+</div>
+
+**3. Cross-modal alignment**
+- The Non-CoT mode's action predictions serve as soft targets that align the action outputs of every CoT variant
+- Training alternates between the Non-CoT objective and the joint cross-modal alignment objective, embedding diverse reasoning patterns into one latent policy
+- This prevents conflicts between reasoning modes and yields consistent, modality-invariant representations
+
+**4. Implicit reasoning**
+- Training: learn textual, visual, and multimodal CoT jointly
+- Inference: use Non-CoT mode to map instructions straight to actions, with no explicit CoT sequence
+- Following Aux-Think's "train with CoT, infer without CoT" paradigm, the model implicitly retains reasoning-aware representations
+
+**Training details**
+- Base model: Qwen2.5-VL (7B parameters)
+- Data: 18,554 navigation trajectory slices from the LH-VLN training set (one slice every 5 steps)
+- T-CoT annotations: generated with Qwen-VL-Max, covering semantic planning, visual description, action planning, and visual imagination
+- Optimization: LoRA fine-tuning with AdamW, learning rate 1e-4, on 64 H20 GPUs with DeepSpeed ZeRO-2
+
+<div align="center">
+  <img src="/images/vln/FantasyVLN-VAR-scale-comparison.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1078/677" alt="The impact of different VAR scales on ISR performance: scale 4 achieves the best balance" />
+<figcaption>
+Effect of VAR scale on ISR: scale 4 gives the best trade-off
+</figcaption>
+</div>
+
+<div align="center">
+  <img src="/images/vln/FantasyVLN-VAR-reconstruction.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1118/387" alt="Comparison of image reconstruction quality of VARModel at different scales: the higher the scale, the better the reconstruction quality, but the greater the number of tokens." />
+<figcaption>
+Image reconstruction quality of the VAR model at different scales: higher scales reconstruct better but use more tokens
+</figcaption>
+</div>
+
+**Results and findings**
+
+**Navigation accuracy (LH-VLN benchmark)**
+- SR (success rate): 2.44% (best of all baselines)
+- ISR (independent success rate): 11.01% (well ahead of every method)
+- CSR (conditional success rate): 9.64%
+- CGT (weighted CSR): 8.99%
+- Far ahead of the runner-up, Aux-Think (T-CoT only): 3.75× higher SR and 3.5× higher ISR
+
+**Inference efficiency**
+- APS (actions per second): 1.03, on par with WorldVLA (1.02) and Aux-Think (0.97)
+- 5.4× faster than the explicit-CoT method CoT-VLA (0.19 APS), cutting inference latency by an order of magnitude
+- Implicit reasoning decodes a single token per prediction, whereas explicit CoT must generate 3k–5k tokens
+
+**Training efficiency**
+- FantasyVLN converges within a few thousand iterations, reaching a token prediction accuracy of 1.0
+- WorldVLA (pixel-level V-CoT) needs 10k+ iterations to reach 0.5 accuracy, and its training is unstable
+- Reasoning in latent space gives CompV-CoT stronger gradient signals and more stable learning dynamics
+
+<div align="center">
+  <img src="/images/vln/FantasyVLN-training-efficiency.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1081/814" alt="Comparison of training efficiency between FantasyVLN and WorldVLA: CompV-CoT converges quickly, while pixel-level V-CoT training is slow and unstable" />
+<figcaption>
+Training efficiency of FantasyVLN vs. WorldVLA: CompV-CoT converges quickly, while pixel-level V-CoT trains slowly and unstably
+</figcaption>
+</div>
+
+**Ablations**
+- Each reasoning mode helps: adding any CoT mode to Non-CoT improves performance, and joint training on all four works best
+- VAR scale: scale 4 is optimal (ISR 7.41%); smaller scales carry too little information, larger ones are redundant
+- Cross-modal alignment is essential: without it, SR falls from 2.44% to 0 and ISR from 11.01% to 2.39%
+- Explicit vs. implicit reasoning: implicit reasoning does best in the multimodal setting (MM-CoT implicit SR 2.44 vs. explicit 0.98)
+
+**Limitations**
+The method is trained on a small dataset (18k trajectory slices from LH-VLN), on which explicit CoT easily overfits and accumulates errors; performance on larger datasets remains to be verified. Absolute success is also still low (SR 2.44%), showing that long-horizon, multi-stage navigation remains very challenging.
+
+
+---
+
+## 53. LookStep (2026)
+{: id="lookstep"}
+——Efficient end-to-end vision-language navigation with language-based look-ahead and event-driven memory
+
+📄 **Paper**: [arXiv:2609.02350](https://arxiv.org/abs/2609.02350) · [Code](https://github.com/kunyang-YU/LookStep)
+
+### Key takeaways
+{: id="lookstep-精华-13"}
+1. **Language-centric future-state modeling (LC-FSM)**: instead of supervising only the next expert action, as conventional VLN does, it uses lightweight language tags to predict the consequences of every candidate action (hitting a wall too soon, completing a turn, going the wrong way), enabling counterfactual reasoning about decisions with very high data efficiency.
+2. **Event-driven adaptive rolling memory (EDRM)**: with no external 3D mapping and no memory-hungry stack of the full history, the multimodal model decides during inference whether the current observation is a key event (`<memory_write>keep/drop</memory_write>`) and assigns it a semantic role, maintaining long-horizon context in bounded memory.
+3. **Very high memory and data efficiency**: without external geometry tools or large extra pretraining data, inference uses only **19.7 GB** of GPU memory (about half of comparable methods), for a memory efficiency (SR/GB) of **2.52**, well ahead of JanusVLN (1.19) and StreamVLN (1.95).
+4. **A new state of the art under matched settings**: on the val-unseen split of **R2R-CE**, the most challenging continuous-environment VLN benchmark, it reaches **49.7%** success, beating existing mainstream methods with the same data and training budget.
+
+---
+
+### 1. Background and problem
+{: id="lookstep-1-研究背景问题-13"}
+Vision-language navigation in continuous environments (VLN-CE) asks an embodied agent to reach a destination using only long natural-language instructions and continuous onboard camera observations. Existing policies built on multimodal large language models (MLLMs) face two main efficiency bottlenecks:
+1. **Data hunger and weak supervision in training**: behavior cloning uses only the action the expert actually took as supervision. The model never learns why the other actions were not chosen or what dangers they would lead to, so training needs millions of expert trajectories.
+2. **Inference-time GPU memory growth and loss of keyframes**: long-horizon navigation requires historical state. Retaining every video frame grows memory linearly, while fixed windows or uniform sampling may omit critical transitions such as opening a door or descending stairs. External 3D mapping adds substantial latency and deployment complexity.
+
+---
+
+### 2. Method and innovations
+{: id="lookstep-2-主要方法创新点-13"}
+
+<div align="center">
+  <img src="/images/vln/LookStep-memory-efficiency.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:627/489" alt="Figure 1: LookStep’s GPU memory efficiency and performance comparison on the R2R dataset. No additional pre-training data is required, and an ultra-high unit GPU memory success rate (SR/GB) of 2.52 is achieved with only 19.7 GB GPU memory." />
+<figcaption>
+Figure 1: LookStep's GPU memory efficiency and performance on R2R. With no extra pretraining data and only 19.7 GB of GPU memory, it achieves a success rate per GB of memory (SR/GB) of 2.52.
+</figcaption>
+</div>
+
+#### ① Overall framework
+{: id="lookstep--整体框架概述-5"}
+LookStep is a unified end-to-end MLLM navigation framework that needs no external 3D sensors or separate mapping module. It generates a single structured text sequence and, in one autoregressive decoding pass, handles three core tasks: **event-driven memory management**, **language-centric future-state modeling**, and **final action prediction**.
+
+<div align="center">
+  <img src="/images/vln/LookStep-framework-overview.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1277/938" alt="Figure 2: LookStep system architecture and language tag mechanism. Autoregressively generates the macro progress of the task, the derivation consequences of each action, memory writing determination and semantic roles, and finally closes the loop to output the action and maintains the bounded rolling memory." />
+<figcaption>
+Figure 2: LookStep architecture and language-tag mechanism. The model autoregressively generates the task's overall progress, the predicted consequence of each action, the memory-write decision and semantic role, and finally the action, while maintaining a bounded rolling memory.
+</figcaption>
+</div>
+
+#### ② Module by module
+{: id="lookstep--逐模块讲解-5"}
+
+**1. Language-centric future-state modeling (LC-FSM)**
+- **Input**: the natural-language instruction $I$, the current camera observation $x_t$, and the bounded memory $O_{t-1}$.
+- **Structured look-ahead tags**:
+  - **Overall progress**: `<progress>early / mid / late</progress>` gives the model explicit awareness of which stage of the instruction it is in;
+  - **Consequences of every candidate action**: coarse natural-language consequence tags for each available discrete action (forward, turn left, turn right, stop):
+    $$\langle \mathrm{outcomes} \rangle \; \langle \mathrm{forward} \rangle \dots \langle /\mathrm{forward} \rangle \; \langle \mathrm{turn\_left} \rangle \dots \langle /\mathrm{turn\_left} \rangle \dots \langle /\mathrm{outcomes} \rangle$$
+For example: `<forward>premature_forward</forward>` (moving forward too soon would hit the wall), `<turn_left>finish_turn</turn_left>` (completes the turn to face the doorway), `<stop>too_early</stop>` (stopping too early).
+- **Information-theoretic motivation**: the authors prove that adding expert future-state labels raises the lower bound on the conditional mutual information between observations and expert actions; modeling counterfactual consequences in language lets a single sample provide multi-dimensional, contrastive supervision.
+
+> **Worked example A: counterfactual look-ahead over candidate actions**:
+> Suppose the instruction is: "Go through the doorway to the left of the stairs and wait there."
+> The robot has just reached the stairs and has 4 candidate actions:
+> - **Conventional BC supervision**: the label is `turn_left`. The loss penalizes only the negative log-likelihood of that action, so the model gets no gradient signal about why turning right is wrong;
+> - **LookStep's language look-ahead**: the model generates autoregressively:
+>   ```xml
+>   <progress>late</progress>
+>   <outcomes>
+>     <forward>premature_forward</forward> <!-- Warning: going straight now hits the stair railing -->
+>     <turn_left>finish_turn</turn_left>    <!-- Confirmed: turning left faces the target doorway -->
+>     <turn_right>wrong_turn</turn_right>   <!-- Warning: turning right leads into a dead-end corridor -->
+>     <stop>too_early</stop>                <!-- Warning: not through the doorway yet, so don't stop -->
+>   </outcomes>
+>   ```
+> Before choosing its next action, the model has already "rehearsed" the environment's physical constraints in language space, which sharply reduces blind trial and error.
+
+**2. Event-driven rolling memory (EDRM)**
+- **Input**: the current frame and the overall task context.
+- **Processing**: maintaining history becomes a form of test-time memory adaptation that needs no online fine-tuning:
+  - `<event>`: names the key embodied event in the current frame (such as `turn_left_finishing` or `doorway_crossing`);
+  - `<memory_write>`: decides whether to write the frame to the memory buffer (`keep` writes it, `drop` discards it);
+  - `<memory_role>`: assigns the frame's long-term role (such as `turn_end`, the anchor at the end of a turn, or `landmark`, a key landmark).
+- **Bounded rolling updates**: the memory queue has a fixed length $K$ (just a handful of keyframes). If writing a new keyframe overflows it, frames are replaced first-in-first-out or by role priority, keeping memory use on long trajectories strictly capped.
+
+#### ③ One inference step and the memory update (worked example B)
+{: id="lookstep--读者视角单步推理与记忆流转自制流程图卡点降维装置-b"}
+
+```mermaid
+graph TD
+    A["Input: instruction I + historical keyframes Ot-1 + current viewpoint xt"] --> B["Unified autoregressive MLLM generation"]
+
+    subgraph "Step 1: memory diagnosis and adaptive writing"
+        B --> M1["Generate current event"]
+        M1 --> M2{"Decide whether to retain the current frame"}
+        M2 -- "keep" --> M3["Label semantic role and write into bounded queue Ot"]
+        M2 -- "drop" --> M4["Drop redundant transition frame; retain memory Ot = Ot-1"]
+    end
+
+    subgraph "Step 2: language-centered future-state prediction"
+        B --> P1["Predict overall progress"]
+        P1 --> P2["Predict consequences of all candidate actions"]
+        P2 --> P3["Exclude unsafe or deviating actions; identify promising candidates"]
+    end
+
+    subgraph "Step 3: action dispatch and environment interaction"
+        P3 --> ACT["Generate final action at+1 (Forward / Turn / Stop)"]
+        ACT --> ENV["Low-level controller executes and reaches a new pose"]
+    end
+
+    M3 -.-> A
+    M4 -.-> A
+    ENV -.-> A
+```
+
+#### ④ LookStep vs. mainstream VLN-CE methods (worked example C)
+{: id="lookstep--机制对比lookstep-vs-主流连续环境-vln-方案卡点降维装置-c"}
+
+| Mechanism dimension | Traditional video frame stacking solution (such as StreamVLN) | External mapping solution (such as MapNav / g3D-LF) | This article LookStep |
+|---|---|---|---|
+| **Historical memory maintenance** | Sliding window truncation or frame extraction at uniform fixed intervals | Maintaining dense 2D/3D topology map or voxel grid | model autonomously writes and annotates roles triggered by events |
+| **action supervision signal** | Only supervise a single expert discrete action | Rely on map heuristic geometric waypoint planning | Structured language to deduce the future consequences of all candidate actions |
+| **runtime GPU memory** | As the trajectory length increases, or up to 40 GB+ | Requires additional running of SLAM/3D module, GPU memory and calculation weight | Strictly constant limit of 19.7 GB, consumer-grade graphics card can run |
+| **additional training data** | Generally dependent on millions of additional multi-modal trajectories | 3D geometric features need to be extracted offline in advance | 0 additional pre-training data, pure standard dataset training |
+
+#### ⑤ Training and inference details
+{: id="lookstep--训练与推理细节"}
+- **Backbone**: a unified open-source vision-language model architecture, fine-tuned end to end with the standard autoregressive causal language-modeling loss (cross-entropy) on the standard R2R-CE / RxR-CE training sets.
+- **Inference**: at each step the model emits the memory tags, the look-ahead tags, and the final action in sequence; the action token is then parsed directly to drive the robot, with no external renderer or geometry solver.
+
+---
+
+### 3. Results and findings
+{: id="lookstep-3-核心结果发现-13"}
+The method is evaluated against baselines on the val-unseen splits of the core continuous-environment VLN benchmarks, **R2R-CE** and **RxR-CE**:
+
+1. **State of the art under matched training settings**, with no extra training data:
+   - R2R-CE val-unseen success rate (SR) reaches **49.7%** and success weighted by path length (SPL) **45.5%**;
+   - Well ahead of earlier models (such as HPN+DN 36.0%, CMA 41.0%, VLN-BERT 44.0%, and Sim2Sim 43.0%);
+   - On par with very large models pretrained on tens of millions of extra unsupervised trajectories (such as NaVILA at 49.7%).
+2. **Very high memory efficiency**: as Figure 1 shows, LookStep uses only **19.7 GB** of GPU memory, giving an SR/GB of **2.52**, well above comparable MLLM methods JanusVLN (1.19) and StreamVLN (1.95).
+3. **Real-robot validation**: in complex multi-room indoor experiments (Figures 3 and 7), even when the instruction does not fully match the actual lighting and viewpoint, the agent passes through doorways smoothly and recognizes the end of each turn, thanks to accurate role-tagged memory and action prediction.
+
+---
+
+### 4. Limitations
+{: id="lookstep-4-局限性-13"}
+1. Candidate-action outcomes are described coarsely with discrete language tags (such as `premature_forward` and `wrong_turn`), which cannot capture fine-grained continuous angular and linear velocity dynamics.
+2. Memory writes and deletions rely entirely on the MLLM's own semantic judgment; under extreme visual degradation (total darkness, strong reflections), misjudged event roles can cause keyframes to be discarded by mistake.
+
+---
+
+## 54. VLingNav (2026)
+{: id="vlingnav"}
+——Embodied Navigation with Adaptive Reasoning and Visual-Assisted Linguistic Memory
+
+📄 **Paper**: [arXiv:2601.08665](https://arxiv.org/abs/2601.08665)
+<div align="center">
+  <img src="/images/vln/VLingNav_architecture.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1322/785" alt="Overview of the VLingNav architecture, showing the AdaCoT reasoning and VLingMem memory modules." />
+<figcaption>
+Overview of the VLingNav architecture, showing the AdaCoT reasoning and VLingMem memory modules.
+</figcaption>
+</div>
+
+**Key takeaways**
+
+This paper proposes VLingNav, a framework that gives embodied agents cognitive capabilities through Adaptive Chain-of-Thought (AdaCoT) and Visual-Assisted Linguistic Memory (VLingMem), enabling efficient and interpretable embodied navigation. Its core strengths are a dynamic reasoning mechanism and cross-modal memory, which deliver state-of-the-art performance on a range of embodied navigation benchmarks along with strong zero-shot transfer and cross-task generalization, offering inspiration for intelligent navigation on resource-constrained robot platforms.
+
+**Background and problem**
+
+Current embodied-navigation VLA models lack explicit reasoning and persistent memory in complex, long-horizon tasks, and they generalize poorly across environments and task variants. Most existing models are passive systems with no adaptive reasoning mechanism and rely on limited context windows, so they cannot plan effectively or avoid repeated exploration in complex scenes.
+
+**Method and innovations**
+
+This paper proposes VLingNav, a language-driven VLA framework that gives embodied agents cognitive capabilities through two core components:
+
+<div align="center">
+  <img src="/images/vln/VLingNav_framework.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1288/564" alt="VLingNav overall architecture." />
+<figcaption>
+VLingNav overall architecture.
+</figcaption>
+</div>
+
+1. **Adaptive Chain-of-Thought (AdaCoT)**：
+Inspired by dual-process theory from human cognition, AdaCoT triggers explicit reasoning dynamically, only when needed, so the agent can switch flexibly between fast, intuitive execution and slow, deliberate planning according to task complexity. This addresses the inefficiency of existing CoT methods that reason at a fixed frequency.
+
+<div align="center">
+  <img src="/images/vln/VLingNav-CoT-labeling-pipeline.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1306/684" alt="Flowchart of VLingNav's adaptive CoT annotation." />
+<figcaption>
+Flowchart of VLingNav's adaptive CoT annotation.
+</figcaption>
+</div>
+
+2. **Visual-Assisted Linguistic Memory (VLingMem)**：
+To handle long-range spatial dependencies, VLingMem builds a persistent, cross-modal semantic memory that lets the agent recall past observations, avoid repeated exploration, and infer movement trends in dynamic environments, ensuring coherent decision-making over long interactions.
+
+
+**Training data and strategy**:
+- **Nav-AdaCoT-2.9M dataset**: the largest embodied-navigation dataset to date, with both reasoning annotations and adaptive-CoT annotations.
+- **Online expert-guided reinforcement learning**: after imitation learning (SFT), an online expert-guided RL stage yields more robust navigation and self-directed exploration beyond the limits of supervised demonstrations.
+
+<div align="center">
+  <img src="/images/vln/VLingNav-online-training.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:917/574" alt="Hybrid rollout process for online post-training." />
+<figcaption>
+Hybrid rollout process for online post-training.
+</figcaption>
+</div>
+
+**Results and findings**
+- VLingNav achieves state-of-the-art performance on multiple embodied-navigation benchmarks (such as ObjectNav, EVT, and ImageNav).
+- On HM3Dv1 ObjectNav, SR and SPL are significantly better than Uni-NaVid, showing strong exploration and memory.
+- On HM3D OVON, VLingNav performs best on all test splits, demonstrating strong cross-domain generalization.
+- On EVT-Bench, VLingNav achieves state-of-the-art results on both single-target tracking and distracted tracking, especially in complex, cluttered scenes.
+- On Image Goal Navigation, VLingNav's success rate and navigation efficiency are significantly higher than UniGoal, indicating strong reasoning and planning.
+- It transfers zero-shot to a real-world robot platform and successfully performs unseen navigation tasks, demonstrating strong real-world generalization and practicality.
+
+**Limitations**
+- The model relies mainly on monocular egocentric observation, which limits its perception. Future work could explore multi-view observations to improve navigation efficiency.
+- The model uses a single-system architecture, which limits its prediction frequency and may hurt rapid decision-making and obstacle handling in highly dynamic environments. A dual-system architecture could be adopted in the future to support high-frequency action output.
+- The method uses only an MPC-based waypoint controller and lacks a more flexible motion model; more motion capabilities could be integrated in the future.
+
+
+
+---
+
 # References
 {: id="参考资料"}
 
@@ -7801,41 +8160,44 @@ The following table organizes papers with publication information tagged by conf
 14. **Goal2Pixel** (2025). Ground navigation goals to image pixels to unify the decision space of VLN-CE with pixel prediction. arXiv: [2606.01621](https://arxiv.org/abs/2606.01621)
 15. **AstraNav-World** (2025). Unify "imagining the future" and "planning the future" into the same generative probability framework. arXiv: [2512.21714](https://arxiv.org/abs/2512.21714) · Code: [amap-cvlab/AstraNav-World](https://github.com/amap-cvlab/AstraNav-World)
 16. **CorrectNav** (2025). Monocular RGB vision-language-action navigation model empowered by self-error correction flywheel. arXiv: [2508.10416](https://arxiv.org/abs/2508.10416) · AAAI 2026 · Code: [owlet914/CorrectNav](https://github.com/owlet914/CorrectNav)
-17. **Slow4fast-VLN** (2026). General Vision-Language Navigation via Fast-Slow Interactive Reasoning. arXiv: [2601.09111v1](https://arxiv.org/abs/2601.09111v1) · CVPR 2026 · Code: [yl6017339/Slow4Fast-VLN](https://github.com/yl6017339/Slow4Fast-VLN)
-18. **DGNav** (2026). Dynamic topology awareness: breaking granular rigidity in vision-language navigation. arXiv: [2601.21751](https://arxiv.org/abs/2601.21751) · Code: [shannanshouyin/DGNav](https://github.com/shannanshouyin/DGNav)
-19. **VLN-Cache** (2026). Enabling Token Caching for VLN Models with Visual/Semantic Dynamics Awareness. arXiv: [2603.07080](https://arxiv.org/abs/2603.07080)
-20. **R³: Run, Ruminate, and Regulate** (2026). A dual-process thinking framework for vision-language navigation. arXiv: [2511.14131](https://arxiv.org/abs/2511.14131) · AAAI 2026 · Code (to be released): [IAII-CAS/navigation_R3](https://github.com/IAII-CAS/navigation_R3)
-21. **AwareVLN** (2026). Reasoning with Self-awareness for Vision-Language Navigation. arXiv: [2605.22816](https://arxiv.org/abs/2605.22816) · CVPR 2026 · Code: [GWxuan/AwareVLN](https://github.com/GWxuan/AwareVLN)
-22. **Dual-Anchoring** (2026). Use "instruction progress" and "landmark memory" dual anchoring to combat state drift (State Drift) in VLN. arXiv: [2604.17473](https://arxiv.org/abs/2604.17473)
-23. **JanusVLN** (2026). Decoupling semantics and space: vision-language navigation using dual implicit neural memory. arXiv: [2509.22548v2](https://arxiv.org/abs/2509.22548v2) · ICLR 2026 · Code: [MIV-XJTU/JanusVLN](https://github.com/MIV-XJTU/JanusVLN)
-24. **HSGM** (2026). Hierarchical semantic-geometric map, filling the gap between VLM 2D vision and 3D spatial reasoning and motion planning. arXiv: [2606.00095](https://arxiv.org/abs/2606.00095) · CVPR 2026 · Code: [Teacher-Tom/HSGM_public](https://github.com/Teacher-Tom/HSGM_public)
-25. **OneVLA** (2026). The first VLA model to unify embodied navigation and operation under a single network and action head. arXiv: [2606.01241](https://arxiv.org/abs/2606.01241) · Code: [linglingxiansen/OneVLA](https://github.com/linglingxiansen/OneVLA)
-26. **RynnBrain** (2026). Open Spatiotemporal Foundation Model for Embodied Intelligence. arXiv: [2602.14979](https://arxiv.org/abs/2602.14979) · Code: [alibaba-damo-academy/RynnBrain](https://github.com/alibaba-damo-academy/RynnBrain)
-27. **OmniNav** (2026). Use fast-slow dual system to unify point target, object target, instruction-following navigation and frontier exploration. arXiv: [2509.25687](https://arxiv.org/abs/2509.25687) · ICLR 2026 (Poster) · Code: [amap-cvlab/OmniNav](https://github.com/amap-cvlab/OmniNav)
-28. **Qwen-RobotNav** (2026). The first unified large-scale model of multi-task, spatio-temporal reconfigurable embodied navigation. arXiv: [2606.18112](https://arxiv.org/abs/2606.18112)
-29. **GA-VLN** (2026). Geometry-Aware BEV Representation for Efficient Vision-Language Navigation. arXiv: [2605.22036](https://arxiv.org/abs/2605.22036) · CVPR 2026 · Code: [jahhaoyang/GA-VLN](https://github.com/jahhaoyang/GA-VLN)
-30. **SEDualVLN** (2026). Spatially enhanced dual-system continuous environment vision-language navigation framework. arXiv: [2605.17249](https://arxiv.org/abs/2605.17249) · Project Page: [kim-os.github.io/SEDualVLN](https://kim-os.github.io/SEDualVLN/)
-31. **Robostral Navigate** (2026). 8B vision-language navigation large model using only monocular RGB camera: ultra-efficient simulation training and online reinforcement learning. arXiv: [2607.20785](https://arxiv.org/abs/2607.20785)
-32. **ABot-N1** (2026). Universal vision-language navigation foundation model based on slow cognitive and fast control dual system architecture. arXiv: [2607.10383v2](https://arxiv.org/abs/2607.10383v2) · Benchmark: [amap-cvlab/ABot-Navigation (ABotN-Bench)](https://github.com/amap-cvlab/ABot-Navigation/tree/ABotN-Bench)
-33. **TuckerNav** (2026). Tucker tensor adaptation for all-weather multi-scenario lifelong embodied vision-language navigation. arXiv: [2603.14276](https://arxiv.org/abs/2603.14276) · ICLR 2026
-34. **MemVLN** (2026). An efficient continuous environment vision-language navigation framework that simulates human dual memory mechanism. arXiv: [2607.23504](https://arxiv.org/abs/2607.23504)
-35. **Image2Sim** (2026). A real-time neural simulation engine that decouples 3D spatial anchoring and hyper-realistic image synthesis. arXiv: [2607.05765](https://arxiv.org/abs/2607.05765) · Code: [MrZihan/Image2Sim](https://github.com/MrZihan/Image2Sim)
-36. **DecoVLN** (2026). Decoupling Observation, Reasoning, and Correction for Vision-and-Language Navigation. arXiv: [2603.13133](https://arxiv.org/abs/2603.13133) · CVPR 2026 · Code (to be released): [Allenxinn/DecoVLN](https://github.com/Allenxinn/DecoVLN)
-37. **TAMP-Nav** (2026). Point, Think, Memorize, and Align for Efficient Navigation. arXiv: [2608.17512](https://arxiv.org/abs/2608.17512) · Code: [ZJU-OmniAI/Embodied-Omni](https://github.com/ZJU-OmniAI/Embodied-Omni)
-38. **LightNav-0** (2026). "Bring out" the existing spatial intelligence of VLM instead of plugging in a navigation module. arXiv: [2608.30935](https://arxiv.org/abs/2608.30935) · Code: [lightorigins/LightNav-0](https://github.com/lightorigins/LightNav-0)
-39. **Uncertainty-Aware Gaussian Map for VLN** (2026). Three types of perceived uncertainty × Semantic Gaussian Map, giving VLN agents reliable decision-making capabilities. arXiv: [2607.13500](https://arxiv.org/abs/2607.13500) · ICLR 2026 · Code (to be released): [Gaozzzz/Uncertainty-Aware-VLN](https://github.com/Gaozzzz/Uncertainty-Aware-VLN)
-40. **GroundingVLN** (2026). Make visual grounding a shared interface between "thinking" and "walking". arXiv: [2609.18581](https://arxiv.org/abs/2609.18581)
-41. **BudVLN** (2026). Nipping the Drift in the Bud: Retrospective Rectification for Robust Vision-Language Navigation. arXiv: [2602.06356](https://arxiv.org/abs/2602.06356)
-42. **Route2Step** (2026). Decouple semantic progress and local execution to empower embodied navigation corrective through explicit step-level interfaces. arXiv: [2608.03143](https://arxiv.org/abs/2608.03143) · ECCV 2026
-43. **PROSPECT** (2026). Streaming VLA + latent space prediction: preview the future during training, zero overhead during inference. arXiv: [2603.03739](https://arxiv.org/abs/2603.03739)
-44. **MacroAction-VLN** (2026). Continuous environment closed-loop reinforcement learning fine-tuning based on topological graph macro-action hierarchical MDP and action-aware Critic. arXiv: [2609.03906](https://arxiv.org/abs/2609.03906)
-45. **HumanoidVLN** (2026). The first physically realistic VLN simulation platform and benchmark for diverse bipedal humanoid robots. arXiv: [2608.12860](https://arxiv.org/abs/2608.12860) · IEEE RA-L
-46. **AdaGeoVLN** (2026). Make geometric trade-offs along the two axes of "representation depth" and "navigation time". arXiv: [2609.18789](https://arxiv.org/abs/2609.18789)
-47. **SeekVLN** (2026). Seek Before You Move: Evidence Seeking for Progress Grounding in Vision-Language Navigation. arXiv: [2609.37353v1](https://arxiv.org/abs/2609.37353v1)
-48. **RSI-Nav** (2026). Generate instructions, execute them, filter the data, and update immediately so that synthetic supervision evolves with the policy. arXiv: [2610.15782](https://arxiv.org/abs/2610.15782)
-49. **SimpleVLN** (2026). Frontier VLN from a native MLLM, without architectural changes. arXiv: [2610.23203](https://arxiv.org/abs/2610.23203)
-50. **Efficient-VLN** (2025). A Simple yet Strong Baseline for Efficient Vision-Language Navigation. arXiv: [2512.10310](https://arxiv.org/abs/2512.10310)
-51. **NavBrain-VLN** (2026). A self-evolving and collaborative system for vision-language navigation. arXiv: [2612.05398](https://arxiv.org/abs/2612.05398)
+17. **DGNav** (2026). Dynamic topology awareness: breaking granular rigidity in vision-language navigation. arXiv: [2601.21751](https://arxiv.org/abs/2601.21751) · Code: [shannanshouyin/DGNav](https://github.com/shannanshouyin/DGNav)
+18. **R³: Run, Ruminate, and Regulate** (2026). A dual-process thinking framework for vision-language navigation. arXiv: [2511.14131](https://arxiv.org/abs/2511.14131) · AAAI 2026 · Code (to be released): [IAII-CAS/navigation_R3](https://github.com/IAII-CAS/navigation_R3)
+19. **AwareVLN** (2026). Reasoning with Self-awareness for Vision-Language Navigation. arXiv: [2605.22816](https://arxiv.org/abs/2605.22816) · CVPR 2026 · Code: [GWxuan/AwareVLN](https://github.com/GWxuan/AwareVLN)
+20. **Dual-Anchoring** (2026). Use "instruction progress" and "landmark memory" dual anchoring to combat state drift (State Drift) in VLN. arXiv: [2604.17473](https://arxiv.org/abs/2604.17473)
+21. **JanusVLN** (2026). Decoupling semantics and space: vision-language navigation using dual implicit neural memory. arXiv: [2509.22548v2](https://arxiv.org/abs/2509.22548v2) · ICLR 2026 · Code: [MIV-XJTU/JanusVLN](https://github.com/MIV-XJTU/JanusVLN)
+22. **HSGM** (2026). Hierarchical semantic-geometric map, filling the gap between VLM 2D vision and 3D spatial reasoning and motion planning. arXiv: [2606.00095](https://arxiv.org/abs/2606.00095) · CVPR 2026 · Code: [Teacher-Tom/HSGM_public](https://github.com/Teacher-Tom/HSGM_public)
+23. **OneVLA** (2026). The first VLA model to unify embodied navigation and operation under a single network and action head. arXiv: [2606.01241](https://arxiv.org/abs/2606.01241) · Code: [linglingxiansen/OneVLA](https://github.com/linglingxiansen/OneVLA)
+24. **RynnBrain** (2026). Open Spatiotemporal Foundation Model for Embodied Intelligence. arXiv: [2602.14979](https://arxiv.org/abs/2602.14979) · Code: [alibaba-damo-academy/RynnBrain](https://github.com/alibaba-damo-academy/RynnBrain)
+25. **OmniNav** (2026). Use fast-slow dual system to unify point target, object target, instruction-following navigation and frontier exploration. arXiv: [2509.25687](https://arxiv.org/abs/2509.25687) · ICLR 2026 (Poster) · Code: [amap-cvlab/OmniNav](https://github.com/amap-cvlab/OmniNav)
+26. **Qwen-RobotNav** (2026). The first unified large-scale model of multi-task, spatio-temporal reconfigurable embodied navigation. arXiv: [2606.18112](https://arxiv.org/abs/2606.18112)
+27. **GA-VLN** (2026). Geometry-Aware BEV Representation for Efficient Vision-Language Navigation. arXiv: [2605.22036](https://arxiv.org/abs/2605.22036) · CVPR 2026 · Code: [jahhaoyang/GA-VLN](https://github.com/jahhaoyang/GA-VLN)
+28. **Robostral Navigate** (2026). 8B vision-language navigation large model using only monocular RGB camera: ultra-efficient simulation training and online reinforcement learning. arXiv: [2607.20785](https://arxiv.org/abs/2607.20785)
+29. **ABot-N1** (2026). Universal vision-language navigation foundation model based on slow cognitive and fast control dual system architecture. arXiv: [2607.10383v2](https://arxiv.org/abs/2607.10383v2) · Benchmark: [amap-cvlab/ABot-Navigation (ABotN-Bench)](https://github.com/amap-cvlab/ABot-Navigation/tree/ABotN-Bench)
+30. **TuckerNav** (2026). Tucker tensor adaptation for all-weather multi-scenario lifelong embodied vision-language navigation. arXiv: [2603.14276](https://arxiv.org/abs/2603.14276) · ICLR 2026
+31. **MemVLN** (2026). An efficient continuous environment vision-language navigation framework that simulates human dual memory mechanism. arXiv: [2607.23504](https://arxiv.org/abs/2607.23504)
+32. **Image2Sim** (2026). A real-time neural simulation engine that decouples 3D spatial anchoring and hyper-realistic image synthesis. arXiv: [2607.05765](https://arxiv.org/abs/2607.05765) · Code: [MrZihan/Image2Sim](https://github.com/MrZihan/Image2Sim)
+33. **DecoVLN** (2026). Decoupling Observation, Reasoning, and Correction for Vision-and-Language Navigation. arXiv: [2603.13133](https://arxiv.org/abs/2603.13133) · CVPR 2026 · Code (to be released): [Allenxinn/DecoVLN](https://github.com/Allenxinn/DecoVLN)
+34. **TAMP-Nav** (2026). Point, Think, Memorize, and Align for Efficient Navigation. arXiv: [2608.17512](https://arxiv.org/abs/2608.17512) · Code: [ZJU-OmniAI/Embodied-Omni](https://github.com/ZJU-OmniAI/Embodied-Omni)
+35. **LightNav-0** (2026). "Bring out" the existing spatial intelligence of VLM instead of plugging in a navigation module. arXiv: [2608.30935](https://arxiv.org/abs/2608.30935) · Code: [lightorigins/LightNav-0](https://github.com/lightorigins/LightNav-0)
+36. **Uncertainty-Aware Gaussian Map for VLN** (2026). Three types of perceived uncertainty × Semantic Gaussian Map, giving VLN agents reliable decision-making capabilities. arXiv: [2607.13500](https://arxiv.org/abs/2607.13500) · ICLR 2026 · Code (to be released): [Gaozzzz/Uncertainty-Aware-VLN](https://github.com/Gaozzzz/Uncertainty-Aware-VLN)
+37. **GroundingVLN** (2026). Make visual grounding a shared interface between "thinking" and "walking". arXiv: [2609.18581](https://arxiv.org/abs/2609.18581)
+38. **BudVLN** (2026). Nipping the Drift in the Bud: Retrospective Rectification for Robust Vision-Language Navigation. arXiv: [2602.06356](https://arxiv.org/abs/2602.06356)
+39. **Route2Step** (2026). Decouple semantic progress and local execution to empower embodied navigation corrective through explicit step-level interfaces. arXiv: [2608.03143](https://arxiv.org/abs/2608.03143) · ECCV 2026
+40. **PROSPECT** (2026). Streaming VLA + latent space prediction: preview the future during training, zero overhead during inference. arXiv: [2603.03739](https://arxiv.org/abs/2603.03739)
+41. **MacroAction-VLN** (2026). Continuous environment closed-loop reinforcement learning fine-tuning based on topological graph macro-action hierarchical MDP and action-aware Critic. arXiv: [2609.03906](https://arxiv.org/abs/2609.03906)
+42. **HumanoidVLN** (2026). The first physically realistic VLN simulation platform and benchmark for diverse bipedal humanoid robots. arXiv: [2608.12860](https://arxiv.org/abs/2608.12860) · IEEE RA-L
+43. **AdaGeoVLN** (2026). Make geometric trade-offs along the two axes of "representation depth" and "navigation time". arXiv: [2609.18789](https://arxiv.org/abs/2609.18789)
+44. **SeekVLN** (2026). Seek Before You Move: Evidence Seeking for Progress Grounding in Vision-Language Navigation. arXiv: [2609.37353v1](https://arxiv.org/abs/2609.37353v1)
+45. **RSI-Nav** (2026). Generate instructions, execute them, filter the data, and update immediately so that synthetic supervision evolves with the policy. arXiv: [2610.15782](https://arxiv.org/abs/2610.15782)
+46. **SimpleVLN** (2026). Frontier VLN from a native MLLM, without architectural changes. arXiv: [2610.23203](https://arxiv.org/abs/2610.23203)
+47. **Efficient-VLN** (2025). A Simple yet Strong Baseline for Efficient Vision-Language Navigation. arXiv: [2512.10310](https://arxiv.org/abs/2512.10310)
+48. **NavBrain-VLN** (2026). A self-evolving and collaborative system for vision-language navigation. arXiv: [2612.05398](https://arxiv.org/abs/2612.05398)
+49. **HeadFreeVLN** (2026). Mingyang Bi et al. *HeadFreeVLN: Bridging Actuation and Collision Gaps in Panoramic Vision-and-Language Navigation*. [arXiv:2612.18017v1](https://arxiv.org/abs/2612.18017v1)
+50. **NAVCON** (2024). The first large-scale Vision-Language Navigation concept dataset for cognitive elicitation and language grounding. arXiv: [2412.13026](https://arxiv.org/abs/2412.13026)
+51. **CONDVLN** (2026). The first vision-language navigation conditional branch diagnosis benchmark and neural symbol probe based on hierarchical 3D scene graph. arXiv: [2608.17318](https://arxiv.org/abs/2608.17318)
+52. **FantasyVLN** (2026). Unified multimodal Chain-of-Thought inference for vision-language navigation. arXiv: [2601.13976](https://arxiv.org/abs/2601.13976)
+53. **LookStep** (2026). Efficient end-to-end vision-language navigation based on language look-ahead deduction and event-driven memory. arXiv: [2609.02350](https://arxiv.org/abs/2609.02350)
+54. **VLingNav** (2026). Embodied Navigation with Adaptive Reasoning and Visual-Assisted Linguistic Memory. arXiv: [2601.08665](https://arxiv.org/abs/2601.08665) · Project Page: [wsakobe/VLingNav-web](https://github.com/wsakobe/VLingNav-web)
 {: .paper-references}
 
 
@@ -7872,9 +8234,7 @@ The following table organizes papers with publication information tagged by conf
     { m: "Goal2Pixel", t: ['End-to-end', 'Continuous environments', 'Real-robot deployment', 'Inference optimization'] },
     { m: "AstraNav-World", t: ['World models', 'Diffusion models', 'End-to-end', 'Continuous environments', 'Real-robot deployment'] },
     { m: "CorrectNav", t: ['End-to-end', 'Continuous environments', 'Real-robot deployment'] },
-    { m: "Slow4fast-VLN", t: ['Dual systems', 'Topological maps', 'Discrete environments'] },
     { m: "DGNav", t: ['Topological maps', 'SLAM', 'Continuous environments'] },
-    { m: "VLN-Cache", t: ['Inference optimization'] },
     { m: "R³: Run, Ruminate, and Regulate", t: ['Dual systems', 'Inference optimization', 'CoT'] },
     { m: "AwareVLN", t: ['End-to-end', 'Continuous environments', 'Real-robot deployment', 'Data augmentation', 'CoT'] },
     { m: "Dual-Anchoring", t: ['End-to-end', 'World models', 'Continuous environments', 'Real-robot deployment'] },
@@ -7885,7 +8245,6 @@ The following table organizes papers with publication information tagged by conf
     { m: "OmniNav", t: ['Dual systems', 'Agentic', 'CoT', 'Diffusion models', 'Real-robot deployment'] },
     { m: "Qwen-RobotNav", t: ['Agentic', 'End-to-end', 'Continuous environments', 'Real-robot deployment'] },
     { m: "GA-VLN", t: ['End-to-end', 'Continuous environments', 'Real-robot deployment', 'Inference optimization', 'BEV'] },
-    { m: "SEDualVLN", t: ['Dual systems', 'Agentic', 'Continuous environments'] },
     { m: "Robostral Navigate", t: ['End-to-end', 'Reinforcement learning', 'Continuous environments', 'Inference optimization'] },
     { m: "ABot-N1", t: ['Dual systems', 'CoT', 'Reinforcement learning', 'Real-robot deployment', 'Datasets'] },
     { m: "TuckerNav", t: ['Continuous environments', 'Inference optimization'] },
@@ -7907,6 +8266,12 @@ The following table organizes papers with publication information tagged by conf
     { m: "SimpleVLN", t: ['End-to-end', 'Reinforcement learning', 'Continuous environments', 'Real-robot deployment'] },
     { m: "Efficient-VLN", t: ['End-to-end', 'Inference optimization', 'Continuous environments'] },
     { m: "NavBrain-VLN", t: ['Reinforcement learning', 'Continuous environments', 'Real-robot deployment'] },
+    { m: "HeadFreeVLN", t: ['Data augmentation', 'Continuous environments', 'Real-robot deployment'] },
+    { m: "NAVCON", t: ['Datasets', 'Continuous environments', 'Discrete environments'] },
+    { m: "CONDVLN", t: ['Datasets', 'Continuous environments', 'Topological maps'] },
+    { m: "FantasyVLN", t: ['World models', 'Data augmentation', 'Continuous environments', 'CoT'] },
+    { m: "LookStep", t: ['End-to-end', 'Continuous environments', 'Inference optimization', 'Real-robot deployment'] },
+    { m: "VLingNav", t: ['Dual systems', 'Continuous environments', 'CoT'] },
   ];
 
 
@@ -7922,7 +8287,8 @@ The following table organizes papers with publication information tagged by conf
     { n: "9. ROAM (2026)", a: "roam", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Reinforcement learning', 'Continuous environments', 'Real-robot deployment'] },
     { n: "10. CityLoop (2026)", a: "cityloop", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Datasets', 'Continuous environments', 'Real-robot deployment'] },
     { n: "11. STEMFly (2026)", a: "stemfly", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Datasets', 'Continuous environments'] },
-    { n: "12. Journey (2026)", a: "journey", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['SLAM', 'Datasets', 'Continuous environments'] },
+    { n: "12. WorldVLN (2026)", a: "worldvln", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['World models', 'Reinforcement learning', 'End-to-end', 'Real-robot deployment'] },
+    { n: "13. RAC-Nav (2026)", a: "rac-nav", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Real-robot deployment', 'Datasets', 'Continuous environments'] },
     { n: "1. VLFM (2023)", a: "vlfm", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['SLAM', 'Zero-shot', 'Real-robot deployment'] },
     { n: "2. NoMaD (2023)", a: "nomad", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['End-to-end', 'Diffusion models', 'Zero-shot', 'Real-robot deployment'] },
     { n: "3. VL-Nav (2025)", a: "vl-nav", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['End-to-end', 'Zero-shot', 'Real-robot deployment'] },
@@ -7937,53 +8303,46 @@ The following table organizes papers with publication information tagged by conf
     { n: "12. AECNav (2026)", a: "aecnav", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Zero-shot', 'Agentic', 'Real-robot deployment', 'Inference optimization'] },
     { n: "13. VNT-PA (2026)", a: "vnt-pa", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['End-to-end', 'Continuous environments'] },
     { n: "2. CausalNav (2026)", a: "causalnav", url: "/VLN-Papers-Outdoor/", label: "Outdoor navigation (Chinese)", t: ['Agentic', 'Topological maps'] },
-    { n: "14. NAVCON (2024)", a: "navcon", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Datasets', 'Continuous environments', 'Discrete environments'] },
-    { n: "15. LoGoPlanner (2025)", a: "logoplanner", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['End-to-end', 'Diffusion models', 'Continuous environments', 'Real-robot deployment'] },
-    { n: "16. Skill-Nav (2025)", a: "skill-nav", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['End-to-end', 'Reinforcement learning', 'Real-robot deployment'] },
-    { n: "17. FantasyVLN (2026)", a: "fantasyvln", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['World models', 'Data augmentation', 'Continuous environments', 'CoT'] },
+    { n: "14. Frontier-as-Token (2026)", a: "frontier-as-token", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Zero-shot', 'BEV'] },
+    { n: "15. LoopNav (2026)", a: "loopnav", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Agentic', 'BEV', 'Real-robot deployment'] },
+    { n: "16. LoGoPlanner (2025)", a: "logoplanner", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['End-to-end', 'Diffusion models', 'Continuous environments', 'Real-robot deployment'] },
+    { n: "17. Skill-Nav (2025)", a: "skill-nav", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['End-to-end', 'Reinforcement learning', 'Real-robot deployment'] },
     { n: "18. SparseVideoNav (2026)", a: "sparsevideonav", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['End-to-end', 'Diffusion models', 'World models'] },
-    { n: "19. WorldVLN (2026)", a: "worldvln", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['World models', 'Reinforcement learning', 'End-to-end', 'Real-robot deployment'] },
-    { n: "20. CONDVLN (2026)", a: "condvln", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Datasets', 'Continuous environments', 'Topological maps'] },
-    { n: "21. Qwen-Drive (2026)", a: "qwen-drive", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['End-to-end', 'Diffusion models', 'Reinforcement learning', 'Continuous environments'] },
-    { n: "22. LookStep (2026)", a: "lookstep", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['End-to-end', 'Continuous environments', 'Inference optimization', 'Real-robot deployment'] },
-    { n: "23. OccPlanner (2026)", a: "occplanner", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Diffusion models', 'End-to-end', 'Data augmentation', 'Continuous environments'] },
-    { n: "24. EgoPathBench (2026)", a: "egopathbench", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Datasets', 'Zero-shot', 'CoT', 'Continuous environments'] },
-    { n: "25. VLingNav (2026)", a: "vlingnav", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Dual systems', 'Continuous environments', 'CoT'] },
-    { n: "26. X-NavDP (2026)", a: "x-navdp", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Diffusion models', 'Reinforcement learning', 'Continuous environments', 'Real-robot deployment'] },
-    { n: "27. Frontier-as-Token (2026)", a: "frontier-as-token", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Zero-shot', 'BEV'] },
-    { n: "28. FireNav (2026)", a: "firenav", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Datasets', 'Real-robot deployment', 'Foundational work'] },
+    { n: "19. OccPlanner (2026)", a: "occplanner", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Diffusion models', 'End-to-end', 'Data augmentation', 'Continuous environments'] },
+    { n: "20. EgoPathBench (2026)", a: "egopathbench", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Datasets', 'Zero-shot', 'CoT', 'Continuous environments'] },
+    { n: "21. X-NavDP (2026)", a: "x-navdp", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Diffusion models', 'Reinforcement learning', 'Continuous environments', 'Real-robot deployment'] },
+    { n: "22. FireNav (2026)", a: "firenav", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['Datasets', 'Real-robot deployment', 'Foundational work'] },
     { n: "1. PanoNav (2025)", a: "panonav", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Discrete environments'] },
-    { n: "2. ODYSSEY (2025)", a: "odyssey", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Real-robot deployment'] },
-    { n: "3. Agentic Embodied Control (2026)", a: "agentic-embodied-control", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Continuous environments', 'Real-robot deployment'] },
-    { n: "4. ReMEmbR (2024)", a: "remembr", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Real-robot deployment', 'Datasets', 'Continuous environments'] },
-    { n: "5. SuperMap (2026)", a: "supermap", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['SLAM', 'Topological maps', 'Zero-shot', 'Real-robot deployment', 'Agentic'] },
-    { n: "6. GSMem (2026)", a: "gsmem", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Gaussian representations', 'Zero-shot'] },
-    { n: "7. CGFM-Nav (2026)", a: "cgfm-nav", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Topological maps', 'Agentic', 'Zero-shot'] },
-    { n: "8. NavMCP (2026)", a: "navmcp", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Real-robot deployment', 'Continuous environments'] },
-    { n: "9. SysNav (2026)", a: "sysnav", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Topological maps'] },
-    { n: "10. EvoMemNav (2026)", a: "evomemnav", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Topological maps', 'Zero-shot'] },
-    { n: "11. Harness Robotic OS (2026)", a: "harness-robotic-os", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Real-robot deployment'] },
-    { n: "12. SparseNav (2026)", a: "sparsenav", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Continuous environments', 'Real-robot deployment'] },
-    { n: "13. Talk2Escape (2026)", a: "talk2escape", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Continuous environments', 'Real-robot deployment'] },
-    { n: "14. SuperNav (2026)", a: "supernav", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Real-robot deployment', 'Datasets'] },
-    { n: "15. NavHarness (2026)", a: "navharness", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'SLAM', 'Continuous environments'] },
-    { n: "16. EvoLife (2026)", a: "evolife", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Continuous environments', 'Real-robot deployment'] },
-    { n: "17. Open-Nav (2025)", a: "open-nav", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Continuous environments'] },
-    { n: "18. AgentVLN (2026)", a: "agentvln", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Continuous environments', 'Real-robot deployment'] },
-    { n: "19. CA-VLN (2026)", a: "ca-vln", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Topological maps', 'Discrete environments'] },
-    { n: "20. ReflectVLN (2026)", a: "reflectvln", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Dual systems', 'Agentic', 'CoT', 'Continuous environments'] },
-    { n: "21. AgenticNav (2026)", a: "agenticnav", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Continuous environments', 'Real-robot deployment'] },
-    { n: "22. HarnessVLN (2026)", a: "harnessvln", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Real-robot deployment', 'Topological maps'] },
-    { n: "23. GPT-6-Astra (2026)", a: "gpt-6-astra", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Continuous environments'] },
-    { n: "24. NavGPT-3 (2026)", a: "navgpt-3", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Dual systems', 'Agentic', 'Continuous environments', 'Real-robot deployment'] },
-    { n: "25. HSGNav (2026)", a: "hsgnav", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Topological maps', 'Zero-shot', 'Datasets'] },
-    { n: "26. H2E (2026)", a: "h2e", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['End-to-end', 'Continuous environments', 'Data augmentation'] },
-    { n: "27. AgenticJevNav (2026)", a: "agenticjevnav", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Continuous environments', 'Real-robot deployment'] },
-    { n: "28. SuperNav-1.5 (2026)", a: "supernav-1-5", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'SLAM', 'Zero-shot', 'Real-robot deployment'] },
-    { n: "29. Navigent (2026)", a: "navigent", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Continuous environments', 'Real-robot deployment'] },
-    { n: "30. ScoutNav (2026)", a: "scoutnav", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Continuous environments', 'Inference optimization', 'Real-robot deployment'] },
-    { n: "31. LoopVLN (2026)", a: "loopvln", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Continuous environments', 'Inference optimization'] },
-    { n: "32. PRUDENT-Nav (2026)", a: "prudent-nav", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Datasets'] },
+    { n: "2. Agentic Embodied Control (2026)", a: "agentic-embodied-control", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Continuous environments', 'Real-robot deployment'] },
+    { n: "3. ReMEmbR (2024)", a: "remembr", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Real-robot deployment', 'Datasets', 'Continuous environments'] },
+    { n: "4. SuperMap (2026)", a: "supermap", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['SLAM', 'Topological maps', 'Zero-shot', 'Real-robot deployment', 'Agentic'] },
+    { n: "5. GSMem (2026)", a: "gsmem", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Gaussian representations', 'Zero-shot'] },
+    { n: "6. CGFM-Nav (2026)", a: "cgfm-nav", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Topological maps', 'Agentic', 'Zero-shot'] },
+    { n: "7. NavMCP (2026)", a: "navmcp", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Real-robot deployment', 'Continuous environments'] },
+    { n: "8. SysNav (2026)", a: "sysnav", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Topological maps'] },
+    { n: "9. EvoMemNav (2026)", a: "evomemnav", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Topological maps', 'Zero-shot'] },
+    { n: "10. SparseNav (2026)", a: "sparsenav", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Continuous environments', 'Real-robot deployment'] },
+    { n: "11. Talk2Escape (2026)", a: "talk2escape", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Continuous environments', 'Real-robot deployment'] },
+    { n: "12. EvoLife (2026)", a: "evolife", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Continuous environments', 'Real-robot deployment'] },
+    { n: "13. Open-Nav (2025)", a: "open-nav", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Continuous environments'] },
+    { n: "14. AgentVLN (2026)", a: "agentvln", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Continuous environments', 'Real-robot deployment'] },
+    { n: "15. CA-VLN (2026)", a: "ca-vln", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Topological maps', 'Discrete environments'] },
+    { n: "16. ReflectVLN (2026)", a: "reflectvln", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Dual systems', 'Agentic', 'CoT', 'Continuous environments'] },
+    { n: "17. AgenticNav (2026)", a: "agenticnav", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Continuous environments', 'Real-robot deployment'] },
+    { n: "18. HarnessVLN (2026)", a: "harnessvln", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Real-robot deployment', 'Topological maps'] },
+    { n: "19. GPT-6-Astra (2026)", a: "gpt-6-astra", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Continuous environments'] },
+    { n: "20. NavGPT-3 (2026)", a: "navgpt-3", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Dual systems', 'Agentic', 'Continuous environments', 'Real-robot deployment'] },
+    { n: "21. HSGNav (2026)", a: "hsgnav", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Topological maps', 'Zero-shot', 'Datasets'] },
+    { n: "22. H2E (2026)", a: "h2e", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['End-to-end', 'Continuous environments', 'Data augmentation'] },
+    { n: "23. AgenticJevNav (2026)", a: "agenticjevnav", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Continuous environments', 'Real-robot deployment'] },
+    { n: "24. SuperNav-1.5 (2026)", a: "supernav-1-5", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'SLAM', 'Zero-shot', 'Real-robot deployment'] },
+    { n: "25. Navigent (2026)", a: "navigent", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Continuous environments', 'Real-robot deployment'] },
+    { n: "26. ScoutNav (2026)", a: "scoutnav", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Continuous environments', 'Inference optimization', 'Real-robot deployment'] },
+    { n: "27. LoopVLN (2026)", a: "loopvln", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Continuous environments', 'Inference optimization'] },
+    { n: "28. PRUDENT-Nav (2026)", a: "prudent-nav", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Datasets'] },
+    { n: "29. TERN (2026)", a: "tern", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Continuous environments', 'Real-robot deployment', 'Zero-shot'] },
+    { n: "30. ATHENA (2026)", a: "athena", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'BEV', 'Zero-shot', 'Real-robot deployment'] },
+    { n: "31. Nav-RUA (2026)", a: "nav-rua", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Topological maps', 'Zero-shot', 'Continuous environments'] },
   ];
 
   var ALL_TAGS = ['Dual systems', 'End-to-end', 'Agentic', 'CoT', 'Diffusion models', 'Topological maps', 'SLAM', 'Gaussian representations',

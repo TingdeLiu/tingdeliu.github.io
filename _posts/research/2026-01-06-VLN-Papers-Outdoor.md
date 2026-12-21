@@ -3,7 +3,7 @@ layout: post
 lang: zh-CN
 translation_id: vln-papers-outdoor
 title: "VLN 论文精读：户外导航"
-date: 2026-12-16
+date: 2026-12-21
 permalink: /VLN-Papers-Outdoor/
 tags: [VLN, Outdoor Navigation, Robotics, Computer Vision, Deep Learning]
 categories: research
@@ -11,15 +11,15 @@ comments: true
 author: Tingde Liu
 toc: true
 toc_expand: 2
-excerpt: "户外具身导航论文精读，聚焦地图指引、城市街道与野外步道中的长距离导航；收录 12 篇精读，覆盖城市级请求到抵达评测、公里级 UAV 指令导航、定位扰动、高山徒步与 430 km 步行数据集，分别记录评测协议和实机部署条件。"
+excerpt: "户外具身导航论文精读，聚焦地图指引、城市街道与野外步道中的长距离导航；收录 13 篇精读，覆盖城市级请求到抵达评测、公里级 UAV 指令导航、定位扰动、高山徒步与 空中导航世界模型，分别记录评测协议和实机部署条件。"
 ---
 
 
-> 本篇是 [VLN 综述](/VLN-Survey/)的配套户外导航阅读，关注机器人如何结合地图、语言与视觉，在城市街道、人行道和野外步道上完成长距离任务。当前收录 12 篇精读：WayTrace、CausalNav、DA-Nav、CityWalker、UrbanNav、MOSU2、LM-Nav、Compass 1、ROAM、CityLoop、STEMFly 与 Journey。内容从地图指引与语义检索，延伸到网络视频学习、语言地标落地、偏航恢复、交通交互、长历史回溯、城市级路线闭环、公里级空中导航和四足机器人高山徒步。MOSU 作为 MOSU2 的前置方法介绍，不重复计篇。Compass 1 是覆盖室内外的通用导航方法，本篇重点关注其户外部署与持久记忆机制，不将其汇总成绩视为纯户外指标。
+> 本篇是 [VLN 综述](/VLN-Survey/)的配套户外导航阅读，关注机器人如何结合地图、语言与视觉，在城市街道、人行道和野外步道上完成长距离任务。当前收录 13 篇精读：WayTrace、CausalNav、DA-Nav、CityWalker、UrbanNav、MOSU2、LM-Nav、Compass 1、ROAM、CityLoop、STEMFly、WorldVLN 与 RAC-Nav。内容从地图指引与语义检索，延伸到网络视频学习、语言地标落地、偏航恢复、交通交互、长历史回溯、城市级路线闭环、公里级空中导航和四足机器人高山徒步。MOSU 作为 MOSU2 的前置方法介绍，不重复计篇。Compass 1 是覆盖室内外的通用导航方法，本篇重点关注其户外部署与持久记忆机制，不将其汇总成绩视为纯户外指标。
 >
 > 相关方向见[指令跟随篇](/VLN-Papers/)、[目标导航篇](/VLN-Papers-Extended/)与 [Agentic 导航篇](/Agentic-Navigation-Papers/)。户外评测单独记录路线、定位误差和人工干预条件。
 >
-> [Journey](#journey) 是第 12 篇精读，但它是数据集与评测基准，不是导航策略：430.2 km 步行路线上的全景、视频、GNSS 与 IMU 对齐数据，为户外长程定位、SLAM 和道路外泛化提供评测背景，不提供语言指令或闭环导航成绩。
+> **延伸阅读** <span id="journey"></span><span id="journey-takeaways"></span><span id="journey-background"></span><span id="journey-method"></span><span id="journey-results"></span><span id="journey-limitations"></span>[Journey](/Spatial-Intelligence-Papers/#journey)
 
 # 户外导航评测记录
 {: id="outdoor-navigation-benchmarks"}
@@ -1176,158 +1176,180 @@ STEMFly 每步接收前、左、右、下、后五路相机图像和 6-DoF 位�
 
 ---
 
-## 12. Journey (2026)
-{: id="journey"}
-———一个人背着相机走 430 km：把行人视角的运动与 360° 场景对齐起来的数据集
+## 12. WorldVLN (2026)
+{: id="worldvln"}
+———Autoregressive World Action Model for Aerial Vision-Language Navigation
 
-📄 **Paper**: [arXiv:2612.12714](https://arxiv.org/abs/2612.12714) · [Project Page](https://www.journey.insait.ai)
+📄 **Paper**: [arXiv:2605.15964](https://arxiv.org/abs/2605.15964)
+
+---
 
 ### 精华
-{: id="journey-takeaways"}
+{: id="worldvln-精华-3"}
 
-1. **"视频 + 全景"成对采集是空间智能数据的关键组合**：视频记录观察者怎么动、场景怎么变（时间维度），全景记录观察者四周有什么（空间维度），两者同步后才能同时训练"运动"与"环境"。
-2. **低成本单人采集也能做到大规模**：一个背包、三台消费级设备（Insta360 X4、DJI Osmo Action 6、UM981 GNSS 接收机），15 天走完 430 km，说明数据规模不一定依赖车队与专业测绘设备。
-3. **用"所有设备一起转"做时间同步**：只比较各设备绕竖直轴的角速度曲线，就能把相机时钟对齐到 GPS 时间，中位误差 0.5 ms（全景）/ 25 ms（视频），这个思路可直接迁移到任何多传感器背包或机器人平台。
-4. **公开每个 GPS 点的不确定度，让 benchmark 误差可解释**：给出"GNSS 真值下限"，就能区分模型误差与参考误差，这是很多数据集缺的一环。
-5. **离开道路才能暴露真问题**：在海滩、森林、田野等非道路场景下，SLAM 的累积漂移与跨视角定位的"道路/城市偏置"都会显著放大，而用 Journey 微调可以明显缩小这些差距。
+WorldVLN 将航空 VLN 重新定义为"预测驱动的世界-动作"问题：Agent 不直接从观测映射到动作，而是先在隐空间预测世界状态演化，再从预测的隐表示解码出可执行路径点。其核心启发是：**空间导航本质上是预期性的**，如同人脑预测移动后的状态变化。将视频生成模型的时序先验迁移至导航，并通过 Action-aware GRPO 强化学习直接优化动作后果而非视觉合成质量，这两个设计使 WAM 范式在有限训练步数下超越 VLA 基线 12+ 个百分点。闭环自回归更新（用真实观测替换模型生成的隐状态）解决了长程隐预测的漂移问题。零样本迁移到真实无人机验证了隐式预测架构的潜在泛化能力。
+
+---
 
 ### 1. 研究背景/问题
-{: id="journey-background"}
+{: id="worldvln-1-研究背景问题-3"}
 
-空间智能需要建模"移动观察者的视角如何随运动与场景变化"，这要求数据同时满足三点：**多样性**（场景与运动方式丰富）、**规模**（地理范围大、连续轨迹长）、**时空对齐**（视角与运动能放进同一时空坐标系）。现有数据集要么是驾驶视角、以城市道路为主（KITTI-360、MARS），要么只有全景没有视频（VIGOR、街景），要么只有城市步行视频且路线重复或较短（LaMAria、KilometerVision），GPS 不确定度也大多不公开，因此无法同时满足这三点。
+现有 VLA 模型将 VLN 视为从指令和观测到动作的条件映射，虽具备语义理解能力，但缺乏对"Agent 自身动作如何改变世界状态"的显式时序因果建模，导致在空间推理和几何精度上存在明显短板。视频生成模型虽拥有强大的时空先验，但其生成目标（视觉真实性）与 VLN 目标（动作导向的状态预测）之间存在结构性错配：大多数视频骨干以双向方式生成整段视频，而 VLN 需要因果性的"观测—行动—更新"闭环；此外，生成模型的隐表示未被优化为可动作解码的形式。
+
+---
 
 ### 2. 主要方法/创新点
-{: id="journey-method"}
+{: id="worldvln-2-主要方法创新点-3"}
+
+**整体框架：** WorldVLN 由三大模块构成——（1）潜空间时空自回归 Transformer（世界骨干）负责预测短时域世界状态转变；（2）动作解码器（Action Decoder）将隐状态转变解码为可执行路径点；（3）两阶段训练框架，先通过监督学习对齐视频先验与导航动态，再通过 Action-aware GRPO 强化学习优化动作后果。
 
 <div align="center">
-  <img src="/images/si/Journey-overview.webp" width="100%" alt="Journey 数据集总览" loading="lazy" decoding="async" />
-<figcaption>Journey 数据集总览：左为 15 天连续步行路线（430 km），中上为海滩、森林、街道等多样场景，中下为全景与视频注册到同一 GPS 轨迹，右为三个示范任务（地理锚定世界模型、SLAM、跨视角定位）</figcaption>
+  <img src="/images/vln/WorldVLN-architecture.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:960/517" />
+<figcaption>图1：WorldVLN 整体架构。模型从指令和历史观测预测短时域隐状态转变，解码为路径点动作，执行后将真实观测编码回自回归上下文。</figcaption>
 </div>
 
-**整体框架**：Journey 由三部分构成——**采集装备与协议**负责在 430 km 路线上持续录下全景、视频、GPS 与 IMU；**七阶段处理流水线**负责把三台设备的数据对齐到同一时钟和同一地理坐标系，并补充位姿、深度、地形标签与匿名化；**三个 benchmark**（Journey-WorldBench、Journey-SlamBench、Journey-CVL）负责验证数据在空间智能任务上的价值。
+**① 世界骨干（Latent Autoregressive Video Transformer）**
 
-| 维度 | 现有数据集的典型做法 | Journey |
-|---|---|---|
-| 观察者运动 | 驾驶车辆，沿车道平滑行驶 | 步行，含转身、上下坡、离开道路 |
-| 视觉模态 | 只有视频，或只有全景 | 视频与 360° 全景同步采集 |
-| 场景 | 以城市道路为主 | 城市、田野、森林、海滩、海岸，约一半路段离开铺装道路 |
-| 定位参考 | GPS 精度常不公开 | 每个 1 Hz 定位点都附带不确定度（修正点中位 22 cm，未修正点中位 1.8 m） |
-
-#### 2.1 采集装备与协议
+- **输入**：文本编码器输出指令嵌入 $e_\ell = \psi(\ell)$，以及历史真实自中心观测编码后的隐状态序列 $z_{\leq t}$
+- **处理**：时空自回归 Transformer 按从粗到细的尺度预测多尺度 token 块（先全局低分辨率，再局部高分辨率），并沿时间维度按片段顺序自回归生成
+- **输出**：短时域隐状态预测 $$\hat{z}_{t+1:t+K} \sim p_\theta(\cdot \mid e_\ell, z_{\leq t})$$
+- **设计动机**：借用视频生成模型的时序先验而非从头学习，同时将生成架构改造为因果自回归以支持闭环
 
 <div align="center">
-  <img src="/images/si/Journey-rig.webp" width="60%" alt="采集装备" loading="lazy" decoding="async" />
-<figcaption>采集装备：背包外架上的杆子顶端是 Insta360 X4 全景相机，侧面支架是 UM981 GNSS 接收机；前视相机 DJI Osmo Action 6 固定在右肩带上，两台相机并非刚性连接，相对位姿需在处理阶段估计</figcaption>
+  <img src="/images/vln/WorldVLN-backbone-architecture.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1224/897" />
+<figcaption>图6：潜空间时空自回归世界骨干架构。输入图像或历史视频被编码为已知视觉金字塔条件，预测未来目标片段金字塔，多尺度 token 块聚合为输出隐表示。</figcaption>
 </div>
 
-- **输入设备**：Insta360 X4 每约 11 s 拍一张 72 MP 全景；DJI Osmo Action 6 以 1080p / 30 fps 录制**关闭防抖**的前视视频（保留真实晃动与 1 kHz IMU）；UM981 接收机支持 Galileo HAS 精密单点定位（PPP），收敛后约 20 cm 精度，输出 1 Hz 轨迹与 100 Hz IMU。
-- **设计约束**：一个人每天走 6–12 小时、连续两周、无外部支援，因此装备必须轻、省电、散热好、易拆装。存储共 2.7 TB。
-- **协议**：每天早上做一次校准（相机对着手机屏幕上不断刷新的二维码拍摄，二维码编码手机时间，手机再通过 GPS 日志对齐 UTC）；中途停下时关机，尽量在原地重启，保证路线连续。共 15 个连续步行日 + 1 天补录（补 GPS 和相机的空缺）。
+**② 动作解码器（Action Decoder）**
 
-#### 2.2 七阶段处理流水线
+- **输入**：世界骨干输出的未来隐表示 $$\hat{z}_{t+1:t+K}$$（紧凑时空表示，编码了视角变化、空间结构变化和运动趋势）
+- **处理**：Vision Embedding 模块将隐表示转换为时空嵌入 token；多层 Transformer Block 采用分解时空注意力——时间注意力捕捉跨帧运动演化，空间注意力建模每帧内的几何结构；MLP 动作头将聚合特征回归到连续动作向量
+- **输出**：连续路径点动作 $$a_{t:t+K-1} = D_\phi(\hat{z}_{t+1:t+K})$$，对应 UAV 的相对 3D 位移和偏航角变化
+- **设计动机**：避免将隐状态解码为视频帧再估计运动（有误差累积），直接从隐表示推理动作更简洁高效
 
 <div align="center">
-  <img src="/images/si/Journey-pipeline.webp" width="100%" alt="处理流水线" loading="lazy" decoding="async" />
-<figcaption>处理流水线：三台设备的原始数据（左）经过原始处理、时间同步、GNSS 处理、注册、匿名化、稳定化、视角组生成七个阶段（中），输出水平校正的全景、稳定与不稳定两版视频、带地形标签的轨迹、6-DoF 位姿和 8 视角深度组（右）</figcaption>
+  <img src="/images/vln/WorldVLN-action-decoder.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:918/775" />
+<figcaption>图7：动作解码器架构。世界模型输出隐表示经视觉嵌入转换为时空 token，多层分解时空注意力 Transformer Block 建模动作相关特征，最终由 MLP 回归为连续 UAV 导航动作。</figcaption>
 </div>
 
-1. **原始处理**：全景拼接为 11904×5952 等距柱状投影图；1,448 张（3.9%）被松动镜头保护罩污染的全景重新拼接并修补，附修补掩码；抽取每张全景的拍摄时间与 IMU、每帧视频的时间码、相机姿态与鱼眼内参。
-2. **时间同步**：先用每天早上的二维码校准做全局对齐，再用"所有设备一起转"做逐段精细对齐（见下方卡点）。99% 的全景组、96% 的视频得到精细校正。
-3. **GNSS 处理**：从 NMEA GST 报文中的 1σ 误差计算水平不确定度（DRMS）；补录段用 RTKLIB 做后处理差分（RTK）；再用 OpenStreetMap 给轨迹打三类标签——场景（森林、海滩、城市……）、路径类型（小路、人行道、公路……）、路面（铺装/非铺装）。
-4. **注册**：在本地东-北-天（ENU）坐标系下统一位姿。全景用 IMU 重力方向调平；视频用 OKVIS2-X 做视觉惯性里程计，并融入按不确定度加权的 GPS；RoMa v2 稠密匹配 + MAGSAC 找出相邻片段、重访和回环之间的连接，联合放进每日位姿图优化，GPS 残差中位数降到 0.4–1.1 m。随后把全景注册到附近视频帧：94.6% 的全景拿到完整 6-DoF 位姿（重投影误差中位 0.5 px）。
-5. **匿名化**：EgoBlur + SCRFD 模糊人脸，YOLO11 模糊车牌，全景拆成 20 个透视视角处理，再用 MobileSAM 细化掩码。
-6. **稳定化**：用 Gyroflow 结合相机自身的姿态流、镜头参数与卷帘快门读出时间，离线生成 90.0°×58.7° 视场的针孔稳定视频，并用逐帧稳定旋转更新位姿（位置不变）。数据集**同时提供稳定版和原始晃动版**。
-7. **视角组生成**：每张调平后的全景切成 8 个 1920×1080、122°×91° 视场的针孔视图（偏航角间隔 45°，第一张朝向行进方向），用 Depth Anything 3 联合估计跨视角一致的度量深度，无损存储。
+**③ 闭环自回归更新**
 
-**卡点①：怎么用"一起转"对齐不同设备的时钟？**
+完整推理循环为：
+$$
+(e_\ell, z_0) \to \hat{z}_{1:K} \to a_{0:K-1} \to o_{1:K} \to z_{1:K} \to \hat{z}_{K+1:2K} \to \cdots
+$$
+关键在于执行动作后，将**真实观测**重新编码 $z_{t+1:t+K} = E_\text{vid}(o_{t+1:t+K})$ 替换模型预测的隐状态，防止隐预测漂移积累。
 
-直觉：三台设备都绑在同一个人身上，人一转身，它们会**同时**感受到绕竖直轴的旋转。只要把各设备的"转身角速度曲线"在时间轴上滑动，找到和 GPS 接收机曲线最吻合的位置，滑动量就是该设备的时钟偏差。取"陀螺仪在重力方向上的投影"而不是某一个轴，是为了让结果与设备怎么安装无关。
-
-> **举个例子**：一段 60 s 的视频块，前视相机测到行人在第 12.30 s、第 41.80 s 各有一次大转身；GPS 接收机（时间戳是 GPS 时间）记录到这两次转身分别在第 12.42 s、第 41.92 s。在 −6 s 到 +6 s 的范围内以 10 ms 步长滑动相机曲线，算每个偏移下的 Pearson 相关系数，发现偏移 +120 ms 时相关最强，再用抛物线插值细化到 +118 ms。若相关系数绝对值大于 0.5，这个块就算有效。一段视频切成若干个 60 s 块，各块偏移的**中位数**作为整段视频的时钟修正（至少需要 3 个有效块）。全景同理，以 10 张全景（约 2 分钟）为一块。最终全景各块与整体修正的偏差中位数为 0.5 ms，视频为 25 ms（视频相机在肩带上，与接收机不是刚性连接，所以散布更大）。
-
-#### 2.3 输出数据统计
+**④ 两阶段训练框架**
 
 <div align="center">
-  <img src="/images/si/Journey-statistics.webp" width="100%" alt="数据统计" loading="lazy" decoding="async" />
-<figcaption>数据统计：场景、路径类型与路面分布体现多样性；GPS 不确定度呈双峰（修正点中位 22 cm，未修正点中位 1.8 m）；相邻视频片段间隔中位 2.0 m、最大 56 m，可串成长达 169 km 的连续轨迹；时间同步精度全景中位 0.5 ms、视频中位 25 ms</figcaption>
+  <img src="/images/vln/WorldVLN-training-framework.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1195/728" />
+<figcaption>图2：两阶段训练框架。Stage 1 用指令-视频对监督世界骨干，用视频-轨迹对监督动作解码器。Stage 2 采样多条在线轨迹，用轨迹精度、任务进度和参考策略正则化分配 Segment 级奖励，通过 Action-aware GRPO 更新 WorldVLN。</figcaption>
 </div>
 
-- 规模：102.6 h 视频、37,250 张全景、430.2 km 带位置的影像轨迹。
-- 多样性：城市 28.1%、森林 15.1%、田野 13.1%、海岸 11.7%、海滩 8.2%；路面约 51% 铺装、29.3% 非铺装。
-- 可串联：相邻片段几乎首尾相接（88% 间隔小于 10 m），跨天衔接都在 8 m 以内，因此视频能拼成远长于单段录制的轨迹。
+**Stage 1 — 监督训练（世界先验对齐）**
 
-#### 2.4 应用一：地理锚定的世界模型（Journey-WorldBench）
+世界骨干目标：
+$$
+\mathcal L_\text{wm} = -\sum \log p_\theta(z_{t+1:t+K} \mid e_\ell, z_{\leq t})
+$$
 
-**任务设定**：从 3 个保留日中选 80 个片段（田野、海滩、森林、城市各 20 个）。给定 7.7 s 真实视频作为上下文、记录的相机轨迹，以及该片段期间拍到的全景，模型沿轨迹继续生成 28.8 s 视频。评测指标为静态区域 PSNR（mPSNR）、mLPIPS、DreamSim，以及相机位姿误差 RotErr / TransErr（用 Depth Anything 3 从生成视频反推位姿）。动态物体（车、人、动物）先用 SAM 3 掩掉，因为全景无法决定它们怎么动。
+动作解码器目标（通过视频-动作教师模型蒸馏初始化）：
+$$
+\mathcal L_\text{act} = \sum \lVert D_\phi(E_\text{vid}(o_{t+1:t+K})) - a^*_{t:t+K-1} \rVert
+$$
 
-**卡点②：稀疏的全景怎么"锚定"视频生成？**
+**Stage 2 — Action-aware GRPO（动作后果对齐）**
 
-直觉：全景每隔约 9–11 s 才拍一张，像沿途立着的"路标照片"。世界模型自己生成画面时容易"编造"没见过的建筑，全景则告诉它"这里实际长什么样"。作者在 Cosmos-Predict2.5-2B 上复现了 Seoul World Model 的做法，称为 **SWM-J**，用三种方式把全景喂给模型：
+对每条导航案例采样 $G$ 条在线轨迹，每条包含 $n$ 个自回归决策段，对第 $j$ 段分配奖励：
 
-```mermaid
-graph TD
-    A["7.7 s 真实上下文帧"] --> G["SWM-J (Cosmos-Predict2.5-2B)"]
-    P["片段内拍到的全景"] --> R["参考视图: 全景切成透视图"]
-    P --> W["重投影: 全景 + 深度 warp 到目标相机位姿"]
-    P --> S["sink 帧: 距当前块末尾最近的全景"]
-    T["记录的相机轨迹"] --> W
-    R --> G
-    W --> G
-    S --> G
-    G --> O["生成 77 帧视频块"]
-    O -- "作为下一块的历史" --> G
-```
+$$
+r^{(i)}_j = \gamma^{j-1}\left(\lambda_\text{traj} r^{(i)}_{\text{traj},j} + \lambda_\text{task} r^{(i)}_{\text{task},j} + \lambda_\text{ref} r^{(i)}_{\text{ref},j}\right)
+$$
 
-- **参考视图**：把全景切成透视图，作为外观参考。
-- **重投影**：用全景深度把全景 warp 到目标相机位姿，给出几何上对齐的粗略画面。
-- **sink 帧**：训练时用块末尾的真实帧作为"终点提示"；测试时没有未来真实帧，改用距该块末尾最近的全景，保证不泄漏未来真值。
-- 推理时按 4 个自回归块（每块 77 帧）生成，第一块接在真实上下文之后，之后每块以模型自己上一块的输出作为历史。
+- **轨迹奖励** $r_\text{traj}$：局部几何监督，衡量预测动作与专家动作的接近程度
+- **任务奖励** $r_\text{task}$：全局终点评估，衡量轨迹终点与目标的距离
+- **参考奖励** $r_\text{ref}$：KL 正则化，保持更新策略与参考策略（Stage 1 产物）的一致性，防止世界先验退化
+- **时序衰减** $\gamma^{j-1}$（$\gamma=0.9$）：早期决策权重更大，因其影响后续更长的动作链
 
-**为什么需要真实视频而不是"全景插值视频"**：街景数据集没有视频，SWM 原做法是在相邻全景之间插值出伪视频来训练。Journey 同时拍了真实视频，所以作者做了严格对照：同样的全景，只把目标视频换成"真实"或"插值"。
+优势归一化后以 GRPO 截断目标更新策略。
 
-#### 2.5 应用二：长距离 SLAM 评测（Journey-SlamBench）
-
-- **地形子集**：32 段 5 分钟片段，田野、海滩、森林、城市各 8 段。
-- **长时程子集**：24 段 20–70 分钟录制 + 3 段整天连续录制（4.8–8.4 h，21.9–36.0 km）。
-- 评测 7 种 SLAM/VIO 方法，输入固定、不用 GNSS、不针对 Journey 调参。
-
-**卡点③：ATE 与 RPE 有什么区别，为什么一个"稳"一个"爆"？**
-
-直觉：RPE（相对位姿误差）问的是"每走 100 m，局部走偏了多少"，像检查每一步迈得准不准；ATE（绝对轨迹误差）问的是"整条轨迹对齐到 GNSS 后，离真实位置有多远"，像问走完全程后你离目的地多远。每一步的小误差（尤其是朝向误差）会不断累积，所以 RPE 可以几乎不变，ATE 却随距离迅速放大。
-
-> **举个例子**：假设每走 100 m 只偏 1.1%（约 1.1 m，正是 OKVIS2-X 的 RPE 水平）。5 分钟约走 0.3 km，误差还在几米量级（论文报 ATE 3.62 m）；但若每 100 m 还带来 0.5° 的朝向偏差，走到第 300 个 100 m 窗口（约 30 km，整天的距离）时朝向已累积偏转上百度，后面的路都朝着错误方向走，终点误差可以达到公里级（论文报 OKVIS2-X 整天 ATE 1,754 m，而 RPE 仍是 1.23%）。这就是为什么 Journey 的长轨迹能暴露短 benchmark 看不到的问题。
-
-#### 2.6 应用三：非道路场景的跨视角定位（Journey-CVL）
-
-跨视角定位：给一张地面全景和一张以相机附近为中心的航拍图（VIGOR 格式），估计相机在航拍图上的位置（以及朝向未知时的航向角）。测试集 9,729 张全景，按场景（城市、田野、森林、海滩）与路径类型（公路、土路、离开道路）分组。评测 4 个在 VIGOR 上预训练的方法（CCVPE、HC-Net、FG²、Loc²），分别做零样本与在 Journey 其他日期上微调。
+---
 
 ### 3. 核心结果/发现
-{: id="journey-results"}
+{: id="worldvln-3-核心结果发现-3"}
 
-<div align="center">
-  <img src="/images/si/Journey-world-model-results.webp" width="70%" alt="Journey 训练的世界模型可以在真实场景中沿任意新轨迹生成视频" loading="lazy" decoding="async" />
-<figcaption>Journey 训练的世界模型可以在真实场景中沿任意新轨迹生成视频：(a) 左转、右转、掉头；(b) 偏离记录路线的新轨迹，桥上车辆持续运动；(c) 抬升 12 m 的视角；(d) 290 m 路线上的 5 分钟长生成</figcaption>
-</div>
+**UAV-Flow-Sim（室外）**：WorldVLN 达到 79.12% / 78.02% 平均 SR（固定/开放语言模板），分别比最强基线提升 **13.51 / 12.24 个百分点**。在 Approach（97.62%）、Land（98.15%）、Move（100%）等精细动作上表现尤为突出。
 
-**世界模型**
-- 零样本方法用上真实全景，mPSNR 变化最多 0.35 dB，说明现有模型只能有限地利用真实锚定；基于点云记忆的方法相机控制差，稀疏全景难以满足其稠密点云需求。
-- 在 Journey 上训练明显更好：微调 WorldCrafter 使平移误差降低 40%；SWM-J（10k 步）mPSNR 达 14.94、DreamSim 0.123，为全场最佳。
-- 训练数据对照（Tab. 4）：**真实成对的全景 + 视频**比"全景 + 插值视频"高 3.4 dB mPSNR，旋转误差降为约七分之一（0.021 vs 0.156）；只有视频不带全景（mPSNR 13.11）也不如成对数据；CARLA 合成数据对步行场景几乎没帮助；加入**不稳定的原始视频**训练，连在稳定测试集上的分数也更好（14.62 vs 14.28），说明运动多样性本身有价值。
-- 一致性测试（走出去再原路返回）：所有方法第二次经过时质量都下降，初次质量高不代表重访一致；Journey 训练明显缩小了两次之间的差距，但问题仍未解决。5 分钟长生成的质量在第一分钟内趋于稳定。
+**IndoorUAV-VLA（室内）**：Full-set SR 达 **41.76%**，比最强基线（π0，27.16%）提升 **14.60 个百分点**；Hard 难度下 SR 从 7.55% 提升至 **41.19%**，显示对复杂多步动作组合的强适应能力。
 
-**SLAM**
-- 地形差异显著：海滩（沙地、海浪、强逆光）最难，ORB-SLAM3（VIO）只能跟踪 52% 的轨迹；DPVO 反而在海滩表现最好（ATE 2.20 m），可能得益于细纹理地面；田野适合视觉惯性方法（OKVIS2-X 1.65 m）；城市与林荫道适合特征点方法（ORB-SLAM3 VO 1.3–3.1 m）。带惯性传感的方法跨地形更稳定。
-- 长时程：OKVIS2-X 的 RPE 几乎不变，但 ATE 从 5 分钟的 3.62 m 涨到整天的 1.75 km，回环只能降到 1.50 km；纯视觉方法在长轨迹上退化更严重；AMB3R-SLAM 局部精度突出（5 分钟 RPE 1.79%，70 分钟内保持 4% 以下），但在整天尺度上明显退化。作者建议把惯性约束引入学习式 SLAM。
+**消融分析**：
+- 与 OpenVLA 对比：相同步数下，Stage 1 后的 WorldVLN 已超越 OpenVLA-SFT，表明 WAM 范式学习效率更高
+- 自回归 vs 全序列预测：自回归提升 SR 5.7+ 个百分点，隐预测可视化显示全序列预测存在语义漂移，而自回归因持续融合真实观测保持了连贯的视觉空间表示
+- Action-aware GRPO：在 Stage 1 接近饱和后额外提升 10+ 个百分点，轨迹可视化显示 RL 后模型能正确执行"环绕"等几何精确动作
 
-**跨视角定位**
-- 零样本误差是城市 benchmark 的数倍，离开道路时误差是在公路上的 2–3.5 倍，部分情况接近"直接猜航拍图中心"的水平。
-- Journey 微调对所有模型都有效，尤其是非道路场景（例如 CCVPE 已知朝向的中位误差从 8.6 m 降到 3.2 m，离开道路从 19.9 m 降到 6.7 m），但非道路误差仍明显高于道路。
-- 不重新训练，只把相邻全景与同步视频的相机运动结合起来，就能把各模型误差降低最多约四分之一。
+**零样本真实机器部署**：在仅用仿真数据训练的情况下，WorldVLN 在 250 mm 轴距四旋翼无人机上实现室内和室外的语言指令跟随，机载 Jetson Orin NX + 远程服务器推理架构验证了实际可部署性。
+
+---
 
 ### 4. 局限性
-{: id="journey-limitations"}
+{: id="worldvln-4-局限性-3"}
 
-数据由一个人在单一地区、单一季节、白天采集，光照、天气与人群多样性有限；约一半路段只有未修正的 GPS（中位不确定度 1.8 m），作为 SLAM 和定位真值时精度有上限。
+当前实验主要针对短程低时域导航，长距离多阶段 VLN 尚未充分验证；受骨干计算量限制，真实部署仍依赖服务器端推理，无法完全机载运行。
+
+---
+
+## 13. RAC-Nav (2026)
+{: id="rac-nav"}
+———模型思考时，行人仍在移动
+
+📄 **Paper**: [arXiv:2612.28726v1](https://arxiv.org/abs/2612.28726v1) · [Project Page](https://rac-nav.github.io/)
+
+### 精华
+{: id="rac-nav-overview"}
+
+同一套导航策略在暂停仿真和实时执行时，安全到达率相差很大。RAC-Nav 把上层选择路线和下层持续避人分开评测。
+
+---
+
+### 1. 研究背景/问题
+{: id="rac-nav-background"}
+
+在室内门口走向室外广场，机器人等模型返回下一步时，横穿的行人可能已经挡住去路。到达率还需要配合主动接触与空间合规记录。
+
+---
+
+### 2. 主要方法/创新点
+{: id="rac-nav-method"}
+
+<div align="center">
+  <img src="/images/vln/weekly-20261219-rac-nav.webp" width="100%" alt="图 1　室内、室外和过渡场景中的人群导航与实时安全控制" loading="lazy" decoding="async" />
+<figcaption>图 1　室内、室外和过渡场景中的人群导航与实时安全控制</figcaption>
+</div>
+
+**配对路线。** 32 个场景共 269 条路线，分别给点目标和语言指令，每条设置三档人流，共 1,614 个回合。SafeSR 要求到达且未发生机器人主动造成的接触，空间规则遵守情况另计。
+
+**异步执行。** 当前航点后最多缓存两个航点。系统根据近期推理延迟的第 90 百分位提前请求下一批。独立的 10 Hz 控制器结合行人检测、深度和速度估计，检查未来 3.5 秒的行人轨迹，必要时重选路径或停车。
+
+> 云端回答耗时两秒时，控制器有约 20 次机会重新检查走廊。它可以否决一次危险的前进，无需等模型重写整段路线。
+
+---
+
+### 3. 核心结果/发现
+{: id="rac-nav-results"}
+
+中等人流配对子集上，前沿模型搭配局部规划器的 VLN 到达率平均为 61.7%，安全到达率只有 12.5%。
+
+合并两种任务后，GPT-6.2 Astra 阻塞执行的 SafeSR 从暂停时的 17.2% 降至实时的 6.3%。实时运行并接入缓冲和预测保护后升至 32.8%，其中单独的 VLN 为 28.1%。
+
+---
+
+### 4. 局限性
+{: id="rac-nav-limitations"}
+
+这些数字来自仿真配对子集。比较不同系统时还需对齐接触归因、行人密度和时钟，不能直接套用 Social-HM3D 的排名。
+
+---
 
 # 相关工作与跨篇阅读
 {: id="outdoor-related-readings"}
@@ -1357,4 +1379,5 @@ graph TD
 9. **ROAM** (2026). Takahiro Miki et al. *Bridging vision-language reasoning and learned control for legged navigation in the wild*. [arXiv:2611.25215v1](https://arxiv.org/abs/2611.25215v1) · [Science Robotics 2026](https://doi.org/10.1126/scirobotics.aee1549).
 10. **CityLoop** (2026). *CityLoop: Sandbox for Tool-Grounded Urban Navigation*. arXiv: [2612.09755](https://arxiv.org/abs/2612.09755).
 11. **STEMFly** (2026). *STEMFly: Enhancing UAV Vision-Language Navigation via Sensor Grounding, Temporal Diversity and Episodic Memory*. arXiv: [2612.11683](https://arxiv.org/abs/2612.11683).
-12. **Journey** (2026). Nedko Savov, Sombit Dey, Lorenzo Venturoli, Danda Pani Paudel, Xi Wang, Luc Van Gool. *Journey Dataset: Connecting Scenes and Motion Along a 400km Walk*. arXiv: [2612.12714](https://arxiv.org/abs/2612.12714) · [Project Page](https://www.journey.insait.ai).
+12. **WorldVLN** (2026). Autoregressive World Action Model for Aerial Vision-Language Navigation. arXiv: [2605.15964](https://arxiv.org/abs/2605.15964)
+13. **RAC-Nav** (2026). Mengyang Li et al. *RAC-Nav: Benchmarking and Improving Social Robot Navigation in Dynamic Human Environments*. [arXiv:2612.28726v1](https://arxiv.org/abs/2612.28726v1)

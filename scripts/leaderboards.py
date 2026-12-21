@@ -141,11 +141,11 @@ def save_board(board):
 
 # ---------------------------------------------------------------- anchors
 
-PAPER_HEADING = re.compile(r'^## \d+\. .+\n\{: id="([^"]+)"\}', re.M)
+PAPER_HEADING = re.compile(r'^(?:## \d+\. .+|### .+ \(20\d{2}\))\n\{: id="([^"]+)"\}', re.M)
 
 
 def paper_anchors():
-    """论文锚点 → 所在精读页（只认 `## N. 标题` 下的 id，不认「已迁移」占位 div）。"""
+    """索引独立精读和带年份的对比小节，跳过迁移占位。"""
     where = {}
     for key in PAPER_PAGES:
         text = (ROOT / PAGES[key][0]).read_text(encoding='utf-8')

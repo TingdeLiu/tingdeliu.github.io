@@ -32,6 +32,7 @@
     "en": "Note: Clutter/Intern is the average of the four groups of ClutterScenes (Easy/Hard) and InternScenes (Home/Commercial); WAM-Nav and NavDP are both end-to-end diffusion/world model strategies and high-frequency output trajectories. The lines of NavDP are taken from the baseline reproduction of Table 3 of the WAM-Nav original text (arXiv v2). The original NavDP text does not report this benchmark."
   },
   "rows": [
+    {"model": "ATHENA", "link": "athena", "year": 2026, "paradigm": "免训练", "base": "GPT-6-Astra", "code": "–", "api": true, "flag": "300 条子集", "flag_en": "300-episode subset", "benchmark": "HM3D-IIN", "SR": "86.3", "SPL": "43.7"},
     {"model": "GaussNav (单目)", "link": "gaussnav", "year": 2025, "benchmark": "HM3D-IIN", "paradigm": "训练", "base": "–", "SR": "72.5", "SPL": "57.8", "code": "https://github.com/XiaohanLei/GaussNav"},
     {"model": "VLingNav (单目)", "link": "vlingnav", "year": 2026, "benchmark": "HM3D-IIN", "paradigm": "训练", "base": "LLaVA-Video-7B", "SR": "60.8", "SPL": "37.4", "code": "否"},
     {"model": "WAM-Nav (单目)", "link": "wam-nav", "year": 2026, "benchmark": "Clutter/Intern (Image-Goal)", "paradigm": "训练", "base": "–", "SR": "50.2", "SPL": "48.2", "code": "否"},

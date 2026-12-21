@@ -5,24 +5,24 @@ translation_id: vln-papers-outdoor
 permalink: /en/VLN-Papers-Outdoor/
 source_path: _posts/research/2026-01-06-VLN-Papers-Outdoor.md
 source_url: /VLN-Papers-Outdoor/
-source_revision_date: 2026-12-16
-translation_updated: 2026-12-17
+source_revision_date: 2026-12-21
+translation_updated: 2026-12-21
 title: "VLN Papers: Outdoor Navigation"
-date: 2026-12-17
+date: 2026-12-21
 translation_scope: complete
 categories: research
 comments: false
 author: Tingde Liu
 toc: true
 toc_expand: 2
-excerpt: "Twelve outdoor navigation readings covering city-scale request-to-arrival evaluation, kilometer-scale UAV instruction following, localization perturbations, alpine hiking, and a 430 km walking dataset, with separate protocols and deployment conditions."
+excerpt: "Thirteen outdoor navigation readings covering city-scale request-to-arrival evaluation, kilometer-scale UAV instruction following, localization perturbations, alpine hiking, and a world model for aerial navigation, with separate protocols and deployment conditions."
 ---
 
-> This companion to the [VLN survey](/en/VLN-Survey/) examines how robots combine maps, language, and vision to navigate city streets, sidewalks, and outdoor trails over long distances. It contains twelve readings: WayTrace, CausalNav, DA-Nav, CityWalker, UrbanNav, MOSU2, LM-Nav, Compass 1, ROAM, CityLoop, STEMFly, and Journey. Topics extend from map guidance and semantic retrieval to web-video learning, landmark grounding, drift recovery, traffic interaction, long-history backtracking, city-scale route closure, kilometer-scale aerial navigation, alpine hiking, and a 430 km walking dataset. MOSU is introduced as the predecessor of MOSU2, not counted separately. Compass 1 is a general indoor–outdoor navigation method; this collection emphasizes its outdoor deployment and persistent memory, without treating its aggregate score as an outdoor-only metric.
+> This companion to the [VLN survey](/en/VLN-Survey/) examines how robots combine maps, language, and vision to navigate city streets, sidewalks, and outdoor trails over long distances. It contains thirteen readings: WayTrace, CausalNav, DA-Nav, CityWalker, UrbanNav, MOSU2, LM-Nav, Compass 1, ROAM, CityLoop, STEMFly, WorldVLN, and RAC-Nav. Topics extend from map guidance and semantic retrieval to web-video learning, landmark grounding, drift recovery, traffic interaction, long-history backtracking, city-scale route closure, kilometer-scale aerial navigation, alpine hiking, and a world model for aerial navigation. MOSU is introduced as the predecessor of MOSU2, not counted separately. Compass 1 is a general indoor–outdoor navigation method; this collection emphasizes its outdoor deployment and persistent memory, without treating its aggregate score as an outdoor-only metric.
 >
 > Related collections cover [instruction following](/en/VLN-Papers/), [goal navigation](/en/VLN-Papers-Extended/), and [agentic navigation](/en/Agentic-Navigation-Papers/). Outdoor evaluations are recorded separately, including routes, localization errors, and human intervention conditions.
 >
-> [Journey](#journey) is the twelfth reading. The dataset aligns panoramas, video, GNSS, and IMU measurements along a 430.2 km walking route. Its benchmarks cover long-range localization, SLAM, and off-road generalization. It provides no language instructions or closed-loop navigation scores.
+> **Further reading** <span id="journey"></span><span id="journey-takeaways"></span><span id="journey-background"></span><span id="journey-method"></span><span id="21-采集装备与协议"></span><span id="22-七阶段处理流水线"></span><span id="23-输出数据统计"></span><span id="24-应用一地理锚定的世界模型journey-worldbench"></span><span id="25-应用二长距离-slam-评测journey-slambench"></span><span id="26-应用三非道路场景的跨视角定位journey-cvl"></span><span id="journey-results"></span><span id="journey-limitations"></span>[Journey](/en/Spatial-Intelligence-Papers/#journey)
 
 # Outdoor navigation evaluation records
 {: id="outdoor-navigation-benchmarks"}
@@ -1169,167 +1169,188 @@ Results under the original and revised protocols need separate interpretation, a
 
 ---
 
-## 12. Journey (2026)
-{: id="journey"}
-———A person walks 430 km with cameras, aligning pedestrian motion with 360° surroundings
+## 12. WorldVLN (2026)
+{: id="worldvln"}
+——An autoregressive world action model for aerial vision-language navigation
 
-📄 **Paper**: [arXiv:2612.12714](https://arxiv.org/abs/2612.12714) · [Project Page](https://www.journey.insait.ai)
+📄 **Paper**: [arXiv:2605.15964](https://arxiv.org/abs/2605.15964)
+
+---
 
 ### Key takeaways
-{: id="journey-takeaways"}
+{: id="worldvln-精华-3"}
 
-1. **Video paired with panoramas is a useful combination for spatial-intelligence data.** Video records how the observer moves and how the scene changes over time, while panoramas capture the surrounding space. Synchronizing both lets models learn motion and environment together.
-2. **A low-cost, single-person collection can still reach substantial scale.** One backpack carried three consumer devices—a camera, an action camera, and a GNSS receiver—for 430 km over 15 days. Large-scale data collection does not always require a vehicle fleet or professional surveying equipment.
-3. **Turn all devices together to synchronize their clocks.** Comparing only their angular-velocity curves around the vertical axis aligns camera clocks to GPS time, with median errors of 0.5 ms for panoramas and 25 ms for video. The method transfers to other multi-sensor backpacks and robot platforms.
-4. **Publish uncertainty for every GPS point so benchmark errors remain interpretable.** A stated GNSS reference floor helps separate model error from reference error, a detail missing from many datasets.
-5. **Off-road routes expose failure modes hidden by roads.** On beaches, in forests, and in fields, accumulated SLAM drift and the road-and-city bias of cross-view localization both become more pronounced. Fine-tuning on Journey substantially narrows these gaps.
+WorldVLN reframes aerial VLN as prediction-driven world-action modeling. Instead of mapping observations directly to actions, the agent first predicts latent world-state evolution, then decodes executable waypoints from the predicted representation. The central insight is that **spatial navigation is inherently anticipatory**, much as people predict how movement changes their surroundings. Transferring temporal priors from video generation and using action-aware GRPO to optimize action consequences rather than visual synthesis quality lets the WAM approach exceed VLA baselines by 12+ percentage points with limited training steps. Closed-loop autoregressive updates replace generated latent states with actual observations to address long-horizon prediction drift. Zero-shot transfer to real drones demonstrates potential generalization.
 
-### 1. Background / Problem
-{: id="journey-background"}
+---
 
-Spatial intelligence needs to model how a moving observer's view changes with motion and scene. This requires data with three properties: **diversity** in scenes and movement, **scale** across large geographic areas and continuous long routes, and **spatiotemporal alignment** that places views and motion in one coordinate frame. Existing datasets often capture driving on city roads (KITTI-360, MARS), panoramas without video (VIGOR, street-view datasets), or short or repetitive urban walks (LaMAria, KilometerVision). They also rarely publish GPS uncertainty, so they cannot meet all three needs at once.
+### 1. Background and problem
+{: id="worldvln-1-研究背景问题-3"}
 
-### 2. Method / Contributions
-{: id="journey-method"}
+Existing VLA models treat VLN as a conditional mapping from instructions and observations to actions. They understand semantics, but lack explicit temporal-causal modeling of how the agent's own actions change the world, so their spatial reasoning and geometric precision fall short. Video generation models have strong spatiotemporal priors, but their objective (visual realism) is structurally mismatched with VLN's (action-oriented state prediction): most video backbones generate a whole clip bidirectionally, whereas VLN needs a causal observe-act-update loop, and their latent representations are not optimized to be decodable into actions.
 
-<div align="center">
-  <img src="/images/si/Journey-overview.webp" width="100%" alt="Overview of the Journey dataset" loading="lazy" decoding="async" />
-<figcaption>Journey overview. The left panel shows the 430 km, 15-day walking route. The upper middle panel shows varied beaches, forests, and streets. The lower middle panel aligns panoramas and video to one GPS track. The right panel shows three example tasks for geospatially anchored world models, SLAM, and cross-view localization.</figcaption>
-</div>
+---
 
-**Overall framework.** Journey has three parts. The **capture equipment and protocol** record panoramas, video, GPS, and IMU along a 430 km route. A **seven-stage processing pipeline** aligns data from three devices to a shared clock and geographic frame, then adds poses, depth, terrain labels, and anonymization. Three **benchmarks**, Journey-WorldBench, Journey-SlamBench, and Journey-CVL, demonstrate the data's value for spatial-intelligence tasks.
+### 2. Method and innovations
+{: id="worldvln-2-主要方法创新点-3"}
 
-| Dimension | Typical datasets | Journey |
-|---|---|---|
-| Observer motion | Driving smoothly along roads | Walking, including turns, slopes, and off-road sections |
-| Visual modalities | Video only or panoramas only | Synchronized video and 360° panoramas |
-| Scenes | Mostly urban roads | Cities, fields, forests, beaches, and coasts, with about half the route off paved roads |
-| Localization reference | GPS accuracy often unreported | Uncertainty for every 1 Hz fix, with 22 cm median for corrected points and 1.8 m for uncorrected points |
-
-#### 2.1 Capture equipment and protocol
-{: id="21-采集装备与协议"}
+**Overall framework:** WorldVLN has three main parts: (1) a latent spatiotemporal autoregressive Transformer (the world backbone) that predicts short-term world-state transitions; (2) an action decoder that turns predicted latent transitions into executable waypoints; and (3) a two-stage training framework that first aligns video priors with navigation dynamics through supervised learning, then optimizes action consequences with action-aware GRPO reinforcement learning.
 
 <div align="center">
-  <img src="/images/si/Journey-rig.webp" width="60%" alt="Journey capture equipment" loading="lazy" decoding="async" />
-<figcaption>Capture rig. An Insta360 X4 panorama camera sits atop a backpack pole, and the UM981 GNSS receiver is mounted on the side. A DJI Osmo Action 6 forward-facing camera is attached to the right shoulder strap. The two cameras are not rigidly connected, so their relative pose must be estimated during processing.</figcaption>
+  <img src="/images/vln/WorldVLN-architecture.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:960/517" alt="Figure 1: WorldVLN overall architecture. The model predicts short-term hidden state transitions from instructions and historical observations, decodes them into waypoint actions, and encodes the real observations back to the autoregressive context after execution." />
+<figcaption>
+Figure 1: WorldVLN architecture. The model predicts short-term latent transitions from the instruction and past observations, decodes them into waypoint actions, and after execution encodes the real observations back into the autoregressive context.
+</figcaption>
 </div>
 
-- **Input devices.** An Insta360 X4 captures a 72 MP panorama about every 11 s. A DJI Osmo Action 6 records forward-facing 1080p video at 30 fps with stabilization disabled, preserving natural motion and 1 kHz IMU data. A UM981 receiver supports Galileo HAS precise point positioning, reaching about 20 cm accuracy after convergence, and outputs a 1 Hz track and 100 Hz IMU.
-- **Design constraints.** One person walks 6–12 hours a day for two weeks without outside support, so the rig must be light, power-efficient, well ventilated, and easy to assemble. The collection occupies 2.7 TB.
-- **Protocol.** Each morning, the cameras record a calibration QR code that refreshes on a phone screen. The code encodes phone time, which is aligned to UTC using the phone's GPS log. During breaks, the devices are powered off and restarted at roughly the same location to preserve route continuity. The collection includes 15 continuous walking days and one recovery day to fill GPS and camera gaps.
+**① World backbone (latent autoregressive video Transformer)**
 
-#### 2.2 Seven-stage processing pipeline
-{: id="22-七阶段处理流水线"}
+- **Input**: the instruction embedding from the text encoder, $e_\ell = \psi(\ell)$, and the latent sequence $z_{\leq t}$ encoded from past real egocentric observations
+- **Processing**: a spatiotemporal autoregressive Transformer predicts multi-scale token blocks from coarse to fine (global low resolution first, then local high resolution) and generates them segment by segment along time
+- **Output**: a short-term latent prediction $$\hat{z}_{t+1:t+K} \sim p_\theta(\cdot \mid e_\ell, z_{\leq t})$$
+- **Motivation**: borrow the temporal priors of video generation models instead of learning from scratch, and convert the generative architecture to causal autoregression so it can run in a closed loop
 
 <div align="center">
-  <img src="/images/si/Journey-pipeline.webp" width="100%" alt="Journey processing pipeline" loading="lazy" decoding="async" />
-<figcaption>Processing pipeline. Raw data from three devices passes through seven stages: raw processing, time synchronization, GNSS processing, registration, anonymization, stabilization, and view-group generation. Outputs include level panoramas, stabilized and unstabilized video, terrain-labeled tracks, 6-DoF poses, and eight-view depth groups.</figcaption>
+  <img src="/images/vln/WorldVLN-backbone-architecture.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1224/897" alt="Figure 6: The backbone architecture of the latent space and time autoregressive world. Input images or historical videos are encoded into known visual pyramids, predicted future target segment pyramids, and multi-scale token blocks aggregated into output latent representations." />
+<figcaption>
+Figure 6: the latent spatiotemporal autoregressive world backbone. Input images or past video are encoded into known visual pyramids; the future target segment's pyramid is predicted, and multi-scale token blocks are aggregated into the output latent representation.
+</figcaption>
 </div>
 
-1. **Raw processing.** Panoramas are stitched into 11,904 × 5,952 equirectangular images. The 1,448 images (3.9%) affected by a loose lens protector are restitched and repaired with masks. Capture times and IMU data are extracted for each panorama, along with video timecodes, camera poses, and fisheye intrinsics.
-2. **Time synchronization.** Morning QR-code calibration gives a global alignment, followed by fine-grained alignment using the shared turns described below. Fine corrections are obtained for 99% of panorama groups and 96% of videos.
-3. **GNSS processing.** Horizontal uncertainty (DRMS) is calculated from the 1σ errors in NMEA GST messages. RTKLIB performs post-processed differential corrections for the recovery day. OpenStreetMap adds three labels to the route: scene type, path type, and paved or unpaved surface.
-4. **Registration.** Poses are unified in a local east-north-up (ENU) frame. IMU gravity levels the panoramas. OKVIS2-X performs visual-inertial odometry for video and incorporates uncertainty-weighted GPS. Dense RoMa v2 matches and MAGSAC identify links between adjacent segments, revisits, and loop closures. Daily pose-graph optimization then reduces median GPS residuals to 0.4–1.1 m. Panoramas are registered to nearby video frames, giving 94.6% of panoramas a complete 6-DoF pose with a median reprojection error of 0.5 px.
-5. **Anonymization.** EgoBlur and SCRFD blur faces, and YOLO11 blurs license plates. Panoramas are split into 20 perspective views for processing, with MobileSAM refining the masks.
-6. **Stabilization.** Gyroflow uses the camera's orientation stream, lens parameters, and rolling-shutter readout time to generate offline pinhole video with a 90.0° × 58.7° field of view. Stabilization rotations update each frame's pose while position remains fixed. Both stabilized and original shaky video are provided.
-7. **View-group generation.** Each leveled panorama is split into eight pinhole views at 1920 × 1080 resolution and a 122° × 91° field of view. Yaw spacing is 45°, with the first view facing the direction of travel. Depth Anything 3 jointly estimates metric depth consistent across views, stored losslessly.
+**② Action decoder**
 
-**Reader challenge 1 — How can shared turns align clocks across devices?**
-
-All three devices are attached to the same person. When the person turns, each device senses the same rotation around the vertical axis. Sliding each device's turn-rate curve along the time axis and finding its best match with the GPS receiver's curve reveals the clock offset. Projecting the gyroscope onto the gravity direction makes the estimate independent of how a device is mounted.
-
-> **Example.** In a 60 s video segment, the forward camera detects turns at 12.30 s and 41.80 s. The GPS receiver records them at 12.42 s and 41.92 s. The method slides the camera curve from −6 s to +6 s in 10 ms steps and calculates Pearson correlation for each offset. The strongest match occurs at +120 ms, then parabolic interpolation refines it to +118 ms. A block is accepted when the absolute correlation exceeds 0.5. Video is divided into 60 s blocks, and the median offset across valid blocks corrects the full recording. At least three valid blocks are required. Panoramas use blocks of 10 images, about 2 minutes. The median deviation from the global correction is 0.5 ms for panoramas and 25 ms for video. The video camera sits on a shoulder strap rather than a rigid mount, so its estimates vary more.
-
-#### 2.3 Dataset statistics
-{: id="23-输出数据统计"}
+- **Input**: the predicted future latents $$\hat{z}_{t+1:t+K}$$ from the world backbone (a compact spatiotemporal representation encoding viewpoint change, spatial structure change, and motion trends)
+- **Processing**: a vision embedding module turns the latents into spatiotemporal tokens; Transformer blocks with factorized spatiotemporal attention follow, temporal attention capturing motion across frames and spatial attention modeling geometry within each frame; an MLP action head regresses the aggregated features to continuous action vectors
+- **Output**: continuous waypoint actions $$a_{t:t+K-1} = D_\phi(\hat{z}_{t+1:t+K})$$, i.e. the drone's relative 3D displacement and yaw change
+- **Motivation**: decoding latents into video frames and then estimating motion would compound errors; inferring actions directly from the latent representation is simpler and more efficient
 
 <div align="center">
-  <img src="/images/si/Journey-statistics.webp" width="100%" alt="Journey dataset statistics" loading="lazy" decoding="async" />
-<figcaption>Dataset statistics. Scene, path, and surface labels show route diversity. GPS uncertainty has two modes, with medians of 22 cm for corrected points and 1.8 m for uncorrected points. Video segments are 2.0 m apart at the median and at most 56 m apart, forming continuous tracks up to 169 km. Median synchronization error is 0.5 ms for panoramas and 25 ms for video.</figcaption>
+  <img src="/images/vln/WorldVLN-action-decoder.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:918/775" alt="Figure 7: Action decoder architecture. The world model output latent representation is converted into spatiotemporal tokens through visual embedding, and the multi-layer decomposition spatiotemporal attention Transformer Block models action-related features, and is finally returned to continuous UAV navigation actions by MLP." />
+<figcaption>
+Figure 7: action decoder architecture. The world model's output latents become spatiotemporal tokens through visual embedding, Transformer blocks with factorized spatiotemporal attention model action-relevant features, and an MLP regresses continuous drone navigation actions.
+</figcaption>
 </div>
 
-- **Scale.** 102.6 hours of video, 37,250 panoramas, and 430.2 km of geolocated imagery.
-- **Diversity.** Cities account for 28.1%, forests 15.1%, fields 13.1%, coasts 11.7%, and beaches 8.2%. About 51% of the route is paved and 29.3% is unpaved.
-- **Continuity.** Adjacent segments nearly touch. 88% are less than 10 m apart, and connections between days are within 8 m, allowing videos to form tracks far longer than any single recording.
+**③ Closed-loop autoregressive updates**
 
-#### 2.4 Application 1 — Geospatially anchored world models (Journey-WorldBench)
-{: id="24-应用一地理锚定的世界模型journey-worldbench"}
+The full inference loop is:
+$$
+(e_\ell, z_0) \to \hat{z}_{1:K} \to a_{0:K-1} \to o_{1:K} \to z_{1:K} \to \hat{z}_{K+1:2K} \to \cdots
+$$
+The key is that after executing actions, the **real observations** are re-encoded and replace the model's predicted latents, $z_{t+1:t+K} = E_\text{vid}(o_{t+1:t+K})$, which stops latent prediction drift from accumulating.
 
-**Task setup.** The benchmark selects 80 clips from three held-out days, with 20 each from fields, beaches, forests, and cities. Given 7.7 s of real video context, the recorded camera trajectory, and panoramas captured during the segment, a model generates 28.8 s of video along the trajectory. Metrics include static-region PSNR (mPSNR), mLPIPS, DreamSim, and camera-pose errors RotErr and TransErr. Depth Anything 3 estimates poses from generated video. SAM 3 masks dynamic objects such as cars, people, and animals because panoramas do not determine their motion.
-
-**Reader challenge 2 — How can sparse panoramas anchor video generation?**
-
-Panoramas arrive only every 9–11 s, like landmark photos along a route. A world model can invent unseen buildings while generating a scene. Panoramas show what the location actually looks like. The authors reproduce the Seoul World Model approach with Cosmos-Predict2.5-2B, calling it **SWM-J**, and provide panoramas in three ways:
-
-```mermaid
-graph TD
-    A["7.7 s real context frames"] --> G["SWM-J (Cosmos-Predict2.5-2B)"]
-    P["Panoramas from the clip"] --> R["Reference views: panoramas split into perspective views"]
-    P --> W["Reprojection: panorama and depth warped to target camera poses"]
-    P --> S["Sink frame: panorama closest to the end of the current block"]
-    T["Recorded camera trajectory"] --> W
-    R --> G
-    W --> G
-    S --> G
-    G --> O["Generate a 77-frame video block"]
-    O -- "History for the next block" --> G
-```
-
-- **Reference views.** Panoramas are split into perspective views and supplied as appearance references.
-- **Reprojection.** Panorama depth warps the panorama to the target camera pose, providing a roughly aligned geometric view.
-- **Sink frame.** Training uses the real frame at the end of a block as a target hint. At test time, no future real frame is available, so the closest panorama to the block's end is used to avoid future-data leakage.
-- Inference generates four autoregressive blocks of 77 frames each. The first follows the real context, and each later block uses the model's previous output as history.
-
-**Why use real video instead of interpolated panorama video?** Street-view datasets often lack video, so the original SWM method interpolates between adjacent panoramas to create pseudo-video for training. Journey contains real video, enabling a controlled comparison that changes only whether the target video is real or interpolated while keeping panoramas the same.
-
-#### 2.5 Application 2 — Long-range SLAM evaluation (Journey-SlamBench)
-{: id="25-应用二长距离-slam-评测journey-slambench"}
-
-- **Terrain subset.** 32 five-minute clips, with eight each from fields, beaches, forests, and cities.
-- **Long-duration subset.** 24 recordings lasting 20–70 minutes, plus three full-day recordings lasting 4.8–8.4 hours and covering 21.9–36.0 km.
-- Seven SLAM/VIO methods are evaluated with fixed inputs, without GNSS, and without tuning for Journey.
-
-**Reader challenge 3 — How do ATE and RPE differ, and why can one stay stable while the other explodes?**
-
-RPE (relative pose error) asks how much a system drifts over each 100 m, like checking whether each step is accurate. ATE (absolute trajectory error) asks how far the full trajectory ends from the true position after alignment to GNSS. Small errors at each step, especially heading errors, accumulate. RPE can therefore remain nearly constant while ATE grows rapidly with distance.
-
-> **Example.** Suppose the system drifts only 1.1% per 100 m, about 1.1 m, matching OKVIS2-X's RPE. After a five-minute walk of roughly 0.3 km, the error remains a few meters, and the paper reports 3.62 m ATE. If every 100 m also adds 0.5° of heading error, after 300 such windows—about 30 km, a full day's distance—the heading has accumulated by more than 100°. The remaining route then points in the wrong direction, and endpoint error can reach kilometers. The paper reports 1,754 m full-day ATE for OKVIS2-X while RPE remains 1.23%. Long Journey routes expose problems that short benchmarks miss.
-
-#### 2.6 Application 3 — Cross-view localization off road (Journey-CVL)
-{: id="26-应用三非道路场景的跨视角定位journey-cvl"}
-
-Cross-view localization takes a ground panorama and an aerial image centered near the camera, in the VIGOR format, and estimates the camera's location in the aerial image, plus heading when it is unknown. The test set contains 9,729 panoramas grouped by scene (city, field, forest, beach) and route type (road, dirt road, off road). Four methods pretrained on VIGOR are evaluated: CCVPE, HC-Net, FG², and Loc². Each is tested zero-shot and after fine-tuning on Journey data from other days.
-
-### 3. Core results / Findings
-{: id="journey-results"}
+**④ Two-stage training framework**
 
 <div align="center">
-  <img src="/images/si/Journey-world-model-results.webp" width="70%" alt="A Journey-trained world model generates video along new real-world routes" loading="lazy" decoding="async" />
-<figcaption>A Journey-trained world model generates video along new real-world routes. Examples show turns and U-turns, a new path away from the recorded route with moving traffic on a bridge, a viewpoint raised by 12 m, and a five-minute generation along a 290 m route.</figcaption>
+  <img src="/images/vln/WorldVLN-training-framework.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1195/728" alt="Figure 2: Two-stage training framework. Stage 1 uses instruction-video pairs to supervise the world backbone and video-trajectory pairs to supervise the action decoder. Stage 2 samples multiple online trajectories, allocates segment-level rewards using trajectory accuracy, task progress and reference policy regularization, and updates WorldVLN through Action-aware GRPO." />
+<figcaption>
+Figure 2: two-stage training. Stage 1 supervises the world backbone with instruction-video pairs and the action decoder with video-trajectory pairs. Stage 2 samples several online trajectories, assigns segment-level rewards from trajectory accuracy, task progress, and reference-policy regularization, and updates WorldVLN with action-aware GRPO.
+</figcaption>
 </div>
 
-**World models**
+**Stage 1: supervised training (aligning the world prior)**
 
-- Zero-shot methods make at most a 0.35 dB mPSNR improvement when given real panoramas, suggesting that current models use real visual anchors only to a limited extent. Point-cloud memory methods have weak camera control and need denser point clouds than sparse panoramas provide.
-- Training on Journey works better. Fine-tuning WorldCrafter reduces translation error by 40%. SWM-J trained for 10k steps reaches 14.94 mPSNR and 0.123 DreamSim, the best overall result.
-- The training-data comparison in Table 4 shows that **paired real panoramas and video** improve mPSNR by 3.4 dB over panoramas paired with interpolated video, and reduce rotation error to about one seventh (0.021 vs. 0.156). Video without panoramas reaches only 13.11 mPSNR. Synthetic CARLA data provides little help for walking scenes. Training with **unstabilized original video** also improves scores on a stabilized test set (14.62 vs. 14.28), showing the value of motion diversity.
-- In a consistency test where a route is walked out and back, every method degrades on the second pass. High initial quality does not guarantee consistent revisits. Journey training narrows the gap, but does not remove it. Quality in five-minute generations stabilizes during the first minute.
+World backbone objective:
+$$
+\mathcal L_\text{wm} = -\sum \log p_\theta(z_{t+1:t+K} \mid e_\ell, z_{\leq t})
+$$
 
-**SLAM**
+Action decoder objective (initialized by distillation from a video-action teacher model):
+$$
+\mathcal L_\text{act} = \sum \lVert D_\phi(E_\text{vid}(o_{t+1:t+K})) - a^*_{t:t+K-1} \rVert
+$$
 
-- Terrain matters. Beaches are hardest because of sand, waves, and strong backlighting. ORB-SLAM3 in VIO mode tracks only 52% of beach routes. DPVO performs best on beaches with 2.20 m ATE, possibly because the ground has fine texture. OKVIS2-X reaches 1.65 m in fields, while feature-based ORB-SLAM3 VO reaches 1.3–3.1 m in cities and tree-lined streets. Inertial methods are more stable across terrain.
-- Over long routes, OKVIS2-X RPE stays nearly constant while ATE grows from 3.62 m after five minutes to 1.75 km over a full day. Loop closure reduces this to 1.50 km. Pure-vision methods degrade more on long routes. AMB3R-SLAM has strong local accuracy, with 1.79% RPE on five-minute clips and below 4% over 70 minutes, but degrades at full-day scale. The authors recommend adding inertial constraints to learned SLAM.
+**Stage 2: action-aware GRPO (aligning action consequences)**
 
-**Cross-view localization**
+For each navigation episode, sample $G$ online trajectories, each with $n$ autoregressive decision segments, and assign segment $j$ the reward:
 
-- Zero-shot errors are several times higher than on city benchmarks. Off-road errors are 2–3.5 times those on roads, and in some cases approach the error from simply guessing the center of the aerial image.
-- Fine-tuning on Journey helps every model, especially off road. For CCVPE with known heading, median error falls from 8.6 m to 3.2 m overall and from 19.9 m to 6.7 m off road. Off-road error remains much higher than road error.
-- Without retraining, combining adjacent panoramas with synchronized camera motion lowers each model's error by up to about one quarter.
+$$
+r^{(i)}_j = \gamma^{j-1}\left(\lambda_\text{traj} r^{(i)}_{\text{traj},j} + \lambda_\text{task} r^{(i)}_{\text{task},j} + \lambda_\text{ref} r^{(i)}_{\text{ref},j}\right)
+$$
+
+- **Trajectory reward** $r_\text{traj}$: local geometric supervision, measuring how close predicted actions are to expert actions
+- **Task reward** $r_\text{task}$: a global endpoint evaluation, measuring the distance between the trajectory's endpoint and the goal
+- **Reference reward** $r_\text{ref}$: KL regularization that keeps the updated policy close to the reference policy (the Stage 1 model), preventing the world prior from degrading
+- **Temporal discount** $\gamma^{j-1}$ ($\gamma=0.9$): earlier decisions get more weight because they affect a longer chain of later actions
+
+The policy is updated with GRPO's clipped objective on normalized advantages.
+
+---
+
+### 3. Results and findings
+{: id="worldvln-3-核心结果发现-3"}
+
+**UAV-Flow-Sim (outdoor)**: WorldVLN reaches 79.12% / 78.02% average SR (fixed / open language templates), **13.51 / 12.24 percentage points** above the strongest baseline, and excels at fine maneuvers such as Approach (97.62%), Land (98.15%), and Move (100%).
+
+**IndoorUAV-VLA (indoor)**: full-set SR reaches **41.76%**, **14.60 percentage points** above the strongest baseline (π0, 27.16%); on the Hard split, SR rises from 7.55% to **41.19%**, showing strong handling of complex multi-step action combinations.
+
+**Ablations**:
+- Versus OpenVLA: with the same number of steps, WorldVLN after Stage 1 already beats OpenVLA-SFT, so the WAM paradigm learns more efficiently
+- Autoregressive vs. full-sequence prediction: autoregression adds 5.7+ points of SR. Visualizing the latent predictions shows full-sequence prediction drifting semantically, while autoregression stays visually and spatially coherent because it keeps folding in real observations.
+- Action-aware GRPO: after Stage 1 saturates, it adds another 10+ points. Trajectory visualizations show the RL model correctly executing geometrically precise maneuvers such as circling.
+
+**Zero-shot real-robot deployment**: trained only on simulation data, WorldVLN follows language instructions indoors and outdoors on a quadcopter with a 250 mm wheelbase. The setup, an onboard Jetson Orin NX plus inference on a remote server, confirms that it can be deployed in practice.
+
+---
 
 ### 4. Limitations
-{: id="journey-limitations"}
+{: id="worldvln-4-局限性-3"}
 
-One person collected the data in a single region and season, during daylight, limiting variation in lighting, weather, and crowds. About half of the route has uncorrected GPS, with 1.8 m median uncertainty, which limits its precision as ground truth for SLAM and localization.
+Current experiments focus on short-range, short-horizon navigation; long-range, multi-stage VLN has not been fully validated. Because the backbone is compute-heavy, real deployment still relies on server-side inference and cannot run fully onboard.
+
+---
+
+## 13. RAC-Nav (2026)
+{: id="rac-nav"}
+———Pedestrians keep moving while the model thinks
+
+📄 **Paper**: [arXiv:2612.28726v1](https://arxiv.org/abs/2612.28726v1) · [Project Page](https://rac-nav.github.io/)
+
+### Key takeaways
+{: id="rac-nav-overview"}
+
+The same policy can have very different safe arrival rates when simulation pauses and when time keeps advancing. RAC-Nav separates route selection from continuous pedestrian avoidance.
+
+---
+
+### 1. Background
+{: id="rac-nav-background"}
+
+As a robot exits into a plaza, pedestrians may cross its path while it waits for a new command. Arrival rates need context from robot-initiated contact and compliance with spatial rules.
+
+---
+
+### 2. Method
+{: id="rac-nav-method"}
+
+<div align="center">
+  <img src="/images/vln/weekly-20261219-rac-nav.webp" width="100%" alt="Figure 1. Crowd navigation and real-time safety control across indoor, outdoor and transitional scenes" loading="lazy" decoding="async" />
+<figcaption>Figure 1. Crowd navigation and real-time safety control across indoor, outdoor and transitional scenes</figcaption>
+</div>
+
+**Paired routes.** Each of 269 routes across 32 scenes has a point goal and a language instruction, each under three crowd loads, giving 1,614 episodes. SafeSR requires arrival without robot-initiated contact. Spatial compliance is measured separately.
+
+**Asynchronous execution.** Up to two waypoints queue behind the active one. The controller requests more using the recent 90th percentile of inference latency. An independent 10 Hz guard uses detections, depth and velocity estimates to screen pedestrian motion 3.5 seconds ahead and can reselect a path or stop.
+
+> A two-second cloud call leaves roughly 20 opportunities to recheck the corridor. The controller can veto unsafe motion before a revised route arrives.
+
+---
+
+### 3. Results
+{: id="rac-nav-results"}
+
+On the paired moderate-crowd subset, frontier models with a local planner average 61.7% VLN arrival and only 12.5% safe arrival.
+
+Pooling both tasks, GPT-6.2 Astra in blocking mode falls from 17.2% SafeSR with pauses to 6.3% in real time. Buffering and predictive guarding reach 32.8% in real time, with 28.1% on VLN alone.
+
+---
+
+### 4. Limitations
+{: id="rac-nav-limitations"}
+
+These figures come from paired simulation runs. Contact attribution, crowd load and clock settings must match before comparing systems with Social-HM3D.
+
+---
 
 # Related work and further reading
 {: id="outdoor-related-readings"}
@@ -1361,4 +1382,5 @@ This collection focuses primarily on outdoor ground robots and includes STEMFly 
 9. **ROAM** (2026). Takahiro Miki et al. *Bridging vision-language reasoning and learned control for legged navigation in the wild*. [arXiv:2611.25215v1](https://arxiv.org/abs/2611.25215v1) · [Science Robotics 2026](https://doi.org/10.1126/scirobotics.aee1549).
 10. **CityLoop** (2026). *CityLoop: Sandbox for Tool-Grounded Urban Navigation*. arXiv: [2612.09755](https://arxiv.org/abs/2612.09755).
 11. **STEMFly** (2026). *STEMFly: Enhancing UAV Vision-Language Navigation via Sensor Grounding, Temporal Diversity and Episodic Memory*. arXiv: [2612.11683](https://arxiv.org/abs/2612.11683).
-12. **Journey** (2026). Nedko Savov, Sombit Dey, Lorenzo Venturoli, Danda Pani Paudel, Xi Wang, Luc Van Gool. *Journey Dataset: Connecting Scenes and Motion Along a 400km Walk*. arXiv: [2612.12714](https://arxiv.org/abs/2612.12714) · [Project Page](https://www.journey.insait.ai).
+12. **WorldVLN** (2026). Autoregressive World Action model for Aerial Vision-Language Navigation. arXiv: [2605.15964](https://arxiv.org/abs/2605.15964)
+13. **RAC-Nav** (2026). Mengyang Li et al. *RAC-Nav: Benchmarking and Improving Social Robot Navigation in Dynamic Human Environments*. [arXiv:2612.28726v1](https://arxiv.org/abs/2612.28726v1)

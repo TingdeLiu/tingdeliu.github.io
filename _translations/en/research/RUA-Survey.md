@@ -5,10 +5,10 @@ translation_id: rua-survey
 permalink: /en/RUA-Survey/
 source_path: _posts/research/2026-12-09-RUA-Survey.md
 source_url: /RUA-Survey/
-source_revision_date: 2026-12-15
-translation_updated: 2026-12-15
+source_revision_date: 2026-12-21
+translation_updated: 2026-12-21
 title: "Robot-Use Agents: A Survey"
-date: 2026-12-15
+date: 2026-12-21
 rua_survey: true
 tags: [Robot-Use-Agent, Agent, Computer-Use, Embodied-AI, Harness-Engineering, Robotics, VLA, Benchmark]
 categories: research
@@ -391,6 +391,8 @@ The studies do not agree everywhere. At least three points deserve attention:
 - **Is experience reuse worth it?** JustRUA finds that experience reuse changes model behavior but is not a free lunch; AMP1, Kinex, and SnowBall report large gains (Chapter 6); and the RoboDojo leaderboard began marking entries with asterisks because task-specific walkthroughs crept into prompts (see [Section 9.2](#leaderboard-integrity)). The line between "reusable experience" and "benchmark-specific cheating" still needs a clearer definition.
 
 # 6. Self-Improvement and Accumulating Experience {#self-improvement}
+
+**Reuse across navigation episodes.** In [Nav-RUA](/en/Agentic-Navigation-Papers/#nav-rua), mapping, recall, search and instruction following share a SQLite atlas via MCP. Retaining maps reduces episodes using frontier exploration from 55 to 15 across 89 return visits. An old photograph still needs checking against the current location of the object.
 
 By November, gains from zero-shot harnesses began to flatten, and attention turned to "letting the agent get better from experience without updating weights". This line also has a computer-use shadow (Agent S's experience retrieval, coding agents' skill libraries); the difference is that robot experience comes from physical interaction, which is costlier and more dependent on the specific situation.
 

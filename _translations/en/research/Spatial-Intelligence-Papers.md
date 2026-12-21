@@ -5,10 +5,10 @@ translation_id: spatial-intelligence-papers
 permalink: /en/Spatial-Intelligence-Papers/
 source_path: _posts/research/2026-11-14-Spatial-Intelligence-Papers.md
 source_url: /Spatial-Intelligence-Papers/
-source_revision_date: 2026-12-16
-translation_updated: 2026-12-18
+source_revision_date: 2026-12-21
+translation_updated: 2026-12-21
 title: "Spatial Intelligence: Paper Readings"
-date: 2026-12-16
+date: 2026-12-21
 tags: [Spatial Intelligence, 3D Vision, 3DGS, 3D-LLM, Spatial Reasoning]
 categories: research
 comments: false
@@ -3229,6 +3229,83 @@ The processed data includes 11,904 × 5,952 panoramas, stabilized and unstabiliz
 - Journey-CVL shows how road-based training can bias localization in natural environments. After fine-tuning on Journey, Loc2 achieves a median position error of 2.4 m on roads and 4.8 m off-road when the camera orientation is known. With unknown orientation, the corresponding errors are 2.8 m and 7.9 m. Camera motion from the synchronized video reduces the error further without retraining.
 
 ---
+
+### Outdoor evaluation details
+{: id="journey-outdoor-evaluation"}
+
+#### Application 1 — Geospatially anchored world models (Journey-WorldBench)
+{: id="outdoor-24-应用一地理锚定的世界模型journey-worldbench"}
+
+**Task setup.** The benchmark selects 80 clips from three held-out days, with 20 each from fields, beaches, forests, and cities. Given 7.7 s of real video context, the recorded camera trajectory, and panoramas captured during the segment, a model generates 28.8 s of video along the trajectory. Metrics include static-region PSNR (mPSNR), mLPIPS, DreamSim, and camera-pose errors RotErr and TransErr. Depth Anything 3 estimates poses from generated video. SAM 3 masks dynamic objects such as cars, people, and animals because panoramas do not determine their motion.
+
+**Reader challenge 2 — How can sparse panoramas anchor video generation?**
+
+Panoramas arrive only every 9–11 s, like landmark photos along a route. A world model can invent unseen buildings while generating a scene. Panoramas show what the location actually looks like. The authors reproduce the Seoul World Model approach with Cosmos-Predict2.5-2B, calling it **SWM-J**, and provide panoramas in three ways:
+
+```mermaid
+graph TD
+    A["7.7 s real context frames"] --> G["SWM-J (Cosmos-Predict2.5-2B)"]
+    P["Panoramas from the clip"] --> R["Reference views: panoramas split into perspective views"]
+    P --> W["Reprojection: panorama and depth warped to target camera poses"]
+    P --> S["Sink frame: panorama closest to the end of the current block"]
+    T["Recorded camera trajectory"] --> W
+    R --> G
+    W --> G
+    S --> G
+    G --> O["Generate a 77-frame video block"]
+    O -- "History for the next block" --> G
+```
+
+- **Reference views.** Panoramas are split into perspective views and supplied as appearance references.
+- **Reprojection.** Panorama depth warps the panorama to the target camera pose, providing a roughly aligned geometric view.
+- **Sink frame.** Training uses the real frame at the end of a block as a target hint. At test time, no future real frame is available, so the closest panorama to the block's end is used to avoid future-data leakage.
+- Inference generates four autoregressive blocks of 77 frames each. The first follows the real context, and each later block uses the model's previous output as history.
+
+**Why use real video instead of interpolated panorama video?** Street-view datasets often lack video, so the original SWM method interpolates between adjacent panoramas to create pseudo-video for training. Journey contains real video, enabling a controlled comparison that changes only whether the target video is real or interpolated while keeping panoramas the same.
+
+#### Application 2 — Long-range SLAM evaluation (Journey-SlamBench)
+{: id="outdoor-25-应用二长距离-slam-评测journey-slambench"}
+
+- **Terrain subset.** 32 five-minute clips, with eight each from fields, beaches, forests, and cities.
+- **Long-duration subset.** 24 recordings lasting 20–70 minutes, plus three full-day recordings lasting 4.8–8.4 hours and covering 21.9–36.0 km.
+- Seven SLAM/VIO methods are evaluated with fixed inputs, without GNSS, and without tuning for Journey.
+
+**Reader challenge 3 — How do ATE and RPE differ, and why can one stay stable while the other explodes?**
+
+RPE (relative pose error) asks how much a system drifts over each 100 m, like checking whether each step is accurate. ATE (absolute trajectory error) asks how far the full trajectory ends from the true position after alignment to GNSS. Small errors at each step, especially heading errors, accumulate. RPE can therefore remain nearly constant while ATE grows rapidly with distance.
+
+> **Example.** Suppose the system drifts only 1.1% per 100 m, about 1.1 m, matching OKVIS2-X's RPE. After a five-minute walk of roughly 0.3 km, the error remains a few meters, and the paper reports 3.62 m ATE. If every 100 m also adds 0.5° of heading error, after 300 such windows—about 30 km, a full day's distance—the heading has accumulated by more than 100°. The remaining route then points in the wrong direction, and endpoint error can reach kilometers. The paper reports 1,754 m full-day ATE for OKVIS2-X while RPE remains 1.23%. Long Journey routes expose problems that short benchmarks miss.
+
+#### Application 3 — Cross-view localization off road (Journey-CVL)
+{: id="outdoor-26-应用三非道路场景的跨视角定位journey-cvl"}
+
+Cross-view localization takes a ground panorama and an aerial image centered near the camera, in the VIGOR format, and estimates the camera's location in the aerial image, plus heading when it is unknown. The test set contains 9,729 panoramas grouped by scene (city, field, forest, beach) and route type (road, dirt road, off road). Four methods pretrained on VIGOR are evaluated: CCVPE, HC-Net, FG², and Loc². Each is tested zero-shot and after fine-tuning on Journey data from other days.
+
+#### Detailed results
+{: id="outdoor-journey-results"}
+
+<div align="center">
+  <img src="/images/si/Journey-world-model-results.webp" width="70%" alt="A Journey-trained world model generates video along new real-world routes" loading="lazy" decoding="async" />
+<figcaption>A Journey-trained world model generates video along new real-world routes. Examples show turns and U-turns, a new path away from the recorded route with moving traffic on a bridge, a viewpoint raised by 12 m, and a five-minute generation along a 290 m route.</figcaption>
+</div>
+
+**World models**
+
+- Zero-shot methods make at most a 0.35 dB mPSNR improvement when given real panoramas, suggesting that current models use real visual anchors only to a limited extent. Point-cloud memory methods have weak camera control and need denser point clouds than sparse panoramas provide.
+- Training on Journey works better. Fine-tuning WorldCrafter reduces translation error by 40%. SWM-J trained for 10k steps reaches 14.94 mPSNR and 0.123 DreamSim, the best overall result.
+- The training-data comparison in Table 4 shows that **paired real panoramas and video** improve mPSNR by 3.4 dB over panoramas paired with interpolated video, and reduce rotation error to about one seventh (0.021 vs. 0.156). Video without panoramas reaches only 13.11 mPSNR. Synthetic CARLA data provides little help for walking scenes. Training with **unstabilized original video** also improves scores on a stabilized test set (14.62 vs. 14.28), showing the value of motion diversity.
+- In a consistency test where a route is walked out and back, every method degrades on the second pass. High initial quality does not guarantee consistent revisits. Journey training narrows the gap, but does not remove it. Quality in five-minute generations stabilizes during the first minute.
+
+**SLAM**
+
+- Terrain matters. Beaches are hardest because of sand, waves, and strong backlighting. ORB-SLAM3 in VIO mode tracks only 52% of beach routes. DPVO performs best on beaches with 2.20 m ATE, possibly because the ground has fine texture. OKVIS2-X reaches 1.65 m in fields, while feature-based ORB-SLAM3 VO reaches 1.3–3.1 m in cities and tree-lined streets. Inertial methods are more stable across terrain.
+- Over long routes, OKVIS2-X RPE stays nearly constant while ATE grows from 3.62 m after five minutes to 1.75 km over a full day. Loop closure reduces this to 1.50 km. Pure-vision methods degrade more on long routes. AMB3R-SLAM has strong local accuracy, with 1.79% RPE on five-minute clips and below 4% over 70 minutes, but degrades at full-day scale. The authors recommend adding inertial constraints to learned SLAM.
+
+**Cross-view localization**
+
+- Zero-shot errors are several times higher than on city benchmarks. Off-road errors are 2–3.5 times those on roads, and in some cases approach the error from simply guessing the center of the aerial image.
+- Fine-tuning on Journey helps every model, especially off road. For CCVPE with known heading, median error falls from 8.6 m to 3.2 m overall and from 19.9 m to 6.7 m off road. Off-road error remains much higher than road error.
+- Without retraining, combining adjacent panoramas with synchronized camera motion lowers each model's error by up to about one quarter.
 
 ### 4. Limitations
 {: id="journey-4-局限性"}

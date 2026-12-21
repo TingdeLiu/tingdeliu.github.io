@@ -34,6 +34,7 @@
   "rows": [
     {"model": "EvoLife (四视角)", "link": "evolife", "api": true, "flag": "100 条子集、特权向导", "year": 2026, "benchmark": "HM3D-v2", "paradigm": "免训练", "base": "GPT-6 Astra (ultra)", "SR": "100", "SPL": "64.3", "code": "–"},
     {"model": "SuperNav-Geo (四视角)", "link": "supernav", "api": true, "flag": "1 m，协议差异", "year": 2026, "benchmark": "HM3D-v2", "paradigm": "免训练", "base": "GPT-5.6 Terra (high)", "SR": "86.50", "SPL": "36.38", "code": "–"},
+    {"model": "ATHENA", "link": "athena", "year": 2026, "paradigm": "免训练", "base": "GPT-6-Astra", "code": "–", "api": true, "flag": "100 条子集", "flag_en": "100-episode subset", "benchmark": "HM3D-v2", "SR": "86.0", "SPL": "42.3"},
     {"model": "SuperNav-Learned (四视角)", "link": "supernav", "api": true, "flag": "1 m，协议差异", "year": 2026, "benchmark": "HM3D-v2", "paradigm": "训练", "base": "GPT-5.6 Terra (high)", "SR": "85.40", "SPL": "13.83", "code": "–"},
     {"model": "Hydra-Nav (单目)", "link": "hydra-nav", "year": 2026, "benchmark": "HM3D-v2", "paradigm": "训练", "base": "Qwen2.5-VL-7B", "SR": "84.8", "SPL": "41.1", "code": "否"},
     {"model": "AECNav (单目)", "link": "aecnav", "year": 2026, "benchmark": "HM3D-v2", "paradigm": "免训练", "base": "DeepSeek-V4-Flash", "SR": "84.7", "SPL": "45.3", "code": "否"},
@@ -59,6 +60,7 @@
     {"model": "Hydra-Nav (单目)", "link": "hydra-nav", "year": 2026, "benchmark": "MP3D", "paradigm": "训练", "base": "Qwen2.5-VL-7B", "SR": "64.0", "SPL": "29.6", "code": "否"},
     {"model": "NavGPT-3 (四视角 · Opus 5)", "link": "navgpt-3", "api": true, "flag": "500 条子集，面向目标停止", "year": 2026, "benchmark": "MP3D", "paradigm": "训练", "base": "Claude Opus 5 + Qwen3-VL-8B", "SR": "59.2", "SPL": "25.2", "code": "https://github.com/metacognitionai/NavGPT-3"},
     {"model": "VLingNav (单目)", "link": "vlingnav", "year": 2026, "benchmark": "MP3D", "paradigm": "训练", "base": "LLaVA-Video-7B", "SR": "58.9", "SPL": "26.5", "code": "否"},
+    {"model": "Nav-RUA", "link": "nav-rua", "year": 2026, "paradigm": "免训练", "base": "DeepSeek-V4.1-Flash", "code": "https://github.com/leilegelei1/nav-rua", "flag": "自选 100 条", "flag_en": "Custom 100 episodes", "benchmark": "MP3D", "SR": "58.0", "SPL": "24.8"},
     {"model": "Qwen-RobotNav (单目)", "link": "qwen-robotnav", "year": 2026, "benchmark": "MP3D", "paradigm": "训练", "base": "Qwen3-VL-4B", "SR": "52.2", "SPL": "16.0", "code": "否"},
     {"model": "AECNav (单目)", "link": "aecnav", "year": 2026, "benchmark": "MP3D", "paradigm": "免训练", "base": "DeepSeek-V4-Flash", "SR": "51.3", "SPL": "25.9", "code": "否"},
     {"model": "SysNav (单目)", "link": "sysnav", "api": true, "year": 2026, "benchmark": "MP3D", "paradigm": "免训练", "base": "Gemini-2.5-Flash", "SR": "50.7", "SPL": "18.1", "code": "https://github.com/zwandering/SysNav"},

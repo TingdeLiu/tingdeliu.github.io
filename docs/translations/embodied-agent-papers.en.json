@@ -1,12 +1,12 @@
 {
   "source": "_posts/research/2026-03-06-Embodied-Agent-Papers.md",
   "translation": "_translations/en/research/Embodied-Agent-Papers.md",
-  "reviewed_on": "2026-11-20",
-  "source_revision_date": "2026-11-07",
+  "reviewed_on": "2026-12-21",
+  "source_revision_date": "2026-12-21",
   "sections": {
-    "metadata": "e187b5ba50913eacd5ee5d1f6c4059c9ee455460388a2b3f573bcbdb084fd977",
+    "metadata": "a6dfabec933746d15a5ce4b5cc458a57f04891e84df4af269c0eb05aabbe1548",
     "introduction": "8c17bc1d22a44c667d3673775811d9cf4f0f4d7c5e66bc908245222485388b05",
-    "具身智能体论文精读": "1764e72fb750d5ed7e9397bfabec1e9d7e0541ab32d0f5f917337b5e5a3bf4d4",
+    "具身智能体论文精读": "417710a39acdb7984ef99c764b8c40990ea8d76c19623003ab258eb5917e2fd0",
     "paper:holoagent-0 / 1. HoloAgent-0 (2026) {#holoagent-0}": "4cc92a362c7b424cc7a5e880c873144a6dd851bdfdd1e523c749b64861e1580c",
     "paper:holoagent-0 / 精华": "baeffd64d95f90fb8d914888810e60f1190f9f00c85dc8d42d3b83021e7f628f",
     "paper:holoagent-0 / 1. 研究背景/问题": "78636fbb3fb4b211a8ff109e039471dc173ca14b79d9e7250308b620b0f56f92",
@@ -200,7 +200,8 @@
     "paper:asena / 2. 主要方法/创新点 {#asena-method}": "1c13440e4bf74103a41628185d7cc3ed65e38849e392941834ddf73a57f08096",
     "paper:asena / 3. 核心结果/发现 {#asena-results}": "fcb5535b13c0b917457be884c562731b5b38402456e632b5803c104cdbc00ad5",
     "paper:asena / 4. 局限性 {#asena-limitations}": "3178f05f1d40fc3ede28041292ba5afa003ccd2bda7d2965e2bfbcb49cdff0d2",
+    "paper:odyssey / 22. ODYSSEY (2025)": "4d6da7e25e81b3705c7b4ca0665d08f373042aa11a36ee1104913c298a040230",
     "参考资料": "9b02b96398a0ecec9519f4402648095347400e58028bcf57f57e2194eee8f5e6",
-    "论文引用": "9a4555fc840e5ffd0fc0e210c7650b77cd5ac10dc5fbbc2b4fef04ba03c6f881"
+    "论文引用": "c6b099c86b4d7567c413047ad5549037f2e726ec0c23183a9a398f92960c9071"
   }
 }

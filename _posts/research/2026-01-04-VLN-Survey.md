@@ -3,7 +3,7 @@ layout: post
 lang: zh-CN
 translation_id: vln-survey
 title: "VLN 综述"
-date: 2026-12-16
+date: 2026-12-21
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: true
@@ -352,6 +352,9 @@ flowchart LR
 
 空间表征回答“环境中的对象和可通行区域是什么关系”，历史记忆回答“过去哪些信息应当影响现在的决策”。二者可以结合在地图中，也可以由几何特征、隐状态、关键帧或检索库共同承担。仅从 RGB 提取三维几何特征，不等于已经建立可供规划器查询的全局地图。
 
+**怎样判断记忆有用？** [Nav-RUA](/Agentic-Navigation-Papers/#nav-rua) 在 89 个已有地图的回合中保留图集，成功次数从 53 增至 56，平均动作数从 289.31 降至 184.30。[LoopNav](/VLN-Papers-Extended/#loopnav) 还区分了重访同一路段和反复改变目标。前者可能是返程必经之路，后者才提示决策不稳定。
+
+
 <div align="center">
   <img loading="lazy" decoding="async" src="/images/vln/HSGM-framework-overview.webp" width="100%" alt="HSGM 分层场景图将语义与几何状态组织为可查询记忆" />
 <figcaption>HSGM 是显式空间状态的一种实现：使用层级语义与几何表示连接场景理解和导航，参见<a href="https://arxiv.org/abs/2606.00095">原论文</a>。</figcaption>
@@ -437,6 +440,9 @@ flowchart LR
 
 本节将 Agent 编排限定为：上层依据任务状态选择和调用感知、记忆、规划或导航能力，并读取执行结果以更新后续决策。它可以调用统一导航策略，也可以接入分层控制系统。评价时应区分“工具本身能做什么”和“上层何时调用工具带来什么收益”。
 
+**一次调用能走多远？** [TERN](/Agentic-Navigation-Papers/#tern) 一次选点后沿仿真导航网格走完一段路。[ATHENA](/Agentic-Navigation-Papers/#athena) 从深度观测建图，让模型选择航点、探索边界或短动作。比较工具时应同时记录地图来源、每回合调用数和路径效率。TERN 在百条子集上加入像素执行后，调用从 17.6 降至 10.1 次，SPL 从 75.5 降至 73.2。
+
+
 | 组织方式 | 代表工作 | 主要接口 | 应单独验证什么 |
 |:---|:---|:---|:---|
 | VLM 与可调用技能协作 | [Open-Nav](/Agentic-Navigation-Papers/#open-nav)、[AgentVLN](/Agentic-Navigation-Papers/#agentvln) | 感知、候选点、规划与局部执行 | 工具选择相对固定流程的收益 |
@@ -506,7 +512,7 @@ sequenceDiagram
 | 训练时的潜空间预测 | 用未来特征监督策略表征，执行时移除预测分支 | [PROSPECT](/VLN-Papers/#prospect) | 在相同部署接口下是否优于无预测监督 |
 | 视觉想象与未来预测辅助决策 | 生成视觉线索，或预测候选动作后果供策略 / 规划器使用 | [VLN-Imagine](/VLN-Papers/#vln-imagine)、[NWM](https://arxiv.org/abs/2412.03572v2) | 额外预测相对同预算直接决策的收益 |
 | 视觉—动作联合生成 | 在共同条件下耦合未来视觉与动作 | [AstraNav-World](/VLN-Papers/#astranav-world) | 一致性与闭环控制是否同时改善 |
-| 从预测状态生成动作 | 预测短时域潜状态，再解码成可执行路点 | [WorldVLN](/VLN-Papers-Extended/#worldvln)（航空 VLN） | 状态误差、执行结果与真实观测校正 |
+| 从预测状态生成动作 | 预测短时域潜状态，再解码成可执行路点 | [WorldVLN](/VLN-Papers-Outdoor/#worldvln)（航空 VLN） | 状态误差、执行结果与真实观测校正 |
 | 联合观测、价值与动作块 | 将未来观测、目标进度和动作放入共享表示 | [NavWAM](/VLN-Papers-Extended/#navwam)（图像目标导航） | 相对预测加外部搜索的控制收益与成本 |
 
 [PROSPECT](https://arxiv.org/html/2603.03739v1)预测下一步语义与空间潜特征，预测分支在推理时移除。因此它属于预测表征学习，不能据此声称运行时会展开候选未来或搜索动作。其“无额外预测开销”只针对被移除的分支，完整系统仍包含感知融合和流式策略计算。
@@ -1743,6 +1749,9 @@ $$
 ## 8.4 安全与部署指标
 
 ### 8.4.1 避障与社交安全
+
+**推理期间行人还在走吗？** [RAC-Nav](/VLN-Papers-Outdoor/#rac-nav) 的阻塞执行实验中，取消推理暂停后两种任务合计的安全到达率从 17.2% 降到 6.3%。SafeSR 排除机器人主动造成的接触。[HeadFreeVLN](/VLN-Papers/#headfreevln) 的真机无碰撞成功率还把人工安全停车计为失败。报告安全指标时应写清时钟、接触归因和干预规则。
+
 
 **户外评测不能只报走了多远。** [DA-Nav 的评测记录](/VLN-Papers-Outdoor/#da-nav-results)区分 CARLA 混合城镇、未见城镇与实机闭环：任务 SR、按偏航事件统计的 CSR、单动作成功率和公里级展示不是同一种证据。跨论文还应记录人工接管、重试、碰撞和网络依赖；没有干预日志，不能把长距离展示解释为无人监督可靠运行。
 

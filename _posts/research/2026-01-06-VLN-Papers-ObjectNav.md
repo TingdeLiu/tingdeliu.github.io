@@ -4,21 +4,21 @@ lang: zh-CN
 translation_id: vln-papers-extended
 permalink: /VLN-Papers-Extended/
 title: "VLN 论文精读：目标导航"
-date: 2026-12-12
+date: 2026-12-21
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: true
 author: Tingde Liu
 toc: true
 toc_expand: 2
-excerpt: "28 篇目标导航及支撑方法精读，覆盖 ObjectNav、图像目标、点目标与多模态目标，提供分任务性能排行榜。"
+excerpt: "22 篇目标导航及支撑方法精读，覆盖 ObjectNav、图像目标、点目标与多模态目标，提供分任务性能排行榜。"
 ---
 
 
 * 目录
 {:toc}
 
-> 本篇收录 28 篇目标导航及支撑研究。目标导航给定物体类别、描述、图像或坐标，要求机器人寻找并到达目标；下文先列目标导航方法，再单列相关策略、世界模型与评测工作。
+> 本篇收录 22 篇目标导航及支撑研究。目标导航给定物体类别、描述、图像或坐标，要求机器人寻找并到达目标；下文先列目标导航方法，再单列相关策略、世界模型与评测工作。
 >
 > 工具调用、主动交互、持久空间记忆与持续决策系统已独立整理为 [Agentic 导航篇](/Agentic-Navigation-Papers/)；指令跟随方法见[指令跟随篇](/VLN-Papers/)。交叉工作的精读按研究重点分篇，目标导航排行榜仍在本页统一维护，并链接至对应论文所在篇目。
 
@@ -48,10 +48,11 @@ excerpt: "28 篇目标导航及支撑方法精读，覆盖 ObjectNav、图像目
 |:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
 | [EvoLife (四视角)](/Agentic-Navigation-Papers/#evolife) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">100 条子集、特权向导</span> | 2026 | HM3D-v2 | 免训练 | GPT-6 Astra (ultra) | 100 | 64.3 | – |
 | [SuperNav-Geo (四视角)](/Agentic-Navigation-Papers/#supernav) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">1 m，协议差异</span> | 2026 | HM3D-v2 | 免训练 | GPT-5.6 Terra (high) | 86.50 | 36.38 | – |
+| [ATHENA](/Agentic-Navigation-Papers/#athena) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">100 条子集</span> | 2026 | HM3D-v2 | 免训练 | GPT-6-Astra | 86.0 | 42.3 | – |
 | [SuperNav-Learned (四视角)](/Agentic-Navigation-Papers/#supernav) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">1 m，协议差异</span> | 2026 | HM3D-v2 | 训练 | GPT-5.6 Terra (high) | 85.40 | 13.83 | – |
 | [Hydra-Nav (单目)](#hydra-nav) | 2026 | HM3D-v2 | 训练 | Qwen2.5-VL-7B | **84.8** | 41.1 | 否 |
 | [AECNav (单目)](#aecnav) | 2026 | HM3D-v2 | 免训练 | DeepSeek-V4-Flash | 84.7 | **45.3** | 否 |
-| [VLingNav (单目)](#vlingnav) | 2026 | HM3D-v2 | 训练 | LLaVA-Video-7B | 83.0 | 40.5 | 否 |
+| [VLingNav (单目)](/VLN-Papers/#vlingnav) | 2026 | HM3D-v2 | 训练 | LLaVA-Video-7B | 83.0 | 40.5 | 否 |
 | [SysNav (单目)](/Agentic-Navigation-Papers/#sysnav) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | HM3D-v2 | 免训练 | Gemini-2.5-Flash | 80.8 | 37.2 | [是](https://github.com/zwandering/SysNav) |
 | [SuperNav-Geo (四视角)](/Agentic-Navigation-Papers/#supernav) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">0.2 m，协议差异</span> | 2026 | HM3D-v2 | 免训练 | GPT-5.6 Terra (high) | 80.30 | 33.38 | – |
 | [Frontier-as-Token (单目)](#frontier-as-token) | 2026 | HM3D-v2 | 免训练 | Qwen3-VL-8B | 79.1 | 40.1 | 否 |
@@ -64,7 +65,7 @@ excerpt: "28 篇目标导航及支撑方法精读，覆盖 ObjectNav、图像目
 | [Qwen-RobotNav (单目)](/VLN-Papers/#qwen-robotnav) | 2026 | HM3D-v2 | 训练 | Qwen3-VL-8B | 71.2 | 33.0 | 否 |
 | [EvoMemNav (单目)](/Agentic-Navigation-Papers/#evomemnav) | 2026 | HM3D-v2 | 免训练 | Qwen-8B | 63.8 | 39.4 | 否 |
 | [3DGSNav (单目)](#nav-3dgs) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | HM3D-v1 | 免训练 | Gemini 3 Pro + GLM-4.5V | **80.0** | **51.8** | 否 |
-| [VLingNav (单目)](#vlingnav) | 2026 | HM3D-v1 | 训练 | LLaVA-Video-7B | 79.1 | 42.9 | 否 |
+| [VLingNav (单目)](/VLN-Papers/#vlingnav) | 2026 | HM3D-v1 | 训练 | LLaVA-Video-7B | 79.1 | 42.9 | 否 |
 | [SysNav (单目)](/Agentic-Navigation-Papers/#sysnav) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | HM3D-v1 | 免训练 | Gemini-2.5-Flash | 63.7 | 30.5 | [是](https://github.com/zwandering/SysNav) |
 | [Frontier-as-Token (单目)](#frontier-as-token) | 2026 | HM3D-v1 | 免训练 | Qwen3-VL-8B | 63.2 | 34.8 | 否 |
 | [EvoMemNav (单目)](/Agentic-Navigation-Papers/#evomemnav) | 2026 | HM3D-v1 | 免训练 | Qwen-8B | 59.2 | 33.6 | 否 |
@@ -72,7 +73,8 @@ excerpt: "28 篇目标导航及支撑方法精读，覆盖 ObjectNav、图像目
 | [PanoNav (全景)](/Agentic-Navigation-Papers/#panonav) <span class="lb-flag">200 条子集</span> | 2025 | HM3D（未注明版本） | 免训练 | Qwen2.5-VL + DeepSeek-V3 | 43.5 | 23.7 | 否 |
 | [Hydra-Nav (单目)](#hydra-nav) | 2026 | MP3D | 训练 | Qwen2.5-VL-7B | **64.0** | **29.6** | 否 |
 | [NavGPT-3 (四视角 · Opus 5)](/Agentic-Navigation-Papers/#navgpt-3) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">500 条子集，面向目标停止</span> | 2026 | MP3D | 训练 | Claude Opus 5 + Qwen3-VL-8B | 59.2 | 25.2 | [是](https://github.com/metacognitionai/NavGPT-3) |
-| [VLingNav (单目)](#vlingnav) | 2026 | MP3D | 训练 | LLaVA-Video-7B | 58.9 | 26.5 | 否 |
+| [VLingNav (单目)](/VLN-Papers/#vlingnav) | 2026 | MP3D | 训练 | LLaVA-Video-7B | 58.9 | 26.5 | 否 |
+| [Nav-RUA](/Agentic-Navigation-Papers/#nav-rua) <span class="lb-flag">自选 100 条</span> | 2026 | MP3D | 免训练 | DeepSeek-V4.1-Flash | 58.0 | 24.8 | [是](https://github.com/leilegelei1/nav-rua) |
 | [Qwen-RobotNav (单目)](/VLN-Papers/#qwen-robotnav) | 2026 | MP3D | 训练 | Qwen3-VL-4B | 52.2 | 16.0 | 否 |
 | [AECNav (单目)](#aecnav) | 2026 | MP3D | 免训练 | DeepSeek-V4-Flash | 51.3 | 25.9 | 否 |
 | [SysNav (单目)](/Agentic-Navigation-Papers/#sysnav) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | MP3D | 免训练 | Gemini-2.5-Flash | 50.7 | 18.1 | [是](https://github.com/zwandering/SysNav) |
@@ -108,6 +110,7 @@ excerpt: "28 篇目标导航及支撑方法精读，覆盖 ObjectNav、图像目
 | [SuperNav-Learned (四视角)](/Agentic-Navigation-Papers/#supernav) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">120 条子集，1 m</span> | 2026 | 训练 | GPT-5.6 Terra (high) | 70.83 | 14.43 | – |
 | [SuperNav-Geo (四视角)](/Agentic-Navigation-Papers/#supernav) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">120 条子集，0.25 m</span> | 2026 | 免训练 | GPT-5.6 Terra (high) | 68.33 | 38.37 | – |
 | [Hydra-Nav (单目)](#hydra-nav) | 2026 | 训练 | Qwen2.5-VL-7B | **66.3** | **37.4** | 否 |
+| [ATHENA](/Agentic-Navigation-Papers/#athena) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">300 条子集</span> | 2026 | 免训练 | GPT-6-Astra | 66.0 | 34.0 | – |
 | [SuperNav-Learned (四视角)](/Agentic-Navigation-Papers/#supernav) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">120 条子集，0.25 m</span> | 2026 | 训练 | GPT-5.6 Terra (high) | 65.00 | 13.55 | – |
 | [HarnessVLN (单目)](/Agentic-Navigation-Papers/#harnessvln) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | 免训练 | GPT-5.6-luna | 59.3 | 36.6 | 否 |
 | [OmniNav (多目)](/VLN-Papers/#omninav) | 2026 | 训练 | Qwen2.5-VL-3B | 59.2 | 33.2 | [是](https://github.com/amap-cvlab/OmniNav) |
@@ -115,7 +118,7 @@ excerpt: "28 篇目标导航及支撑方法精读，覆盖 ObjectNav、图像目
 | [SysNav (单目)](/Agentic-Navigation-Papers/#sysnav) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span><sup>†</sup> | 2026 | 免训练 | Gemini-2.5-Flash | 54.9 | 26.1 | [是](https://github.com/zwandering/SysNav) |
 | [Qwen-RobotNav (单目)](/VLN-Papers/#qwen-robotnav) | 2026 | 训练 | Qwen3-VL-4B | 53.1 | 20.9 | 否 |
 | [Qwen-RobotNav (单目)](/VLN-Papers/#qwen-robotnav) | 2026 | 训练 | Qwen3-VL-8B | 51.2 | 24.0 | 否 |
-| [VLingNav (单目)](#vlingnav) | 2026 | 训练 | LLaVA-Video-7B | 50.1 | 24.6 | 否 |
+| [VLingNav (单目)](/VLN-Papers/#vlingnav) | 2026 | 训练 | LLaVA-Video-7B | 50.1 | 24.6 | 否 |
 | [LightNav-0 (单目)](/VLN-Papers/#lightnav-0) | 2026 | 训练 | Qwen3-VL-4B | 47.0 | 24.2 | [是](https://github.com/lightorigins/LightNav-0) |
 | [AstraNav-World (多目)](/VLN-Papers/#astranav-world)<sup>†</sup> | 2025 | 训练 | Qwen2.5-VL-3B | 45.7 | 28.7 | [是](https://github.com/amap-cvlab/AstraNav-World) |
 | [NavFoM (多目)](/VLN-Papers/#navfom) | 2025 | 训练 | Qwen2-7B | 45.2 | 31.9 | 否 |
@@ -140,8 +143,9 @@ SuperNav-1.5 使用 120 条 val-unseen 子集，要求显式 STOP 且到目标�
 
 | 模型 | 年份 | 基准 | 范式 | 基模 | SR ↑ | SPL ↑ | 开源 |
 |:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
+| [ATHENA](/Agentic-Navigation-Papers/#athena) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">300 条子集</span> | 2026 | HM3D-IIN | 免训练 | GPT-6-Astra | 86.3 | 43.7 | – |
 | [GaussNav (单目)](#gaussnav) | 2025 | HM3D-IIN | 训练 | – | **72.5** | **57.8** | [是](https://github.com/XiaohanLei/GaussNav) |
-| [VLingNav (单目)](#vlingnav) | 2026 | HM3D-IIN | 训练 | LLaVA-Video-7B | 60.8 | 37.4 | 否 |
+| [VLingNav (单目)](/VLN-Papers/#vlingnav) | 2026 | HM3D-IIN | 训练 | LLaVA-Video-7B | 60.8 | 37.4 | 否 |
 | [WAM-Nav (单目)](#wam-nav) | 2026 | Clutter/Intern (Image-Goal) | 训练 | – | **50.2** | **48.2** | 否 |
 | [NavDP (单目)](#navdp) | 2025 | Clutter/Intern (Image-Goal) | 训练 | – | 43.4 | 41.4 | [是](https://github.com/InternRobotics/NavDP) |
 
@@ -175,6 +179,8 @@ SuperNav-1.5 使用 120 条 val-unseen 子集，要求显式 STOP 且到目标�
 | 模型 | 年份 | 基准 | 范式 | 基模 | SR ↑ | SPL ↑ | 开源 |
 |:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
 | [EvoLife (四视角)](/Agentic-Navigation-Papers/#evolife) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">50 条序列、特权向导</span> | 2026 | GOAT-Bench | 免训练 | GPT-6 Astra (ultra) | 99.3 | 81.9 | – |
+| [LoopNav](#loopnav) <span class="lb-flag">论文评测划分</span> | 2026 | GOAT-Bench | 免训练 | Qwen3-8B | 83.0 | 45.7 | – |
+| [ATHENA](/Agentic-Navigation-Papers/#athena) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">278 个子任务</span> | 2026 | GOAT-Bench | 免训练 | GPT-6-Astra | 73.0 | 54.4 | – |
 | [HSGNav (单目)](/Agentic-Navigation-Papers/#hsgnav) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | GOAT-Bench | 免训练 | GPT-4o | **71.2** | **50.3** | 否 |
 | [GSMem (单目)](/Agentic-Navigation-Papers/#gsmem) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2025 | GOAT-Bench | 免训练 | GPT-4o | 67.2 | 46.9 | 否 |
 | [EvoMemNav (单目)](/Agentic-Navigation-Papers/#evomemnav) | 2026 | GOAT-Bench | 免训练 | Qwen-8B | 59.6 | 38.9 | 否 |
@@ -221,7 +227,7 @@ Habitat 3.0 中按语言描述持续跟随一名移动的行人；STT 只有目�
 | [ABot-N1 (三视角)](/VLN-Papers/#abot-n1) | 2026 | 单目标 STT | 训练 | Qwen-3.5-4B + 2B | 90.1 | 89.8 | 4.27 | 否 |
 | [ReferTrack (单目)](https://arxiv.org/abs/2607.20061) | 2026 | 单目标 STT | 训练 | – | 89.4 | **92.5** | 1.6 | [是](https://github.com/MedlarTea/referTrack) |
 | [NavFoM (四视角)](/VLN-Papers/#navfom) | 2025 | 单目标 STT | 训练 | Qwen2-7B | 88.4 | 80.7 | – | 否 |
-| [VLingNav (单目)](#vlingnav) | 2026 | 单目标 STT | 训练 | LLaVA-Video-7B | 88.4 | 81.2 | 2.07 | 否 |
+| [VLingNav (单目)](/VLN-Papers/#vlingnav) | 2026 | 单目标 STT | 训练 | LLaVA-Video-7B | 88.4 | 81.2 | 2.07 | 否 |
 | [ABot-N0 (多目)](https://arxiv.org/abs/2602.11598) | 2026 | 单目标 STT | 训练 | – | 86.9 | 87.6 | 8.54 | – |
 | [TrackVLA++ (单目)](https://arxiv.org/abs/2510.07134) | 2025 | 单目标 STT | 训练 | – | 86.0 | 81.0 | 2.10 | – |
 | [TrackVLA (单目)](https://arxiv.org/abs/2505.23189) | 2025 | 单目标 STT | 训练 | – | 85.1 | 78.6 | 1.65 | – |
@@ -237,7 +243,7 @@ Habitat 3.0 中按语言描述持续跟随一名移动的行人；STT 只有目�
 | [CoMaTrack (多目)](https://arxiv.org/abs/2603.22846) | 2026 | 干扰 DT | 训练 | – | 74.2 | 80.5 | **2.1** | – |
 | [TrackVLA++ (四视角)](https://arxiv.org/abs/2510.07134) | 2025 | 干扰 DT | 训练 | – | 74.0 | 73.7 | 3.51 | – |
 | [ReferTrack (单目)](https://arxiv.org/abs/2607.20061) | 2026 | 干扰 DT | 训练 | – | 73.3 | 81.8 | 7.6 | [是](https://github.com/MedlarTea/referTrack) |
-| [VLingNav (单目)](#vlingnav) | 2026 | 干扰 DT | 训练 | LLaVA-Video-7B | 67.6 | 73.5 | 5.51 | 否 |
+| [VLingNav (单目)](/VLN-Papers/#vlingnav) | 2026 | 干扰 DT | 训练 | LLaVA-Video-7B | 67.6 | 73.5 | 5.51 | 否 |
 | [ABot-N1 (三视角)](/VLN-Papers/#abot-n1) | 2026 | 干扰 DT | 训练 | Qwen-3.5-4B + 2B | 67.4 | **84.4** | 17.9 | 否 |
 | [ABot-N0 (多目)](https://arxiv.org/abs/2602.11598) | 2026 | 干扰 DT | 训练 | – | 66.7 | 75.4 | 11.6 | – |
 | [TrackVLA++ (单目)](https://arxiv.org/abs/2510.07134) | 2025 | 干扰 DT | 训练 | – | 66.5 | 68.8 | 4.71 | – |
@@ -294,6 +300,8 @@ Habitat 3.0 里最多 6 名行人在场景中走动，机器人只用深度图�
 
 # 目标导航论文精读
 {: id="goal-navigation-readings"}
+
+**延伸阅读** <span id="navcon"></span><span id="精华"></span><span id="1-研究背景问题"></span><span id="2-主要方法创新点"></span><span id="-整体框架概述"></span><span id="-逐模块讲解"></span><span id="-训练目标与分类器"></span><span id="3-核心结果发现"></span><span id="4-局限性"></span>[NAVCON](/VLN-Papers/#navcon) · <span id="condvln"></span><span id="精华-6"></span><span id="1-研究背景问题-6"></span><span id="2-主要方法创新点-6"></span><span id="模块一多源环境统一与分层-3d-场景图构建scene-hierarchy--spatial-semantic-graph"></span><span id="模块二程序化条件指令合成与对象采样programmatic-conditional-instruction-synthesis"></span><span id="模块三复杂度分类与-vln-ce-仿真适配complexity-taxonomy--episode-realization"></span><span id="模块四条件推理诊断指标bsa--csr"></span><span id="模块五神经符号-oracle-诊断探针neurosymbolic-branch-selection-oracle-model"></span><span id="3-核心结果发现-6"></span><span id="4-局限性-6"></span>[CONDVLN](/VLN-Papers/#condvln) · <span id="fantasyvln"></span>[FantasyVLN](/VLN-Papers/#fantasyvln) · <span id="lookstep"></span><span id="精华-13"></span><span id="1-研究背景问题-13"></span><span id="2-主要方法创新点-13"></span><span id="-整体框架概述-5"></span><span id="-逐模块讲解-5"></span><span id="-读者视角单步推理与记忆流转自制流程图卡点降维装置-b"></span><span id="-机制对比lookstep-vs-主流连续环境-vln-方案卡点降维装置-c"></span><span id="-训练与推理细节"></span><span id="3-核心结果发现-13"></span><span id="4-局限性-13"></span>[LookStep](/VLN-Papers/#lookstep) · <span id="vlingnav"></span>[VLingNav](/VLN-Papers/#vlingnav) · <span id="worldvln"></span><span id="精华-3"></span><span id="1-研究背景问题-3"></span><span id="2-主要方法创新点-3"></span><span id="3-核心结果发现-3"></span><span id="4-局限性-3"></span>[WorldVLN](/VLN-Papers-Outdoor/#worldvln) · <span id="qwen-drive"></span><span id="精华-10"></span><span id="1-研究背景问题-10"></span><span id="2-主要方法创新点-10"></span><span id="21-整体框架概述"></span><span id="22-外挂双流-bev-感知探针与自制架构解析"></span><span id="23-基于流匹配flow-matching的规划专家"></span><span id="24-连续流匹配的策略梯度强化学习flow-matching-rl"></span><span id="25-四阶段递进式训练配方"></span><span id="qwen-drive-3-核心结果发现-10"></span><span id="31-3d-感知性能探测"></span><span id="32-通用视觉理解零遗忘与驾驶场景问答登顶"></span><span id="33-运动规划全场景领先开环伪闭环与仿真闭环"></span><span id="qwen-drive-4-局限性-10"></span>[Qwen-Drive](/VLA-Papers/#qwen-drive)
 
 ## 1. VLFM (2023)
 {: id="vlfm"}
@@ -1737,110 +1745,212 @@ $$\mathcal L(\theta) = -\mathbb E\left[ \sum_{\ell=1}^{H} \log \pi_\theta\left( 
 只做 2D 平面规划并假设相机高度恒定；动作是离散的，定位误差被建模为每步独立扰动，而非沿轨迹累积的真实里程计漂移；任务是纯几何的 PointGoal，尚未接入语义或语言特征。此外，方法需要事先有一次覆盖场景的探索轨迹，且与 OctoMap + A* 的鲁棒性对比只用了单一噪声水平。
 
 ---
+## 14. Frontier-as-Token (2026)
+{: id="frontier-as-token"}
+———给每个前沿一个持久编号，让 VLM 比较候选；停止靠多帧证据累积，误检处设"隔离区"
 
-# 相关策略、世界模型与评测
-{: id="supporting-navigation-research"}
+📄 **Paper**: [arXiv:2611.40343](https://arxiv.org/abs/2611.40343) · 🏛️ **IROS 2026**
 
-## 14. NAVCON (2024)
-{: id="navcon"}
-——— 认知启发与语言落地的首个大规模 Vision-Language Navigation 概念数据集
-
-📄 **Paper**: [arXiv:2412.13026](https://arxiv.org/abs/2412.13026)
+---
 
 ### 精华
-{: id="精华"}
+{: id="精华-34"}
 
-1. 提出了首个基于认知科学与语言学理论的视觉语言导航（VLN）概念数据集 NAVCON，包含对 R2R 和 RxR 约 30,000 条指令的 23.6 万个高层导航概念标注。
-2. 定义了四种核心导航概念：定位自身（SIT）、移动路径（MOVE）、改变方向（CD）和改变区域（CR），构成了完备的导航语言原语。
-3. 利用 RxR 的时间戳信息，通过 Habitat 模拟器实现了 270 万帧图像/视频片段与导航概念词组的跨模态时间对齐。
-4. 基于该语料库微调的轻量级序列标注模型 NCC，达到了 96.53% 的概念和文本跨度预测准确率，展现出极强的泛化与落地潜力。
-5. 这一工作为打破 VLN 端到端黑盒设计提供了结构化的语义解析工具，有助于提高跨模态对齐的可解释性与实时运行效率。
+1. 别把候选压成标量分数再取 argmax：把所有前沿连同地图、图像、属性表一起交给 VLM，让它在候选之间直接比较，空间关系才不会丢。
+2. 候选要有持久身份：地图更新时前沿会合并、分裂、消失，给它们稳定编号，VLM 才能把"上次去过 ② 没收获"这类历史接到当前决策上。
+3. 停止是一个序贯决策：把检测置信度、深度一致性和 VLM 核验转成对数似然逐步累加，超过阈值才停，比单帧阈值更不容易被反光、相似物骗到。
+4. 被否定的目标要在空间信念里留下痕迹：在误检位置叠加负能量场，再次经过时自动压低信念，比手写"逃离"规则更能防止反复回到同一个假目标。
+5. 结构化的决策接口比换更大的模型更关键：只用开源 Qwen3-VL-8B，HM3D-v2 上就超过了此前的前沿 + VLM 方法。
 
 ---
 
 ### 1. 研究背景/问题
-{: id="1-研究背景问题"}
+{: id="1-研究背景问题-33"}
 
-传统的视觉语言导航（VLN）模型多采用黑盒端到端架构，存在视觉与文本 token 对齐不平衡、缺乏可解释性等问题。此外，现有的句法解析方法过于依赖外部嘈杂的依存句法分析器，导致在下游机器人导航任务中泛化性能差、可解释性低。因此，如何定义完备的导航概念并实现低成本、高精度的细粒度文本-视频对齐，是实现可信、透明且高效的具身智能体导航的关键瓶颈。
+零样本 ObjectNav 要求机器人在陌生室内环境中只凭 RGB-D 找到指定类别的物体并及时停下，难点在"下一步去哪"和"什么时候停"两个决策。VLFM、ApexNav 等前沿 + VLM 方法把每个前沿压成一个标量分数再贪心选择，丢掉了候选之间的连通性、房间布局等关系；ESC、SG-Nav、CogNav 把地图转成文字给 LLM 推理，又牺牲了几何精度。停止环节普遍依赖单帧置信度阈值，开放词汇检测器对反光表面、相似物体的误检会导致过早停止，或在同一个假目标附近反复打转形成死锁。
 
 ---
 
 ### 2. 主要方法/创新点
-{: id="2-主要方法创新点"}
-
-NAVCON 提出了一套完整的视觉-语言导航概念自动化构建与标注流水线，实现了自然语言指令到核心导航概念（标签 + 文本跨度）以及视频片段的端到端对齐。
+{: id="2-主要方法创新点-31"}
 
 <div align="center">
-  <img src="/images/vln/NAVCON-pipeline.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1262/299" />
-<figcaption>NAVCON 导航概念和视频剪辑生成的处理步骤总览</figcaption>
+  <img src="/images/vln/Frontier-as-Token-architecture.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1421/986" />
+<figcaption>FaT 闭环架构：左侧把前沿表示为持久 token 并打包成 Set-of-Marks 输入；中间由事件触发 Qwen3-VL-8B 做候选比较，置信度不足时退回几何 UCB；右侧用序贯信念决定停止，被否定的假设触发信念重塑</figcaption>
 </div>
 
-#### ① 整体框架概述
-{: id="-整体框架概述"}
-整个构建框架由**导航概念定义**、**语言概念提取与人工评估**以及**视频剪辑对齐与时序窗口微调**三个核心阶段组成。它通过自然语言处理管线提取指令中的动作谓词及修饰词组，并与 Habitat 模拟器导出的智能体第一视角视频流进行多模态时序关联。
+**整体框架**
 
-#### ② 逐模块讲解
-{: id="-逐模块讲解"}
-- **导航概念定义模块**：
-  - **输入**：无标注的导航指令文本。
-  - **处理**：基于动物与人类大脑空间建图的认知科学研究（如海马区位置细胞、边缘系统头部方向细胞、内嗅皮层边界细胞和自主运动系统），系统定义了四种核心导航概念：
-    - **定位自身（Situate Yourself, SIT）**：标识当前所处的位置与环境特征（如 "standing in front of that pillar"）。
-    - **移动路径（Move along a Path, MOVE）**：表示沿特定物理通道的位移（如 "step into this area with a large pool"）。
-    - **改变方向（Change Direction, CD）**：描述朝向的转动（如 "turn around from the bench"）。
-    - **改变区域（Change Region, CR）**：刻画越过物理边界进入新空间的动作（如 "enter the room that is in front of you"）。
-  - **输出**：导航概念的分类体系。
-  - **设计动机**：提供符合认知科学、且覆盖主流 VLN 指令所需的完备导航语言原语。
+FaT 是一个"探索—承诺"闭环，由四部分组成：持久前沿 token（让候选有稳定身份）、Set-of-Marks 结构化候选推理（决定去哪个前沿）、空间与语义记忆（为推理提供历史）、基于 Bayesian SPRT 的序贯停止与实例级隔离（决定何时停、怎样不再被同一误检骗到）。每一步先检查停止信念，没达到阈值才进入探索。全流程没有训练环节，感知用 YOLOE 开放词汇检测器，推理用开源的 Qwen3-VL-8B。
 
-- **语言概念提取管线**：
-  - **输入**：来自 R2R 和 RxR 数据集的 30,815 条训练指令。
-  - **处理**：利用 Stanza constituency parser 等 NLP 工具进行分词、词干化、词性标注与句法分析。首先检索出 348 个候选根动词，通过人工筛选保留 81 个无歧义映射到上述四大概念的导航根动词；然后提取这 81 个根动词的所有句法子节点，形成代表导航概念的完整谓词短语。
-  - **输出**：236,316 个自动生成的“银标（silver）”导航概念短语标注（包含概念类别与对应的文本跨度）。
-  - **设计动机**：降低人工标注的成本，同时利用 constituency trees 保证提取出的概念词组的句法完整性（包含修饰语和地标名词）。
+**模块一：持久前沿 token**
 
-- **视频剪辑对齐与微调模块**：
-  - **输入**：带有单词级时间戳的 RxR 导航指令、 Matterport 3D 场景以及智能体运动轨迹姿态（pose traces）。
-  - **处理**：利用 Habitat 模拟器以 10 倍下采样率渲染智能体视角图像（320x240 像素），提取了 760 万帧图像。通过 RxR 词级时间戳，将提取的语言概念短语在时序上投影到对应的智能体运动视频剪辑中。针对 RxR 部分单词时间戳不准导致动作未开始或已结束的对齐偏移问题，引入了时序窗口微调策略：将每个剪辑的提取时间窗口向后延伸视频总长度的 5%。
-  - **输出**：270 万帧已实现概念-视频对齐的图像数据，覆盖 19,074 条指令。
-  - **设计动机**：解决跨模态细粒度对齐的时间错位问题，提供大规模的高质量视频-语言导航原语对齐数据。
+- **输入**：每步从 5 cm/格的占据图中提取的前沿（自由区与未知区的交界连通块），以及上一步的 token 集合。
+- **处理**：FrontierTracker 按空间最近邻把新前沿匹配到已有 token；匹配上就沿用编号，否则新建编号；地图里不再存在的前沿删除对应 token。每个 token 记录几何距离、语义先验、记忆信号和被选历史。
+- **输出**：当前 token 集合 $\mathcal T_t$，作为下游 VLM 推理的候选接口。
+- **设计动机**：没有持久编号时，VLM 每一步都把前沿当作新对象，无法把当前观测与过去的决策联系起来，导致重复探索。
 
 <div align="center">
-  <img src="/images/vln/NAVCON-concept-clip-alignment.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1174/931" />
-<figcaption>NAVCON 概念与视频剪辑对齐示例（时间从左至右推移）</figcaption>
+  <img src="/images/vln/Frontier-as-Token-persistent-tokens.webp" width="80%" loading="lazy" decoding="async" style="aspect-ratio:697/462" />
+<figcaption>持久前沿 token：t=40 时 ① 消失、③ 新增，② 保持同一编号；t=85 时 ② 消失、④⑤ 新增，VLM 因此能追踪同一个前沿的历史</figcaption>
 </div>
 
-#### ③ 训练目标与分类器
-{: id="-训练目标与分类器"}
-基于生成的银标数据集，论文训练了一个**导航概念分类器 (Navigation Concept Classifier, NCC)**。模型基于轻量级的 `distilbert-base-uncased`，在输入端接收分词后的指令，在输出端使用 BIO 格式进行 Token 级别分类（共 5 类：SIT、MOVE、CD、CR 的 B/I 标记，以及 O 外部词）。训练采用标准的交叉熵损失函数进行序列标注：
-$$\mathcal{L} = -\sum_{i=1}^{N} \sum_{j=1}^{C} y_{i,j} \log p_{i,j}$$
-其中 $N$ 为序列长度，$C$ 为分类类别数（$C=9$，包括 B- 和 I- 标记及 O），$y_{i,j}$ 为真实标签，$p_{i,j}$ 为预测概率。
+**模块二：Set-of-Marks 结构化候选推理**
+
+- **输入**：token 集合与当前观测。
+- **处理**：组装一个 Set-of-Marks（SoM，即在图上打编号标记、让 VLM 按编号作答的提示方式）包，包含三部分：(i) 标注了检测框的第一人称 RGB；(ii) 画出带编号前沿 token 的鸟瞰占据图；(iii) 每个 token 一行的属性表（语义分数、距离、防回环分数、共现分数等）。Qwen3-VL-8B 在所有候选间做比较并输出所选 token 与置信度。VLM 只在离散事件触发时调用（平均每回合约 52 次），并且异步运行，推理期间机器人继续局部探索。
+- **输出**：选中的前沿 $f^*$；置信度低于阈值或 VLM 不可用时，退回几何 UCB 策略：
+
+$$f^* = \arg\max_{f_i \in F_t} \left[ \bar s_i + \beta \sqrt{\frac{\ln t}{n_i + 1}} \right]$$
+
+其中 $\bar s_i$ 是前沿 $f_i$ 的平均语义分数，$n_i$ 是它被选过的次数，$t$ 是当前决策步，$\beta = 1.4$ 控制探索奖励。
+- **设计动机**：标量打分看不到"② 的方向连着厨房、① 是死胡同"这类关系；纯文字描述又丢几何。SoM 把图像、地图和表格同时摆出来，几何和语义都保留。
+
+<div align="center">
+  <img src="/images/vln/Frontier-as-Token-som-bundle.webp" width="80%" loading="lazy" decoding="async" style="aspect-ratio:697/501" />
+<figcaption>SoM 输入包：第一人称 RGB 的检测框、鸟瞰图上的编号前沿与属性表一起送入 Qwen3-VL-8B，模型据此选择 ②（台面 → 厨房方向）</figcaption>
+</div>
+
+> **举个例子**：找"冰箱"时有三个前沿。标量打分下，① 语义分最高（0.82，前方有椅子），会被直接选中。SoM 表格里 VLM 还能看到 ② 的方向有台面和橱柜、距离 5.8 m、共现分 0.60，鸟瞰图上它通往一片开阔区域，于是选择 ②——台面和橱柜是冰箱的强共现线索，这种跨候选的比较在单独打分时做不到。
+
+**模块三：空间与语义记忆**
+
+SpatialMemoryBank 索引访问过的位姿，对已探索区域产生排斥信号、对未访问区域产生吸引信号；用滑动窗口检测短期轨迹回环，发现后在局部注入排斥信号打破死锁。SemanticMemoryBank 把观测嵌入存入 FAISS 索引，检索结果注入 VLM 提示，让它记得之前看到过的场景。
+
+**模块四：序贯停止（Bayesian SPRT）与实例级隔离**
+
+停止不再看单帧，而是维护一个累积的对数几率信念 $\Lambda_t$（序贯概率比检验 SPRT 的思路：证据一点点加，够了才下结论）：
+
+$$\Lambda_t = \max\left(0,\ \Lambda_{t-1} + \lambda_{det}(z_t) + \lambda_{geo}(d_t) + \lambda_{vlm}(v_t) + \lambda_{qua}(p_t)\right)$$
+
+- $z_t$ 是检测证据（置信度、检测框），$d_t$ 是深度一致的距离信息，$v_t$ 是 VLM 对目标裁剪图的核验信号，各自转换成对数似然增量；
+- $\lambda_{qua}(p_t) \le 0$ 是来自已否定假设的负修正；
+- $\Lambda_t \ge \Lambda_{commit}$ 时执行 STOP；预期的共现物体没有出现时，阈值会自适应上调。
+
+当某个位于 3D 位置 $A_k$ 的目标假设被否定时，在它的鸟瞰投影 $A_k^{bev}$ 处叠加一个负高斯能量场：
+
+$$E_k(p) = -\gamma \exp\left( -\frac{\lVert p - A_k^{bev} \rVert^2}{2 \sigma_q^2} \right), \quad \lambda_{qua}(p_t) = \sum_{k \in Q_t} E_k(p_t)$$
+
+$\gamma$ 控制压制强度，$\sigma_q$ 控制隔离范围，$Q_t$ 是至今被否定的目标锚点集合。
+
+```mermaid
+graph TD
+    A["当前帧: 检测到疑似目标"] --> B["检测证据 + 深度一致性 + VLM 核验"]
+    B --> C["累加到信念 Lambda"]
+    D["该位置是否在隔离区?"] -- "是: 加负修正" --> C
+    C --> E{"Lambda 是否超过阈值?"}
+    E -- "是" --> F["STOP"]
+    E -- "否" --> G["继续探索前沿"]
+    B -- "核验否定该目标" --> H["在该位置叠加负能量场"]
+    H --> D
+```
+
+- **设计动机**：单帧阈值面对"像电视的反光面"这类持续存在的歧义，要么一眼就停，要么被否定后绕一圈又回来再触发。SPRT 让停止依赖多帧证据，隔离场则让同一个假目标在信念层面被持续压低，并自然把探索引向其他前沿 token，不需要手写恢复动作。
 
 ---
 
 ### 3. 核心结果/发现
-{: id="3-核心结果发现"}
+{: id="3-核心结果发现-32"}
 
-- **数据集特征**：NAVCON 概念分布中，MOVE（移动路径）占比最大，达 42%；SIT（定位自身）占 28%；CD（改变方向）占 22%；CR（改变区域）占 9%。
+**评测设置**：HM3D-v1（6 类、20 个验证场景、2000 条回合）、HM3D-v2（6 类、36 个验证场景、1000 条回合）、MP3D（21 类、11 个验证场景、2195 条回合）；HM3D 在目标 1.0 m 内停止算成功，MP3D 为 0.2 m，步数上限 500；全部结果确定性运行（seed=0，temperature=0）。
 
-<div align="center">
-  <img src="/images/vln/NAVCON-concept-distribution.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1277/650" />
-<figcaption>NAVCON 数据集中导航概念的分布统计情况</figcaption>
-</div>
+**与零样本 ObjectNav 方法比较**
 
-- **标注质量评估**：人工评估表明，银标概念分类正确率达 95.82%，对应的文本跨度覆盖正确率达 95.49%，漏检率低于 4%。在引入时序窗口延伸 5% 后，视频剪辑的精确对齐率从 73.63% 大幅提升至 88.62%。
-- **NCC 分类器表现**：NCC 分类器在 unseen 测试集上表现极佳，实现概念类别与文本跨度 100% 完美匹配（Exact Match）的比例高达 96.53%。
-- **LLM 少样本泛化能力**：使用 GPT-4o 进行 3-shot 上下文学习（In-Context Learning）进行概念提取，在 unseen 数据上实现了 82.12% 的 Exact Match，说明该导航概念对 LLM 具有高度的可学习性与泛化性。
+| 方法 | HM3D-v1 SR | HM3D-v1 SPL | HM3D-v2 SR | HM3D-v2 SPL | MP3D SR | MP3D SPL |
+|---|---|---|---|---|---|---|
+| ESC | 39.2 | 22.3 | — | — | 28.7 | 14.2 |
+| L3MVN | 50.4 | 23.1 | 36.3 | 15.7 | 34.9 | 14.5 |
+| VLFM | 52.5 | 30.4 | 63.6 | 32.5 | 36.4 | 17.5 |
+| SG-Nav | 54.0 | 24.9 | 49.6 | 25.5 | 40.2 | 16.0 |
+| ApexNav | 59.6 | 33.0 | 76.2 | 38.0 | 39.2 | 17.8 |
+| WMNav | 58.1 | 31.2 | — | — | **45.4** | 17.2 |
+| **FaT** | **63.2** | **34.8** | **79.1** | **40.1** | 41.8 | **19.6** |
+
+（原文 SPL 以小数报告，如 0.348，此处统一换算为百分数。）
+
+- HM3D 两个版本的 SR 和 SPL 均为表中最高，HM3D-v2 比 ApexNav 高 2.9 个点 SR。
+- MP3D 上 SR 41.8 低于 WMNav 的 45.4，只有 SPL 最高。
+
+**消融（HM3D-v1）**
+
+| 变体 | SR | SPL | DtG↓ | SoftSPL |
+|---|---|---|---|---|
+| 仅 UCB 几何策略 | 42.7 | 21.9 | 3.21 | 25.1 |
+| 去掉语义先验 | 50.4 | 26.1 | 2.85 | 29.8 |
+| 去掉记忆 | 54.2 | 28.9 | 2.63 | 32.3 |
+| 去掉 VLM 前沿推理 | 49.3 | 25.6 | 2.91 | 28.7 |
+| 单帧停止（去掉 SPRT 与隔离） | 58.4 | 31.2 | 2.34 | 35.4 |
+| **完整 FaT** | **63.2** | **34.8** | **2.07** | **38.9** |
+
+- VLM 结构化前沿推理贡献最大（去掉后 SR 掉 13.9 个点），其次是语义先验（12.8）和记忆（9.0）；序贯停止与隔离贡献 4.8 个点。
+- **开销**：每回合约 52 次 VLM 调用，A100 上单回合 231 s，仅 UCB 基线为 148 s；VLM 异步运行，YOLOE 每帧不到 60 ms。
+- **失败模式**：开阔户型里前沿数量激增，长程优先级难定，出现之字形往返、SPL 下降；沙发与床这类外观相近的类别仍会偶发错停；结构复杂或被遮挡的目标可能走到跟前却在步数用完前积累不够证据。
 
 ---
 
 ### 4. 局限性
-{: id="4-局限性"}
+{: id="4-局限性-32"}
 
-1. **解析器依赖性**：对语言概念的提取极度依赖 Stanza constituency parser 的句法解析准确率，句法树错误会直接导致概念跨度提取不完整。
-2. **多模态对齐误差**：视频-文本对齐质量受限于原始 RxR 数据集 word-timestamp 标注的准确性，尽管采用了窗口延展，仍有约 11% 的视频片段对齐不完整。
+依赖开放词汇检测器提供语义线索，检测器嵌入空间里表示较弱的类别证据不足；开阔户型下前沿给出的几何信号少，路径效率下降。没有真机实验，代码写明"将会发布"但尚未给出链接。
 
 ---
 
-## 15. LoGoPlanner (2025)
+## 15. LoopNav (2026)
+{: id="loopnav"}
+———把刚才的决定写进地图，减少来回折返
+
+📄 **Paper**: [arXiv:2612.28129v1](https://arxiv.org/abs/2612.28129v1)
+
+### 精华
+{: id="精华-36"}
+
+机器人可以记得每个物体的位置，却忘了自己刚放弃过哪个目标。LoopNav 同时记录空间证据和近期选择，使下一次决策能识别重复切换。
+
+---
+
+### 1. 研究背景/问题
+{: id="1-研究背景问题-35"}
+
+找杯子时，一张旧照片指向厨房，走廊尽头还有一间没看过的房间。两种选择都合理，反复更换目的地却可能耗尽步数。
+
+---
+
+### 2. 主要方法/创新点
+{: id="2-主要方法创新点-33"}
+
+<div align="center">
+  <img src="/images/vln/LoopNav-framework.webp" width="100%" alt="图 2　观测一致性检查、全局俯视地图与动作历史共同约束下一次选择" loading="lazy" decoding="async" />
+<figcaption>图 2　观测一致性检查、全局俯视地图与动作历史共同约束下一次选择</figcaption>
+</div>
+
+**形成候选。** 系统按语义、外观和空间位置核对检测结果，把可信物体与快照关联。几何地图提供可通行区域及探索边界。Qwen3-8B 在同一张俯视图上比较已知物体和未知区域。
+
+**识别震荡。** 公式 12 和 13 分别统计近期在记忆与探索之间切换的次数，以及隔一步又选回旧目标的次数。几何规划器执行选定路线，随后把新观测和动作写回记忆。
+
+> 连选厨房、走廊、厨房，会触发一次目标往返。返程经过同一条走廊但始终朝同一目标移动，只是重访位置。论文把这两种现象分开统计。
+
+---
+
+### 3. 核心结果/发现
+{: id="3-核心结果发现-34"}
+
+表 1 的 OGN、OVON 和 GOAT-Bench 成功率分别为 75.3%、72.1% 和 83.0%。震荡占失败回合的 7.8%，分母只包含失败案例。真机共成功 63/75 次。
+
+表 3 在 282 个 HM3D 回合中移除几何地图，SR 从 83.0% 降至 59.2%，SPL 却从 45.7 升到 48.3。单看路径效率会漏掉大量未完成的目标。
+
+---
+
+### 4. 局限性
+{: id="4-局限性-34"}
+
+失败原因经过阈值筛查和人工复核。仿真每次高层决策平均约 4.29 秒，动态环境还需要更快的局部控制。
+
+---
+
+# 相关策略、世界模型与评测
+{: id="supporting-navigation-research"}
+
+## 16. LoGoPlanner (2025)
 {: id="logoplanner"}
 ——定位接地的端到端导航策略：把度量尺度的视觉几何"植入"规划
 
@@ -1907,7 +2017,7 @@ LoGoPlanner 在一个统一网络里端到端协同三大部分：**(A) 度量�
 
 ---
 
-## 16. Skill-Nav (2025)
+## 17. Skill-Nav (2025)
 {: id="skill-nav"}
 ———Enhanced Navigation with Versatile Quadrupedal Locomotion via Waypoint Interface
 
@@ -1989,114 +2099,6 @@ Omni-traverse 任务中各方法的位置访问热图：本方法（Ours）覆�
 {: id="4-局限性-1"}
 
 高层规划器（尤其是 LLM）可能生成位于间隙中央或箱体边缘等异常 waypoint，低层控制器难以从这类极端位置恢复；未来工作将设计边缘无碰撞低层控制器，并探索运动与导航的端到端统一策略。
-
-## 17. FantasyVLN (2026)
-{: id="fantasyvln"}
-———统一多模态Chain-of-Thought推理用于视觉-语言导航
-
-📄 **Paper**: [arXiv:2601.13976](https://arxiv.org/abs/2601.13976)
-
-**精华**
-这篇论文展示了如何通过统一框架整合文本、视觉和多模态CoT推理模式,值得借鉴的点包括:(1) 训练时使用CoT监督、推理时直接预测的隐式推理范式,避免了显式CoT的token膨胀问题;(2) 使用预训练VAR模型将想象的视觉观测压缩到紧凑潜在空间,大幅降低序列长度;(3) 通过跨模态对齐约束统一不同推理模式,学习模态不变的推理表示;(4) 门控机制实现单一模型灵活切换多种推理模式。这种设计在保持推理能力的同时实现了实时导航,为具身智能任务提供了实用的解决方案。
-
-**研究背景/问题**
-现有VLN方法面临关键挑战:纯文本CoT缺乏空间理解且容易过拟合稀疏标注;多模态CoT通过生成想象的视觉观测引入严重的token膨胀,导致推理延迟增加数个数量级,无法实现实时导航。这在长时域、多阶段导航场景中尤为突出。
-
-<div align="center">
-  <img src="/images/vln/FantasyVLN-overview.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1118/629" />
-<figcaption>
-FantasyVLN系统概览:整合文本和视觉CoT推理模式,联合建模语义规划和空间理解
-</figcaption>
-</div>
-
-**主要方法/创新点**
-
-FantasyVLN提出了统一的隐式推理框架,核心创新包括:
-
-**1. Compact Visual CoT (CompV-CoT)**
-- 使用预训练的Visual AutoRegressor (VAR)模型将想象的视觉观测编码到紧凑潜在空间
-- VAR采用next-scale预测范式,256×256图像仅需30个视觉token即可精确重建,压缩比达1/2185
-- 训练时VLM直接生成VAR潜在表示,推理时无需显式VAR解码,大幅提升效率
-
-**2. 统一多模态CoT (UM-CoT)框架**
-- 通过二元门控信号 gT 和 gV 控制文本和视觉推理的激活
-- 四种推理模式:(a) Non-CoT (gT=0, gV=0) 直接预测动作;(b) T-CoT (gT=1, gV=0) 生成文本推理步骤;(c) V-CoT (gT=0, gV=1) 生成压缩视觉想象;(d) MM-CoT (gT=1, gV=1) 联合生成文本-视觉推理
-- 单一模型共享参数,通过数据混合实现端到端联合训练
-
-<div align="center">
-  <img src="/images/vln/FantasyVLN-architecture.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1118/678" />
-<figcaption>
-统一多模态CoT推理框架:支持四种推理模式,训练时使用CoT监督,推理时直接动作预测
-</figcaption>
-</div>
-
-**3. 跨模态对齐约束 (Cross-Mode Alignment)**
-- 将Non-CoT模式的动作预测作为软监督信号,对齐所有CoT变体的动作输出
-- 交替优化Non-CoT目标和跨模态对齐的联合目标,嵌入多样化推理模式到统一潜在策略
-- 防止不同推理模式间的冲突,学习一致的模态不变表示
-
-**4. 隐式推理机制**
-- 训练时:联合学习文本、视觉和多模态CoT模式
-- 推理时:采用Non-CoT模式直接指令到动作映射,无需生成显式CoT序列
-- 借鉴Aux-Think的"train-with-CoT, infer-without-CoT"范式,模型隐式保留推理感知表示
-
-**训练细节**
-- 基础模型:Qwen2.5-VL (7B参数)
-- 数据:LH-VLN训练集18,554个导航轨迹切片(每5步一个切片)
-- T-CoT标注:使用Qwen-VL-Max生成,包含语义规划、视觉描述、动作规划和视觉想象四部分
-- 优化:LoRA微调,AdamW优化器,学习率1e-4,64×H20 GPUs,DeepSpeed ZeRO-2
-
-<div align="center">
-  <img src="/images/vln/FantasyVLN-VAR-scale-comparison.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1078/677" />
-<figcaption>
-不同VAR scale对ISR性能的影响:scale 4达到最佳平衡
-</figcaption>
-</div>
-
-<div align="center">
-  <img src="/images/vln/FantasyVLN-VAR-reconstruction.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1118/387" />
-<figcaption>
-VAR模型在不同scale下的图像重建质量对比:scale越高,重建质量越好,但token数量也越多
-</figcaption>
-</div>
-
-**核心结果/发现**
-
-**导航精度 (LH-VLN benchmark)**
-- SR (成功率): 2.44% (所有基线中最佳)
-- ISR (独立成功率): 11.01% (显著优于所有方法)
-- CSR (条件成功率): 9.64%
-- CGT (加权CSR): 8.99%
-- 显著超越次优方法Aux-Think (仅T-CoT): SR提升3.75×,ISR提升3.5×
-
-**推理效率**
-- APS (每秒动作数): 1.03,与WorldVLA (1.02)和Aux-Think (0.97)相当
-- 比显式CoT方法CoT-VLA (0.19 APS)快5.4×,推理延迟降低一个数量级
-- 隐式推理每次预测仅解码单个token,而显式CoT需生成3k-5k个token
-
-**训练效率**
-- FantasyVLN在few thousand迭代内快速收敛,token预测准确率达到1.0
-- WorldVLA (像素级V-CoT)需10k+迭代才能达到0.5准确率,且训练不稳定
-- CompV-CoT通过潜在空间推理提供更强梯度信号和更稳定的学习动态
-
-<div align="center">
-  <img src="/images/vln/FantasyVLN-training-efficiency.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1081/814" />
-<figcaption>
-FantasyVLN与WorldVLA的训练效率对比:CompV-CoT快速收敛,像素级V-CoT训练缓慢且不稳定
-</figcaption>
-</div>
-
-**消融实验**
-- 各推理模式贡献:结合任何CoT模式与Non-CoT都能提升性能,四模式联合训练效果最佳
-- VAR scale选择:scale 4最优(ISR 7.41%),更小scale信息不足,更大scale冗余
-- 跨模态对齐:关键组件,移除后SR从2.44%降至0,ISR从11.01%降至2.39%
-- 显式vs隐式推理:隐式推理在多模态设置下表现最佳(MM-CoT隐式:SR 2.44 vs 显式0.98)
-
-**局限性**
-该方法在LH-VLN这种小规模数据集(18k轨迹切片)上训练,显式CoT容易过拟合并产生累积误差;在更大规模数据集上的表现有待验证。此外,绝对成功率仍较低(SR 2.44%),表明长时域多阶段导航仍是极具挑战性的任务。
-
-
----
 
 ## 18. SparseVideoNav (2026)
 {: id="sparsevideonav"}
@@ -2295,601 +2297,7 @@ $$
 
 ---
 
-## 19. WorldVLN (2026)
-{: id="worldvln"}
-———Autoregressive World Action Model for Aerial Vision-Language Navigation
-
-📄 **Paper**: [arXiv:2605.15964](https://arxiv.org/abs/2605.15964)
-
----
-
-### 精华
-{: id="精华-3"}
-
-WorldVLN 将航空 VLN 重新定义为"预测驱动的世界-动作"问题：Agent 不直接从观测映射到动作，而是先在隐空间预测世界状态演化，再从预测的隐表示解码出可执行路径点。其核心启发是：**空间导航本质上是预期性的**，如同人脑预测移动后的状态变化。将视频生成模型的时序先验迁移至导航，并通过 Action-aware GRPO 强化学习直接优化动作后果而非视觉合成质量，这两个设计使 WAM 范式在有限训练步数下超越 VLA 基线 12+ 个百分点。闭环自回归更新（用真实观测替换模型生成的隐状态）解决了长程隐预测的漂移问题。零样本迁移到真实无人机验证了隐式预测架构的潜在泛化能力。
-
----
-
-### 1. 研究背景/问题
-{: id="1-研究背景问题-3"}
-
-现有 VLA 模型将 VLN 视为从指令和观测到动作的条件映射，虽具备语义理解能力，但缺乏对"Agent 自身动作如何改变世界状态"的显式时序因果建模，导致在空间推理和几何精度上存在明显短板。视频生成模型虽拥有强大的时空先验，但其生成目标（视觉真实性）与 VLN 目标（动作导向的状态预测）之间存在结构性错配：大多数视频骨干以双向方式生成整段视频，而 VLN 需要因果性的"观测—行动—更新"闭环；此外，生成模型的隐表示未被优化为可动作解码的形式。
-
----
-
-### 2. 主要方法/创新点
-{: id="2-主要方法创新点-3"}
-
-**整体框架：** WorldVLN 由三大模块构成——（1）潜空间时空自回归 Transformer（世界骨干）负责预测短时域世界状态转变；（2）动作解码器（Action Decoder）将隐状态转变解码为可执行路径点；（3）两阶段训练框架，先通过监督学习对齐视频先验与导航动态，再通过 Action-aware GRPO 强化学习优化动作后果。
-
-<div align="center">
-  <img src="/images/vln/WorldVLN-architecture.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:960/517" />
-<figcaption>图1：WorldVLN 整体架构。模型从指令和历史观测预测短时域隐状态转变，解码为路径点动作，执行后将真实观测编码回自回归上下文。</figcaption>
-</div>
-
-**① 世界骨干（Latent Autoregressive Video Transformer）**
-
-- **输入**：文本编码器输出指令嵌入 $e_\ell = \psi(\ell)$，以及历史真实自中心观测编码后的隐状态序列 $z_{\leq t}$
-- **处理**：时空自回归 Transformer 按从粗到细的尺度预测多尺度 token 块（先全局低分辨率，再局部高分辨率），并沿时间维度按片段顺序自回归生成
-- **输出**：短时域隐状态预测 $$\hat{z}_{t+1:t+K} \sim p_\theta(\cdot \mid e_\ell, z_{\leq t})$$
-- **设计动机**：借用视频生成模型的时序先验而非从头学习，同时将生成架构改造为因果自回归以支持闭环
-
-<div align="center">
-  <img src="/images/vln/WorldVLN-backbone-architecture.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1224/897" />
-<figcaption>图6：潜空间时空自回归世界骨干架构。输入图像或历史视频被编码为已知视觉金字塔条件，预测未来目标片段金字塔，多尺度 token 块聚合为输出隐表示。</figcaption>
-</div>
-
-**② 动作解码器（Action Decoder）**
-
-- **输入**：世界骨干输出的未来隐表示 $$\hat{z}_{t+1:t+K}$$（紧凑时空表示，编码了视角变化、空间结构变化和运动趋势）
-- **处理**：Vision Embedding 模块将隐表示转换为时空嵌入 token；多层 Transformer Block 采用分解时空注意力——时间注意力捕捉跨帧运动演化，空间注意力建模每帧内的几何结构；MLP 动作头将聚合特征回归到连续动作向量
-- **输出**：连续路径点动作 $$a_{t:t+K-1} = D_\phi(\hat{z}_{t+1:t+K})$$，对应 UAV 的相对 3D 位移和偏航角变化
-- **设计动机**：避免将隐状态解码为视频帧再估计运动（有误差累积），直接从隐表示推理动作更简洁高效
-
-<div align="center">
-  <img src="/images/vln/WorldVLN-action-decoder.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:918/775" />
-<figcaption>图7：动作解码器架构。世界模型输出隐表示经视觉嵌入转换为时空 token，多层分解时空注意力 Transformer Block 建模动作相关特征，最终由 MLP 回归为连续 UAV 导航动作。</figcaption>
-</div>
-
-**③ 闭环自回归更新**
-
-完整推理循环为：
-$$
-(e_\ell, z_0) \to \hat{z}_{1:K} \to a_{0:K-1} \to o_{1:K} \to z_{1:K} \to \hat{z}_{K+1:2K} \to \cdots
-$$
-关键在于执行动作后，将**真实观测**重新编码 $z_{t+1:t+K} = E_\text{vid}(o_{t+1:t+K})$ 替换模型预测的隐状态，防止隐预测漂移积累。
-
-**④ 两阶段训练框架**
-
-<div align="center">
-  <img src="/images/vln/WorldVLN-training-framework.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1195/728" />
-<figcaption>图2：两阶段训练框架。Stage 1 用指令-视频对监督世界骨干，用视频-轨迹对监督动作解码器。Stage 2 采样多条在线轨迹，用轨迹精度、任务进度和参考策略正则化分配 Segment 级奖励，通过 Action-aware GRPO 更新 WorldVLN。</figcaption>
-</div>
-
-**Stage 1 — 监督训练（世界先验对齐）**
-
-世界骨干目标：
-$$
-\mathcal L_\text{wm} = -\sum \log p_\theta(z_{t+1:t+K} \mid e_\ell, z_{\leq t})
-$$
-
-动作解码器目标（通过视频-动作教师模型蒸馏初始化）：
-$$
-\mathcal L_\text{act} = \sum \lVert D_\phi(E_\text{vid}(o_{t+1:t+K})) - a^*_{t:t+K-1} \rVert
-$$
-
-**Stage 2 — Action-aware GRPO（动作后果对齐）**
-
-对每条导航案例采样 $G$ 条在线轨迹，每条包含 $n$ 个自回归决策段，对第 $j$ 段分配奖励：
-
-$$
-r^{(i)}_j = \gamma^{j-1}\left(\lambda_\text{traj} r^{(i)}_{\text{traj},j} + \lambda_\text{task} r^{(i)}_{\text{task},j} + \lambda_\text{ref} r^{(i)}_{\text{ref},j}\right)
-$$
-
-- **轨迹奖励** $r_\text{traj}$：局部几何监督，衡量预测动作与专家动作的接近程度
-- **任务奖励** $r_\text{task}$：全局终点评估，衡量轨迹终点与目标的距离
-- **参考奖励** $r_\text{ref}$：KL 正则化，保持更新策略与参考策略（Stage 1 产物）的一致性，防止世界先验退化
-- **时序衰减** $\gamma^{j-1}$（$\gamma=0.9$）：早期决策权重更大，因其影响后续更长的动作链
-
-优势归一化后以 GRPO 截断目标更新策略。
-
----
-
-### 3. 核心结果/发现
-{: id="3-核心结果发现-3"}
-
-**UAV-Flow-Sim（室外）**：WorldVLN 达到 79.12% / 78.02% 平均 SR（固定/开放语言模板），分别比最强基线提升 **13.51 / 12.24 个百分点**。在 Approach（97.62%）、Land（98.15%）、Move（100%）等精细动作上表现尤为突出。
-
-**IndoorUAV-VLA（室内）**：Full-set SR 达 **41.76%**，比最强基线（π0，27.16%）提升 **14.60 个百分点**；Hard 难度下 SR 从 7.55% 提升至 **41.19%**，显示对复杂多步动作组合的强适应能力。
-
-**消融分析**：
-- 与 OpenVLA 对比：相同步数下，Stage 1 后的 WorldVLN 已超越 OpenVLA-SFT，表明 WAM 范式学习效率更高
-- 自回归 vs 全序列预测：自回归提升 SR 5.7+ 个百分点，隐预测可视化显示全序列预测存在语义漂移，而自回归因持续融合真实观测保持了连贯的视觉空间表示
-- Action-aware GRPO：在 Stage 1 接近饱和后额外提升 10+ 个百分点，轨迹可视化显示 RL 后模型能正确执行"环绕"等几何精确动作
-
-**零样本真实机器部署**：在仅用仿真数据训练的情况下，WorldVLN 在 250 mm 轴距四旋翼无人机上实现室内和室外的语言指令跟随，机载 Jetson Orin NX + 远程服务器推理架构验证了实际可部署性。
-
----
-
-### 4. 局限性
-{: id="4-局限性-3"}
-
-当前实验主要针对短程低时域导航，长距离多阶段 VLN 尚未充分验证；受骨干计算量限制，真实部署仍依赖服务器端推理，无法完全机载运行。
-
----
-
-## 20. CONDVLN (2026)
-{: id="condvln"}
-———首个基于分层3D场景图的视觉语言导航条件分支诊断基准与神经符号探针
-
-📄 **Paper**: [arXiv:2608.17318](https://arxiv.org/abs/2608.17318)
-
-### 精华
-{: id="精华-6"}
-1. **研究痛点**：传统视觉语言导航（VLN）评测高度依赖“固定目标点的线性路径跟随”，无法评估现实中极其普遍的条件分支决策（如“若厨房有花则去客厅，否则去卧室”），导致感知、空间定位与符号逻辑推理的失败原因相互混淆。
-2. **核心构建**：提出首个基于分层 3D 场景图的程序化条件基准 **CONDVLN**，跨 AI2-THOR、Matterport3D、Gibson 和 ReplicaCAD 四大环境生成了超 11,500 条真值可验证、复杂度可控（逻辑深度 $d$ 与分支链长 $\ell$）的条件导航任务。
-3. **诊断指标**：设计分支选择准确率（BSA）与条件成功率（CSR），克服了传统成功率（SR）对“走错分支但误打误撞到达某处”无法甄别的盲区，支持对中间子目标完成度的细粒度归因。
-4. **评测发现**：SOTA 视觉语言模型（如 NaVid、NaVILA）在条件分支任务中几乎崩溃（CSR 接近 0%），而具显式推理结构的 Open-Nav 与 VLN-Zero 表现更佳，表明端到端黑盒训练在结构化条件决策上存在严重缺陷。
-5. **解耦探针**：提出神经符号 Oracle 诊断探针，将条件判定与底层动作执行解耦，在复杂嵌套与长分支链场景下带来高达 2 倍的性能提升，为神经符号与具身导航的结合指明了方向。
-
----
-
-### 1. 研究背景/问题
-{: id="1-研究背景问题-6"}
-现有的具身视觉语言导航基准（如 R2R、RxR 等）主要关注智能体能否根据指令到达单一且固定的目标位置。然而，在真实的家庭与物理环境中，人类的导航指令往往强依赖于环境状态的动态观测（例如：“如果餐桌上有咖啡杯，就走到洗碗机旁的吧台凳；否则走到浴室水槽下方的照明灯处”）。现有评测不仅缺乏对条件分支结构的显式控制，也无法厘清智能体在失败时究竟是卡在视觉感知、目标定位、空间运动还是高层逻辑决策上。
-
----
-
-### 2. 主要方法/创新点
-{: id="2-主要方法创新点-6"}
-
-<div align="center">
-  <img src="/images/vln/CONDVLN-overview.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1107/712" />
-<figcaption>CONDVLN 基准总体架构与流程：从多源环境构建分层 3D 场景图，程序化生成多级嵌套与链式条件指令，并基于分支选择准确率（BSA）和条件成功率（CSR）实现全自动诊断评估。</figcaption>
-</div>
-
-CONDVLN 框架由**分层 3D 场景图构建**、**程序化条件指令合成**、**VLN-CE 兼容仿真适配**、**细粒度诊断指标（BSA/CSR）**以及**神经符号 Oracle 诊断探针**五大核心模块组成，整体实现了逻辑复杂度可控、真值可溯源的端到端评估闭环。
-
-#### 模块一：多源环境统一与分层 3D 场景图构建（Scene Hierarchy & Spatial-Semantic Graph）
-{: id="模块一多源环境统一与分层-3d-场景图构建scene-hierarchy--spatial-semantic-graph"}
-- **输入**：来自 AI2-THOR、ReplicaCAD（合成仿真数据）以及 Matterport3D、Gibson（真实物理扫描数据）的异构几何与语义标注。
-- **处理**：
-  1. **统一房间层级抽象**：将不同数据源统一解析为以房间为顶层、包含物体实例集合的符号化层级结构。每个物体 $o_i$ 记录语义标签 $\ell_i$ 与 3D 中心坐标 $c_i = (x_i, y_i, z_i)$，并优先提取 3D 轴对齐包围盒（AABB），缺失时以包围球半径作为几何兜底。
-  2. **回退几何距离计算**：计算同房间内物体对 $(o_i, o_j)$ 的空间位移 $\delta_{i \to j} = c_j - c_i$，并按优先级回退选择距离度量：
-     $$d_{ij}^{\text{used}} \in \{ d_{ij}^{\text{AABB}}, d_{ij}^{\text{sphere}}, d_{ij}^{\text{center}} \}$$
-     其中 AABB 表面距离 $d_{ij}^{\text{AABB}} = \sqrt{\Delta_x^2 + \Delta_y^2 + \Delta_z^2}$ 能精确捕捉物体的表面外轮廓，包围球表面距离 $d_{ij}^{\text{sphere}} = \max(0, \lVert \delta_{i \to j} \rVert_2 - (r_i + r_j))$ 作为平滑近似，中心点欧氏距离 $d_{ij}^{\text{center}} = \lVert \delta_{i \to j} \rVert_2$ 作为最终兜底。
-  3. **规范方位与语义谓词生成**：将水平方位角离散化为 8 个罗盘扇区（东、东北、北等），俯仰角离散化为 3 个垂直区间（上、平级、下），组合生成三维相对方位谓词；同时基于硬阈值生成贴近自然语言的语义空间谓词（如 `near`、`far from`、`higher than`、`lower than`、`above`、`below`）。
-- **输出**：带可追溯几何属性（包含中心距、AABB 距离、方位扇区等）的有向空间语义场景图。
-- **设计动机**：消除各模拟器之间坐标系与标注粒度的壁垒，为后续逻辑生成提供唯一、可精确判真伪的客观物理事实底座。
-
-#### 模块二：程序化条件指令合成与对象采样（Programmatic Conditional Instruction Synthesis）
-{: id="模块二程序化条件指令合成与对象采样programmatic-conditional-instruction-synthesis"}
-- **输入**：已构建的 3D 场景图与其空间谓词。
-- **处理**：
-  1. **正负条件采样机制**：从场景图中采样有效实体作为真实分支的参考物体；同时从该场景其他房间中采样存在、但当前参考房间中缺失的物体类别，构造具有明确客观真伪的负分支条件（False Branch）。
-  2. **同名物体空间消歧**：当房间内存在多个同类物体（如多盏台灯）时，自动引入场景图关系谓词限定（如“床边的台灯”）实现唯一指向，无法消除歧义的样本直接滤除。
-  3. **逻辑模板实例化**：将场景图谓词映射进 `IF [condition] THEN [action] ELSE [action]` 的基础骨架中，并支持多层级嵌套与多分支串联。
-- **输出**：自然语言条件指令文本及其对应的先验真值分支、目标点与子目标序列。
-- **设计动机**：确保每条指令在 3D 空间中都有明确无误的真值，使评测系统完全掌握地面真值（Ground Truth）决策路径。
-
-#### 模块三：复杂度分类与 VLN-CE 仿真适配（Complexity Taxonomy & Episode Realization）
-{: id="模块三复杂度分类与-vln-ce-仿真适配complexity-taxonomy--episode-realization"}
-为了系统化诊断不同维度的推理瓶颈，CONDVLN 沿**逻辑深度（Depth $d$）**和**分支链长（Chain Length $\ell$）**两个正交维度定义了 6 种指令复杂度层级：
-
-| 复杂度类别 | 逻辑深度 $d$ | 分支链长 $\ell$ | 逻辑结构形式 | 典型示例 |
-|---|---|---|---|---|
-| **Simple** | 1 | 1 | 单层 IF-ELSE | 若厨房有花则去客厅，否则去卧室 |
-| **Nested** | 2 | 1 | IF 内部嵌套 IF | 若厨房有花，（若花在桌上则去客厅，否则去阳台）；否则去卧室 |
-| **Deep Nested** | 3 | 1 | 三级深度嵌套 | 多层条件逐级判定深入 |
-| **Chain** | 1 | 2 | IF / ELSE IF / ELSE | 若厨房有花去客厅，否则若有咖啡机去书房，否则去卧室 |
-| **Long Chain** | 1 | 3 | 多分支串联链 | 3 个以上顺序排他条件分支 |
-| **Nested Chain** | 2 | 2 | 嵌套 + 链式组合 | 复合高层复杂决策 |
-
-> **降维装置：条件指令的状态机流转**
->
-> ```mermaid
-> graph TD
->     Start["起始观测"] --> Q1{"条件 A: 厨房是否有花?"}
->     Q1 -- "True (分支1)" --> Q2{"条件 B (深度 d=2): 花是否在桌上?"}
->     Q1 -- "False (分支2)" --> Q3{"条件 C (链长 l=2): 是否有咖啡机?"}
->     Q2 -- "True" --> T1["目标1: 客厅沙发"]
->     Q2 -- "False" --> T2["目标2: 阳台花架"]
->     Q3 -- "True" --> T3["目标3: 书房书桌"]
->     Q3 -- "False" --> T4["目标4: 卧室床头"]
-> ```
-
-所有任务均被转换为标准 VLN-CE / Habitat-Sim 的 JSON 格式，包含起点坐标、朝向、真值测地线最短路径（Geodesic Shortest Path）与多阶段子目标航点，现有模型无需改造仿真环境即可直接评测。
-
-#### 模块四：条件推理诊断指标（BSA & CSR）
-{: id="模块四条件推理诊断指标bsa--csr"}
-传统的成功率（SR）只在乎最终停靠点是否接近目标，无法辨别智能体是“正确理解了条件并前往目标”还是“由于感知漂移误打误撞停在了某个目标附近”。为此，CONDVLN 提出了两个专用诊断指标：
-
-1. **分支选择准确率（Branch Selection Accuracy, BSA）**：
-   衡量智能体沿着正确条件分支前进了多远。设当前真值分支对应的有序子目标序列为 $G_i = (g_{i,1}, \dots, g_{i,m_i})$，智能体按序在容差半径 $\tau$ 内到达的最长前缀长度为 $k_i$，则单样本得分为：
-   $$BSA_i = \frac{k_i}{m_i} \quad (m_i > 0)$$
-   整体评测集得分为所有样本的平均值 $BSA = \frac{1}{\lvert I \rvert} \sum_{i \in I} BSA_i$。该指标允许给出部分完成的分数。
-2. **条件成功率（Conditional Success Rate, CSR）**：
-   衡量严格意义上的条件导航完成度。要求智能体不仅要完整经历分支的所有子目标（$BSA_i = 1$），还必须在最终目标点取得 Habitat 标准导航成功（$\text{Success}(i) = 1$）：
-   $$CSR_i = \mathbf{1}[BSA_i = 1 \land \text{Success}(i) = 1]$$
-   整体评测集得分为 $CSR = \frac{1}{\lvert I \rvert} \sum_{i \in I} CSR_i$。
-
-> **举个例子**：
-> 设某任务真值分支包含 2 个顺序航点（走廊拐角 $g_1$、客厅门 $g_2$）和终点（沙发 $g_3$），即 $m_i = 2$。
-> - **情况 A（完全正确）**：智能体依次经过 $g_1, g_2$ 并停在 $g_3$，则 $k_i=2, BSA_i=1.0, \text{Success}(i)=1 \implies CSR_i=1, SR_i=1$；
-> - **情况 B（半途迷失）**：智能体经过 $g_1$ 后迷路未到 $g_2$ 且未到 $g_3$，则 $k_i=1, BSA_i=0.5, CSR_i=0, SR_i=0$；
-> - **情况 C（误打误撞/走错分支）**：智能体直接走错走向卧室分支，但卧室里恰好有一张同名沙发，智能体停在卧室沙发旁——此时传统 $SR_i=1$ 会误判为成功，但由于其完全未访问正确分支的子目标（$k_i=0, BSA_i=0$），新指标精确诊断出 $CSR_i=0$！
-
-#### 模块五：神经符号 Oracle 诊断探针（Neurosymbolic Branch-Selection Oracle Model）
-{: id="模块五神经符号-oracle-诊断探针neurosymbolic-branch-selection-oracle-model"}
-为了探究现有智能体究竟是受阻于“前段条件逻辑推理”还是“后段空间运动导航”，作者构建了一个神经符号 Oracle 探针：
-
-| 对比维度 | 端到端黑盒智能体（NaVid / NaVILA 等） | 神经符号 Oracle 探针（Oracle + VLN-Zero） |
-|---|---|---|
-| **指令输入形式** | 原始条件文本（含 IF-ELSE / 嵌套 / 链式逻辑） | 由真值元数据线性化重写后的纯路径指令（如“先到 $g_1$，再到 $g_2$，最后到 $g_b$”） |
-| **条件分支决策** | 由神经网络隐式端到端猜测与判断 | 符号化先验自动解析，剥离分支选择负担 |
-| **底层执行器** | 保持不变 | 保持完全不变（使用相同的 VLN 导航模型） |
-| **诊断作用** | 测量包含逻辑、感知与控制的混合表现 | 作为理论上限探针，严格量化逻辑分支选择错误导致的性能损失 |
-
----
-
-### 3. 核心结果/发现
-{: id="3-核心结果发现-6"}
-论文在 AI2-THOR、ReplicaCAD、Gibson 和 Matterport3D 四个数据集上评测了四类主流 VLN 模型（NaVid、NaVILA、Open-Nav、VLN-Zero）以及 Oracle 探针，得出以下关键结论：
-
-1. **端到端大模型在条件分支上性能普遍崩溃**：
-   - 通用端到端 VLM 导航模型（如 NaVid、NaVILA）在各大环境中的条件成功率极低（NaVILA 在所有数据集上的 CSR 均为 0.0%，NaVid 在 Gibson 与 MP3D 上 CSR 也接近 0%）。这表明目前单纯依靠预训练视觉语言模型的隐式端到端微调，根本无法泛化到具备显式逻辑分支的 3D 决策任务。
-2. **显式结构与大语言模型推理带来显著优势**：
-   - 具备显式推理架构的模型表现大幅领先：Open-Nav 凭借 LLM 零样本思维链（Chain-of-Thought）规划，在 ReplicaCAD 上取得了 33.3% 的 CSR 和 39.2% 的 BSA；VLN-Zero 依托显式 3D 场景图表征，在 AI2-THOR 上取得了 21.0% 的 CSR 和 31.5% 的 BSA。这证实结构化表征与符号规划对条件具身决策至关重要。
-3. **逻辑深度与分支链长扩展造成持续性能衰减**：
-   - 随着嵌套深度从 $d=1$ 增加到 $d=3$，或分支链长从 $\ell=1$ 扩展到 $\ell=3$，所有端到端模型的 BSA 与 CSR 均单调骤降。
-   - 神经符号 Oracle 探针在高复杂度下优势尤为明显：在 $d=3, \ell=1$ 和 $d=1, \ell=2$ 等高难度配置下，Oracle 相比未解耦的基线模型展现出超过 2 倍的性能提升（例如在 $d=1, \ell=2$ 下 Oracle 取得 24.63% CSR，而 Open-Nav 仅为 11.51%），证明将符号条件判定与底层导航动作正交解耦是攻克复杂任务的有效路径。
-
----
-
-### 4. 局限性
-{: id="4-局限性-6"}
-CONDVLN 目前仅支持 VLN-CE 兼容的室内离散/连续仿真环境，评测质量受限于原始点云扫描与几何标注的噪点；此外，几何谓词生成依赖固定的人工阈值，且 Oracle 探针使用的是真值元数据而非在线感知构建的场景图。
-
----
-
-## 21. Qwen-Drive (2026)
-{: id="qwen-drive"}
-———首个不改动 VLM 架构、统一 3D 感知/问答/轨迹规划的端到端自动驾驶基础模型
-
-📄 **Paper**: [arXiv:2609.00111](https://arxiv.org/abs/2609.00111) · [Code](https://github.com/QwenLM/Qwen-Drive-1.0) · [Model](https://huggingface.co/Qwen/Qwen-Drive-1.0-4B)
-
----
-
-### 精华
-{: id="精华-10"}
-
-- **无侵入架构统一三大驾驶能力**：在完全冻结且不修改通用视觉语言模型（VLM）主干的前提下，通过外挂轻量化 BEV 感知头与基于扩散变换器（DiT）的规划专家，首次在一套框架内原生统一 3D 感知、驾驶视觉问答与未来运动轨迹规划。
-- **解耦感知探针与隐式空间表征倒逼**：提出双流特征融合的 BEV 感知头，低层通过深度网络将图像投影构建 3D 体素空间，高层抽取 VLM 语义特征并经由 BEV Transformer 融合，作为探针不仅输出可解释的 3D 检测、占用与矢量地图，更通过双流反向传播驱动通用 VLM 掌握精确 3D 几何常识。
-- **GQA 键值缓存驱动的连续流匹配规划**：规划专家无需将轨迹离散化为自回归文本 Token，而是直接跨模块复用 VLM 内部 8 层分组查询注意力（GQA）的 Key-Value 缓存作为交叉条件，借助流匹配（Flow Matching）在连续空间内一步到位解码平滑且符合动力学物理特性的时空航点。
-- **首创连续流匹配策略梯度强化学习**：突破传统扩散/流模型难以接入不可微驾驶环境指标的瓶颈，在最后 3 步积分区间引入正交低频余弦子空间扰动与分数恢复项（Restoring Score），结合组内无评论家相对优势，在连续扩散流形上直接优化碰撞、通行规则与体感舒适度指标。
-- **零灾难性遗忘且多基准登顶**：通过混合驾驶与通用图文数据的四阶段递进式训练，模型在获得行业领先 3D 几何与规划能力（NAVSIM PDMS 达 90.7，WOD-E2E RFS 达 7.91）的同时，通用多模态问答基准分毫未损。
-
----
-
-### 1. 研究背景/问题
-{: id="1-研究背景问题-10"}
-
-现有的自动驾驶视觉语言模型（VLM）面临两难困境：若直接改造大模型主干去输出离散坐标或自回归生成决策，往往导致严重的灾难性遗忘并破坏其原生的通用视觉推理与指令遵循能力；而若仅依靠多模态大模型输出高层文本解释，又缺乏对 3D 物理环境的精确几何感知与可执行的连续运动学控制。
-
-为此，阿里云 Qwen 团队与华中科技大学联合推出了 **Qwen-Drive-1.0**，旨在探索兼顾“通用多模态理解能力”与“专用端到端自动驾驶几何规划能力”的统一基座。其核心动机在于：在**完全不改动预训练 VLM 架构与参数格式**的前提下，利用外挂探针模块抽取通用特征中的 3D 空间结构，并通过连续流匹配与强化学习，实现端到端 3D 感知、常识推理与闭环轨迹规划的深度协同。
-
----
-
-### 2. 主要方法/创新点
-{: id="2-主要方法创新点-10"}
-
-<div align="center">
-  <img src="/images/si/Qwen-Drive-unified-architecture.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1277/741" />
-<figcaption>Qwen-Drive-1.0 整体统一多任务架构：共享视觉编码器与 VLM 主干支持文本生成，外挂 BEV 感知头与规划专家分别负责 3D 几何预测与未来轨迹生成</figcaption>
-</div>
-
-#### 2.1 整体框架概述
-{: id="21-整体框架概述"}
-
-Qwen-Drive-1.0 整体由三个核心协同模块构成：
-1. **共享多模态骨干（Shared VLM Backbone）**：采用标准 Qwen3.5-4B 架构与原生 Vision Encoder，接收多视角环视图像、连续视频帧或单张通用图像，负责场景语义表征与多轮对话问答；
-2. **BEV 感知探针（BEV Perception Head）**：外挂轻量化空间解码模块，融合视觉编码器底层纹理特征与 VLM 顶层语义特征，显式解码自车坐标系下的 3D 目标检测、3D 语义占用（Semantic Occupancy）及高精矢量地图分割；
-3. **规划专家（Planning Expert）**：包含 11 亿参数（32 层）的扩散变换器（Diffusion Transformer, DiT），跨模块直接读取 VLM 中缓存的键值表征（KV Cache）作为先验条件，通过流匹配生成未来 5 秒（10Hz，共 50 个航点）的平滑自车轨迹。
-
-在输入序列化上，模型依据下游任务特性设计了两种无冗余标签排序策略：
-- **问答任务（帧优先，Frame-Major）**：按时步遍历视角，即 `frame: 0 <FRONT VIEW> <image> ... frame: 1 ...`，便于大模型跨视角对齐单帧全局环境；
-- **规划任务（视角优先，View-Major）**：按视角遍历时步，即 `<FRONT VIEW> frame: 0 <image> frame: 1 <image> ...`，将同一摄像头的连续历史观测紧密相邻排列，显著增强对动态障碍物时序速度与运动变化的感知。
-
----
-
-#### 2.2 外挂双流 BEV 感知探针与自制架构解析
-{: id="22-外挂双流-bev-感知探针与自制架构解析"}
-
-为验证预训练 VLM 内部是否已内隐具备 3D 空间结构，并为驾驶决策提供可显式质检的几何输出，论文设计了不修改大模型主干的 BEV 感知头。
-
-<div align="center">
-  <img src="/images/si/Qwen-Drive-module-architectures.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1277/573" />
-<figcaption>外挂模块精细结构：(a) 双流特征融合的 BEV 感知头；(b) 基于 VLM 分组查询注意力（GQA）键值缓存交叉条件的规划专家 DiT</figcaption>
-</div>
-
-模块内部的数据流向与空间投影机制如下：
-- **输入**：当前时刻 $N_v$ 个环视相机画面（如 6 视角或 8 视角）及内外参标定矩阵。
-- **处理过程（双流融合）**：
-  1. **低层几何流**：从 Vision Encoder 提取尚未进入大模型的低层图像特征 $F_v$。通过轻量化深度子网络预测沿视线的离散深度分布 $D_i$，按经典视线投射原理将特征分散到 3D 空间中，构建带有高度维度的 3D 体素特征体 $V(p) = \sum_{i \in \Omega(p)} D_i(u_i, v_i, d_i) F_v^i(u_i, v_i)$；
-  2. **高层语义流**：图像 Token 完整经过 VLM 运算后，抽取顶层富含全图上下文语义的特征 $F_m$。经由特征金字塔（FPN）上采样生成多尺度语义图；
-  3. **BEV 平面聚合**：将 3D 体素 $V$ 沿高度坍缩压平作为几何先验查询 $\bar{V}$，送入 BEV Transformer。通过在 BEV 网格上交替执行自注意力与对多尺度 $F_m$ 的可变形跨注意力（Deformable Cross-Attention），输出融合了几何深度与高层语义的自车坐标系 BEV 表征 $B$。
-- **输出**：三路专用解码头并行输出——DETR 风格的可变形注意力解码器预测 3D 目标检测框；三维 UNet 结合初始体素 $V$ 预测体素级 3D 语义占用；轻量卷积头输出局部 $400 \times 200$ 网格的栅格化矢量地图元素。
-
-```mermaid
-graph TD
-    A["多视角环视图像 (Nv 视角)"] --> B["Vision Encoder 提取低层特征 Fv"]
-    A --> C["Qwen3.5 VLM 主干提取高层语义 Fm"]
-    B --> D["深度网络预测视线深度分布 Di"]
-    D --> E["外推并聚合成 3D 体素表征 V"]
-    E --> F["沿高度坍缩生成几何先验 V_bar"]
-    C --> G["特征金字塔 FPN 构建多尺度语义"]
-    F --> H["BEV Transformer 交叉注意力融合"]
-    G --> H
-    H --> I["统一自车 BEV 特征 B"]
-    I --> J["3D 目标检测 (DETR 查询解码)"]
-    I --> K["语义占用预测 (结合 3D 体素 V)"]
-    I --> L["高精地图矢量分割 (BEV UNet)"]
-```
-
-- **感知目标函数**：总感知损失联合监督检测、占用与地图分割：
-  $$L_{perc} = L_{det} + L_{occ} + L_{map}$$
-  其中 $L_{det}$ 采用匈牙利匹配下的 Focal 损失与 $\ell_1$ 边界框回归；$L_{occ}$ 结合类别平衡 Focal、几何/语义亲和度损失与 Lovász-softmax 损失；$L_{map}$ 采用 Focal 与 Lovász 损失。在反向传播时，感知损失不仅更新 BEV 头，更通过 $F_m$ 为 VLM 与视觉编码器注入强大的 3D 空间监督信号。
-
----
-
-#### 2.3 基于流匹配（Flow Matching）的规划专家
-{: id="23-基于流匹配flow-matching的规划专家"}
-
-传统自动驾驶方案要么采用级联感知预测模块，信息瓶颈严重；要么强行让语言模型输出离散的轨迹 Token，不仅推理缓慢，而且容易违反车辆物理运动学约束。
-
-| 维度 | 传统端到端感知规划 (如 UniAD) | 纯自回归语言模型规划 (如 DriveVLM / EMMA) | 本文 Qwen-Drive-1.0 架构 |
-|---|---|---|---|
-| 主干模型架构 | 专用 CNN/BEV 网络，无通用推理与常识理解能力 | 修改或全量微调 VLM，易出现灾难性遗忘与泛化退化 | 冻结原生预训练 VLM 架构，无侵入式外挂扩展 |
-| 规划轨迹表示 | 稠密感知结果级联输入二次低层轨迹优化器 | 文本或离散网格 Token 自回归逐点解码 | 32 层连续扩散变换器（DiT）结合流匹配解码 |
-| 几何常识交互机制 | 仅依赖预测框几何交互，缺乏深层语义推理 | 纯靠离散语言提示推导坐标，动力学平滑度差 | 跨模块直接复用 VLM 8 层 GQA 键值缓存与动力学状态 |
-| 策略后训练能力 | 仅支持模仿学习或简单的代价函数打分 | 离散强化学习（PPO）难以平滑探索连续控制流形 | 连续流匹配策略梯度（低频余弦子空间扰动与分数恢复） |
-
-- **输入与条件注入**：
-  规划目标建模为条件连续轨迹生成：
-  $$\tau \sim p(\tau \mid s, \ell, \tau_{hist}, n, e, r)$$
-  其中 $$\tau = \{ (x_k, y_k, \theta_k) \} _{k=1}^{50}$$ 为未来 5 秒内 50 个时间步的纵向位置、横向位置及朝向角。输入的传感器图像经过 VLM 主干计算后，模型提取 VLM 中全部 8 个分组查询注意力（GQA）层中带有旋转位置编码（RoPE）的 Key 和 Value 缓存（KV Cache）。DiT 的 32 层分为 8 组（每组 4 层），每组直接与对应 GQA 层的 KV 拼接执行联合跨注意力交互；自车历史轨迹 $$\tau_{hist}$$、导航意图 $n$（如左转、直行）、当前自车物理状态 $e$（速度与加速度）及流时间步 $t$ 则通过自适应层归一化（AdaLN）注入到每个 DiT 块中。
-- **流匹配训练目标**：
-  采用端点预测形式的流匹配（Flow Matching），并引入一阶与二阶时间差分惩罚抑制轨迹抖动：
-  $$L_{plan} = L_{fm} + 0.1 L_{\Delta 1} + 0.05 L_{\Delta 2}$$
-  其中 $L_{fm}$ 为预测流场速度与真实流速度之间的均方误差；$L_{\Delta 1}$ 和 $L_{\Delta 2}$ 为 Huber 正则项，分别惩罚轨迹速度与加速度的突变，确保输出轨迹严格满足车辆乘坐舒适性与动力学连续性。推理时仅需 10 步欧拉积分器即可快速解出确定性平滑轨迹。
-
----
-
-#### 2.4 连续流匹配的策略梯度强化学习（Flow Matching RL）
-{: id="24-连续流匹配的策略梯度强化学习flow-matching-rl"}
-
-**难点剖析**：基于模仿学习（SFT）训练的规划专家只能逼近人类单条演示轨迹，但人类驾驶演示可能存在次优解，且无法直接感知碰撞风险、越界率与行车通行效率等不可微环境指标。然而，标准的策略梯度强化学习（如 PPO/GRPO）依赖动作概率 $\log \pi(a \mid s)$，而流匹配在推理时使用的是确定性的 10 步常微分方程（ODE）欧拉积分，不存在可以直接求导的似然分布。
-
-针对该挑战，Qwen-Drive-1.0 提出了一套**作用于连续扩散/流积分过程的平滑策略梯度优化算法**：
-1. **尾部注入受控随机性**：10 步欧拉积分（步长 $\Delta t = 0.1$）中，前 7 步保持纯确定性积分以锁定大局决策；仅在最后 3 个积分时步 $W = \{7, 8, 9\}$ 引入受控随机扰动。因为终点处的扰动能直接映射到轨迹形变上，既保证了探索的多样性，又避免了前期扰动被后续积分衰减抵消；
-2. **正交余弦低频子空间投影**：若在 50 个航点上添加独立高斯噪声，会产生杂乱无章的高频震颤毛刺，使模型学不到有意义的规避行为。因此，扰动被严格限制在前 $M=6$ 阶正交余弦基底 $\Phi \in \mathbb{R}^{50 \times 6}$ 构成的平滑低频子空间内（$\Phi^\top \Phi = I_M$），使得随机变动表现为平滑的变道微调或前后纵向车距拉伸；
-3. **分数恢复机制（Restoring Score）**：随机探索可能导致中间轨迹偏离高概率密度流形，算法利用高斯条件概率推导解析恢复分数项：
-   $$s_\theta(\tau^{(k)}, t_k) = -\frac{\tau^{(k)} - t_k \hat{\tau} _1^{(k)}}{(1 - t_k)^2}$$
-   并将单步均值修正为 $\mu^{(k)} = \tau^{(k)} + v_\theta \Delta t + \frac{\sigma_k^2}{2} s_\theta$，像虚拟阻尼器一样将轨迹状态持续拉向预训练流场中心；
-4. **组内相对优势折扣优化**：同一个环境并发采样 $G=8$ 条轨迹候选，依据不可微指标（NAVSIM 的 PDMS、Waymo 的 RFS 及位移误差 ADE）计算奖励，通过组内标准化优势值 $A_i = \frac{R_i - \bar{R}}{\sigma_R + \epsilon_R}$ 结合时间折扣因子 $\gamma = 0.6$ 进行策略梯度回传：
-   $$L_{rl} = -\frac{1}{G \lvert W \rvert} \sum_{i=1}^G \sum_{w=0}^{\lvert W \rvert - 1} \gamma^{\lvert W \rvert - 1 - w} A_i \log \pi_\theta\left(\tau_i^{(k_w+1)} \,\middle\vert\, \tau_i^{(k_w)}\right)$$
-
-
-> **举个例子**：假设规划专家用 10 步欧拉积分（$K=10$）从纯噪声去噪生成 5 秒（50 个航点）的轨迹。
-> 1. **前 7 步（时步 0 到 6）**：完全遵循确定性流场速度积分滑行，不引入任何额外噪声，保留预训练学到的宏观驾驶意图；
-> 2. **后 3 步（时步 7 到 9，集合 $W=\{7,8,9\}$）**：由于越靠近终点微小扰动对实际轨迹影响越直接，此时注入探索随机性。但为了防止 50 个航点各自随机抖动变成"锯齿折线"，扰动被严格限制在 6 个平滑的正交余弦波形基底（$\Phi \in \mathbb{R}^{50 \times 6}$）构成的低频子空间内；
-> 3. **防漂移拉回**：注入高斯扰动后，中间状态可能会偏离预训练流线，算法通过条件高斯分布反推一个恢复分数项 $s_\theta = -\frac{\tau - t \hat{\tau} _1}{(1-t)^2}$，像一根橡皮筋把扰动点稳稳拽回安全流形中心；
-> 4. **无价值网络优势估计**：同一个驾驶场景并发采样 $G=8$ 组完整轨迹，每条轨迹根据驾驶表现计算非可微奖励（如 NAVSIM 的碰撞与合规综合得分 PDMS），通过组内相对优势 $A_i = \frac{R_i - \bar{R}}{\sigma_R}$ 计算折扣策略梯度，实现针对连续扩散流的强化学习更新。
-
----
-
-#### 2.5 四阶段递进式训练配方
-{: id="25-四阶段递进式训练配方"}
-
-<div align="center">
-  <img src="/images/si/Qwen-Drive-training-recipe.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1277/552" />
-<figcaption>四阶段递进式训练流程：从感知头预热、多任务联合表征微调，到规划专家预训练与策略梯度强化学习</figcaption>
-</div>
-
-为了平衡多任务学习冲突并避免灾难性遗忘，论文提出了清晰的四阶段递进式训练流程：
-- **Stage 1（感知头预训练）**：完全冻结视觉编码器与 VLM 主干，仅以感知损失 $L_{perc}$ 预训练外挂的 BEV 感知头，使其快速建立从图像到 3D 体素与 BEV 坐标系的投影与解码先验；
-- **Stage 2（感知与 VQA 联合对齐微调）**：解冻视觉编码器、VLM 与 BEV 感知头，将 3D 感知数据、309 万驾驶图文数据（多视角图文、视频时序数据）与通用视觉语言数据按比例混合，以 $L_{perc} + L_{ntp}$ 联合训练。BEV 头学习率设为 VLM 的 20 倍，既让大模型表征融入 3D 物理空间理解，又牢固锁死通用问答与常识推理能力；
-- **Stage 3（规划专家预训练，SFT）**：冻结 Stage 2 训练完毕的全部多模态表征，仅训练外挂的 11 亿参数规划专家 DiT，以端到端流匹配损失 $L_{plan}$ 学习各驾驶数据集的演示轨迹；
-- **Stage 4（规划专家强化学习，RL）**：在 NAVSIM、Waymo E2E 与 PhysicalAI-AV 上构建多源混合奖励，通过上述流匹配策略梯度直接后训练优化规划专家，最终得到性能优异的 Qwen-Drive-1.0-RL。
-
----
-
-### 3. 核心结果/发现
-{: id="qwen-drive-3-核心结果发现-10"}
-
-<div align="center">
-  <img src="/images/si/Qwen-Drive-performance-overview.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1282/791" />
-<figcaption>Qwen-Drive-1.0 在驾驶场景问答、通用视觉问答、3D 感知与运动规划四大维度的综合性能雷达图</figcaption>
-</div>
-
-#### 3.1 3D 感知性能探测
-{: id="31-3d-感知性能探测"}
-
-在 nuScenes 与 OpenScene 验证集上的多任务统一评测表明：
-- **3D 目标检测与地图分割领先**：在 nuScenes 上取得 43.95% mAP 与 42.83% NDS，BEV 矢量地图分割 mIoU 达到 60.99%；在跨城市、跨时段的 OpenScene 验证集上，检测 mAP 达到 38.65%，地图分割 mIoU 达 57.07%；
-- **空间表征隐式激发**：消融实验显示，如果不在 Stage 2 进行联合训练（仅在 Stage 1 冻结主干训练外挂头），感知指标会大幅落后（nuScenes mAP 仅 36.46%），证明通用 VLM 本身并未直接暴露显式 3D 坐标，而 Stage 2 的联合反向传播成功将 3D 几何特征注入到了 VLM 的深层表征中。
-
-#### 3.2 通用视觉理解零遗忘与驾驶场景问答登顶
-{: id="32-通用视觉理解零遗忘与驾驶场景问答登顶"}
-
-- **通用能力分毫未损**：在包含 MMBench（87.07%）、MMStar（75.87%）、MMMU（72.67%）、RealWorldQA（78.95%）等 11 个通用多模态基准评测中，Qwen-Drive-1.0-SFT 平均得分达到 66.82%，与未经驾驶微调的原生通用 Qwen3.5-4B 基座（67.40%）基本持平，成功攻克了具身驾驶微调中常见的灾难性遗忘难题；
-- **驾驶 VQA 全面超越行业大模型**：在 LingoQA 上达到 77.80%（大幅领先 32B 参数的 Cosmos-Reason2 的 72.00%），在 VLADBench 上达到 66.52%（领先 InternVL3.5-8B 的 54.47%），在 WaymoQA（74.47%）和 SURDS（66.13%）上也均位列榜首。
-
-#### 3.3 运动规划全场景领先（开环、伪闭环与仿真闭环）
-{: id="33-运动规划全场景领先开环伪闭环与仿真闭环"}
-
-<div align="center">
-  <img src="/images/si/Qwen-Drive-qualitative-planning.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1274/1090" />
-<figcaption>动态道路场景轨迹规划定性可视化：(a) WOD-E2E 与 PhysicalAI-AV 上的开环预测；(b) AlpaSim 仿真器中的闭环长时程轨迹追踪</figcaption>
-</div>
-
-- **NAVSIM 伪闭环测试刷新纪录**：在 NAVSIM v1.1 navtest 榜单上，Qwen-Drive-1.0-RL 的驾驶综合评分（PDMS）达到 **90.7**（无碰撞率 98.3%，可行驶区域合规率 96.8%，舒适度满分 100.0%），显著领先 TransFuser（84.0）、DRAMA（85.5）和 Hydra-MDP（86.5）；强化学习后训练相比纯模仿学习（86.8）带来高达 +3.9 分的质的飞跃；
-- **Waymo E2E 测试集登顶**：在权威的 Waymo 真实世界端到端规划基准（WOD-E2E）测试集上，Qwen-Drive-1.0-RL 取得 **7.91** 的评分官反馈得分（RFS，接近人类真实驾驶员的 8.13 分），3 秒与 5 秒平均位移误差（ADE）分别低至 1.19 米与 2.67 米，在公开排行榜中击败了 MindVLA-U1（7.87）和 AutoVLA（7.56）；在验证集上 RFS 更达 8.45，超越人类基准分；
-- **AlpaSim 闭环多场景长时程仿真验证**：在英伟达 916 个复杂长时程闭环场景评测中，Qwen-Drive-1.0-RL 的出险率（Close Encounter Rate）与冲出道路率（Off-Road Rate）均维持在低位，最终 AlpaSim 得分达 0.37，验证了模型在动态交互博弈中的闭环安全性与敏捷避障能力。
-
----
-
-### 4. 局限性
-{: id="qwen-drive-4-局限性-10"}
-
-虽然 Qwen-Drive-1.0 在多任务统一上取得了突破，但其 BEV 感知头与规划专家目前仍作为外挂分支独立接入 VLM，感知输出的显式几何图元（如 3D 边界框与占用网格）未能反向作为结构化提示直接反馈给大语言模型进行多步思维链符号推理；此外，闭环仿真在面对密集动态博弈长尾极端工况时，对突发侵入车辆的让行决策仍存在偶发保守倾向。
-
----
-
-## 22. LookStep (2026)
-{: id="lookstep"}
-——— 基于语言前瞻推演与事件驱动记忆的高效端到端视觉语言导航
-
-📄 **Paper**: [arXiv:2609.02350](https://arxiv.org/abs/2609.02350) · [Code](https://github.com/kunyang-YU/LookStep)
-
-### 精华
-{: id="精华-13"}
-1. **语言中心未来状态前瞻（LC-FSM）**：打破传统 VLN 仅监督下一步单一专家动作（Next-step prediction）的范式，通过轻量级语言标签显式预测所有候选动作的前瞻后果（如提前撞墙、完成转向、错误路线），以极高的数据利用率实现反事实决策推演。
-2. **事件驱动自适应滚动记忆（EDRM）**：无需外部复杂的 3D 几何建图或占用庞大显存的全量历史堆叠，由多模态大模型在推理过程中自主判断当前观测是否构成关键事件（`<memory_write>keep/drop</memory_write>`）并赋予语义角色，以有界内存实现长程上下文维护。
-3. **极高显存与数据利用效率**：在不依赖外部几何工具或海量额外预训练数据的情况下，推理显存控制在 **19.7 GB**（约为同类方法的一半），显存利用效率（SR/GB）达到 **2.52**，显著领先 JanusVLN（1.19）与 StreamVLN（1.95）。
-4. **同等设定下刷新连续环境 SOTA**：在最具挑战性的连续环境视觉语言导航基准 **R2R-CE** 未见验证集（Val-Unseen）上取得 **49.7%** 的成功率，全面超越了使用相同数据量与训练预算的现有主流方法。
-
----
-
-### 1. 研究背景/问题
-{: id="1-研究背景问题-13"}
-连续环境视觉语言导航（VLN-CE）要求具身智能体仅凭自然语言长程指令和连续车载相机观测到达指定目的地。基于多模态大语言模型（MLLM）的现有导航策略主要受制于两大效率瓶颈：
-1. **训练层面的数据饥渴与弱监督**：传统行为克隆（Behavior Cloning）仅将专家当前执行的单一动作作为监督信号，模型无法知晓"为什么不选择其他动作"以及"备选动作会导致何种危险后果"，导致训练需要数百万级的大规模专家轨迹支持。
-2. **推理层面的显存爆炸与关键帧遗失**：长程导航必须依赖历史状态；但全量保存历史视频帧会导致显存线性暴增，而固定窗口截断或均匀抽帧容易漏掉"推开房门"、"走下楼梯"等决定性的转折事件；引入外部 3D 建图工具又大幅增加了计算延迟与部署复杂度。
-
----
-
-### 2. 主要方法/创新点
-{: id="2-主要方法创新点-13"}
-
-<div align="center">
-  <img src="/images/vln/LookStep-memory-efficiency.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:627/489" />
-<figcaption>图 1：LookStep 在 R2R 数据集上的显存效率与性能对比。无需额外预训练数据，在仅需 19.7 GB 显存的条件下实现了 2.52 的超高单位显存成功率（SR/GB）。</figcaption>
-</div>
-
-#### ① 整体框架概述
-{: id="-整体框架概述-5"}
-LookStep 是一个统一的端到端 MLLM 导航框架，不依赖外部 3D 传感器或独立建图模块。系统通过统一的结构化文本生成序列，在自回归解码中同步完成三大核心任务：**事件驱动记忆管理（Event-Driven Memory Management）**、**语言中心未来状态建模（Language-Centric Future State Modeling）**与**最终动作下发（Action Prediction）**。
-
-<div align="center">
-  <img src="/images/vln/LookStep-framework-overview.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1277/938" />
-<figcaption>图 2：LookStep 系统架构与语言标签机制。自回归生成任务宏观进度、各动作推演后果、记忆写入判定与语义角色，最后闭环输出动作并维护有界滚动记忆。</figcaption>
-</div>
-
-#### ② 逐模块讲解
-{: id="-逐模块讲解-5"}
-
-**1. 语言中心未来状态建模（Language Centric Future State Modeling, LC-FSM）**
-- **输入**：自然语言导航指令 $I$、当前相机观测 $x_t$ 以及有界历史记忆 $O_{t-1}$。
-- **结构化推演标签设计**：
-  - **宏观导航进度**：`<progress>early / mid / late</progress>`，令模型对当前所处指令阶段具备显式感知；
-  - **候选动作后果全集**：对当前可用的离散候选动作（如前进、左转、右转、停止），分别生成粗粒度的自然语言后果标签：
-    $$\langle \mathrm{outcomes} \rangle \; \langle \mathrm{forward} \rangle \dots \langle /\mathrm{forward} \rangle \; \langle \mathrm{turn\_left} \rangle \dots \langle /\mathrm{turn\_left} \rangle \dots \langle /\mathrm{outcomes} \rangle$$
-    例如：`<forward>premature_forward</forward>`（过早前进，撞墙）、`<turn_left>finish_turn</turn_left>`（完成转向，正对门洞）、`<stop>too_early</stop>`（过早停止）。
-- **信息论设计动机**：作者在理论上证明，引入专家未来状态标签能够显著提升观测与专家动作之间的条件互信息下界；通过反事实后果语言建模，使单个样本提供多维度的对抗性判别监督。
-
-> **举个例子（卡点降维装置 A：候选动作反事实推演）**：
-> 设指令为："穿过楼梯左侧的门洞并在那里等待"。
-> 机器人目前刚走到楼梯前，面临 4 个动作候选：
-> - **传统 BC 监督**：标签为 `turn_left`。损失函数仅惩罚这一项的负对数似然，模型对于"为什么不能右转"没有任何梯度反馈；
-> - **LookStep 语言前瞻**：模型自回归生成：
->   ```xml
->   <progress>late</progress>
->   <outcomes>
->     <forward>premature_forward</forward> <!-- 警示：此时直行将撞到楼梯扶手 -->
->     <turn_left>finish_turn</turn_left>    <!-- 确认：左转可正对目标门洞 -->
->     <turn_right>wrong_turn</turn_right>   <!-- 警示：右转将进入死胡同走廊 -->
->     <stop>too_early</stop>                <!-- 警示：尚未穿过门洞，不可停下 -->
->   </outcomes>
->   ```
->   模型在推理下一步动作前，已在语言语义空间内完成了对环境物理约束的"沙盒推演"，极大降低了盲目试错率。
-
-**2. 事件驱动滚动记忆（Event Driven Rolling Memory, EDRM）**
-- **输入**：当前帧与全局任务上下文。
-- **处理**：将历史状态的维护转化为在线免微调的测试时记忆自适应（Test-Time Adaptation）：
-  - `<event>`：识别当前帧所发生的关键具身事件（如 `turn_left_finishing`、`doorway_crossing`）；
-  - `<memory_write>`：自主裁决是否写入历史记忆缓冲区（`keep` 写入，`drop` 丢弃）；
-  - `<memory_role>`：指定该帧的长期索引角色（如 `turn_end` 转向结束锚点、`landmark` 关键地标）。
-- **有界滚动更新**：记忆队列保持固定长度 $K$（仅容纳极少数关键帧），新关键帧写入时若队列溢出，则遵循先进先出或基于角色优先级的滚动替换，将长程轨迹的显存占用严格锁定在常量上限。
-
-#### ③ 读者视角：单步推理与记忆流转自制流程图（卡点降维装置 B）
-{: id="-读者视角单步推理与记忆流转自制流程图卡点降维装置-b"}
-
-```mermaid
-graph TD
-    A["输入: 导航指令 I + 历史关键帧 Ot-1 + 当前视点 xt"] --> B["MLLM 多模态大模型统一自回归生成"]
-
-    subgraph "步骤 1: 记忆诊断与自适应写入"
-        B --> M1["生成当前事件 <event>"]
-        M1 --> M2{"决策: 是否保留当前帧 <memory_write>"}
-        M2 -- "keep" --> M3["标记语义角色 <memory_role> -> 写入有界队列 Ot"]
-        M2 -- "drop" --> M4["丢弃冗余过渡帧，保持原记忆 Ot = Ot-1"]
-    end
-
-    subgraph "步骤 2: 语言中心未来状态前瞻"
-        B --> P1["预测宏观进度 <progress>"]
-        P1 --> P2["推演全部候选动作后果 <outcomes>"]
-        P2 --> P3["语义判别: 剔除危险/偏离动作，锁定成功候选"]
-    end
-
-    subgraph "步骤 3: 动作下发与环境交互"
-        P3 --> ACT["生成最终动作 at+1 (Forward / Turn / Stop)"]
-        ACT --> ENV["底层控制器执行，推进至新位姿"]
-    end
-
-    M3 -.-> A
-    M4 -.-> A
-    ENV -.-> A
-```
-
-#### ④ 机制对比：LookStep vs 主流连续环境 VLN 方案（卡点降维装置 C）
-{: id="-机制对比lookstep-vs-主流连续环境-vln-方案卡点降维装置-c"}
-
-| 机制维度 | 传统视频帧堆叠方案 (如 StreamVLN) | 外置建图方案 (如 MapNav / g3D-LF) | 本文 LookStep |
-|---|---|---|---|
-| **历史记忆维护** | 滑动窗口截断或均匀固定间隔抽帧 | 维护稠密 2D/3D 拓扑图或体素网格 | 模型自主按事件触发写入并标注角色 |
-| **动作监督信号** | 仅监督单一专家离散动作 | 依赖地图启发式几何航点规划 | 结构化语言推演所有候选动作的未来后果 |
-| **运行时显存** | 随轨迹长度增加，或高达 40 GB+ | 需额外运行 SLAM/3D 模块，显存与计算重 | 严格恒定限制在 19.7 GB，消费级显卡可跑 |
-| **额外训练数据** | 普遍依赖数百万额外多模态轨迹 | 需预先离线抽取 3D 几何特征 | 0 额外预训练数据，纯标准数据集训练 |
-
-#### ⑤ 训练与推理细节
-{: id="-训练与推理细节"}
-- **骨干网络**：采用统一的开源视觉-语言模型架构，在标准 R2R-CE / RxR-CE 训练集上使用标准自回归因果语言建模损失（Cross-Entropy）端到端微调。
-- **测试期推理**：单步推理中，模型顺次吐出记忆标签、前瞻标签与最终动作，随后直接解析动作 token 驱动机器人移动，无需调用外部渲染器或几何求解器。
-
----
-
-### 3. 核心结果/发现
-{: id="3-核心结果发现-13"}
-在连续环境视觉语言导航的核心基准 **R2R-CE** 与 **RxR-CE** 未见验证集（Val-Unseen）上进行了全面对比评估：
-
-1. **同等训练设定下夺冠 SOTA**：在不借助任何额外训练数据（0 External Data）的前提下：
-   - R2R-CE Val-Unseen 成功率（SR）达到 **49.7%**，路径长度加权成功率（SPL）达到 **45.5%**；
-   - 全面碾压了传统模型（如 HPN+DN 36.0%、CMA 41.0%、VLN-BERT 44.0%、Sim2Sim 43.0%）；
-   - 性能匹敌甚至逼近了使用了千万级额外无监督轨迹预训练的超大模型方案（如 NaVILA 49.7%）。
-2. **极高的单位显存效率**：如图 1 所示，LookStep 运行显存仅为 **19.7 GB**，其内存效率指标（SR / GB）达到 **2.52**，大幅高于同类先进 MLLM 方法 JanusVLN（1.19）和 StreamVLN（1.95）。
-3. **真实物理机部署验证**：在室内复杂多房间真实机器人实验中（图 3 与图 7），即使遇到指令描述与实际光照视角不完全匹配的情况，智能体依靠准确的角色记忆与动作前瞻，依然展现出了平滑进出房门、准确识别转弯终点的稳健能力。
-
----
-
-### 4. 局限性
-{: id="4-局限性-13"}
-1. 候选动作的前瞻状态目前采用离散化语言标签（如 `premature_forward`、`wrong_turn`）进行粗粒度描述，难以刻画毫米级的连续角速度与线速度动力学细节。
-2. 记忆的写入和剔除完全依赖 MLLM 自身的语义判断，当遇到极端视觉退化（如全黑暗光、强反光）导致误判事件角色时，可能会错误丢弃关键帧。
-
----
-
-## 23. OccPlanner (2026)
+## 19. OccPlanner (2026)
 {: id="occplanner"}
 ———把一个没有深度的像素，"顶"回局部 3D 占用栅格里再规划
 
@@ -3109,7 +2517,7 @@ $$A_\ell = \sqrt{\bar\alpha_\ell}\, A_0 + \sqrt{1 - \bar\alpha_\ell}\,\epsilon, 
 
 ---
 
-## 24. EgoPathBench (2026)
+## 20. EgoPathBench (2026)
 {: id="egopathbench"}
 ———把「导航决策」压成第一人称图上的一串编号，对错交给场景几何裁定
 
@@ -3368,80 +2776,7 @@ graph TD
 
 ---
 
-## 25. VLingNav (2026)
-{: id="vlingnav"}
-——Embodied Navigation with Adaptive Reasoning and Visual-Assisted Linguistic Memory
-
-📄 **Paper**: [arXiv:2601.08665](https://arxiv.org/abs/2601.08665)
-<div align="center">
-  <img src="/images/vln/VLingNav_architecture.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1322/785" />
-<figcaption>
-VLingNav 整体架构概述，展示了AdaCoT推理和VLingMem记忆模块。
-</figcaption>
-</div>
-
-**精华**
-
-该论文提出了VLingNav框架，通过自适应链式思考（AdaCoT）和视觉辅助语言记忆（VLingMem）赋予具身智能体认知能力，实现了高效且可解释的具身导航。其核心亮点在于动态推理机制和跨模态记忆，使其在各种具身导航基准测试中达到SOTA性能，并展示了强大的零样本迁移能力和跨任务泛化能力，为资源受限机器人平台上的智能导航提供了启发。
-
-**研究背景/问题**
-
-当前的具身导航VLA模型在复杂、长周期任务中缺乏明确的推理能力和持久性记忆，难以泛化到不同环境和任务变体。现有模型多为被动式系统，缺少自适应推理机制，并且依赖有限的上下文窗口，导致在复杂场景下无法有效规划和避免重复探索。
-
-**主要方法/创新点**
-
-本文提出了VLingNav，一个以语言驱动的VLA框架，旨在通过两个核心组件赋予具身智能体认知能力：
-
-<div align="center">
-  <img src="/images/vln/VLingNav_framework.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1288/564" />
-<figcaption>
-VLingNav 整体架构。
-</figcaption>
-</div>
-
-1.  **自适应链式思考 (Adaptive Chain-of-Thought, AdaCoT)**：
-受人类双进程理论启发，AdaCoT机制在必要时动态触发显式推理，使智能体能够根据任务复杂性在快速、直观执行和缓慢、深思熟虑的规划之间灵活切换。这解决了现有CoT方法中推理频率固定导致效率低下的问题。
-
-<div align="center">
-  <img src="/images/vln/VLingNav-CoT-labeling-pipeline.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1306/684" />
-<figcaption>
-VLingNav的自适应CoT标注流程图。
-</figcaption>
-</div>
-
-2.  **视觉辅助语言记忆 (Visual-Assisted Linguistic Memory, VLingMem)**：
-为了处理长周期的空间依赖性，VLingMem构建了一个持久的、跨模态的语义记忆，使智能体能够回忆过去的观察结果，防止重复探索，并推断动态环境中的移动趋势，从而确保在长时间交互中的连贯决策。
-
-
-**训练数据和策略**：
-- **Nav-AdaCoT-2.9M数据集**：构建了目前最大的具身导航数据集，包含推理标注和自适应CoT标注。
-- **在线专家引导强化学习 (Online Expert-guided RL)**：在模仿学习（SFT）之后引入了在线专家引导RL阶段，使模型能够获得更鲁棒、自探索的导航行为，超越监督演示的局限性。
-
-<div align="center">
-  <img src="/images/vln/VLingNav-online-training.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:917/574" />
-<figcaption>
-在线后训练的混合rollout过程。
-</figcaption>
-</div>
-
-**核心结果/发现**
-- VLingNav在多项具身导航基准测试（如ObjectNav, EVT, ImageNav）上实现了最先进的性能。
-- 在HM3Dv1 ObjectNav上，SR和SPL显著优于Uni-NaVid，展现了强大的探索和记忆能力。
-- 在HM3D OVON上，VLingNav在所有测试拆分中均表现最佳，证明了其强大的跨领域泛化能力。
-- 在EVT-Bench上，VLingNav在单目标跟踪和分心跟踪任务中均达到SOTA性能，尤其在复杂混乱场景中优势明显。
-- 在Image Goal Navigation上，VLingNav的成功率和导航效率显著高于UniGoal，表明其先进的推理和规划能力。
-- 在真实世界机器人平台上实现了零样本迁移，成功执行了未见过的导航任务，展示了强大的真实世界泛化和实用性。
-
-**局限性**
-- 当前模型主要依赖单目自我中心观测，这限制了其感知能力。未来工作可以探索多视角观测以提高导航效率。
-- 模型采用单系统架构，限制了预测频率，可能影响在高度动态环境中的快速决策和障碍物处理。未来可升级为双系统结构以支持高频动作输出。
-- 当前方法仅使用基于MPC的路点控制器，缺乏更灵活的运动模型，未来可集成更多运动能力。
-
-
-
----
-
-## 26. X-NavDP (2026)
+## 21. X-NavDP (2026)
 {: id="x-navdp"}
 ———多构型机器人通用视觉导航的组内 Q 值重加权 Diffusion RL 强化学习微调框架
 
@@ -3589,157 +2924,7 @@ graph TD
 
 ---
 
-## 27. Frontier-as-Token (2026)
-{: id="frontier-as-token"}
-———给每个前沿一个持久编号，让 VLM 比较候选；停止靠多帧证据累积，误检处设"隔离区"
-
-📄 **Paper**: [arXiv:2611.40343](https://arxiv.org/abs/2611.40343) · 🏛️ **IROS 2026**
-
----
-
-### 精华
-{: id="精华-34"}
-
-1. 别把候选压成标量分数再取 argmax：把所有前沿连同地图、图像、属性表一起交给 VLM，让它在候选之间直接比较，空间关系才不会丢。
-2. 候选要有持久身份：地图更新时前沿会合并、分裂、消失，给它们稳定编号，VLM 才能把"上次去过 ② 没收获"这类历史接到当前决策上。
-3. 停止是一个序贯决策：把检测置信度、深度一致性和 VLM 核验转成对数似然逐步累加，超过阈值才停，比单帧阈值更不容易被反光、相似物骗到。
-4. 被否定的目标要在空间信念里留下痕迹：在误检位置叠加负能量场，再次经过时自动压低信念，比手写"逃离"规则更能防止反复回到同一个假目标。
-5. 结构化的决策接口比换更大的模型更关键：只用开源 Qwen3-VL-8B，HM3D-v2 上就超过了此前的前沿 + VLM 方法。
-
----
-
-### 1. 研究背景/问题
-{: id="1-研究背景问题-33"}
-
-零样本 ObjectNav 要求机器人在陌生室内环境中只凭 RGB-D 找到指定类别的物体并及时停下，难点在"下一步去哪"和"什么时候停"两个决策。VLFM、ApexNav 等前沿 + VLM 方法把每个前沿压成一个标量分数再贪心选择，丢掉了候选之间的连通性、房间布局等关系；ESC、SG-Nav、CogNav 把地图转成文字给 LLM 推理，又牺牲了几何精度。停止环节普遍依赖单帧置信度阈值，开放词汇检测器对反光表面、相似物体的误检会导致过早停止，或在同一个假目标附近反复打转形成死锁。
-
----
-
-### 2. 主要方法/创新点
-{: id="2-主要方法创新点-31"}
-
-<div align="center">
-  <img src="/images/vln/Frontier-as-Token-architecture.webp" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1421/986" />
-<figcaption>FaT 闭环架构：左侧把前沿表示为持久 token 并打包成 Set-of-Marks 输入；中间由事件触发 Qwen3-VL-8B 做候选比较，置信度不足时退回几何 UCB；右侧用序贯信念决定停止，被否定的假设触发信念重塑</figcaption>
-</div>
-
-**整体框架**
-
-FaT 是一个"探索—承诺"闭环，由四部分组成：持久前沿 token（让候选有稳定身份）、Set-of-Marks 结构化候选推理（决定去哪个前沿）、空间与语义记忆（为推理提供历史）、基于 Bayesian SPRT 的序贯停止与实例级隔离（决定何时停、怎样不再被同一误检骗到）。每一步先检查停止信念，没达到阈值才进入探索。全流程没有训练环节，感知用 YOLOE 开放词汇检测器，推理用开源的 Qwen3-VL-8B。
-
-**模块一：持久前沿 token**
-
-- **输入**：每步从 5 cm/格的占据图中提取的前沿（自由区与未知区的交界连通块），以及上一步的 token 集合。
-- **处理**：FrontierTracker 按空间最近邻把新前沿匹配到已有 token；匹配上就沿用编号，否则新建编号；地图里不再存在的前沿删除对应 token。每个 token 记录几何距离、语义先验、记忆信号和被选历史。
-- **输出**：当前 token 集合 $\mathcal T_t$，作为下游 VLM 推理的候选接口。
-- **设计动机**：没有持久编号时，VLM 每一步都把前沿当作新对象，无法把当前观测与过去的决策联系起来，导致重复探索。
-
-<div align="center">
-  <img src="/images/vln/Frontier-as-Token-persistent-tokens.webp" width="80%" loading="lazy" decoding="async" style="aspect-ratio:697/462" />
-<figcaption>持久前沿 token：t=40 时 ① 消失、③ 新增，② 保持同一编号；t=85 时 ② 消失、④⑤ 新增，VLM 因此能追踪同一个前沿的历史</figcaption>
-</div>
-
-**模块二：Set-of-Marks 结构化候选推理**
-
-- **输入**：token 集合与当前观测。
-- **处理**：组装一个 Set-of-Marks（SoM，即在图上打编号标记、让 VLM 按编号作答的提示方式）包，包含三部分：(i) 标注了检测框的第一人称 RGB；(ii) 画出带编号前沿 token 的鸟瞰占据图；(iii) 每个 token 一行的属性表（语义分数、距离、防回环分数、共现分数等）。Qwen3-VL-8B 在所有候选间做比较并输出所选 token 与置信度。VLM 只在离散事件触发时调用（平均每回合约 52 次），并且异步运行，推理期间机器人继续局部探索。
-- **输出**：选中的前沿 $f^*$；置信度低于阈值或 VLM 不可用时，退回几何 UCB 策略：
-
-$$f^* = \arg\max_{f_i \in F_t} \left[ \bar s_i + \beta \sqrt{\frac{\ln t}{n_i + 1}} \right]$$
-
-其中 $\bar s_i$ 是前沿 $f_i$ 的平均语义分数，$n_i$ 是它被选过的次数，$t$ 是当前决策步，$\beta = 1.4$ 控制探索奖励。
-- **设计动机**：标量打分看不到"② 的方向连着厨房、① 是死胡同"这类关系；纯文字描述又丢几何。SoM 把图像、地图和表格同时摆出来，几何和语义都保留。
-
-<div align="center">
-  <img src="/images/vln/Frontier-as-Token-som-bundle.webp" width="80%" loading="lazy" decoding="async" style="aspect-ratio:697/501" />
-<figcaption>SoM 输入包：第一人称 RGB 的检测框、鸟瞰图上的编号前沿与属性表一起送入 Qwen3-VL-8B，模型据此选择 ②（台面 → 厨房方向）</figcaption>
-</div>
-
-> **举个例子**：找"冰箱"时有三个前沿。标量打分下，① 语义分最高（0.82，前方有椅子），会被直接选中。SoM 表格里 VLM 还能看到 ② 的方向有台面和橱柜、距离 5.8 m、共现分 0.60，鸟瞰图上它通往一片开阔区域，于是选择 ②——台面和橱柜是冰箱的强共现线索，这种跨候选的比较在单独打分时做不到。
-
-**模块三：空间与语义记忆**
-
-SpatialMemoryBank 索引访问过的位姿，对已探索区域产生排斥信号、对未访问区域产生吸引信号；用滑动窗口检测短期轨迹回环，发现后在局部注入排斥信号打破死锁。SemanticMemoryBank 把观测嵌入存入 FAISS 索引，检索结果注入 VLM 提示，让它记得之前看到过的场景。
-
-**模块四：序贯停止（Bayesian SPRT）与实例级隔离**
-
-停止不再看单帧，而是维护一个累积的对数几率信念 $\Lambda_t$（序贯概率比检验 SPRT 的思路：证据一点点加，够了才下结论）：
-
-$$\Lambda_t = \max\left(0,\ \Lambda_{t-1} + \lambda_{det}(z_t) + \lambda_{geo}(d_t) + \lambda_{vlm}(v_t) + \lambda_{qua}(p_t)\right)$$
-
-- $z_t$ 是检测证据（置信度、检测框），$d_t$ 是深度一致的距离信息，$v_t$ 是 VLM 对目标裁剪图的核验信号，各自转换成对数似然增量；
-- $\lambda_{qua}(p_t) \le 0$ 是来自已否定假设的负修正；
-- $\Lambda_t \ge \Lambda_{commit}$ 时执行 STOP；预期的共现物体没有出现时，阈值会自适应上调。
-
-当某个位于 3D 位置 $A_k$ 的目标假设被否定时，在它的鸟瞰投影 $A_k^{bev}$ 处叠加一个负高斯能量场：
-
-$$E_k(p) = -\gamma \exp\left( -\frac{\lVert p - A_k^{bev} \rVert^2}{2 \sigma_q^2} \right), \quad \lambda_{qua}(p_t) = \sum_{k \in Q_t} E_k(p_t)$$
-
-$\gamma$ 控制压制强度，$\sigma_q$ 控制隔离范围，$Q_t$ 是至今被否定的目标锚点集合。
-
-```mermaid
-graph TD
-    A["当前帧: 检测到疑似目标"] --> B["检测证据 + 深度一致性 + VLM 核验"]
-    B --> C["累加到信念 Lambda"]
-    D["该位置是否在隔离区?"] -- "是: 加负修正" --> C
-    C --> E{"Lambda 是否超过阈值?"}
-    E -- "是" --> F["STOP"]
-    E -- "否" --> G["继续探索前沿"]
-    B -- "核验否定该目标" --> H["在该位置叠加负能量场"]
-    H --> D
-```
-
-- **设计动机**：单帧阈值面对"像电视的反光面"这类持续存在的歧义，要么一眼就停，要么被否定后绕一圈又回来再触发。SPRT 让停止依赖多帧证据，隔离场则让同一个假目标在信念层面被持续压低，并自然把探索引向其他前沿 token，不需要手写恢复动作。
-
----
-
-### 3. 核心结果/发现
-{: id="3-核心结果发现-32"}
-
-**评测设置**：HM3D-v1（6 类、20 个验证场景、2000 条回合）、HM3D-v2（6 类、36 个验证场景、1000 条回合）、MP3D（21 类、11 个验证场景、2195 条回合）；HM3D 在目标 1.0 m 内停止算成功，MP3D 为 0.2 m，步数上限 500；全部结果确定性运行（seed=0，temperature=0）。
-
-**与零样本 ObjectNav 方法比较**
-
-| 方法 | HM3D-v1 SR | HM3D-v1 SPL | HM3D-v2 SR | HM3D-v2 SPL | MP3D SR | MP3D SPL |
-|---|---|---|---|---|---|---|
-| ESC | 39.2 | 22.3 | — | — | 28.7 | 14.2 |
-| L3MVN | 50.4 | 23.1 | 36.3 | 15.7 | 34.9 | 14.5 |
-| VLFM | 52.5 | 30.4 | 63.6 | 32.5 | 36.4 | 17.5 |
-| SG-Nav | 54.0 | 24.9 | 49.6 | 25.5 | 40.2 | 16.0 |
-| ApexNav | 59.6 | 33.0 | 76.2 | 38.0 | 39.2 | 17.8 |
-| WMNav | 58.1 | 31.2 | — | — | **45.4** | 17.2 |
-| **FaT** | **63.2** | **34.8** | **79.1** | **40.1** | 41.8 | **19.6** |
-
-（原文 SPL 以小数报告，如 0.348，此处统一换算为百分数。）
-
-- HM3D 两个版本的 SR 和 SPL 均为表中最高，HM3D-v2 比 ApexNav 高 2.9 个点 SR。
-- MP3D 上 SR 41.8 低于 WMNav 的 45.4，只有 SPL 最高。
-
-**消融（HM3D-v1）**
-
-| 变体 | SR | SPL | DtG↓ | SoftSPL |
-|---|---|---|---|---|
-| 仅 UCB 几何策略 | 42.7 | 21.9 | 3.21 | 25.1 |
-| 去掉语义先验 | 50.4 | 26.1 | 2.85 | 29.8 |
-| 去掉记忆 | 54.2 | 28.9 | 2.63 | 32.3 |
-| 去掉 VLM 前沿推理 | 49.3 | 25.6 | 2.91 | 28.7 |
-| 单帧停止（去掉 SPRT 与隔离） | 58.4 | 31.2 | 2.34 | 35.4 |
-| **完整 FaT** | **63.2** | **34.8** | **2.07** | **38.9** |
-
-- VLM 结构化前沿推理贡献最大（去掉后 SR 掉 13.9 个点），其次是语义先验（12.8）和记忆（9.0）；序贯停止与隔离贡献 4.8 个点。
-- **开销**：每回合约 52 次 VLM 调用，A100 上单回合 231 s，仅 UCB 基线为 148 s；VLM 异步运行，YOLOE 每帧不到 60 ms。
-- **失败模式**：开阔户型里前沿数量激增，长程优先级难定，出现之字形往返、SPL 下降；沙发与床这类外观相近的类别仍会偶发错停；结构复杂或被遮挡的目标可能走到跟前却在步数用完前积累不够证据。
-
----
-
-### 4. 局限性
-{: id="4-局限性-32"}
-
-依赖开放词汇检测器提供语义线索，检测器嵌入空间里表示较弱的类别证据不足；开阔户型下前沿给出的几何信号少，路径效率下降。没有真机实验，代码写明"将会发布"但尚未给出链接。
-
----
-
-## 28. FireNav (2026)
+## 22. FireNav (2026)
 {: id="firenav"}
 ——动态室内火灾中的多机器人搜救基准
 
@@ -3815,21 +3000,15 @@ FireWorld 使用轻量物理模型而非完整 CFD，火势预计算后也不受
 11. **LocalNav** (2026). 基于知识蒸馏与具身强化学习的端侧轻量化三维场景图目标导航框架. arXiv: [2606.27871](https://arxiv.org/abs/2606.27871)
 12. **AECNav** (2026). 把"找物体"改写成"攒证据"：一次编码、按需分割、对数几率累积信念. arXiv: [2608.10817](https://arxiv.org/abs/2608.10817)
 13. **VNT-PA** (2026). 把"在哪看到的"而不是"什么时候看到的"作为位置编码：无显式地图的 Transformer 规划器. arXiv: [2609.21212](https://arxiv.org/abs/2609.21212)
-14. **NAVCON** (2024). 认知启发与语言落地的首个大规模 Vision-Language Navigation 概念数据集. arXiv: [2412.13026](https://arxiv.org/abs/2412.13026)
-15. **LoGoPlanner** (2025). 定位接地的端到端导航策略：把度量尺度的视觉几何"植入"规划. arXiv: [2512.19629](https://arxiv.org/abs/2512.19629) · ICRA 2026
-16. **Skill-Nav** (2025). Enhanced Navigation with Versatile Quadrupedal Locomotion via Waypoint Interface. arXiv: [2506.21853](https://arxiv.org/abs/2506.21853) · Vicinagearth (Springer) 2025
-17. **FantasyVLN** (2026). 统一多模态 Chain-of-Thought 推理用于视觉-语言导航. arXiv: [2601.13976](https://arxiv.org/abs/2601.13976)
+14. **Frontier-as-Token** (2026). 给每个前沿一个持久编号，让 VLM 比较候选；停止靠多帧证据累积，误检处设"隔离区". arXiv: [2611.40343](https://arxiv.org/abs/2611.40343) · IROS 2026
+15. **LoopNav** (2026). Yuanfeng Hu et al. *Stop Going Back and Forth: Closed-Loop Global Spatial Memory for Lifelong Object Navigation*. [arXiv:2612.28129v1](https://arxiv.org/abs/2612.28129v1)
+16. **LoGoPlanner** (2025). 定位接地的端到端导航策略：把度量尺度的视觉几何"植入"规划. arXiv: [2512.19629](https://arxiv.org/abs/2512.19629) · ICRA 2026
+17. **Skill-Nav** (2025). Enhanced Navigation with Versatile Quadrupedal Locomotion via Waypoint Interface. arXiv: [2506.21853](https://arxiv.org/abs/2506.21853) · Vicinagearth (Springer) 2025
 18. **SparseVideoNav** (2026). Sparse Video Generation Propels Real-World Beyond-the-View Vision-Language Navigation. arXiv: [2602.05827v1](https://arxiv.org/abs/2602.05827v1)
-19. **WorldVLN** (2026). Autoregressive World Action Model for Aerial Vision-Language Navigation. arXiv: [2605.15964](https://arxiv.org/abs/2605.15964)
-20. **CONDVLN** (2026). 首个基于分层 3D 场景图的视觉语言导航条件分支诊断基准与神经符号探针. arXiv: [2608.17318](https://arxiv.org/abs/2608.17318)
-21. **Qwen-Drive** (2026). 首个不改动 VLM 架构、统一 3D 感知/问答/轨迹规划的端到端自动驾驶基础模型. arXiv: [2609.00111](https://arxiv.org/abs/2609.00111)
-22. **LookStep** (2026). 基于语言前瞻推演与事件驱动记忆的高效端到端视觉语言导航. arXiv: [2609.02350](https://arxiv.org/abs/2609.02350)
-23. **OccPlanner** (2026). 把一个没有深度的像素，"顶"回局部 3D 占用栅格里再规划. arXiv: [2608.14160](https://arxiv.org/abs/2608.14160)
-24. **EgoPathBench** (2026). 把「导航决策」压成第一人称图上的一串编号，对错交给场景几何裁定. arXiv: [2609.16610](https://arxiv.org/abs/2609.16610)
-25. **VLingNav** (2026). Embodied Navigation with Adaptive Reasoning and Visual-Assisted Linguistic Memory. arXiv: [2601.08665](https://arxiv.org/abs/2601.08665) · Project Page: [wsakobe/VLingNav-web](https://github.com/wsakobe/VLingNav-web)
-26. **X-NavDP** (2026). 多构型机器人通用视觉导航的组内 Q值重加权 Diffusion RL 强化学习微调框架. arXiv: [2607.28560](https://arxiv.org/abs/2607.28560) · CoRL 2026 · Code: [InternRobotics/NavDP](https://github.com/InternRobotics/NavDP)
-27. **Frontier-as-Token** (2026). 给每个前沿一个持久编号，让 VLM 比较候选；停止靠多帧证据累积，误检处设"隔离区". arXiv: [2611.40343](https://arxiv.org/abs/2611.40343) · IROS 2026
-28. **FireNav** (2026). *FireNav: A Physics-Grounded Benchmark for Cooperative Multi-Agent Navigation in Dynamic Indoor Fire Environments*. arXiv: [2612.12106](https://arxiv.org/abs/2612.12106) · Project: [firenav.github.io](https://firenav.github.io/)
+19. **OccPlanner** (2026). 把一个没有深度的像素，"顶"回局部 3D 占用栅格里再规划. arXiv: [2608.14160](https://arxiv.org/abs/2608.14160)
+20. **EgoPathBench** (2026). 把「导航决策」压成第一人称图上的一串编号，对错交给场景几何裁定. arXiv: [2609.16610](https://arxiv.org/abs/2609.16610)
+21. **X-NavDP** (2026). 多构型机器人通用视觉导航的组内 Q值重加权 Diffusion RL 强化学习微调框架. arXiv: [2607.28560](https://arxiv.org/abs/2607.28560) · CoRL 2026 · Code: [InternRobotics/NavDP](https://github.com/InternRobotics/NavDP)
+22. **FireNav** (2026). *FireNav: A Physics-Grounded Benchmark for Cooperative Multi-Agent Navigation in Dynamic Indoor Fire Environments*. arXiv: [2612.12106](https://arxiv.org/abs/2612.12106) · Project: [firenav.github.io](https://firenav.github.io/)
 
 # 已迁移的 Agentic 导航精读
 {: id="moved-agent-readings"}
@@ -3844,11 +3023,11 @@ FireWorld 使用轻量物理模型而非完整 CFD，火势预计算后也不受
 <div id="navmcp"><a href="/Agentic-Navigation-Papers/#navmcp">NavMCP (2026)</a></div>
 <div id="sysnav"><a href="/Agentic-Navigation-Papers/#sysnav">SysNav (2026)</a></div>
 <div id="evomemnav"><a href="/Agentic-Navigation-Papers/#evomemnav">EvoMemNav (2026)</a></div>
-<div id="harness-robotic-os"><a href="/Agentic-Navigation-Papers/#harness-robotic-os">Harness Robotic OS (2026)</a></div>
+<div id="harness-robotic-os"><a href="/Embodied-Agent-Papers/#harness-robotic-os">Harness Robotic OS (2026)</a></div>
 <div id="sparsenav"><a href="/Agentic-Navigation-Papers/#sparsenav">SparseNav (2026)</a></div>
 <div id="talk2escape"><a href="/Agentic-Navigation-Papers/#talk2escape">Talk2Escape (2026)</a></div>
 <div id="supernav"><a href="/Agentic-Navigation-Papers/#supernav">SuperNav (2026)</a></div>
-<div id="navharness"><a href="/Agentic-Navigation-Papers/#navharness">NavHarness (2026)</a></div>
+<div id="navharness"><a href="/Embodied-Agent-Papers/#navharness">NavHarness (2026)</a></div>
 <div id="evolife"><a href="/Agentic-Navigation-Papers/#evolife">EvoLife (2026)</a></div>
 
 <div id="causalnav"><a href="/VLN-Papers-Outdoor/#causalnav">CausalNav — 已迁至户外导航篇</a></div>
@@ -3875,20 +3054,14 @@ FireWorld 使用轻量物理模型而非完整 CFD，火势预计算后也不受
     { m: "LocalNav", t: ['拓扑图', '强化学习', '实机部署', '加速优化'] },
     { m: "AECNav", t: ['零样本', 'Agentic', '实机部署', '加速优化'] },
     { m: "VNT-PA", t: ['端到端', '连续环境'] },
-    { m: "NAVCON", t: ['数据集', '连续环境', '离散环境'] },
     { m: "LoGoPlanner", t: ['端到端', '扩散模型', '连续环境', '实机部署'] },
     { m: "Skill-Nav", t: ['端到端', '强化学习', '实机部署'] },
-    { m: "FantasyVLN", t: ['世界模型', '数据增强', '连续环境', 'CoT'] },
     { m: "SparseVideoNav", t: ['端到端', '扩散模型', '世界模型'] },
-    { m: "WorldVLN", t: ['世界模型', '强化学习', '端到端', '实机部署'] },
-    { m: "CONDVLN", t: ['数据集', '连续环境', '拓扑图'] },
-    { m: "Qwen-Drive", t: ['端到端', '扩散模型', '强化学习', '连续环境'] },
-    { m: "LookStep", t: ['端到端', '连续环境', '加速优化', '实机部署'] },
     { m: "OccPlanner", t: ['扩散模型', '端到端', '数据增强', '连续环境'] },
     { m: "EgoPathBench", t: ['数据集', '零样本', 'CoT', '连续环境'] },
-    { m: "VLingNav", t: ['双系统', '连续环境', 'CoT'] },
     { m: "Frontier-as-Token", t: ['零样本', 'BEV'] },
     { m: "FireNav", t: ['数据集', '实机部署', '基础工作'] },
+    { m: "LoopNav", t: ['Agentic', 'BEV', '实机部署'] },
   ];
 
   // 其余两篇文章的论文清单。各篇的 .paper-section 只在本页存在，
@@ -3904,7 +3077,8 @@ FireWorld 使用轻量物理模型而非完整 CFD，火势预计算后也不受
     { n: "9. ROAM (2026)", a: "roam", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['强化学习', '连续环境', '实机部署'] },
     { n: "10. CityLoop (2026)", a: "cityloop", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['数据集', '连续环境', '实机部署'] },
     { n: "11. STEMFly (2026)", a: "stemfly", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['数据集', '连续环境'] },
-    { n: "12. Journey (2026)", a: "journey", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['SLAM', '数据集', '连续环境'] },
+    { n: "12. WorldVLN (2026)", a: "worldvln", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['世界模型', '强化学习', '端到端', '实机部署'] },
+    { n: "13. RAC-Nav (2026)", a: "rac-nav", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['实机部署', '数据集', '连续环境'] },
     { n: "2. CausalNav (2026)", a: "causalnav", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['Agentic', '拓扑图'] },
     { n: "1. R2R (2018)", a: "r2r", url: "/VLN-Papers/", label: "指令跟随篇", t: ['离散环境', '数据集'] },
     { n: "2. VLN-CE (2020)", a: "vln-ce", url: "/VLN-Papers/", label: "指令跟随篇", t: ['数据集', '连续环境', '基础工作'] },
@@ -3922,73 +3096,75 @@ FireWorld 使用轻量物理模型而非完整 CFD，火势预计算后也不受
     { n: "14. Goal2Pixel (2025)", a: "goal2pixel", url: "/VLN-Papers/", label: "指令跟随篇", t: ['端到端', '连续环境', '实机部署', '加速优化'] },
     { n: "15. AstraNav-World (2025)", a: "astranav-world", url: "/VLN-Papers/", label: "指令跟随篇", t: ['世界模型', '扩散模型', '端到端', '连续环境', '实机部署'] },
     { n: "16. CorrectNav (2025)", a: "correctnav", url: "/VLN-Papers/", label: "指令跟随篇", t: ['端到端', '连续环境', '实机部署'] },
-    { n: "17. Slow4fast-VLN (2026)", a: "slow4fast-vln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['双系统', '拓扑图', '离散环境'] },
-    { n: "18. DGNav (2026)", a: "dgnav", url: "/VLN-Papers/", label: "指令跟随篇", t: ['拓扑图', 'SLAM', '连续环境'] },
-    { n: "19. VLN-Cache (2026)", a: "vln-cache", url: "/VLN-Papers/", label: "指令跟随篇", t: ['加速优化'] },
-    { n: "20. R³: Run, Ruminate, and Regulate (2026)", a: "r3", url: "/VLN-Papers/", label: "指令跟随篇", t: ['双系统', '加速优化', 'CoT'] },
-    { n: "21. AwareVLN (2026)", a: "awarevln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['端到端', '连续环境', '实机部署', '数据增强', 'CoT'] },
-    { n: "22. Dual-Anchoring (2026)", a: "dual-anchoring", url: "/VLN-Papers/", label: "指令跟随篇", t: ['端到端', '世界模型', '连续环境', '实机部署'] },
-    { n: "23. JanusVLN (2026)", a: "janusvln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['双系统', '连续环境', '实机部署', '加速优化'] },
-    { n: "24. HSGM (2026)", a: "hsgm", url: "/VLN-Papers/", label: "指令跟随篇", t: ['Agentic', '拓扑图', '零样本', '连续环境', 'BEV'] },
-    { n: "25. OneVLA (2026)", a: "onevla-a-unified-framework-for-embodied-tasks", url: "/VLN-Papers/", label: "指令跟随篇", t: ['端到端', '扩散模型', '连续环境', '实机部署'] },
-    { n: "26. RynnBrain (2026)", a: "rynnbrain", url: "/VLN-Papers/", label: "指令跟随篇", t: ['基础工作'] },
-    { n: "27. OmniNav (2026)", a: "omninav", url: "/VLN-Papers/", label: "指令跟随篇", t: ['双系统', 'Agentic', 'CoT', '扩散模型', '实机部署'] },
-    { n: "28. Qwen-RobotNav (2026)", a: "qwen-robotnav", url: "/VLN-Papers/", label: "指令跟随篇", t: ['Agentic', '端到端', '连续环境', '实机部署'] },
-    { n: "29. GA-VLN (2026)", a: "ga-vln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['端到端', '连续环境', '实机部署', '加速优化', 'BEV'] },
-    { n: "30. SEDualVLN (2026)", a: "sedualvln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['双系统', 'Agentic', '连续环境'] },
-    { n: "31. Robostral Navigate (2026)", a: "robostral-navigate", url: "/VLN-Papers/", label: "指令跟随篇", t: ['端到端', '强化学习', '连续环境', '加速优化'] },
-    { n: "32. ABot-N1 (2026)", a: "abot-n1", url: "/VLN-Papers/", label: "指令跟随篇", t: ['双系统', 'CoT', '强化学习', '实机部署', '数据集'] },
-    { n: "33. TuckerNav (2026)", a: "tuckernav", url: "/VLN-Papers/", label: "指令跟随篇", t: ['连续环境', '加速优化'] },
-    { n: "34. MemVLN (2026)", a: "memvln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['端到端', '连续环境', '加速优化'] },
-    { n: "35. Image2Sim (2026)", a: "image2sim", url: "/VLN-Papers/", label: "指令跟随篇", t: ['世界模型', '数据增强', '高斯表示', '连续环境', '实机部署', '零样本'] },
-    { n: "36. DecoVLN (2026)", a: "decovln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['端到端', '连续环境', '实机部署', '加速优化', '纠错'] },
-    { n: "37. TAMP-Nav (2026)", a: "tamp-nav", url: "/VLN-Papers/", label: "指令跟随篇", t: ['CoT', '强化学习', '连续环境', '实机部署'] },
-    { n: "38. LightNav-0 (2026)", a: "lightnav-0", url: "/VLN-Papers/", label: "指令跟随篇", t: ['端到端', '连续环境', '实机部署', '强化学习', '零样本', 'CoT', '数据集'] },
-    { n: "39. Uncertainty-Aware Gaussian Map for VLN (2026)", a: "uncertainty-aware-gaussian-map", url: "/VLN-Papers/", label: "指令跟随篇", t: ['高斯表示', '拓扑图', '离散环境'] },
-    { n: "40. GroundingVLN (2026)", a: "groundingvln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['双系统', 'CoT', '强化学习', '连续环境', '实机部署', '数据集'] },
-    { n: "41. BudVLN (2026)", a: "budvln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['端到端', '强化学习', '连续环境'] },
-    { n: "42. Route2Step (2026)", a: "route2step", url: "/VLN-Papers/", label: "指令跟随篇", t: ['双系统', '连续环境', '实机部署'] },
-    { n: "43. PROSPECT (2026)", a: "prospect", url: "/VLN-Papers/", label: "指令跟随篇", t: ['端到端', '世界模型', '连续环境', '实机部署'] },
-    { n: "44. MacroAction-VLN (2026)", a: "macroaction-vln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['拓扑图', '强化学习', '连续环境'] },
-    { n: "45. HumanoidVLN (2026)", a: "humanoidvln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['数据集', '强化学习', '实机部署', '高斯表示'] },
-    { n: "46. AdaGeoVLN (2026)", a: "adageovln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['端到端', '连续环境', '实机部署', '加速优化'] },
-    { n: "47. SeekVLN (2026)", a: "seekvln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['CoT', '强化学习', '连续环境', '实机部署'] },
-    { n: "48. RSI-Nav (2026)", a: "rsi-nav", url: "/VLN-Papers/", label: "指令跟随篇", t: ['端到端', '数据增强', '连续环境', '实机部署'] },
-    { n: "49. SimpleVLN (2026)", a: "simplevln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['端到端', '强化学习', '连续环境', '实机部署'] },
-    { n: "50. Efficient-VLN (2025)", a: "efficient-vln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['端到端', '加速优化', '连续环境'] },
-    { n: "51. NavBrain-VLN (2026)", a: "navbrain-vln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['强化学习', '连续环境', '实机部署'] },
+    { n: "17. DGNav (2026)", a: "dgnav", url: "/VLN-Papers/", label: "指令跟随篇", t: ['拓扑图', 'SLAM', '连续环境'] },
+    { n: "18. R³: Run, Ruminate, and Regulate (2026)", a: "r3", url: "/VLN-Papers/", label: "指令跟随篇", t: ['双系统', '加速优化', 'CoT'] },
+    { n: "19. AwareVLN (2026)", a: "awarevln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['端到端', '连续环境', '实机部署', '数据增强', 'CoT'] },
+    { n: "20. Dual-Anchoring (2026)", a: "dual-anchoring", url: "/VLN-Papers/", label: "指令跟随篇", t: ['端到端', '世界模型', '连续环境', '实机部署'] },
+    { n: "21. JanusVLN (2026)", a: "janusvln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['双系统', '连续环境', '实机部署', '加速优化'] },
+    { n: "22. HSGM (2026)", a: "hsgm", url: "/VLN-Papers/", label: "指令跟随篇", t: ['Agentic', '拓扑图', '零样本', '连续环境', 'BEV'] },
+    { n: "23. OneVLA (2026)", a: "onevla-a-unified-framework-for-embodied-tasks", url: "/VLN-Papers/", label: "指令跟随篇", t: ['端到端', '扩散模型', '连续环境', '实机部署'] },
+    { n: "24. RynnBrain (2026)", a: "rynnbrain", url: "/VLN-Papers/", label: "指令跟随篇", t: ['基础工作'] },
+    { n: "25. OmniNav (2026)", a: "omninav", url: "/VLN-Papers/", label: "指令跟随篇", t: ['双系统', 'Agentic', 'CoT', '扩散模型', '实机部署'] },
+    { n: "26. Qwen-RobotNav (2026)", a: "qwen-robotnav", url: "/VLN-Papers/", label: "指令跟随篇", t: ['Agentic', '端到端', '连续环境', '实机部署'] },
+    { n: "27. GA-VLN (2026)", a: "ga-vln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['端到端', '连续环境', '实机部署', '加速优化', 'BEV'] },
+    { n: "28. Robostral Navigate (2026)", a: "robostral-navigate", url: "/VLN-Papers/", label: "指令跟随篇", t: ['端到端', '强化学习', '连续环境', '加速优化'] },
+    { n: "29. ABot-N1 (2026)", a: "abot-n1", url: "/VLN-Papers/", label: "指令跟随篇", t: ['双系统', 'CoT', '强化学习', '实机部署', '数据集'] },
+    { n: "30. TuckerNav (2026)", a: "tuckernav", url: "/VLN-Papers/", label: "指令跟随篇", t: ['连续环境', '加速优化'] },
+    { n: "31. MemVLN (2026)", a: "memvln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['端到端', '连续环境', '加速优化'] },
+    { n: "32. Image2Sim (2026)", a: "image2sim", url: "/VLN-Papers/", label: "指令跟随篇", t: ['世界模型', '数据增强', '高斯表示', '连续环境', '实机部署', '零样本'] },
+    { n: "33. DecoVLN (2026)", a: "decovln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['端到端', '连续环境', '实机部署', '加速优化', '纠错'] },
+    { n: "34. TAMP-Nav (2026)", a: "tamp-nav", url: "/VLN-Papers/", label: "指令跟随篇", t: ['CoT', '强化学习', '连续环境', '实机部署'] },
+    { n: "35. LightNav-0 (2026)", a: "lightnav-0", url: "/VLN-Papers/", label: "指令跟随篇", t: ['端到端', '连续环境', '实机部署', '强化学习', '零样本', 'CoT', '数据集'] },
+    { n: "36. Uncertainty-Aware Gaussian Map for VLN (2026)", a: "uncertainty-aware-gaussian-map", url: "/VLN-Papers/", label: "指令跟随篇", t: ['高斯表示', '拓扑图', '离散环境'] },
+    { n: "37. GroundingVLN (2026)", a: "groundingvln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['双系统', 'CoT', '强化学习', '连续环境', '实机部署', '数据集'] },
+    { n: "38. BudVLN (2026)", a: "budvln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['端到端', '强化学习', '连续环境'] },
+    { n: "39. Route2Step (2026)", a: "route2step", url: "/VLN-Papers/", label: "指令跟随篇", t: ['双系统', '连续环境', '实机部署'] },
+    { n: "40. PROSPECT (2026)", a: "prospect", url: "/VLN-Papers/", label: "指令跟随篇", t: ['端到端', '世界模型', '连续环境', '实机部署'] },
+    { n: "41. MacroAction-VLN (2026)", a: "macroaction-vln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['拓扑图', '强化学习', '连续环境'] },
+    { n: "42. HumanoidVLN (2026)", a: "humanoidvln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['数据集', '强化学习', '实机部署', '高斯表示'] },
+    { n: "43. AdaGeoVLN (2026)", a: "adageovln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['端到端', '连续环境', '实机部署', '加速优化'] },
+    { n: "44. SeekVLN (2026)", a: "seekvln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['CoT', '强化学习', '连续环境', '实机部署'] },
+    { n: "45. RSI-Nav (2026)", a: "rsi-nav", url: "/VLN-Papers/", label: "指令跟随篇", t: ['端到端', '数据增强', '连续环境', '实机部署'] },
+    { n: "46. SimpleVLN (2026)", a: "simplevln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['端到端', '强化学习', '连续环境', '实机部署'] },
+    { n: "47. Efficient-VLN (2025)", a: "efficient-vln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['端到端', '加速优化', '连续环境'] },
+    { n: "48. NavBrain-VLN (2026)", a: "navbrain-vln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['强化学习', '连续环境', '实机部署'] },
+    { n: "49. HeadFreeVLN (2026)", a: "headfreevln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['数据增强', '连续环境', '实机部署'] },
+    { n: "50. NAVCON (2024)", a: "navcon", url: "/VLN-Papers/", label: "指令跟随篇", t: ['数据集', '连续环境', '离散环境'] },
+    { n: "51. CONDVLN (2026)", a: "condvln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['数据集', '连续环境', '拓扑图'] },
+    { n: "52. FantasyVLN (2026)", a: "fantasyvln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['世界模型', '数据增强', '连续环境', 'CoT'] },
+    { n: "53. LookStep (2026)", a: "lookstep", url: "/VLN-Papers/", label: "指令跟随篇", t: ['端到端', '连续环境', '加速优化', '实机部署'] },
+    { n: "54. VLingNav (2026)", a: "vlingnav", url: "/VLN-Papers/", label: "指令跟随篇", t: ['双系统', '连续环境', 'CoT'] },
     { n: "1. PanoNav (2025)", a: "panonav", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '零样本', '离散环境'] },
-    { n: "2. ODYSSEY (2025)", a: "odyssey", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '实机部署'] },
-    { n: "3. Agentic Embodied Control (2026)", a: "agentic-embodied-control", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '零样本', '连续环境', '实机部署'] },
-    { n: "4. ReMEmbR (2024)", a: "remembr", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '实机部署', '数据集', '连续环境'] },
-    { n: "5. SuperMap (2026)", a: "supermap", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['SLAM', '拓扑图', '零样本', '实机部署', 'Agentic'] },
-    { n: "6. GSMem (2026)", a: "gsmem", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '高斯表示', '零样本'] },
-    { n: "7. CGFM-Nav (2026)", a: "cgfm-nav", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['拓扑图', 'Agentic', '零样本'] },
-    { n: "8. NavMCP (2026)", a: "navmcp", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '零样本', '实机部署', '连续环境'] },
-    { n: "9. SysNav (2026)", a: "sysnav", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '拓扑图'] },
-    { n: "10. EvoMemNav (2026)", a: "evomemnav", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '拓扑图', '零样本'] },
-    { n: "11. Harness Robotic OS (2026)", a: "harness-robotic-os", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '实机部署'] },
-    { n: "12. SparseNav (2026)", a: "sparsenav", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '零样本', '连续环境', '实机部署'] },
-    { n: "13. Talk2Escape (2026)", a: "talk2escape", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '零样本', '连续环境', '实机部署'] },
-    { n: "14. SuperNav (2026)", a: "supernav", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '零样本', '实机部署', '数据集'] },
-    { n: "15. NavHarness (2026)", a: "navharness", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '零样本', 'SLAM', '连续环境'] },
-    { n: "16. EvoLife (2026)", a: "evolife", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '零样本', '连续环境', '实机部署'] },
-    { n: "17. Open-Nav (2025)", a: "open-nav", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '零样本', '连续环境'] },
-    { n: "18. AgentVLN (2026)", a: "agentvln", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '连续环境', '实机部署'] },
-    { n: "19. CA-VLN (2026)", a: "ca-vln", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '拓扑图', '离散环境'] },
-    { n: "20. ReflectVLN (2026)", a: "reflectvln", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['双系统', 'Agentic', 'CoT', '连续环境'] },
-    { n: "21. AgenticNav (2026)", a: "agenticnav", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '零样本', '连续环境', '实机部署'] },
-    { n: "22. HarnessVLN (2026)", a: "harnessvln", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '零样本', '实机部署', '拓扑图'] },
-    { n: "23. GPT-6-Astra (2026)", a: "gpt-6-astra", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '零样本', '连续环境'] },
-    { n: "24. NavGPT-3 (2026)", a: "navgpt-3", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['双系统', 'Agentic', '连续环境', '实机部署'] },
-    { n: "25. HSGNav (2026)", a: "hsgnav", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '拓扑图', '零样本', '数据集'] },
-    { n: "26. H2E (2026)", a: "h2e", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['端到端', '连续环境', '数据增强'] },
-    { n: "27. AgenticJevNav (2026)", a: "agenticjevnav", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '零样本', '连续环境', '实机部署'] },
-    { n: "28. SuperNav-1.5 (2026)", a: "supernav-1-5", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', 'SLAM', '零样本', '实机部署'] },
-    { n: "29. Navigent (2026)", a: "navigent", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '连续环境', '实机部署'] },
-    { n: "30. ScoutNav (2026)", a: "scoutnav", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '零样本', '连续环境', '加速优化', '实机部署'] },
-    { n: "31. LoopVLN (2026)", a: "loopvln", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '连续环境', '加速优化'] },
-    { n: "32. PRUDENT-Nav (2026)", a: "prudent-nav", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '零样本', '数据集'] },
+    { n: "2. Agentic Embodied Control (2026)", a: "agentic-embodied-control", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '零样本', '连续环境', '实机部署'] },
+    { n: "3. ReMEmbR (2024)", a: "remembr", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '实机部署', '数据集', '连续环境'] },
+    { n: "4. SuperMap (2026)", a: "supermap", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['SLAM', '拓扑图', '零样本', '实机部署', 'Agentic'] },
+    { n: "5. GSMem (2026)", a: "gsmem", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '高斯表示', '零样本'] },
+    { n: "6. CGFM-Nav (2026)", a: "cgfm-nav", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['拓扑图', 'Agentic', '零样本'] },
+    { n: "7. NavMCP (2026)", a: "navmcp", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '零样本', '实机部署', '连续环境'] },
+    { n: "8. SysNav (2026)", a: "sysnav", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '拓扑图'] },
+    { n: "9. EvoMemNav (2026)", a: "evomemnav", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '拓扑图', '零样本'] },
+    { n: "10. SparseNav (2026)", a: "sparsenav", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '零样本', '连续环境', '实机部署'] },
+    { n: "11. Talk2Escape (2026)", a: "talk2escape", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '零样本', '连续环境', '实机部署'] },
+    { n: "12. EvoLife (2026)", a: "evolife", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '零样本', '连续环境', '实机部署'] },
+    { n: "13. Open-Nav (2025)", a: "open-nav", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '零样本', '连续环境'] },
+    { n: "14. AgentVLN (2026)", a: "agentvln", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '连续环境', '实机部署'] },
+    { n: "15. CA-VLN (2026)", a: "ca-vln", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '拓扑图', '离散环境'] },
+    { n: "16. ReflectVLN (2026)", a: "reflectvln", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['双系统', 'Agentic', 'CoT', '连续环境'] },
+    { n: "17. AgenticNav (2026)", a: "agenticnav", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '零样本', '连续环境', '实机部署'] },
+    { n: "18. HarnessVLN (2026)", a: "harnessvln", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '零样本', '实机部署', '拓扑图'] },
+    { n: "19. GPT-6-Astra (2026)", a: "gpt-6-astra", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '零样本', '连续环境'] },
+    { n: "20. NavGPT-3 (2026)", a: "navgpt-3", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['双系统', 'Agentic', '连续环境', '实机部署'] },
+    { n: "21. HSGNav (2026)", a: "hsgnav", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '拓扑图', '零样本', '数据集'] },
+    { n: "22. H2E (2026)", a: "h2e", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['端到端', '连续环境', '数据增强'] },
+    { n: "23. AgenticJevNav (2026)", a: "agenticjevnav", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '零样本', '连续环境', '实机部署'] },
+    { n: "24. SuperNav-1.5 (2026)", a: "supernav-1-5", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', 'SLAM', '零样本', '实机部署'] },
+    { n: "25. Navigent (2026)", a: "navigent", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '连续环境', '实机部署'] },
+    { n: "26. ScoutNav (2026)", a: "scoutnav", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '零样本', '连续环境', '加速优化', '实机部署'] },
+    { n: "27. LoopVLN (2026)", a: "loopvln", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '连续环境', '加速优化'] },
+    { n: "28. PRUDENT-Nav (2026)", a: "prudent-nav", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '零样本', '数据集'] },
+    { n: "29. TERN (2026)", a: "tern", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '连续环境', '实机部署', '零样本'] },
+    { n: "30. ATHENA (2026)", a: "athena", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', 'BEV', '零样本', '实机部署'] },
+    { n: "31. Nav-RUA (2026)", a: "nav-rua", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '拓扑图', '零样本', '连续环境'] },
   ];
 
   var ALL_TAGS = ['双系统', '端到端', 'Agentic', 'CoT', '扩散模型', '拓扑图', 'SLAM', '高斯表示',

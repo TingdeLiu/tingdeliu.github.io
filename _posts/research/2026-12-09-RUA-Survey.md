@@ -3,7 +3,7 @@ layout: post
 lang: zh-CN
 translation_id: rua-survey
 title: "Robot-Use Agent 综述"
-date: 2026-12-18
+date: 2026-12-21
 rua_survey: true
 permalink: /RUA-Survey/
 tags: [Robot-Use-Agent, Agent, Computer-Use, Embodied-AI, Harness-Engineering, Robotics, VLA, Benchmark]
@@ -387,6 +387,8 @@ PyRUA-Lean 的代码单元把局部检查与重试留在本地，JustRUA 的早�
 - **经验复用是否值得？** JustRUA 发现经验复用改变模型行为但不是免费午餐；AMP1、Kinex、SnowBall 却报告了大幅提升（第 6 章）；RoboDojo 排行榜则因提示词中混入任务专用攻略而开始给条目加星号（见 [9.2 节](#leaderboard-integrity)）。“可复用的经验”和“针对基准的作弊”之间的界线还需要更清楚的定义。
 
 # 6. 自我改进与经验积累 {#self-improvement}
+
+**导航中的跨回合复用。** [Nav-RUA](/Agentic-Navigation-Papers/#nav-rua) 通过 MCP 让建图、回忆、寻物与指令跟随共用 SQLite 场景图集。保留地图后，89 个后续回合中调用探索边界工具的回合从 55 减到 15。还需核实返回的旧照片能否代表物体当前的位置。
 
 到 11 月，零样本 Harness 的提升开始放缓，研究重心转向“让智能体从经验里变好，但不更新权重”。这条线同样有 Computer Use 的影子（Agent S 的经验检索、编码智能体的技能库），区别在于机器人的经验来自物理交互，代价更高，也更依赖具体情境。
 
@@ -1544,6 +1546,8 @@ $$
 ### 局限 {#streamrua-limitations}
 
 全部结果来自仿真，动态实验每组只有 5–10 次，同步视觉扫描、网络抖动和真实接触对响应时间的影响仍需实机验证。松爪检查用夹爪末端估算离支撑面的高度，无法精确反映物体底部的位置，也不覆盖 π0.5 技能内部的松爪动作。
+
+
 
 # 12. 结语 {#conclusion}
 
