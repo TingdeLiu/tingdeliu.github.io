@@ -10,6 +10,11 @@
 #
 # 新条目加在最上面；同一篇文章只显示最新的一条，旧条目可以保留。
 
+- slug: RUA-Survey
+  date: "2026-12-21"
+  zh: 新增 SPAR、Native-RUA、Lento 1.0、COHERE、Uni-MapX 和 Glancer 六篇精读，补充实时评测与技能迁移
+  en: "Six new readings on SPAR, Native-RUA, Lento 1.0, COHERE, Uni-MapX and Glancer, with benchmarks for real-time control and skill transfer"
+
 - slug: Agentic-Navigation-Papers
   date: "2026-12-21"
   zh: 新增 TERN、ATHENA 和 Nav-RUA 精读，比较像素选点、工具调用与跨回合记忆

@@ -15,12 +15,12 @@ categories: research
 comments: false
 author: Tingde Liu
 toc: true
-excerpt: "Robot-use agents let general multimodal models operate robots the way they operate computers. This survey first traces their origin in a decade of computer use, then covers observation and action interfaces, the harness spectrum, design lessons, self-improvement, open-model post-training, real-time operation, benchmarks and leaderboard integrity, and closes with detailed readings of 15 representative papers."
+excerpt: "Robot-use agents let general multimodal models operate robots the way they operate computers. This survey first traces their origin in a decade of computer use, then covers observation and action interfaces, the harness spectrum, design lessons, self-improvement, open-model post-training, real-time operation, benchmarks and leaderboard integrity, and closes with detailed readings of 22 representative papers."
 ---
 
-**A Robot-Use Agent (RUA) is a general multimodal model, with no robot-specific training, that reads cameras and robot state through a harness and either calls perception and motion tools or writes control code, operating a robot the way a Computer-Use Agent operates a computer.** In the second half of 2026 such systems quickly matched, and on several manipulation benchmarks surpassed, purpose-trained VLA and WAM policies, making them one of the most discussed directions in embodied AI.
+**A Robot-Use Agent (RUA) uses a multimodal model to read camera views and robot state, call tools, write code or emit motion targets, and adapt to execution feedback.** Some systems use general models directly. Others train them on robot trajectories and interaction feedback. In the second half of 2026 such systems quickly matched, and on several manipulation benchmarks surpassed, purpose-trained VLA and WAM policies, making them one of the most discussed directions in embodied AI.
 
-The survey follows the line "what it is → where it came from → how it is built → which designs work → how it improves itself → how to move beyond closed models → how to make it fast → how to evaluate it → what is still missing", and the last chapter reads 15 representative papers in detail. It covers more than forty papers, projects, and the official RoboDojo leaderboard from July to December 2026, plus representative computer-use work since 2017.
+The survey follows the line "what it is → where it came from → how it is built → which designs work → how it improves itself → how to move beyond closed models → how to make it fast → how to evaluate it → what is still missing", and Chapter 11 reads 22 representative papers in detail. It covers more than fifty papers, projects, and the official RoboDojo leaderboard from July to December 2026, plus representative computer-use work since 2017.
 
 > **Scope and evidence boundary**: Paper conclusions follow the linked originals, and all numbers are self-reported by the authors. Unless stated otherwise, numbers from different papers come from different task subsets, evaluation runs, and harnesses and cannot be compared directly. RoboDojo leaderboard numbers come from a snapshot of the official page taken on 2026-12-09. The taxonomy and the harness spectrum are this survey's own synthesis, not a field consensus. A few details in the paper readings come from appendices; they were checked against the main text where possible, and the original papers take precedence in case of conflict.
 >
@@ -256,6 +256,8 @@ More observation is not always better. In [AMP1](https://arxiv.org/abs/2611.0989
 
 Touch is a newly added observation. [TouchMem](https://arxiv.org/abs/2612.01109) compresses GelSight-style tactile signals into seven physical feature channels per fingertip. On its eight-task tactile benchmark, the physical-feature representation reaches 86.3%, raw sensor maps only 12.5%, and text descriptions 20.0%, showing that how touch is translated for a language model matters more than whether touch is present.
 
+[Uni-MapX](#read-uni-mapx) shares a metric point cloud across perception, planning and control. The planner measures the distance to a socket using the same geometry that the controller checks for clearance. Precision and recency help identify points that need remeasurement.
+
 ## 3.3 Action Interface {#action-interface}
 
 The action interface decides what "language" the model uses to command the robot. [RUIBench](https://arxiv.org/abs/2611.31115) calls this the Robot-Use Interface (RUI) and, under shared perception and control, crosses 6 action abstractions with 2 interaction forms to obtain 13 interfaces. This survey groups existing work into five categories:
@@ -282,6 +284,10 @@ A further class of hybrid interfaces treats a VLA as a callable skill: the model
 - [The GPT-6-Astra policy study on RoboMME](https://arxiv.org/abs/2610.17350): 25 of 63 failed episodes are "premature completion".
 
 The corresponding engineering response is to let the harness take over part of the gatekeeping: [Auriga](https://arxiv.org/abs/2611.01112) has the model inspect a trajectory preview in a paused simulation before moving, checks declared stage tolerances and grasp ranges during execution, and on deviation stops and returns the measured error to the model for in-place recovery; [CaPtain](https://arxiv.org/abs/2610.40799) returns a short text receipt after every call and exposes only guarded motion primitives; [ORA](https://fastrua.ai/blog/2026-11-code-mode/) rejects unreachable or colliding targets with named error codes before any motion; [RoboMATCH](https://arxiv.org/abs/2611.40428) has the model write executable monitoring conditions itself (for example, "treat a change in object–gripper distance beyond a threshold as slip"), which a local monitor checks at every control step; [RegHarness](https://arxiv.org/abs/2611.33739) adds a read-only LLM auditor, and a step is committed only when "executed without error, verifier reports success, and auditor agrees" all hold.
+
+**What should follow an empty grasp?** [Bayesian-RUA](https://arxiv.org/abs/2612.22791v1) models uncertainty over depth calibration and possible causes of failure. After repeated misses it can request a wrist view and search locally for a grasp. Fast-RUA 27B-RL improves from 45.8% to 79.2% in the authors’ Hard-Drift simulation.
+
+**When to intervene?** [Glancer](#read-glancer) checks completion and anomalies separately from recent images. [ReSET](https://arxiv.org/abs/2612.24820v1) accumulates sequential evidence of deviations during frozen VLA execution and triggers RUA takeover at a threshold. Compare false alarms, warning time and episodes actually recovered after intervention.
 
 # 4. The Harness Spectrum {#harness-spectrum}
 
@@ -320,6 +326,8 @@ The tool layer of [RUAcc-3D](https://arxiv.org/abs/2612.11103) is another kind o
 Each frontier-model call carries latency and token cost. [PyRUA-Lean](https://arxiv.org/abs/2610.01939) lets the agent compose robot primitives (including VLA policies) inside Python cells, check and retry locally, and return only the images and state it requests. On 700 simulated task instances from LIBERO-PRO, RoboTwin 2.0, and RoboCasa365, with the same GPT-6 Astra planner and primitives, success rises from 63.1% with tool calls to 71.7%, and on instances both solve, LLM calls fall by 49% and input tokens by 65%.
 
 [JustRUA](https://arxiv.org/abs/2611.16009) starts from RoboDojo's official L3 harness and takes apart the contributions of the harness, action interface, experience reuse, and scene geometry one by one. Its conclusions: a lean harness that keeps full episode history and stops each motion early goes a long way; experience reuse changes model behavior but is not free; scene geometry helps most. Keeping only the most important items, with no learned policy, self-improvement loop, or task-specific tuning, raises the RoboDojo Score from 29.7 to 50.3.
+
+[Lento 1.0](#read-lento) uses ablations to choose the interface. Localization, reaching, relative motion, gripper control and termination cover many tabletop tasks. Removing feedback makes it hard to correct a previous error even with the same action set.
 
 ## 4.4 An Open Harness: ORA {#ora}
 
@@ -430,6 +438,10 @@ Harness2 takes the most radical approach: what fine manipulation lacks is precis
 
 Taken together, the "object of learning" in self-improvement is extending from prompts and code to the weights of small models. These works still leave the main model untouched, but they increasingly resemble an automated robotics engineering team.
 
+## 6.6 Unattended Practice and Transfer {#unattended-practice}
+
+[COHERE](#read-cohere) automates resets and distills skills from complete traces. [RoboRSIBench](https://arxiv.org/abs/2612.25122v1) offers a way to test transfer. Start with identical agents and compare no practice, direct target practice and practice on prerequisite skills alone. Freeze experience and allow one attempt per held-out exam instance. Comparing prerequisite practice with no practice measures transfer to the unseen target.
+
 # 7. Open Models and Post-Training {#post-training}
 
 ## 7.1 Why Move Beyond Closed Models {#why-open}
@@ -471,6 +483,12 @@ Three details worth remembering: removing CaPtain's critic-based credit assignme
 
 The authors therefore argue that robot-use RL can become a routine part of foundation-model post-training. If this route holds, RUAs will move from "harness bolted on" to a native capability of foundation models, just as computer use moved from Agent S-style frameworks to UI-TARS-style native models. Fast-RUA's comparison suggests, however, that "no harness at all" may not be the cheapest path: the same Qwen3.8-27B starts at about 20% instead of 1.6% just by adding a harness, and with SFT and RL uses roughly one thirtieth of PEAR's compute.
 
+## 7.5 What Should Each Turn Produce? {#native-output}
+
+[SPAR](#read-spar) learns to emit end-effector targets directly. [Native-RUA](#read-native-rua) writes Python subgoals and delegates multiview geometry to calibrated routines. [Lento](#read-lento) limits generation to a small set of primitives with execution receipts. Comparisons of model size should identify the external modules responsible for localization and verification.
+
+[TurboRUA](https://arxiv.org/abs/2612.21840v1) combines teacher, expert and student trajectories for supervised fine-tuning with online reinforcement learning for progress and efficiency. Its tool-free 4B model uses 344 A100 GPU hours of training and reaches 74.7% under the paper’s LIBERO protocol. [PEAR-Go](#pear-go) reduces training and inference costs through task decomposition and context pruning.
+
 # 8. Real-Time Operation: Where Latency Comes From and How to Cut It {#real-time}
 
 The most common criticism of RUAs is that they are slow. AMP1's authors say plainly that the robot waits for the model to think and that the approach is therefore "not yet practical"; RoboLive counts that earlier agent systems leave the arm idle for 47 to 345 seconds per success. December brought several works aimed squarely at this problem, attacking it at the model, harness, and hardware layers.
@@ -500,12 +518,15 @@ The most common criticism of RUAs is that they are slow. AMP1's authors say plai
 | Model | [CaPtain](https://arxiv.org/abs/2610.40799) | 4B model, quantization and speculative decoding | 1.2 s per request on two consumer GPUs |
 | Harness | [RoboMATCH](https://arxiv.org/abs/2611.40428) | Model writes action batches with monitoring conditions and switches between large and fine steps | 24.6% fewer action batches; 50.9% fewer input tokens in one instrumented run |
 | Harness | [RoboLive](https://arxiv.org/abs/2612.15093) | Three asynchronous loops: discrete reasoning, latent grounding, 20 Hz control | Median time to success on LIBERO-PRO 11.7 s vs 68.7 to 356.5 s for baselines |
+| Harness | [StreamRUA](#read-streamrua) | Stream commands and recheck targets before execution | With reasoning off on Spatial-Swap, mean time falls from 15.65 to 9.42 seconds with 7/10 successes in each group |
 | Harness | [Kinex](https://arxiv.org/abs/2612.12448) | One exec runs a multi-step program; distilled task programs need no LLM calls | On real robots, 32% lower wall time and 49% lower API cost on average |
 | Hardware | [RUAcc-3D](https://arxiv.org/abs/2612.11103) | Dual-die 3D-stacked NPU optimized for decoding | About 19.5× less inference time per success (pre-silicon simulation) |
 
 RoboLive's idea deserves a closer look. It observes that "targets go stale while the model thinks": an object moving at 3 cm/s drifts 3 cm during a one-second query. So it separates "where to look" from text decoding: each motion block (such as "grasp the black bowl") yields a query sentence, a single prefill is run, a 0.22M-parameter probe reads the target pixel from the frozen VLM's attention maps, and depth lifts it to 3D, 4 to 5 times per second; the controller tracks the latest target at 20 Hz. The model only needs to replan when a motion block runs out or fails. On LIBERO-PRO with the simulator running in real time and never paused, RoboLive succeeds 82.3% within 100 seconds against 46.3% for CaPtain; on moving objects on a conveyor and carousel it is the only agent system that succeeds at all (32.3%).
 
 RoboLive also exposes an evaluation problem: in most RUA papers the simulator pauses while the model thinks (OpenRUA, HexaShell, and SO-101 Bench all do this), so "success rate" hides latency. OpenRUA (Gemini 4 Hydrogen) scores 0 within 100 seconds in the unpaused setting and 59.0% within 500 seconds. From now on, RUA results should state whether simulation was paused alongside the success rate.
+
+**Check where the clock starts and stops.** [SPAR](#read-spar) reports 92.0 ms per control decision, [Lento](#read-lento) 0.89 s per hardware turn excluding the network, and [Glancer](#read-glancer) 29.0 ms per streaming check. To test whether a robot can still catch a moving object, simulation must keep running during inference.
 
 # 9. Benchmarks and Evaluation {#benchmarks}
 
@@ -523,6 +544,8 @@ RUA papers still mostly use manipulation benchmarks designed for VLAs (LIBERO, L
 | [SO-101 Bench](https://arxiv.org/abs/2610.36420) | 4 tasks, 138 objects, 916 evaluation episodes | Isaac Lab digital twin of a low-cost SO-101 arm, validating that simulated rankings match real ones |
 | [LIBERO-10 frontier-model benchmark](https://arxiv.org/abs/2610.30051) | 6 models × 3 effort levels, 1,800 episodes | Closed-loop control through a minimal move_to interface, with a "hindsight" note per episode |
 | [TouchMem-Bench](https://arxiv.org/abs/2612.01109) | 8 Isaac Lab tasks | Contact-rich manipulation, evaluating tactile representation and tactile memory |
+| [RUABench](https://arxiv.org/abs/2612.25287v1) | 73 dynamic configurations, 4 embodiments | 4 timing modes from offline to real time measure the cost of waiting |
+| [RoboRSIBench](https://arxiv.org/abs/2612.25122v1) | 30 tasks, 6,000 control steps per practice task | Freeze experience and compare direct practice with prerequisite transfer |
 
 A few findings from the new benchmarks are worth noting:
 
@@ -530,6 +553,8 @@ A few findings from the new benchmarks are worth noting:
 - SO-101 Bench, using identical weights and no real data, finds that the simulated ranking of five policies matches the real ranking exactly (Spearman ρ=1.00), though simulation overestimates success by 9 to 31 points. On its PLAN subset no learned policy exceeds 17%, while an RUA reaches 75%.
 - The LIBERO-10 benchmark records a hindsight note for each failed episode and finds that move_to's actual displacement averages only 64% to 72% of the commanded amount; models notice "not reached" in their notes but rarely change strategy as a result, matching the "measures but doesn't revise its strategy" failure in the K1 reading.
 - Harvard's [RoboMME study](https://arxiv.org/abs/2610.17350) puts the whole episode into context and has a frozen GPT-6-Astra output waypoints directly, reaching 92.1% on 16 memory-dependent tasks and matching or exceeding the human reference on 13. The authors acknowledge that the evidence does not show which memory mechanism the model uses.
+
+[RUABench](https://arxiv.org/abs/2612.25287v1) Table 2 separates success from subtask scores. GPT-6.2 Astra drops from 9.77% offline success to 1.46% in real time, with subtask scores falling from 23.45 to 8.03. Averaging across all four timing modes obscures this gap.
 
 ## 9.2 Leaderboard Integrity and Evaluation Rules {#leaderboard-integrity}
 
@@ -595,7 +620,7 @@ Almost all current evaluations are single-episode tasks. [Envisioning Agentic Ro
 
 # 11. Paper Readings {#paper-readings}
 
-This chapter reads 15 representative papers in detail, in the order "zero-shot harnesses → controlled studies → self-improvement → real-time and fine manipulation → post-training". Each reading covers takeaways, background, method, results, and limitations. uni-robot-agent and GPT-6-Astra-JRT, already covered in [Embodied Agent Paper Readings](/en/Embodied-Agent-Papers/), are not repeated.
+This chapter reads 22 representative papers in detail, covering zero-shot harnesses, controlled studies, self-improvement, real-time manipulation and post-training. Each reading covers takeaways, background, method, results, and limitations. uni-robot-agent and GPT-6-Astra-JRT, already covered in [Embodied Agent Paper Readings](/en/Embodied-Agent-Papers/), are not repeated.
 
 | No. | Paper | Category | One-line summary |
 | :--- | :--- | :--- | :--- |
@@ -614,6 +639,13 @@ This chapter reads 15 representative papers in detail, in the order "zero-shot h
 | 11.13 | [CaPtain](#read-captain) | SFT + RL | A physics critic assigns credit to each request |
 | 11.14 | [Fast-RUA](#read-fast-rua) | Real-time post-training | Harness + non-thinking SFT + a little RL; sub-second decisions |
 | 11.15 | [ORA](#read-ora) | Open harness | The shared base behind open-model zero-shot RoboDojo 39.9% |
+| 11.16 | [StreamRUA](#read-streamrua) | Real time | Execute each line as it arrives and recheck targets before dispatch |
+| 11.17 | [SPAR](#read-spar) | Native pose control | Learn short reasoning traces and emit pose targets directly at deployment |
+| 11.18 | [Native-RUA](#read-native-rua) | Code and geometry | Lift image points into reusable 3D anchors with calibrated cameras |
+| 11.19 | [Lento 1.0](#read-lento) | Interface design | Test which capabilities survive with five primitives |
+| 11.20 | [COHERE](#read-cohere) | Unattended practice | Automate resets and use complete traces to build shared skills |
+| 11.21 | [Uni-MapX](#read-uni-mapx) | Shared spatial state | Let the planner and controller query the same metric cloud |
+| 11.22 | [Glancer](#read-glancer) | Online monitoring | Use one small model for completion and anomaly checks |
 
 ## 11.1 OpenRUA (2026) {#read-openrua}
 
@@ -1265,6 +1297,12 @@ Also note when reading: the paper has no run without the curriculum, so its nece
 
 Fast-RUA was proposed to address the compute, latency and low-starting-point problems among these.
 
+### Follow-up on PEAR-Go {#pear-go}
+
+[PEAR-Go](https://arxiv.org/abs/2612.29072v1) splits demonstrations into short, verifiable tasks so partial progress supplies a training signal. Successful runs incur a reasoning penalty only beyond a per-turn allowance. Inference discards images and reasoning for completed subtasks.
+
+The authors report LIBERO success rising from 73.4% to 76.5% with over 80% lower training cost and 78% lower inference token cost. Zero-shot RoboLab success rises from 20.4% to 26.8%. Token savings do not translate directly into arm motion time.
+
 ## 11.13 CaPtain (2026) {#read-captain}
 
 📄 **Paper**: [arXiv:2610.40799](https://arxiv.org/abs/2610.40799) · [Code](https://github.com/waltstephen/CaPtain) · [Project](https://waltstephen.github.io/captain/) · CUHK MMLab
@@ -1437,6 +1475,337 @@ DeepSeek-V4.1-Flash, zero-shot, code mode: LIBERO-Pro 87.5%, RoboTwin 2.0 79.6%,
 
 The README lists none. The blog mentions that light contact is unsolved, long-horizon RoboDojo tasks score 0, and open models lose many programs to errors. In addition, most of the 39.9% on RoboDojo comes from successes beyond the step limit, with only 10.6% under the strict step limit; RoboLab numbers differ slightly between sources (79.2% over 500 cases in the README, 78.3% over 300 in the blog).
 
+## 11.16 StreamRUA (2026) {#read-streamrua}
+
+Can a queued grasp still work if the bowl moves during approach?
+
+📄 **Paper**: [arXiv:2612.26902](https://arxiv.org/abs/2612.26902) · [Code](https://github.com/synsis/StreamRUA)
+
+### Takeaways {#streamrua-takeaways}
+
+**Choose the bowl early and compute the grasp just before dispatch.** The VLM writes one command at a time. While the arm executes the first, the rest queue up. The scheduler updates coordinates for small shifts and cancels the plan for larger ones. Continuous listening cuts the wait for human overrides. Disabling extra reasoning can further shorten replanning.
+
+### Background {#streamrua-background}
+
+Waiting for a complete plan leaves the arm idle. With reasoning off, the model can write several lines in about 0.3 seconds while the first motion alone takes 1.5–3.5 seconds. This time-scale inversion can leave a later command pointing at stale coordinates.
+
+### Method {#streamrua-method}
+
+<div align="center">
+  <img src="/images/agent/StreamRUA-architecture.webp" alt="Dual cameras, streaming planner, scheduler and execution lanes" width="100%" loading="lazy" decoding="async" />
+  <figcaption>Fig. 1. Commands flow from the scene table to the arm. Overrides and faults interrupt execution.</figcaption>
+</div>
+
+Perception tracks objects, the planner streams commands and the scheduler validates each line before dispatch to a geometric controller or a learned policy. Planning, motion and monitoring overlap, with only one writer controlling the arm at a time.
+
+#### Tracking the bowl {#streamrua-scene}
+
+SAM3 masks on RGB-D frames yield 3D clouds. A table records center, rim, height, visibility and time. The planner sees numbered objects in the main view, a wrist view, the table, gripper state and recent feedback without simulator ground truth.
+
+A matched track moving over 6 cm between scans advances from, for example, `o3:1` to `o3:2`. The 20 Hz controller reads cached data. SAM3 scans at initialization, on demand and after skills, refreshing every 5 steps in the drift test.
+
+#### Checking a queued line {#streamrua-admission}
+
+The planner streams up to 6 lines per round over server-sent events. On receiving the newline after `reach o3:1 pregrasp`, the scheduler can check it while the planner writes `reach o3:1 grasp`. Each line carries a plan ID and a snapshot. Targeted `reach` and `skill` commands require visibility, a matching version and a measurement within 120 seconds. Equation (1) also bounds displacement for command $c_j$.
+
+$$
+d = \lVert c_{\mathrm{live}} - c_{\mathrm{plan}} \rVert_2
+\leq \delta_{\mathrm{rebind}}(c_j).
+$$
+
+A 4 cm shift passes the 6 cm approach tolerance but exceeds the 3.5 cm grasp tolerance. Assuming other checks pass, the former updates the pose and the latter clears the queue and replans.
+
+| Command | Tolerance | On acceptance |
+|---|---:|---|
+| Pregrasp or handle approach | 6.0 cm | Recompute pose |
+| Grasp | 3.5 cm | Update point and orientation |
+| Place above or lower to support | 5.5 cm | Adjust for support and grasp offset |
+| Object-linked `skill` | 6.0 cm | Validate target and let the policy use vision |
+
+After this just-in-time rebinding, only pregrasp and grasp keep polling. With an unchanged version they can update waypoints and orientation for movements up to 6 cm between consecutive observations. The table instead compares against the plan snapshot.
+
+#### Execution and interruption {#streamrua-execution}
+
+Lane A sends poses to `OSC_POSE`, targeting a solid object’s center or a bowl’s rim. Placement offsets the gripper by 85% of the measured horizontal grasp offset, capped at 8 cm per axis. A grasp 4 cm right of center thus aims 3.4 cm right of the plate center, leaving 0.6 cm error in the ideal rigid case.
+
+Lane B uses frozen π0.5 for contact-rich tasks such as opening drawers. It takes images, proprioception and a goal and runs 5 steps at a time, checking bounds and cancellation each step. A rescan updates the held object before control returns. Both lanes reuse [FlashRUA](https://arxiv.org/abs/2612.13580) without retraining.
+
+Every 50 ms the monitor checks overrides and large shifts. The controller checks failed grasps, slip and stalls. A fault cancels the stream, queue and motion and starts replanning with feedback. An outstanding π0.5 network request can delay cancellation.
+
+Object-linked `close` and `open` check visibility and version. With an object in hand, a release more than 8.5 cm above support or over 14 cm off horizontally is rejected. The queue clears and the gripper stays closed pending a lower approach.
+
+#### When to reason {#streamrua-thinking}
+
+DeepSeek-V4.1-Flash-1214 uses `low` reasoning initially, on errors, overrides and safety rejections, and after release or inspection. Smooth progress within a phase uses `off`.
+
+### Results {#streamrua-results}
+
+<div align="center">
+  <img src="/images/agent/StreamRUA-latency.webp" alt="Drift, overrides and queue latency" width="100%" loading="lazy" decoding="async" />
+  <figcaption>Fig. 2. Queue invalidations, human override delays and dispatch latency by line.</figcaption>
+</div>
+
+Observation, generation, scheduling, controller response, motion and feedback overlap. At paced 20 Hz with reasoning off, median dispatch wait is 0.3 ms for the first line and 3,241 ms for later lines.
+
+In LIBERO-PRO Spatial-Swap (Table 3), 2.9 cm drift at 20 Hz gives 5/10 successes in both low-reasoning groups. Per-line checks cut invalidations from 22 to 0, rounds from 6.6 to 3.3 and mean time from 31.94 to 26.61 seconds. For an abrupt 8.7 cm move with physics paused during inference, replanning improves success from 0/5 to 3/5. Human overrides at 20 Hz use 10 trials per condition.
+
+| Dispatch | Listening | Reasoning | Override to new action | Success |
+|---|---|---|---:|---:|
+| Full plan | No | `low` | 8.09 s | 6/10 |
+| Full plan | Yes | `low` | 1.17 s | 7/10 |
+| Per line | Yes | `low` | 1.26 s | 7/10 |
+| Per line | Yes | `off` | **0.41 s** | 6/10 |
+
+<div align="center">
+  <img src="/images/agent/StreamRUA-benchmarks.webp" alt="Success, timing and ablations" width="100%" loading="lazy" decoding="async" />
+  <figcaption>Fig. 3. LIBERO-PRO, geometry-only RoboSuite and Spatial-Swap ablations.</figcaption>
+</div>
+
+With reasoning off, streaming cuts Spatial-Swap mean time from 15.65 to 9.42 seconds (1.66×) at 7/10 success in both groups. Time to first motion drops from 295.3 to 290.9 ms, excluding the first SAM3 scan (median 1.41 seconds). Adaptive thinking gives 8/10 in 9.73 seconds.
+
+| Simulation | Success | Mean time | Conditions |
+|---|---:|---:|---|
+| LIBERO-PRO | **63.8%** (51/80) | 25.7 s | [Fast-RUA](#read-fast-rua) with the same planner reaches 60.0% in 460.7 s |
+| Standard LIBERO | **62.5%** (25/40) | 29.9 s | Initial state 0 here versus 1 externally precludes ranking |
+| RoboSuite 1.5 | **92.0%** (23/25) | 58.4 s | Geometry only, 5 tasks and 5 seeds each, [Robo-Harness K1](#read-k1) reaches 56.0% on matched seeds |
+
+FlashRUA took 188 seconds at 70.0% success versus 25.7 seconds at 63.8% here, with a larger reasoning budget and an extra visual checker. Removing π0.5 cuts Goal from 65% to 50% and leaves Long-10 at 30%. None of the 40 Spatial and Object tasks invoked it.
+
+In Spatial-Swap without reasoning or a reminder to lower first, the guard blocked 9 premature releases and prevented drops above 8.5 cm, while success fell from 6/10 to 5/10.
+
+### Limitations {#streamrua-limitations}
+
+Results are simulated with just 5–10 trials per dynamic condition. Hardware contact, network jitter and synchronous scans need testing. The release guard estimates height from the gripper tip and misses releases internal to π0.5.
+
+## 11.17 SPAR (2026) {#read-spar}
+
+📄 **Paper**: [arXiv:2612.22941v1](https://arxiv.org/abs/2612.22941v1) · [Code](https://github.com/manyuan97/spar)
+
+### Takeaways {#spar-takeaways}
+
+**A model can learn from explanations during training and skip them at deployment.** SPAR emits end-effector targets as text in the existing vocabulary. A low-level controller tracks each target.
+
+### Background {#spar-background}
+
+Grasping requires repeated visual corrections. A long description at each step can cost the robot its chance to catch a moving target. Simply suppressing reasoning can also hurt a model trained on long explanations.
+
+### Method {#spar-method}
+
+<div align="center">
+  <img src="/images/agent/SPAR-overview.webp" alt="Original Fig. 1. Robot trajectories become dialogues for spatial control, interaction and online correction." width="100%" loading="lazy" decoding="async" />
+  <figcaption>Original Fig. 1. Robot trajectories become dialogues for spatial control, interaction and online correction.</figcaption>
+</div>
+
+**From demonstrations to decisions.** The pipeline extracts targets from roughly 500,000 real trajectories across 7 platforms, pairs them with images and robot state, and turns the resulting sequences into dialogues. Replay checks whether the commands reproduce the demonstration. Coordinates and gripper commands use the original vocabulary.
+
+**Two response modes.** Continual pretraining teaches spatial relations and numerical control. Joint supervised fine-tuning mixes general visual questions with robot trajectories and teaches both brief motion reasoning and direct answers. In controlled training runs, roughly 22 tokens of motion reasoning per turn worked better than roughly 70 tokens of scene description. Removing all reasoning from training also hurt performance.
+
+**Credit for new progress.** Online reinforcement learning tracks the best progress so far. Equation (3) rewards improvements over that record and penalizes regressions. Grasping a cup again after dropping it merely restores the previous record. Setting it on the tray earns fresh credit. This prevents repeated grasps from accumulating rewards.
+
+### Results {#spar-results}
+
+| SPAR-9B evaluation | Success |
+|---|---:|
+| LIBERO, direct | 99.55% |
+| LIBERO, explicit reasoning | 99.15% |
+| LIBERO-Pro, direct | 80.25% |
+
+On one RTX 5090D, direct output with quantization and a dedicated inference engine takes 92.0 ms per step. The LIBERO gap is just 0.40 percentage points. The useful deployment finding is that the model can omit verbal reasoning at each step while retaining high success.
+
+### Limitations {#spar-limitations}
+
+The 9B model reaches only 12.27% on the full bimanual RoboDojo evaluation. Fast decisions still leave coordination and long-horizon failures.
+
+## 11.18 Native-RUA (2026) {#read-native-rua}
+
+📄 **Paper**: [arXiv:2612.28879v1](https://arxiv.org/abs/2612.28879v1)
+
+### Takeaways {#native-rua-takeaways}
+
+**Keep track of when a coordinate expires.** Native-RUA generates executable Python. The runtime feeds localization results, motion status and anomalies back into the next turn.
+
+### Background {#native-rua-background}
+
+When stacking red on blue, grasping moves the red block while the blue block may stay put. Remeasuring both wastes time. Reusing both coordinates sends the gripper to an empty spot.
+
+### Method {#native-rua-method}
+
+<div align="center">
+  <img src="/images/agent/Native-RUA-overview.webp" alt="Original Fig. 2. The runtime and feedback loop sit above the trajectory filtering and training pipeline." width="100%" loading="lazy" decoding="async" />
+  <figcaption>Original Fig. 2. The runtime and feedback loop sit above the trajectory filtering and training pipeline.</figcaption>
+</div>
+
+**Pixels to anchors.** The model identifies a target in calibrated RGB views. Each pixel defines a ray from one camera. Measurement errors can keep the rays from intersecting. Equation (1) finds the 3D point minimizing the sum of squared distances to the rays. Subsequent code can express a grasp relative to this anchor.
+
+**Guarded execution.** The model writes subgoals such as approach, close and lift in a persistent workspace. Motion anomalies return control early. The next turn gets fresh images and a structured receipt indicating, for instance, whether the gripper holds anything. Versioned memory flags observations that need checking after scene changes.
+
+**Learning from attempts.** Continual pretraining builds localization and coding skills. Supervised fine-tuning covers full movements and recovery. After online reinforcement learning, another supervised pass consolidates selected trajectories generated by the model itself.
+
+### Results {#native-rua-results}
+
+| RoboDojo, 9B model, original Table 2 | Success | Graded score |
+|---|---:|---:|
+| Excluding Open | 52.9% | 61.7 |
+| Including Open, 42 tasks | 51.3% | 59.8 |
+
+In a separate transfer test, training only on clean RoboTwin 2.0 scenes yielded 55.6% success on randomized scenes. This measures transfer across scenes and offers no direct estimate of hardware success.
+
+### Limitations {#native-rua-limitations}
+
+Localization depends on calibration and cross-view correspondence. Physical demonstrations show the bimanual runtime in action but leave reliability under calibration drift open.
+
+## 11.19 Lento 1.0 (2026) {#read-lento}
+
+📄 **Paper**: [arXiv:2612.18627v2](https://arxiv.org/abs/2612.18627v2) · [Project](https://lento-1.github.io)
+
+### Takeaways {#lento-takeaways}
+
+**Remove one capability at a time to learn what the interface must preserve.** Lento keeps localization, relative motion and feedback-driven correction available through a small set of primitives.
+
+### Background {#lento-background}
+
+Two overlapping movement functions split limited demonstrations across equivalent programs. Removing small relative adjustments, on the other hand, can leave a model able to see a grasp error yet unable to fix it.
+
+### Method {#lento-method}
+
+<div align="center">
+  <img src="/images/agent/Lento-overview.webp" alt="Original Fig. 4. Five primitives and a program that branches on execution receipts." width="100%" loading="lazy" decoding="async" />
+  <figcaption>Original Fig. 4. Five primitives and a program that branches on execution receipts.</figcaption>
+</div>
+
+**Ablating the interface.** The authors tested increasingly expressive interfaces with GPT-6 Astra. In Fig. 3, the minimal complete interface reaches 61.3% weighted success across three simulation suites versus 63.5% for unrestricted programming. Base Qwen gets just 3.3% on the same compact interface. Interface coverage and model competence require separate tests.
+
+**An off-center grasp.** The model uses `ground` to locate an object and `move_pose` to approach it. A frozen MolmoPoint model helps resolve visual references. If the gripper stops to the left, images and execution receipts can prompt a rightward `move_delta`, followed by `set_gripper` to close. The model calls `finish` after checking the outcome.
+
+**Training and deployment.** Qwen3.8-27B receives closed-loop supervised fine-tuning on 6,600 simulation trajectories without real robot data or reinforcement learning. At deployment the runtime reuses context and overlaps motion with part of the observation processing.
+
+### Results {#lento-results}
+
+| Four Franka suites, original Table 3 | Success | Turn latency excluding network | Episode time |
+|---|---:|---:|---:|
+| Base Qwen | 30.0% | 2.53 s | 83.4 s |
+| Lento | 82.5% | 0.89 s | 70.8 s |
+| GPT-6 Astra | 97.5% | 11.10 s | 165.9 s |
+
+Each suite has 10 trials. Lento succeeds in 10/10 multi-object trials and 7/10 under lighting perturbations. Deployment decisions need both speed and robustness to local conditions.
+
+### Limitations {#lento-limitations}
+
+The five primitives target parallel grippers. Synchronized arms and mobile bases still need extensions. Remote operation adds communication time to the reported 0.89 s.
+
+## 11.20 COHERE (2026) {#read-cohere}
+
+📄 **Paper**: [arXiv:2612.27471v1](https://arxiv.org/abs/2612.27471v1)
+
+### Takeaways {#cohere-takeaways}
+
+**Treat resetting the scene as another chance to practice.** Two planners share an executor. A background process studies the last attempt while the robot prepares the next one.
+
+### Background {#cohere-background}
+
+A successful demonstration can hide substantial labor. Who puts everything back? Who checks yesterday’s tool revisions? Depending on human operators for both limits how often a robot can practice.
+
+### Method {#cohere-method}
+
+<div align="center">
+  <img src="/images/agent/COHERE-overview.webp" alt="Original Fig. 2. Robots alternate between acting and resetting while background agents maintain shared libraries." width="100%" loading="lazy" decoding="async" />
+  <figcaption>Original Fig. 2. Robots alternate between acting and resetting while background agents maintain shared libraries.</figcaption>
+</div>
+
+**Alternating roles.** The task planner breaks its goal into subgoals. A reset planner starts from the resulting state and prepares the next scene. Both send anonymous subgoals to the same low-level agent, which can reuse geometry tools and experience across roles.
+
+**Asynchronous review.** A Writer reads full traces, identifies recurring errors or redundant actions, and proposes written skills or executable tools. A Reviewer checks proposals before accepted versions enter the shared library. The robot can keep moving during review.
+
+**What transfers?** A skill from tying an overhand knot explains how to thread a loose end through a loop. To tie a bow and keep both ends free, the planner threads a folded section instead. The threading technique transfers while the grasp point still depends on the current observation.
+
+### Results {#cohere-results}
+
+| Physical deployment | Observation |
+|---|---|
+| 5 dual-arm robots | 200.6 robot-hours across 311 episodes |
+| Skills consulted by other embodiments | 44/51 |
+| Tools executed by other embodiments | 29/33 |
+
+Reading instructions and running code provide distinct evidence of reuse. The authors also froze the library and demonstrated bow tying without a task-specific demonstration.
+
+### Limitations {#cohere-limitations}
+
+200.6 hours aggregates the fleet, and the 311 episodes span different tasks. Cross-embodiment usage counts alone cannot isolate the causal effect of each tool on success.
+
+## 11.21 Uni-MapX (2026) {#read-uni-mapx}
+
+📄 **Paper**: [arXiv:2612.22483v3](https://arxiv.org/abs/2612.22483v3)
+
+### Takeaways {#uni-mapx-takeaways}
+
+**The planner and controller should locate a socket in the same coordinate frame.** Uni-MapX combines RGB images and joint positions in a 3D point cloud with metric scale.
+
+### Background {#uni-mapx-background}
+
+A plug aligned with a socket in the image may still be far from the panel. Independent depth guesses by the planner and obstacle estimates by the controller make the resulting errors hard to diagnose.
+
+### Method {#uni-mapx-method}
+
+<div align="center">
+  <img src="/images/agent/Uni-MapX-overview.webp" alt="Original Fig. 2. Wrist motion supplies parallax for a map shared by planning and control." width="100%" loading="lazy" decoding="async" />
+  <figcaption>Original Fig. 2. Wrist motion supplies parallax for a map shared by planning and control.</figcaption>
+</div>
+
+**Depth from wrist motion.** Joint angles give the camera poses at two exposures. The shift of a matching point between views and the known baseline yield its range. With little parallax, a small pixel error can induce a large depth error.
+
+**Track measurement quality.** The cloud records precision and recency. More precise observations carry more weight. A new ray passing through an old surface provides evidence for removing that point. Occlusion alone gives no such evidence. Grasping also requires clearing stale geometry around the manipulated object.
+
+**Two readers.** The planner can request distances and projected views. The controller previews routes and the motion of the held object against the same geometry. Both can check alignment using the updated socket location before insertion.
+
+### Results {#uni-mapx-results}
+
+| RoboDojo Agent excluding Open | Precision score | Overall score |
+|---|---:|---:|
+| GPT-6.3 Astra | 95.00 | 98.58 |
+| Gemini 4 Neon | 97.50 | 92.36 |
+
+Original Table 1 holds perception and control fixed. Each planner runs the first 5 valid layouts for each of 46 tasks, totaling 230 episodes. The binary success rate of 98.7% for GPT-6.3 Astra uses a different aggregation from the graded score of 98.58.
+
+### Limitations {#uni-mapx-limitations}
+
+The authors sample a limited set of layouts locally. Both planners use the map, so this comparison cannot isolate the contribution of the point cloud.
+
+## 11.22 Glancer (2026) {#read-glancer}
+
+📄 **Paper**: [arXiv:2612.24607v1](https://arxiv.org/abs/2612.24607v1)
+
+### Takeaways {#glancer-takeaways}
+
+**Ask separately whether the subtask is complete and whether something went wrong.** A single 4B judge answers both questions. The planner intervenes when it needs to choose another goal or recover.
+
+### Background {#glancer-background}
+
+A block may still be moving into position or may already have slipped out of the gripper. A completion check alone cannot tell the planner whether to wait or intervene.
+
+### Method {#glancer-method}
+
+<div align="center">
+  <img src="/images/agent/Glancer-overview.webp" alt="Original Fig. 2. Completion checks on the left and a collapsing stack on the right." width="100%" loading="lazy" decoding="async" />
+  <figcaption>Original Fig. 2. Completion checks on the left and a collapsing stack on the right.</figcaption>
+</div>
+
+**Use only frames available so far.** The model takes recent RGB frames and a question and returns the probability of a positive answer. Its training data include about 2.8M completion queries and over 50,000 time-labeled failure events. Successful trajectories help it distinguish normal motion from faults.
+
+**After an alarm.** In CaP-X the monitor inspects 8 frames from the past 1.75 seconds every simulated second. An alarm pauses execution and GPT-6 Astra decides whether to rewrite the remaining actions, with up to 5 replans. Detection, intervention and recovery are distinct outcomes.
+
+### Results {#glancer-results}
+
+| CaP-X simulation, original Table 7 | Stack success | Restack success |
+|---|---:|---:|
+| Open loop | 75/100 | 0/100 |
+| Glancer, threshold 0.8 | 86/100 | 22/100 |
+
+On one A800 a standalone query takes 52.4 ms. Reusing computation across adjacent windows brings this to 29.0 ms per streaming check. A separate hardware test required two consecutive checks above 0.95. It detected 24 of 27 severe events and raised false alarms in 18 of 126 clean runs (Table 6).
+
+### Limitations {#glancer-limitations}
+
+Detecting a failure does not ensure the planner can fix it. Deployment also requires weighing missed alarms, unnecessary stops and replanning costs.
+
 # 12. Conclusion {#conclusion}
 
 The core claim of RUAs is that most capabilities robot control needs (understanding instructions, spatial reasoning, writing code, recovering from failure) already exist in general large models, and what is missing is the right interface. In hindsight, this claim was validated once already in computer use: from World of Bits to OSWorld, and then Claude computer use, OpenAI CUA, and UI-TARS, "reading screenshots and clicking buttons" went from research toy to a routine capability of frontier models. The RUA work of late 2026 largely confirms the first half of the claim, and also shows the second half is far more complicated than it looks: the same model can differ by tens of points across harnesses, compliant and non-compliant entries on the same leaderboard differ by more than forty points, and the physical world's irreversibility, poor verifiability, and real-time demands have no "undo" key.
@@ -1516,3 +1885,16 @@ Four lines are worth watching next: whether harness design converges from empiri
 64. Li, B., et al. "RoboLive: Real-Time Robot Manipulation with Vision Language Models through Latent Grounding." arXiv:2612.15093, 2026. [Link](https://arxiv.org/abs/2612.15093)
 65. Yang, Y., et al. "ORA v0.1: Robot-use agents now write code, move smoothly, and reach 40% on RoboDojo." Blog post, 2026-11. [Link](https://fastrua.ai/blog/2026-11-code-mode/) · [Code](https://github.com/hao-ai-lab/ORA)
 66. RoboDojo Team. RoboDojo Leaderboard, snapshot 2026-12-09. [Link](https://robodojo-benchmark.com/leaderboard)
+67. Yao, L., et al. "StreamRUA: Full-Duplex Streaming Robot-Use Agents." arXiv:2612.26902, 2026. [Link](https://arxiv.org/abs/2612.26902) · [Code](https://github.com/synsis/StreamRUA)
+68. Zhang, M., et al. "Scaling Native Robot Control in Foundation Models from Pre-Training to Real-Time Deployment." arXiv:2612.22941v1, 2026. [Link](https://arxiv.org/abs/2612.22941v1)
+69. Wang, Z., et al. "Native-RUA: Learning to Use Robots Beyond Action Policies." arXiv:2612.28879v1, 2026. [Link](https://arxiv.org/abs/2612.28879v1)
+70. Zhang, Y., et al. "Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces." arXiv:2612.18627v2, 2026. [Link](https://arxiv.org/abs/2612.18627v2)
+71. Mao, T., et al. "Scaling Unattended Evolution of Robot-Use Agents in the Real World." arXiv:2612.27471v1, 2026. [Link](https://arxiv.org/abs/2612.27471v1)
+72. Sun, Z., et al. "Uni-MapX: Metric Point Clouds as Shared State for Robot-Use Agents." arXiv:2612.22483v3, 2026. [Link](https://arxiv.org/abs/2612.22483v3)
+73. Li, X., et al. "Done or Gone Wrong, at a Glance: An Online Judge for Closed-Loop Embodied Agents." arXiv:2612.24607v1, 2026. [Link](https://arxiv.org/abs/2612.24607v1)
+74. Chen, Z., et al. "PEAR-Go: Learning to Use Robots Efficiently." arXiv:2612.29072v1, 2026. [Link](https://arxiv.org/abs/2612.29072v1)
+75. Zhang, D., et al. "Think Faster, Act Better: Scaling Down Tool-Free Robot-Use Agents." arXiv:2612.21840v1, 2026. [Link](https://arxiv.org/abs/2612.21840v1)
+76. Wu, X., et al. "Bayesian-RUA: Posterior-Guided Epistemic Control Across Robot-Use Agents." arXiv:2612.22791v1, 2026. [Link](https://arxiv.org/abs/2612.22791v1)
+77. Wu, G., et al. "Smoke Before Fire: Sequential VLA Failure Detection for Timely Robot-Use Agent Intervention." arXiv:2612.24820v1, 2026. [Link](https://arxiv.org/abs/2612.24820v1)
+78. RUABench Team. "RUABench: A Real-Time Dynamic Manipulation Benchmark for Robot-Use Agents." arXiv:2612.25287v1, 2026. [Link](https://arxiv.org/abs/2612.25287v1)
+79. Hu, W., et al. "RoboRSIBench: Benchmarking Recursive Self-Improvement in Embodied Agents." arXiv:2612.25122v1, 2026. [Link](https://arxiv.org/abs/2612.25122v1)

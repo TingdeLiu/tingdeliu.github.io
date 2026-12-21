@@ -11,12 +11,12 @@ categories: research
 comments: true
 author: Tingde Liu
 toc: true
-excerpt: "Robot-Use Agent 让通用多模态大模型像操作电脑一样操作机器人。本文先回顾它的源头 Computer Use 的十年演进，再梳理 RUA 的观测与动作接口、Harness 谱系、设计规律、自我改进、开源模型后训练、实时性、基准与刷榜问题，最后对 16 篇代表论文逐篇精读。"
+excerpt: "Robot-Use Agent 让通用多模态大模型像操作电脑一样操作机器人。本文先回顾它的源头 Computer Use 的十年演进，再梳理 RUA 的观测与动作接口、Harness 谱系、设计规律、自我改进、开源模型后训练、实时性、基准与刷榜问题，最后对 22 篇代表论文逐篇精读。"
 ---
 
-**Robot-Use Agent（RUA，机器人使用智能体）指的是：通用多模态大模型不做机器人专项训练，借助一层 Harness 读取相机与机体状态，调用感知与运动工具或直接写控制代码，像 Computer-Use Agent 操作电脑那样操作机器人。** 2026 年下半年，这类系统在多个操作基准上快速追平、甚至超过了专门训练的 VLA 与 WAM 策略，成为具身智能里讨论最多的方向之一。
+**Robot-Use Agent（RUA，机器人使用智能体）通过多模态模型反复读取相机和机体状态，调用工具、编写代码或直接给出运动目标，再根据执行反馈调整下一步。** 有些系统直接使用通用模型，另一些则用机器人轨迹和交互反馈训练模型。 2026 年下半年，这类系统在多个操作基准上快速追平、甚至超过了专门训练的 VLA 与 WAM 策略，成为具身智能里讨论最多的方向之一。
 
-本文沿着“是什么 → 从哪里来 → 怎么搭 → 哪些设计有效 → 怎样自我改进 → 怎样摆脱闭源模型 → 怎样变快 → 怎么评测 → 还缺什么”展开，第 11 章对 16 篇代表论文逐篇精读。覆盖范围是 2026 年 7 月至 12 月的四十余篇论文、项目与 RoboDojo 官方排行榜，加上 2017 年以来 Computer Use 方向的代表工作。
+本文沿着“是什么 → 从哪里来 → 怎么搭 → 哪些设计有效 → 怎样自我改进 → 怎样摆脱闭源模型 → 怎样变快 → 怎么评测 → 还缺什么”展开，第 11 章对 22 篇代表论文逐篇精读。覆盖范围是 2026 年 7 月至 12 月的五十余篇论文、项目与 RoboDojo 官方排行榜，加上 2017 年以来 Computer Use 方向的代表工作。
 
 > **阅读范围与证据边界**：论文结论以链接的原文为准，文中数字均为作者自报结果，除非特别注明，不同论文的数字来自不同的任务子集、评测轮次和 Harness，不能直接横向比较。RoboDojo 排行榜数字取自 2026-12-09 的官方页面快照。分类方式与谱系划分属于本文的归纳，不是领域共识。精读部分有少量细节来自论文附录，已尽量核对正文；若与原文冲突，以原文为准。
 >
@@ -252,6 +252,8 @@ Auriga 后来的“轨迹预览”、SnowBall 的 plan_motion 预览、ORA 的 d
 
 触觉是新加入的一类观测。[TouchMem](https://arxiv.org/abs/2612.01109) 把 GelSight 式触觉信号压缩成每个指尖七个物理特征通道，在自建的八任务触觉基准上，物理特征表示的成功率 86.3%，原始传感器图只有 12.5%，文字描述 20.0%，说明“怎样把触觉翻译给语言模型”比“有没有触觉”更关键。
 
+[Uni-MapX](#read-uni-mapx) 让感知、规划和控制共享带尺度的点云。规划器询问插孔有多远时，运动控制器用同一份几何数据检查路径。每个点的测量精度和观测时间也随之保留，方便判断哪些位置需要重测。
+
 ## 3.3 动作接口 {#action-interface}
 
 动作接口决定模型用什么“语言”指挥机器人。[RUIBench](https://arxiv.org/abs/2611.31115) 把这件事称为 Robot-Use Interface（RUI），并在统一的感知与控制下交叉了 6 种动作抽象和 2 种交互形式，得到 13 种接口。本文把已有工作归成五类：
@@ -278,6 +280,10 @@ Auriga 后来的“轨迹预览”、SnowBall 的 plan_motion 预览、ORA 的 d
 - [RoboMME 上的 GPT-6-Astra 策略研究](https://arxiv.org/abs/2610.17350)：63 个失败回合里有 25 个是“过早宣布完成”。
 
 对应的工程做法是让 Harness 承担一部分把关：[Auriga](https://arxiv.org/abs/2611.01112) 在运动前让模型检视暂停仿真下的轨迹预览，执行中检查声明的阶段容差和抓取范围，一旦偏离就停下并把测量到的偏差返回给模型原地恢复；[CaPtain](https://arxiv.org/abs/2610.40799) 每次调用后都返回一段文字回执，只暴露带保护的运动原语；[ORA](https://fastrua.ai/blog/2026-11-code-mode/) 在动作执行前就用命名错误码拒绝不可达或会碰撞的目标；[RoboMATCH](https://arxiv.org/abs/2611.40428) 让模型自己写可执行的监控条件（如“物体与夹爪距离变化超过阈值即视为打滑”），由本地监控器在每个控制步检查；[RegHarness](https://arxiv.org/abs/2611.33739) 则引入一个只读的 LLM 审计员，只有“执行无报错、验证器判成功、审计员同意”三者同时成立，这一步才被提交。
+
+**空抓后先检查什么？** [Bayesian-RUA](https://arxiv.org/abs/2612.22791v1) 把深度标定误差和多种失败原因保留为概率分布。连续空抓时，它可以主动换腕部视角验证位置，再在局部搜索抓取点。在作者的 Hard-Drift 仿真中，Fast-RUA 27B-RL 的成功率从 45.8% 提高到 79.2%。
+
+**什么时候接管？** [Glancer](#read-glancer) 从近期画面分别判断完成与异常。[ReSET](https://arxiv.org/abs/2612.24820v1) 则连续累积冻结 VLA 偏离正常执行的证据，达到阈值后触发 RUA 接管。比较监控器时，应同时报告误报率、提前量和报警后实际救回的回合数。
 
 # 4. Harness 谱系 {#harness-spectrum}
 
@@ -316,6 +322,8 @@ Auriga 后来的“轨迹预览”、SnowBall 的 plan_motion 预览、ORA 的 d
 前沿模型每调用一次都有延迟和 token 成本。[PyRUA-Lean](https://arxiv.org/abs/2610.01939) 让智能体把机器人原语（包括 VLA 策略）组合进 Python 单元，在本地检查和重试，只返回它请求的图像和状态。在 LIBERO-PRO、RoboTwin 2.0、RoboCasa365 的 700 个仿真任务实例上，同样的 GPT-6 Astra 规划器和原语，成功率从工具调用方式的 63.1% 升到 71.7%，在两者都解出的实例上 LLM 调用减少 49%、输入 token 减少 65%。
 
 [JustRUA](https://arxiv.org/abs/2611.16009) 从 RoboDojo 官方 L3 Harness 出发，逐项拆解 Harness、动作接口、经验复用和场景几何的作用。结论是：一个保留完整回合历史、每段运动提前停止的精简 Harness 就能走很远；经验复用会改变模型行为但不是免费的；场景几何帮助最大。只保留最重要的几项，没有学习型策略、自我改进循环或任务专用调参，RoboDojo Score 从 29.7 升到 50.3。
+
+[Lento 1.0](#read-lento) 用消融来决定保留哪些接口。定位、靠近、相对移动、夹爪控制和结束任务足以表达很多桌面操作。删去运动后的反馈，即使动作集合保持不变，模型也难以纠正上一步的偏差。
 
 ## 4.4 开源 Harness：ORA {#ora}
 
@@ -426,6 +434,10 @@ Harness2 的思路最激进：精细操作缺的是精确感知和快速可靠�
 
 这几篇合起来，自我改进的“学习对象”正从提示词和代码，扩展到小模型权重。它们仍然不更新主模型，但已经越来越像一个自动化的机器人工程团队。
 
+## 6.6 无人值守的练习与迁移 {#unattended-practice}
+
+[COHERE](#read-cohere) 让机器人自己恢复场景，后台从完整记录提炼技能。要检验这些技能能否用于新目标，可以借用 [RoboRSIBench](https://arxiv.org/abs/2612.25122v1) 的三组对照。从同一初始智能体出发，一组不练习，一组直接练目标任务，另一组只练目标依赖的前置技能。冻结经验后在保留场景中各考一次。第三组和第一组的差距，才反映前置练习能否迁移到新目标。
+
 # 7. 开源模型与后训练 {#post-training}
 
 ## 7.1 为什么要摆脱闭源模型 {#why-open}
@@ -467,6 +479,12 @@ Harness2 的思路最激进：精细操作缺的是精确感知和快速可靠�
 
 作者据此认为，机器人使用强化学习可以成为基础模型后训练的常规组成部分。这条路线如果成立，RUA 会从“外挂 Harness”变成基础模型的原生能力，就像 Computer Use 从 Agent S 式框架走向 UI-TARS 式原生模型那样。不过 Fast-RUA 的对比提示，“完全不要 Harness”可能不是最省的路：同样的 Qwen3.8-27B，只加上 Harness 就从 1.6% 起步到约 20%，再做 SFT 和 RL，用的算力约为 PEAR 的三十分之一。
 
+## 7.5 模型每轮应该输出什么？ {#native-output}
+
+[SPAR](#read-spar) 直接输出末端目标，几何控制知识主要来自训练。[Native-RUA](#read-native-rua) 写 Python 子目标，把多视角几何交给标定程序。[Lento](#read-lento) 则把生成范围限制在少量原语，利用动作回执纠错。比较模型规模时，还应列出模型之外承担定位和验证的模块。
+
+[TurboRUA](https://arxiv.org/abs/2612.21840v1) 用教师、专家与学生轨迹做监督微调，再按任务进度和效率做在线强化学习。4B 无工具模型用 344 A100 GPU 小时训练，在论文的 LIBERO 设置下达到 74.7%。[PEAR-Go](#pear-go) 从拆分训练任务和裁剪上下文入手，分别降低训练和推理成本。
+
 # 8. 实时性：延迟从哪里来，怎么压 {#real-time}
 
 RUA 最常被诟病的是慢。AMP1 的作者直言机器人在等模型思考，因此还“不实用”；RoboLive 统计，先前的智能体系统每次成功要让机械臂空闲 47 到 345 秒。12 月出现了几篇专门解决这个问题的工作，分别从模型、Harness 和硬件三层入手。
@@ -504,6 +522,8 @@ RoboLive 的思路最值得展开。它观察到“目标在模型思考时会�
 
 RoboLive 也揭示了一个评测问题：大多数 RUA 论文里仿真器会在模型思考时暂停（OpenRUA、HexaShell、SO-101 Bench 都是如此），这让“成功率”掩盖了延迟。OpenRUA（Gemini 4 Hydrogen）在不暂停的设置下 100 秒内成功率为 0，500 秒内 59.0%。今后报告 RUA 结果时，是否暂停仿真应当和成功率一起写明。
 
+**先看计时起点和终点。** [SPAR](#read-spar) 的 92.0 ms 是单步控制决策，[Lento](#read-lento) 的 0.89 s 是排除网络的真机单轮延迟，[Glancer](#read-glancer) 的 29.0 ms 是连续监控中的一次判断。要回答“物体移动后还能抓住吗”，还要让仿真在推理期间继续运行。
+
 # 9. 基准与评测 {#benchmarks}
 
 ## 9.1 主要基准 {#benchmark-list}
@@ -520,6 +540,8 @@ RUA 论文最常用的仍是为 VLA 设计的操作基准（LIBERO、LIBERO-PRO�
 | [SO-101 Bench](https://arxiv.org/abs/2610.36420) | 4 项任务、138 个物体、916 个评测回合 | 低成本 SO-101 机械臂的 Isaac Lab 数字孪生，验证仿真排名与真机排名一致 |
 | [LIBERO-10 前沿模型评测](https://arxiv.org/abs/2610.30051) | 6 个模型 × 3 档推理强度，1,800 回合 | 极简 move_to 接口下的闭环控制能力，附每回合“事后反思”记录 |
 | [TouchMem-Bench](https://arxiv.org/abs/2612.01109) | 8 项 Isaac Lab 任务 | 接触密集操作，评测触觉表示与触觉记忆 |
+| [RUABench](https://arxiv.org/abs/2612.25287v1) | 73 种动态任务配置，4 种机器人构型 | 从离线到实时的 4 种计时模式，测量推理等待的代价 |
+| [RoboRSIBench](https://arxiv.org/abs/2612.25122v1) | 30 项任务，每项练习预算 6,000 控制步 | 冻结经验，分别评测直接练习和前置技能迁移 |
 
 几个新基准的发现值得单独提：
 
@@ -527,6 +549,8 @@ RUA 论文最常用的仍是为 VLA 设计的操作基准（LIBERO、LIBERO-PRO�
 - SO-101 Bench 用同一套权重、不加真实数据，验证了五个策略的仿真排名与真机排名完全一致（Spearman ρ=1.00），但仿真会高估成功率 9 到 31 个点。在它的 PLAN 子集上，没有学习型策略超过 17%，RUA 达到 75%。
 - LIBERO-10 评测记录了每个失败回合的事后反思，发现 move_to 实际位移平均只有指令的 64% 到 72%，模型会在反思里注意到“没到位”，却很少据此改变策略。这与 K1 精读里“测量了却不改策略”的失败模式一致。
 - 哈佛的 [RoboMME 研究](https://arxiv.org/abs/2610.17350)把整个回合放进上下文、让冻结的 GPT-6-Astra 直接输出航点，在 16 个依赖记忆的任务上达到 92.1%，13 个任务达到或超过人类参考。作者坦言证据不能说明模型用了什么记忆机制。
+
+[RUABench](https://arxiv.org/abs/2612.25287v1) 表 2 将成功率与子任务得分分开报告。GPT-6.2 Astra 的成功率从离线的 9.77% 降至实时的 1.46%，对应子任务得分从 23.45 降至 8.03。四种速度的平均成绩会掩盖这段落差。
 
 ## 9.2 刷榜与评测规则 {#leaderboard-integrity}
 
@@ -592,7 +616,7 @@ Isola 在随笔中提到，让云端智能体直接驱动传感器与执行器�
 
 # 11. 代表论文精读 {#paper-readings}
 
-本章精读 16 篇代表论文，涵盖零样本 Harness、对照研究、自我改进、实时与精细操作及模型后训练。每篇包括精华、背景、方法、结果与局限。已在[《Embodied Agent 论文精读》](/Embodied-Agent-Papers/)收录的 uni-robot-agent 与 GPT-6-Astra-JRT 不再重复。
+本章精读 22 篇代表论文，涵盖零样本 Harness、对照研究、自我改进、实时与精细操作及模型后训练。每篇包括精华、背景、方法、结果与局限。已在[《Embodied Agent 论文精读》](/Embodied-Agent-Papers/)收录的 uni-robot-agent 与 GPT-6-Astra-JRT 不再重复。
 
 | 编号 | 论文 | 类别 | 一句话 |
 | :--- | :--- | :--- | :--- |
@@ -612,6 +636,12 @@ Isola 在随笔中提到，让云端智能体直接驱动传感器与执行器�
 | 11.14 | [Fast-RUA](#read-fast-rua) | 实时后训练 | Harness + 非思考 SFT + 少量 RL，秒级以内决策 |
 | 11.15 | [ORA](#read-ora) | 开源 Harness | 开源模型零样本 RoboDojo 39.9% 的公共底座 |
 | 11.16 | [StreamRUA](#read-streamrua) | 实时性 | 机械臂边接收指令边执行，下发前按目标位移决定修正坐标或重新规划 |
+| 11.17 | [SPAR](#read-spar) | 原生位姿控制 | 训练时学习简短推理，部署时直接输出位姿 |
+| 11.18 | [Native-RUA](#read-native-rua) | 代码与几何 | 用标定相机把图像点变成可以重复使用的三维锚点 |
+| 11.19 | [Lento 1.0](#read-lento) | 接口设计 | 用五类原语测试接口要保留哪些能力 |
+| 11.20 | [COHERE](#read-cohere) | 真机自我改进 | 让机器人复位场景，后台从整段记录提炼可共享的技能 |
+| 11.21 | [Uni-MapX](#read-uni-mapx) | 共享空间状态 | 让规划器和控制器查询同一份有尺度的点云 |
+| 11.22 | [Glancer](#read-glancer) | 在线监控 | 用同一个小模型判断子任务完成与执行异常 |
 
 ## 11.1 OpenRUA (2026) {#read-openrua}
 
@@ -1263,6 +1293,12 @@ PEAR 在全部、简单、中等三列领先，但复杂任务明显落后 Cosmo
 
 Fast-RUA 正是针对其中的算力、延迟和起点过低问题提出的。
 
+### 后续工作 PEAR-Go {#pear-go}
+
+[PEAR-Go](https://arxiv.org/abs/2612.29072v1) 把示范拆成短小且能单独验证的任务，让完成一部分的尝试也能产生训练信号。成功回合只有超出每轮推理额度的部分才被扣分。推理时，已完成子任务的图像和思考记录可以移出上下文。
+
+作者报告 LIBERO 成功率从 73.4% 升到 76.5%，训练成本降低超过 80%，推理 token 成本降低 78%。零样本 RoboLab 成功率从 20.4% 升到 26.8%。这里的 token 节省不能直接换算成机械臂的运动时间。
+
 ## 11.13 CaPtain (2026) {#read-captain}
 
 📄 **Paper**: [arXiv:2610.40799](https://arxiv.org/abs/2610.40799) · [Code](https://github.com/waltstephen/CaPtain) · [Project](https://waltstephen.github.io/captain/) · 港中文 MMLab
@@ -1549,6 +1585,235 @@ $$
 
 
 
+## 11.17 SPAR (2026) {#read-spar}
+
+📄 **Paper**: [arXiv:2612.22941v1](https://arxiv.org/abs/2612.22941v1) · [Code](https://github.com/manyuan97/spar)
+
+### 精华 {#spar-takeaways}
+
+**训练时学会解释动作，部署时可以省去解释。** SPAR 把末端目标位姿写成模型能读写的普通文本。模型每步直接给出下一次运动目标，底层控制器负责跟踪。
+
+### 背景 {#spar-background}
+
+一次抓取要反复观察和修正。如果每一步都先写一段场景描述，机械臂很容易错过运动中的目标。直接删掉推理文字，又可能让只学过长推理的模型失去定位能力。
+
+### 方法 {#spar-method}
+
+<div align="center">
+  <img src="/images/agent/SPAR-overview.webp" alt="原论文图 1。真实轨迹转成对话后，模型依次学习空间控制、多轮交互与在线纠错。" width="100%" loading="lazy" decoding="async" />
+  <figcaption>原论文图 1。真实轨迹转成对话后，模型依次学习空间控制、多轮交互与在线纠错。</figcaption>
+</div>
+
+**把示范变成控制问题。** 数据管线从 7 种硬件平台约 500,000 条真实轨迹中提取末端目标，配上相机观测和机器人状态。它把连续运动切成多轮对话，通过回放检验动作能否复现示范。模型仍用原来的词表生成坐标和夹爪指令。
+
+**训练两种回答方式。** 持续预训练让模型熟悉空间关系和动作数值。联合监督微调混合通用视觉问答和操作轨迹，同一模型学习简短描述运动方向以及直接给出目标两种格式。控制变量实验中，每轮约 22 个 token 的运动描述比约 70 个 token 的场景描述更有用，完全删去训练中的推理也会损失性能。
+
+**奖励真正的进展。** 在线强化学习记录本回合达到过的最高进度。按照式（3），进度超过旧纪录才给正奖励，倒退会扣分。例如抓住杯子、掉落、再次抓住，第二次抓住只恢复了旧纪录，接下来把杯子放上托盘才有新的进度奖励。这样就避免了反复抓放刷分。
+
+### 结果 {#spar-results}
+
+| SPAR-9B 测试条件 | 成功率 |
+|---|---:|
+| LIBERO，直接回答 | 99.55% |
+| LIBERO，显式推理 | 99.15% |
+| LIBERO-Pro，直接回答 | 80.25% |
+
+单张 RTX 5090D 上，直接回答配合量化和专用推理引擎，平均每步 92.0 ms。两种回答方式在 LIBERO 上只差 0.40 个百分点。对部署更有用的发现是，省掉逐步解释后仍能维持高成功率。
+
+### 局限 {#spar-limitations}
+
+论文在完整 RoboDojo 双臂评测上报告的 9B 成功率只有 12.27%。单步生成快，仍可能在双臂协调和长程任务中失败。
+
+## 11.18 Native-RUA (2026) {#read-native-rua}
+
+📄 **Paper**: [arXiv:2612.28879v1](https://arxiv.org/abs/2612.28879v1)
+
+### 精华 {#native-rua-takeaways}
+
+**记住目标坐标的同时，也要记住它何时失效。** Native-RUA 让视觉语言模型写一段可执行的 Python 代码，运行环境把定位结果、运动状态和异常返回给下一轮。
+
+### 背景 {#native-rua-background}
+
+把红块叠到蓝块上时，抓取改变了红块的位置，蓝块可能还在原地。每轮都重新测量两个物体很浪费，沿用全部旧坐标又会让机械臂伸向空处。
+
+### 方法 {#native-rua-method}
+
+<div align="center">
+  <img src="/images/agent/Native-RUA-overview.webp" alt="原论文图 2。上方为代码执行与反馈，下方为轨迹筛选、训练和迭代改进。" width="100%" loading="lazy" decoding="async" />
+  <figcaption>原论文图 2。上方为代码执行与反馈，下方为轨迹筛选、训练和迭代改进。</figcaption>
+</div>
+
+**从像素到锚点。** 模型在标定过的 RGB 视图中指出同一个目标。一个像素只确定一条从相机出发的射线。换一个视角就多一条射线。两条射线有测量误差，程序按式（1）寻找离各条射线的平方距离之和最小的三维点，后续代码可以相对这个点计算抓取位置。
+
+**执行有边界。** 模型在保留变量的环境里依次编写靠近、闭爪、抬升等子目标。运动异常会提前交还控制权。下一轮能读到新图像和结构化回执，例如夹爪里是否有物体。场景变化后，带版本的记忆会标记需要重新确认的观测。
+
+**把失败变成训练数据。** 持续预训练补充定位和代码能力，监督微调学习完整动作及恢复轨迹。在线强化学习之后，系统再用筛选出的自身轨迹做监督微调，巩固有效的操作。
+
+### 结果 {#native-rua-results}
+
+| RoboDojo，9B 模型，原论文表 2 | 成功率 | 分级得分 |
+|---|---:|---:|
+| 排除开放任务 | 52.9% | 61.7 |
+| 包含开放任务，共 42 项 | 51.3% | 59.8 |
+
+另一个迁移测试只用 RoboTwin 2.0 干净场景训练，随机化场景成功率为 55.6%。这个结果衡量场景变化后的迁移，不能用来估算真机成功率。
+
+### 局限 {#native-rua-limitations}
+
+三维定位依赖相机标定和跨视角对应。真机部分展示了双臂系统如何运行，尚不足以估计遇到标定漂移时的可靠性。
+
+## 11.19 Lento 1.0 (2026) {#read-lento}
+
+📄 **Paper**: [arXiv:2612.18627v2](https://arxiv.org/abs/2612.18627v2) · [Project](https://lento-1.github.io)
+
+### 精华 {#lento-takeaways}
+
+**先测试删去哪个动作会让任务做不成，再决定要教模型多少接口。** Lento 用少量原语覆盖目标定位、相对移动和根据反馈纠错。
+
+### 背景 {#lento-background}
+
+给模型两个功能重叠的移动函数，同一动作就有多种写法，有限的示范会分散在不同写法上。反过来，删掉沿夹爪方向微调的能力，模型就可能看得出偏差却无法修正。
+
+### 方法 {#lento-method}
+
+<div align="center">
+  <img src="/images/agent/Lento-overview.webp" alt="原论文图 4。左侧是五类操作，右侧是依据执行回执选择下一步的代码。" width="100%" loading="lazy" decoding="async" />
+  <figcaption>原论文图 4。左侧是五类操作，右侧是依据执行回执选择下一步的代码。</figcaption>
+</div>
+
+**用消融确定接口。** 作者让 GPT-6 Astra 逐步试用不同接口。图 3 中，最小完备接口在三个仿真基准的加权成功率为 61.3%，自由编程为 63.5%。同一精简接口交给未经训练的 Qwen 只有 3.3%，接口和模型能力需要分开考察。
+
+**以一次偏离目标的抓取为例。** `ground` 定位物体，`move_pose` 靠近目标，冻结的 MolmoPoint 参与解析视觉指向。机械臂停在物体左侧时，模型可依据图像和执行回执调用 `move_delta` 向右微调，再用 `set_gripper` 闭爪。确认完成后才调用 `finish`。
+
+**训练与部署。** Qwen3.8-27B 用 6,600 条仿真轨迹做闭环监督微调，训练中没有使用真机数据或强化学习。部署时复用已有上下文，让机械臂运动和部分观测处理同时进行。
+
+### 结果 {#lento-results}
+
+| Franka 四组任务，原论文表 3 | 成功率 | 单轮延迟，排除网络 | 回合耗时 |
+|---|---:|---:|---:|
+| Base Qwen | 30.0% | 2.53 s | 83.4 s |
+| Lento | 82.5% | 0.89 s | 70.8 s |
+| GPT-6 Astra | 97.5% | 11.10 s | 165.9 s |
+
+每组 10 次。Lento 在多物体任务上成功 10/10，改变光照后只成功 7/10。部署时应同时看速度和对现场变化的适应能力。
+
+### 局限 {#lento-limitations}
+
+五类原语针对平行夹爪设计，双臂同步和移动底盘仍需扩展接口。0.89 s 排除了网络时间，远程部署要另计通信开销。
+
+## 11.20 COHERE (2026) {#read-cohere}
+
+📄 **Paper**: [arXiv:2612.27471v1](https://arxiv.org/abs/2612.27471v1)
+
+### 精华 {#cohere-takeaways}
+
+**把复位也当成一次练习。** COHERE 给完成任务和恢复场景各安排一个规划器，复用同一个执行器。机器人准备下一轮时，后台还在分析上一轮的失败。
+
+### 背景 {#cohere-background}
+
+实验室里一次成功的演示很容易掩盖人工成本。谁来重新摆放物体？谁来检查昨天改过的工具是否仍然可用？两件事都靠人，练习次数就受人的值守时间限制。
+
+### 方法 {#cohere-method}
+
+<div align="center">
+  <img src="/images/agent/COHERE-overview.webp" alt="原论文图 2。每台机器人交替执行任务与复位，后台维护共享技能库和工具库。" width="100%" loading="lazy" decoding="async" />
+  <figcaption>原论文图 2。每台机器人交替执行任务与复位，后台维护共享技能库和工具库。</figcaption>
+</div>
+
+**轮流交接。** 执行规划器把任务拆成子目标。复位规划器从上一轮留下的状态开始，安排下一轮所需的场景。两者交给同一个底层智能体执行，后者看到匿名的子目标，能复用相同的几何工具和操作经验。
+
+**异步复盘。** Writer 读取完整记录，查找反复出现的错误和冗余操作，提出文字技能或可执行工具。Reviewer 检查提案，再把通过的版本放入共享库。机器人不必停下来等整轮分析。
+
+**怎样迁移？** 练习打单结时积累的技能讲的是把绳头穿过绳圈。打蝴蝶结要留下两个自由端，规划器改为让夹爪把折叠的绳段穿过去。可复用的是穿绳的方法，具体夹取位置仍要结合当前观测决定。
+
+### 结果 {#cohere-results}
+
+| 真机运行记录 | 观察结果 |
+|---|---|
+| 5 台双臂机器人 | 累计 200.6 机器人小时，311 回合 |
+| 其他构型的智能体查阅过的技能 | 44/51 |
+| 其他构型的智能体执行过的工具 | 29/33 |
+
+查阅文字和实际运行程序是两种不同的复用证据。作者还冻结了技能库，在没有任务专属示范的条件下演示打蝴蝶结。
+
+### 局限 {#cohere-limitations}
+
+200.6 小时是多机累计时长，311 回合包含不同任务。跨构型的调用次数无法单独证明每项工具带来的成功率提升。
+
+## 11.21 Uni-MapX (2026) {#read-uni-mapx}
+
+📄 **Paper**: [arXiv:2612.22483v3](https://arxiv.org/abs/2612.22483v3)
+
+### 精华 {#uni-mapx-takeaways}
+
+**规划器看过的插孔，应该和控制器准备靠近的插孔在同一套坐标里。** Uni-MapX 把 RGB 图像与关节位置合成一份以真实长度为单位的三维点云。
+
+### 背景 {#uni-mapx-background}
+
+插头在图像里对齐插孔时，还可能离面板有一段距离。若模型靠图片猜深度，控制器再单独估计障碍物，两边的误差很难一起检查。
+
+### 方法 {#uni-mapx-method}
+
+<div align="center">
+  <img src="/images/agent/Uni-MapX-overview.webp" alt="原论文图 2。腕部相机移动形成视差，规划和运动控制共享更新后的点云。" width="100%" loading="lazy" decoding="async" />
+  <figcaption>原论文图 2。腕部相机移动形成视差，规划和运动控制共享更新后的点云。</figcaption>
+</div>
+
+**移动手腕测深度。** 机器人知道关节角，也就能算出腕部相机两次拍摄的位置。比较同一点在两张图里的位移，就能从已知基线和视差估算距离。视差太小时，轻微的像素偏差会带来很大的深度误差。
+
+**保留每次测量的可信度。** 点云记录精度与最近观测时间，融合时给精度高的点更大权重。新视线穿过旧表面，就有理由删除旧点。单纯被遮挡则不能证明物体已经移开。机械臂抓取后还要清除受操作影响的旧几何。
+
+**谁来读地图？** 规划器可以查询距离和指定视角的投影，控制器用同一份数据预览路径与夹持物体的运动。插接前，两边都能依据更新后的孔位检查偏差。
+
+### 结果 {#uni-mapx-results}
+
+| RoboDojo Agent，排除开放任务 | 精细操作得分 | 综合得分 |
+|---|---:|---:|
+| GPT-6.3 Astra | 95.00 | 98.58 |
+| Gemini 4 Neon | 97.50 | 92.36 |
+
+原论文表 1 固定感知与控制，每个规划器在 46 项任务上各取前 5 个有效布局，共 230 回合。GPT-6.3 Astra 的二元成功率为 98.7%，与分级得分 98.58 的计算方式不同。
+
+### 局限 {#uni-mapx-limitations}
+
+布局取样有限，结果属于作者本地评测。两个规划器共用地图，这组对照只能说明规划器仍有影响，无法单独测出点云的贡献。
+
+## 11.22 Glancer (2026) {#read-glancer}
+
+📄 **Paper**: [arXiv:2612.24607v1](https://arxiv.org/abs/2612.24607v1)
+
+### 精华 {#glancer-takeaways}
+
+**把“做完了吗”和“出错了吗”分开问。** Glancer 用同一个 4B 模型回答两个问题，让高层规划器在需要选下一个目标或恢复时介入。
+
+### 背景 {#glancer-background}
+
+夹爪还没有把积木放稳，可能只是动作尚未结束，也可能是积木已经滑落。只检查是否完成会把两种情况混在一起，规划器也就不知道该等待还是接管。
+
+### 方法 {#glancer-method}
+
+<div align="center">
+  <img src="/images/agent/Glancer-overview.webp" alt="原论文图 2。左边检查子任务是否完成，右边检查堆叠物体是否倒塌。" width="100%" loading="lazy" decoding="async" />
+  <figcaption>原论文图 2。左边检查子任务是否完成，右边检查堆叠物体是否倒塌。</figcaption>
+</div>
+
+**只看当前时刻以前的画面。** 模型读取最近几帧 RGB 图像和问题，给出肯定回答的概率。训练数据包括约 2.8M 条子任务完成查询和超过 50,000 个带时间标注的失败事件。成功轨迹也参与训练，防止模型把正常运动误判为故障。
+
+**报警之后怎么办？** 在 CaP-X 实验中，监控器每隔一个仿真秒检查最近 1.75 秒的 8 帧画面。报警会暂停程序，由 GPT-6 Astra 判断是否重写后续动作，最多重规划 5 次。判断、报警和成功恢复是三个不同环节。
+
+### 结果 {#glancer-results}
+
+| CaP-X 仿真，原论文表 7 | Stack 成功 | Restack 成功 |
+|---|---:|---:|
+| 开环执行 | 75/100 | 0/100 |
+| Glancer，阈值 0.8 | 86/100 | 22/100 |
+
+单张 A800 独立查询耗时 52.4 ms，连续处理时复用相邻窗口的计算，降到 29.0 ms/次。真机另用连续两次超过 0.95 的报警规则，检出 27 次严重异常中的 24 次，也在 126 条无故障轨迹中误报了 18 条（表 6）。
+
+### 局限 {#glancer-limitations}
+
+监控器可以发现失败，却无法保证规划器能修好它。现场部署还要衡量漏报、误停和重新规划的代价。
+
 # 12. 结语 {#conclusion}
 
 RUA 的核心主张是：机器人控制所需的大部分能力（理解指令、空间推理、写代码、从失败中恢复）已经存在于通用大模型里，缺的是一个合适的接口。回头看，这个主张在 Computer Use 领域已经验证过一次：从 World of Bits 到 OSWorld，再到 Claude computer use、OpenAI CUA 和 UI-TARS，“看截图、点按钮”从研究玩具变成了前沿模型的常规能力。2026 年下半年的 RUA 工作基本证实了前半句，也暴露出后半句远比想象中复杂：同一个模型换个 Harness 能差几十分，同一份榜单上合规与不合规条目的分数相差四十多分，物理世界的不可逆、难验证和实时性也没有对应的“撤销键”。
@@ -1629,3 +1894,15 @@ RUA 的核心主张是：机器人控制所需的大部分能力（理解指令�
 65. Yang, Y., et al. "ORA v0.1: Robot-use agents now write code, move smoothly, and reach 40% on RoboDojo." Blog post, 2026-11. [Link](https://fastrua.ai/blog/2026-11-code-mode/) · [Code](https://github.com/hao-ai-lab/ORA)
 66. RoboDojo Team. RoboDojo Leaderboard, snapshot 2026-12-09. [Link](https://robodojo-benchmark.com/leaderboard)
 67. Yao, L., et al. "StreamRUA: Full-Duplex Streaming Robot-Use Agents." arXiv:2612.26902, 2026. [Link](https://arxiv.org/abs/2612.26902) · [Code](https://github.com/synsis/StreamRUA)
+68. Zhang, M., et al. "Scaling Native Robot Control in Foundation Models from Pre-Training to Real-Time Deployment." arXiv:2612.22941v1, 2026. [Link](https://arxiv.org/abs/2612.22941v1)
+69. Wang, Z., et al. "Native-RUA: Learning to Use Robots Beyond Action Policies." arXiv:2612.28879v1, 2026. [Link](https://arxiv.org/abs/2612.28879v1)
+70. Zhang, Y., et al. "Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces." arXiv:2612.18627v2, 2026. [Link](https://arxiv.org/abs/2612.18627v2)
+71. Mao, T., et al. "Scaling Unattended Evolution of Robot-Use Agents in the Real World." arXiv:2612.27471v1, 2026. [Link](https://arxiv.org/abs/2612.27471v1)
+72. Sun, Z., et al. "Uni-MapX: Metric Point Clouds as Shared State for Robot-Use Agents." arXiv:2612.22483v3, 2026. [Link](https://arxiv.org/abs/2612.22483v3)
+73. Li, X., et al. "Done or Gone Wrong, at a Glance: An Online Judge for Closed-Loop Embodied Agents." arXiv:2612.24607v1, 2026. [Link](https://arxiv.org/abs/2612.24607v1)
+74. Chen, Z., et al. "PEAR-Go: Learning to Use Robots Efficiently." arXiv:2612.29072v1, 2026. [Link](https://arxiv.org/abs/2612.29072v1)
+75. Zhang, D., et al. "Think Faster, Act Better: Scaling Down Tool-Free Robot-Use Agents." arXiv:2612.21840v1, 2026. [Link](https://arxiv.org/abs/2612.21840v1)
+76. Wu, X., et al. "Bayesian-RUA: Posterior-Guided Epistemic Control Across Robot-Use Agents." arXiv:2612.22791v1, 2026. [Link](https://arxiv.org/abs/2612.22791v1)
+77. Wu, G., et al. "Smoke Before Fire: Sequential VLA Failure Detection for Timely Robot-Use Agent Intervention." arXiv:2612.24820v1, 2026. [Link](https://arxiv.org/abs/2612.24820v1)
+78. RUABench Team. "RUABench: A Real-Time Dynamic Manipulation Benchmark for Robot-Use Agents." arXiv:2612.25287v1, 2026. [Link](https://arxiv.org/abs/2612.25287v1)
+79. Hu, W., et al. "RoboRSIBench: Benchmarking Recursive Self-Improvement in Embodied Agents." arXiv:2612.25122v1, 2026. [Link](https://arxiv.org/abs/2612.25122v1)
