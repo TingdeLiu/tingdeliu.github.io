@@ -10,6 +10,11 @@
 #
 # 新条目加在最上面；同一篇文章只显示最新的一条，旧条目可以保留。
 
+- slug: Spatial-Intelligence-Survey
+  date: "2026-12-22"
+  zh: 补充工具与智能体路线、ReVSI 等评测基准，以及 WorldMirror 3、Atlas、Hy-World 3 等重建与世界生成新进展
+  en: "Adds tool-using spatial agents, ReVSI and other new benchmarks, and recent reconstruction and world generation work such as WorldMirror 3, Atlas and Hy-World 3"
+
 - slug: RUA-Survey
   date: "2026-12-21"
   zh: 新增 SPAR、Native-RUA、Lento 1.0、COHERE、Uni-MapX 和 Glancer 六篇精读，补充实时评测与技能迁移

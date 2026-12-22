@@ -5,10 +5,10 @@ translation_id: spatial-intelligence-survey
 permalink: /en/Spatial-Intelligence-Survey/
 source_path: _posts/research/2026-04-29-Spatial-Intelligence-Survey.md
 source_url: /Spatial-Intelligence-Survey/
-source_revision_date: 2026-11-14
-translation_updated: 2026-11-19
+source_revision_date: 2026-12-22
+translation_updated: 2026-12-22
 title: "Spatial Intelligence: A Survey"
-date: 2026-11-14
+date: 2026-12-22
 tags: [Spatial Intelligence, 3D Vision, NeRF, Point Cloud, Embodied AI, Survey]
 categories: research
 comments: false
@@ -37,7 +37,7 @@ This survey systematically reviews research progress in spatial intelligence and
 > 💡 **Knowledge map and related reading**:
 > This survey focuses on **three-dimensional geometric perception, neural 3D reconstruction (NeRF/3DGS), and spatial reasoning (3D-LLMs, spatial VLMs, embodied perception)**.
 > If you are interested in the **general multimodal foundation model stack (the evolution of ViT encoders, cross-modal alignment with projectors and Q-Formers, and the full pipeline of multimodal pretraining and post-training)**, read the foundational survey: {% include content-link.html path='/VLM-Survey/' fragment='' label='"VLM Review: Panorama of Multimodal Fusion Methods" ' %}.
-> Paper-by-paper readings are in the companion page {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='' label='Spatial Intelligence: Paper Readings' %} (26 papers in five groups).
+> Paper-by-paper readings are in the companion page {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='' label='Spatial Intelligence: Paper Readings' %} (27 papers in six groups).
 
 # 2. Fundamentals of spatial intelligence
 {: id="2-空间智能基本概述"}
@@ -125,13 +125,15 @@ graph TD
         L2 --> L3["SplatTalk / GaussianVLM (2025)"]
         L3 --> L4["Spatial-MLLM / SpaceR / Cambrian-S (2025)"]
         L4 --> L5["HiSpatial / SenseNova-SI / Qwen-3D (2026)"]
+        L5 --> L6["S-Agent 2.0 / CogSpace / SpaceNeXt (2026)"]
     end
 
     %% geometry encoders connect the reconstruction path to the language path
     R7 -.->|"geometry encoder"| L4
+    R9 -.->|"reconstruction as a tool"| L6
 
     %% convergence
-    P4 & R8 & R9 & L5 --> F["Spatial foundation models"]
+    P4 & R8 & R9 & L6 --> F["Spatial foundation models"]
 
     style F fill:#f96,stroke:#333,stroke-width:4px
 ```
@@ -143,7 +145,7 @@ graph TD
 - **2023**: 3D Gaussian Splatting achieves real-time, high-quality rendering; 3D-LLM and EmbodiedScan connect language models with 3D scene understanding.
 - **2024**: Depth Anything, SpatialVLM, DUSt3R, and Uni3D shape the first spatial perception foundation models; VSI-Bench is the first systematic test of whether MLLMs can "remember space" from video.
 - **2025**: VGGT (CVPR 2025 Best Paper) outputs camera parameters, depth, point maps, and point tracks in a single forward pass, and the field enters the stage of feed-forward 3D foundation models; π³ removes the fixed reference view, and StreamVGGT makes feed-forward reconstruction streaming. Spatial-MLLM and VLM-3R connect geometry encoders to VLMs, while SpaceR and SpatialLadder train spatial reasoning with verifiable-reward reinforcement learning. Late in the year, Cambrian-S proposes "spatial supersensing" and the VSI-SUPER benchmark, SAM 3D brings single-image 3D reconstruction to real scenes, and World Labs releases Marble, which generates 3D worlds.
-- **2026**: Feed-forward reconstruction starts to show scaling laws. VGGT-Ω (CVPR 2026 Oral) uses register attention to cut training memory to about 30% of its predecessor; MapAnything and WorldMirror accept arbitrary geometric priors; streaming models such as LingBot-Map handle more than ten thousand frames. On reasoning, HiSpatial (CVPR 2026) builds hierarchical spatial cognition, SenseNova-SI pushes VSI-Bench to 68.8% with eight million samples, VLM³ shows that text-only SFT can teach precise 3D geometry, and Qwen-3D and SparseOccVLA connect 3D grounding and occupancy prediction to decision making. New benchmarks such as MMSI-Bench and OVO-S-Bench expose clear weaknesses in multi-view and streaming settings.
+- **2026**: Feed-forward reconstruction starts to show scaling laws. VGGT-Ω (CVPR 2026 Oral) uses register attention to cut training memory to about 30% of its predecessor; MapAnything and WorldMirror accept arbitrary geometric priors; streaming models such as LingBot-Map handle more than ten thousand frames. On reasoning, HiSpatial (CVPR 2026) builds hierarchical spatial cognition, SenseNova-SI pushes VSI-Bench to 68.8% with eight million samples, VLM³ shows that text-only SFT can teach precise 3D geometry, and Qwen-3D and SparseOccVLA connect 3D grounding and occupancy prediction to decision making. New benchmarks such as MMSI-Bench and OVO-S-Bench expose clear weaknesses in multi-view and streaming settings, while ReVSI (ICML 2026) finds problems in how early benchmarks were annotated and their questions written. In the second half of the year, S-Agent 2.0, CogSpace, and SpaceNeXt hand geometric computation to external tools, and World Labs' Atlas and Tencent's Hy-World 3 bring 3D reconstruction and generation into one system.
 
 ## 2.6 Camera models and projection
 {: id="26-相机模型与投影几何基础"}
@@ -563,13 +565,13 @@ The architectures, training objectives, and full experiments are in the paper re
 
 After VGGT, feed-forward reconstruction has advanced along three lines.
 
-**Scale and architecture.** **VGGT-Ω** (Wang et al., CVPR 2026 Oral, arXiv:2605.15195) observes that VGGT's global attention maps are highly sparse. It aggregates scene information into registers, replaces part of global attention with register attention that exchanges information only among the frames' registers, and removes the expensive high-resolution convolutional layers. Training memory drops to about 30% of its predecessor, which allows 15 times more labeled data plus large amounts of unlabeled video for self-supervision; camera estimation on Sintel improves by 77% over the previous best. The paper also finds that the learned registers improve VLA models and can be aligned with language, suggesting that reconstruction itself is a scalable proxy task for spatial understanding. **π³** (Wang et al., 2025, arXiv:2507.13347) removes the fixed reference view: a fully permutation-equivariant architecture predicts affine-invariant camera poses and scale-invariant local point maps, so it is robust to input order by construction.
+**Scale and architecture.** **VGGT-Ω** (Wang et al., CVPR 2026 Oral, arXiv:2605.15195) observes that VGGT's global attention maps are highly sparse. It aggregates scene information into registers, replaces part of global attention with register attention that exchanges information only among the frames' registers, and removes the expensive high-resolution convolutional layers. Training memory drops to about 30% of its predecessor, which allows 15 times more labeled data plus large amounts of unlabeled video for self-supervision; camera estimation on Sintel improves by 77% over the previous best. The paper also finds that the learned registers improve VLA models and can be aligned with language, suggesting that reconstruction itself is a scalable proxy task for spatial understanding. **WorldMirror 3** (arXiv:2612.30758) allocates attention by network depth: early layers exchange coarse context through register attention, middle layers keep global attention to establish cross-view correspondence, and deep layers let image patches attend only to their neighbors in 3D space. It runs 4.5 times faster than VGGT at 600 frames and handles more than 2,000 frames on one GPU. **GenMap** (arXiv:2612.22925) changes the pretrained backbone instead: with the same data and training schedule, accuracy improves much more steeply with parameter count when starting from video diffusion models than in DINO-initialized MapAnything models, and its 14B model achieves the best point-map accuracy on MapAnything's benchmark. **π³** (Wang et al., 2025, arXiv:2507.13347) removes the fixed reference view: a fully permutation-equivariant architecture predicts affine-invariant camera poses and scale-invariant local point maps, so it is robust to input order by construction.
 
-**Streaming and long sequences.** Offline batch processing does not suit online robotics and AR. **StreamVGGT** (arXiv:2507.11539) turns VGGT into temporally causal attention, uses cached historical keys and values as implicit memory, and distills from bidirectional VGGT; **InfiniteVGGT** (arXiv:2601.02281) adds bounded rolling pruning to the KV cache to support unbounded input and introduces Long3D, a benchmark of about ten thousand frames; **LingBot-Map** (arXiv:2604.14141) borrows from SLAM, building an anchor context, a pose-reference window, and a trajectory memory into its attention design, and runs stably at about 20 FPS on sequences longer than ten thousand frames. {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#stream3d-vlm' label='Stream3D-VLM' %}, discussed in Section 4.5, uses StreamVGGT as its geometry encoder.
+**Streaming and long sequences.** Offline batch processing does not suit online robotics and AR. **StreamVGGT** (arXiv:2507.11539) turns VGGT into temporally causal attention, uses cached historical keys and values as implicit memory, and distills from bidirectional VGGT; **InfiniteVGGT** (arXiv:2601.02281) adds bounded rolling pruning to the KV cache to support unbounded input and introduces Long3D, a benchmark of about ten thousand frames; **LingBot-Map** (arXiv:2604.14141) borrows from SLAM, building an anchor context, a pose-reference window, and a trajectory memory into its attention design, and runs stably at about 20 FPS on sequences longer than ten thousand frames. **LinearVGGT** (arXiv:2611.33650) is distilled from StreamVGGT: three of every four global layers become Mamba2 layers, and the rest use sparse attention to retrieve a few relevant past frames. Latency stays at about 27 ms per frame over 1,024 frames, and the paper reports running at 2.5 times the speed of LingBot-Map with about 1/2.7 of its memory. {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#stream3d-vlm' label='Stream3D-VLM' %}, discussed in Section 4.5, uses StreamVGGT as its geometry encoder.
 
 **Arbitrary priors and many outputs.** **WorldMirror** (Tencent Hunyuan, ICML 2026, arXiv:2510.10726) follows a similar idea to MapAnything: it optionally takes poses, intrinsics, and depth, and jointly outputs dense point clouds, multi-view depth, camera parameters, surface normals, and 3D Gaussians. The paper reports that injecting priors helps every task, and that input flexibility and multi-task prediction reinforce each other.
 
-> **Summary**: The question for feed-forward reconstruction is shifting from "can geometry be obtained in one step" to "can it scale": larger models and data (VGGT-Ω), longer inputs (streaming methods), and more kinds of inputs and outputs (MapAnything, WorldMirror).
+> **Summary**: The question for feed-forward reconstruction is shifting from "can geometry be obtained in one step" to "can it scale": larger models and data (VGGT-Ω, GenMap), longer inputs (WorldMirror 3 and streaming methods), and more kinds of inputs and outputs (MapAnything, WorldMirror).
 
 ---
 
@@ -582,7 +584,9 @@ After VGGT, feed-forward reconstruction has advanced along three lines.
 
 **SAM 3D** (Meta, arXiv:2511.16624) brings single-image 3D reconstruction to natural images with heavy occlusion and clutter: from one image it predicts an object's geometry, texture, and layout in the scene. A human- and model-in-the-loop annotation pipeline provides visually grounded 3D data at unprecedented scale, followed by multi-stage training that combines synthetic pretraining with real-world alignment; in human preference tests on real objects and scenes it wins against recent methods at a rate of at least 5:1.
 
-Generated, explorable 3D worlds are also becoming products. In October 2025 World Labs released a research preview of **RTFM**, a real-time frame-generation model that uses posed frames as spatial memory; in November it launched **Marble**, a commercial world model that generates persistent, downloadable, and editable 3D environments from text, images, panoramas, or 3D models. For how this work relates to world models, see {% include content-link.html path='/World-Models-Survey/' fragment='' label='World Models: A Survey' %}.
+Generated, explorable 3D worlds are also becoming products. In October 2025 World Labs released a research preview of **RTFM**, a real-time frame-generation model that uses posed frames as spatial memory; in November it launched **Marble**, a commercial world model that generates persistent, downloadable, and editable 3D environments from text, images, panoramas, or 3D models.
+
+In 2026, reconstruction and generation began to merge. [**Atlas**](https://www.worldlabs.ai/blog/atlas), announced by World Labs in September, is pretrained from scratch and places text, image, video, and 3D inputs in one shared spatial context; it can generate views along a specified camera path and reconstruct real scenes from one to dozens of images. In December the company released [**Martel**](https://www.worldlabs.ai/blog), which generates persistent 3D worlds from a single image as 3D Gaussians or textured meshes. Tencent's **Hy-World 3** (arXiv:2612.34622) consists of a generator, a reconstructor, and a composer; the composer uses coding agents to decompose scenes and add mesh assets in preparation for downstream simulation. For how this work relates to world models, see {% include content-link.html path='/World-Models-Survey/' fragment='' label='World Models: A Survey' %}.
 
 ---
 
@@ -590,6 +594,8 @@ Generated, explorable 3D worlds are also becoming products. In October 2025 Worl
 {: id="动态场景建模-4d"}
 
 Static 3DGS is limited in modeling dynamic scenes. **Dynamic 3D Gaussians** (Luiten et al., 3DV 2024) assigns each Gaussian a temporal trajectory to track the motion of particles across multi-frame scenes; **4D Gaussian Splatting** (Wu et al., CVPR 2024) renders dynamic scenes in real time through a Gaussian deformation field over the time dimension; **Deformable 3D Gaussians** (Yang et al., CVPR 2024) focuses on modeling non-rigid deformation, opening a new direction for modeling dynamic robot interaction scenes.
+
+These methods all optimize each scene separately, whereas the feed-forward route aims for a result in one inference pass. **MoGe-4D** (Microsoft, arXiv:2611.32198) unifies geometry and motion in a single kind of query: given source pixels and a target time, it predicts the points' positions in both camera frames, which yields relative pose, depth, and dense 3D tracks. Scene features are encoded only once and then queried by a lightweight decoder, so it runs substantially faster than earlier 4D baselines.
 
 ---
 
@@ -737,9 +743,9 @@ graph LR
 ### Spatial intelligence models
 {: id="空间智能大模型进展"}
 
-In 2024, **SpatialBot** (Cai et al., which adds depth maps to RGB to strengthen spatial understanding for robots), **RoboSpatial** (a spatial-understanding dataset and model for robot manipulation), and **Chat-3D v2** (object-aware 3D feature injection for multi-turn 3D dialogue) together showed that general VLMs have systematic weaknesses in quantitative spatial reasoning such as metric distance, direction, and volume comparison, and that targeted data can close part of the gap. Work in 2025–2026 has advanced along four lines.
+In 2024, **SpatialBot** (Cai et al., which adds depth maps to RGB to strengthen spatial understanding for robots), **RoboSpatial** (a spatial-understanding dataset and model for robot manipulation), and **Chat-3D v2** (object-aware 3D feature injection for multi-turn 3D dialogue) together showed that general VLMs have systematic weaknesses in quantitative spatial reasoning such as metric distance, direction, and volume comparison, and that targeted data can close part of the gap. Work in 2025–2026 has advanced along five lines.
 
-**1) Geometry encoders inside VLMs.** The idea is to reuse the 3D structural priors learned by feed-forward reconstruction models rather than relying only on CLIP-style encoders designed for semantics. **Spatial-MLLM** (arXiv:2505.23747) uses dual encoders: a 2D visual encoder extracts semantics, a spatial encoder initialized from the VGGT backbone extracts structure, and at inference it selects the frames that carry the most spatial information; **VG-LLM** (arXiv:2505.24625) fuses geometry-encoder features with visual tokens before the MLLM, and its 4B model surpasses Gemini-1.5-Pro on VSI-Bench; **VLM-3R** (arXiv:2505.20279) derives implicit 3D tokens from monocular video and pairs them with more than 200K reconstruction-style instruction samples. **SpatialStack** (CVPR 2026, arXiv:2603.27437) notes that these methods mostly fuse only the deepest features, and instead aligns multi-level geometry features with the language backbone layer by layer, keeping both local geometric precision and global semantics.
+**1) Geometry encoders inside VLMs.** The idea is to reuse the 3D structural priors learned by feed-forward reconstruction models rather than relying only on CLIP-style encoders designed for semantics. **Spatial-MLLM** (arXiv:2505.23747) uses dual encoders: a 2D visual encoder extracts semantics, a spatial encoder initialized from the VGGT backbone extracts structure, and at inference it selects the frames that carry the most spatial information; **VG-LLM** (arXiv:2505.24625) fuses geometry-encoder features with visual tokens before the MLLM, and its 4B model surpasses Gemini-1.5-Pro on VSI-Bench; **VLM-3R** (arXiv:2505.20279) derives implicit 3D tokens from monocular video and pairs them with more than 200K reconstruction-style instruction samples. **SpatialStack** (CVPR 2026, arXiv:2603.27437) notes that these methods mostly fuse only the deepest features, and instead aligns multi-level geometry features with the language backbone layer by layer, keeping both local geometric precision and global semantics. **GeoZip** (arXiv:2612.15037) goes further and removes the geometry encoder at inference: during training, a small set of geometry tokens learns to reconstruct the cross-view features of a 3D teacher, which is then discarded. Its 8B model reaches 73.2 on VSI-Bench.
 
 **2) Scaling spatial data.** **SenseNova-SI** (CVPR 2026, arXiv:2511.13719) curates eight million training samples (SenseNova-SI-8M) under a taxonomy of spatial capabilities and trains on bases such as Qwen3-VL and InternVL3, reaching 68.8% on VSI-Bench and 85.7% on MindCube with little loss of general ability; the paper also discusses early signs of generalization from data scaling, along with the risks of overfitting and language shortcuts. {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#hispatial' label='HiSpatial' %} also takes the data route, but builds its data hierarchically: geometry → objects → relations → abstract reasoning.
 
@@ -747,7 +753,16 @@ In 2024, **SpatialBot** (Cai et al., which adds depth maps to RGB to strengthen 
 
 **4) Streaming and long-horizon spatial memory.** **Cambrian-S** (ICLR 2026, arXiv:2511.04670) proposes "spatial supersensing" with four levels: semantic perception, streaming event cognition, implicit 3D spatial cognition, and predictive world modeling. After training on 590K samples (VSI-590K) it gains about 30 percentage points on VSI-Bench, yet stays weak on the new VSI-SUPER benchmark (long-horizon spatial recall and continual counting), showing that scaling data and context is not enough. The authors propose "predictive sensing": the prediction error (surprise) of a next-latent-frame predictor drives memory writes and event segmentation.
 
-The four lines are not exclusive: {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#g2vlm' label='G2VLM' %} lets a geometry expert and a semantic expert share self-attention, {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#vlm3' label='VLM³' %} shows that text-only SFT can teach metric geometry, and {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#s-agent' label='S-Agent' %} has the model call spatial tools instead of storing geometry in its parameters.
+**5) Handing geometry to tools and agents.** The first four lines all want the model to learn space by itself. This one first builds a metric scene with off-the-shelf reconstruction and segmentation models, then lets the VLM query it and compute, much like measuring a room before answering instead of judging by eye.
+- **SpaceMCP** (arXiv:2611.15680) builds a scene graph in real time and lets the VLM query distances, positions, and camera properties through function calls. Without any training, it lifts its base model from 55.8 to 71.8 on VSI-Bench.
+- **S-Agent 2.0** (arXiv:2610.28354) gives a general coding agent command-line perception tools and a persistent scene memory, and translates tool readings into plain spatial language. With Gemini-3.8-Flash it reaches 74.1 on MMSI-Bench and 90.5 on a 1,000-question subset of ReVSI.
+- **CogSpace** (AAAI 2027, arXiv:2612.20859) separates perception, reasoning, and computation: an external metric 3D representation serves as the "mental model", the VLM writes only pseudocode-like plans, and an execution engine does the computation.
+- **SpaceNeXt** (arXiv:2612.30876) asks the VLM only to identify the objects mentioned in a question and computes distances and directions geometrically, so that rephrasing a question does not change the answer. Trained on only 17K samples, its 4B model reaches 76.5 on full ReVSI.
+- **SpatialDarwin** (arXiv:2612.04338) replaces hand-designed tool workflows with ones evolved by a coding agent. It averages 69.3 on MMSI-Bench, close to the strongest expert-designed system (70.6), with less than one-twelfth of its inference tokens per question.
+
+This line also helps locate the bottleneck. In a controlled study (arXiv:2611.38360), giving Gemini 3.8 Flash the ground-truth 3D boxes of objects as text raises its accuracy on a sample of VSI-Bench questions from 68.6% to 94.8%; in CogSpace's error attribution, 88.1% of VSI-Bench failures come from inaccurate scene reconstruction. Both suggest that what frontier models mainly lack is accurate 3D perception, not the ability to reason over geometry. The cost is running several extra perception models, whose missed detections carry over into the answers.
+
+The five lines are not exclusive: {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#g2vlm' label='G2VLM' %} lets a geometry expert and a semantic expert share self-attention, {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#vlm3' label='VLM³' %} shows that text-only SFT can teach metric geometry, and {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#s-agent' label='S-Agent' %} is an earlier example of the fifth line, having the model call spatial tools instead of storing geometry in its parameters.
 
 ---
 
@@ -814,18 +829,22 @@ Since late 2024, spatial reasoning benchmarks for MLLMs have multiplied, extendi
 |:---|:---|:---|:---|
 | [VSI-Bench](https://arxiv.org/abs/2412.14171) | Indoor video | Remembering and recalling space from video: counting, distance, size, relative direction, route planning, appearance order | 5,000+ QA pairs |
 | [VSI-SUPER](https://arxiv.org/abs/2511.04670) | Arbitrarily long video | Long-horizon spatial recall (VSR) and continual counting (VSC), which context expansion alone cannot solve | VSR + VSC |
-| [MMSI-Bench](https://arxiv.org/abs/2505.23764) | Multiple images | Multi-image spatial reasoning; humans 97%, GPT-5 about 40%, best open-source model about 30% | 1,000 multiple-choice questions |
+| [VSI-Super-Wild](https://arxiv.org/abs/2607.13681) | Long real-world video | Tracking the state of the observer, objects, and environment across 8 categories of real scenes, with videos longer than 4 hours; addresses VSI-SUPER's reliance on concatenated short clips | 6,980 QA pairs / 442 videos |
+| [ReVSI](https://arxiv.org/abs/2604.24300) | Indoor video | Re-annotates 381 scenes from 5 datasets so that every question is answerable from the actual input at 16 / 32 / 64 / all frames | 6,616 questions (full set) |
+| [MMSI-Bench](https://arxiv.org/abs/2505.23764) | Multiple images | Multi-image spatial reasoning; humans 97%, early results about 40% for GPT-5 and about 30% for the best open-source model, with S-Agent 2.0 reaching 74.1% in October 2026 | 1,000 multiple-choice questions |
 | [MindCube](https://arxiv.org/abs/2506.21458) | A few views | Building mental maps from limited views: position, orientation, and "what if I move" | 21,154 questions / 3,268 images |
 | [OmniSpatial](https://arxiv.org/abs/2506.03135) | Images | 4 categories and 50 subcategories: dynamic reasoning, complex spatial logic, spatial interaction, perspective taking | 8.4K QA pairs |
 | [SITE](https://arxiv.org/abs/2505.05456) | Single image / multi-image / video | Unifies 31 existing datasets under cognitive-science taxonomies and adds view-taking and dynamic-scene tasks | Multiple choice |
 | [SpatialScore](https://arxiv.org/abs/2505.17012) | Many visual inputs | Holistic evaluation over 30 tasks, with the SpatialCorpus training set and the tool-using SpatialAgent | About 5K samples |
 | [Spatial4D-Bench](https://arxiv.org/abs/2601.00092) | Video | 4D spatiotemporal reasoning: objects, scenes, spatiotemporal relations, route planning, physical plausibility | About 40,000 QA pairs / 18 tasks |
 | [OVO-S-Bench](https://arxiv.org/abs/2606.03890) | Streaming egocentric video | Sees only the prefix before each query, with 4 levels of abstraction; Gemini-3.1-Pro 59.2, humans 92.2 | 1,680 questions / 348 videos |
+| [FrontierSpatial](https://arxiv.org/abs/2612.33522) | Images | Consolidates 22 existing datasets into 7 categories and 65 fine-grained tasks; best model 45.2%, humans 91.2% | 7,838 questions / 11,825 images |
 
 These benchmarks point to several shared problems:
 - **Multi-view correspondence and perspective taking are the weakest skills.** Errors on MMSI-Bench, MindCube, OmniSpatial, and SITE concentrate on cross-image correspondence, perspective taking, and mental rotation; the MindCube authors find that generating a cognitive map before reasoning (map-then-reason) works far better than a plain language chain of thought.
 - **Performance collapses in long-horizon and streaming settings.** On VSI-SUPER, videos longer than 60 minutes fail almost entirely; on OVO-S-Bench, streaming or spatially fine-tuned models underperform their own backbones, and chains of thought not grounded in the observed stream amplify spatial errors.
-- **Early benchmarks are close to saturation.** Specialized models have pushed VSI-Bench to 60%–70%, and SenseNova-SI warns about language shortcuts and overlap between training and test distributions.
+- **Early benchmarks are close to saturation.** Scores above 70% have appeared on VSI-Bench, but GeoZip-8B's 73.2 falls to 67.9 on the debiased subset; SenseNova-SI also warns about language shortcuts and overlap between training and test distributions.
+- **Benchmarks can be wrong too.** Questions in the style of VSI-Bench are mostly generated from point-cloud annotations, which can miss objects clearly visible in the video, and some questions have no answer in the few dozen frames a model actually sees. After ReVSI's corrections, proprietary models hold steady or improve while open-source models drop by up to about 40%; even on fully black video, some specialized fine-tuned models still report a nonzero object count. VSI-Bench scores are therefore best read alongside ReVSI.
 
 ## 5.3 Metrics by task
 {: id="53-常用评测指标按任务"}
@@ -852,7 +871,7 @@ These benchmarks point to several shared problems:
 - Novel view synthesis and neural rendering: DTU + Tanks and Temples + Mip-NeRF 360 (synthetic and real scenes)
 - Autonomous driving: nuScenes + Waymo (multiple sensors, diverse scenes, long tail)
 - Embodied AI and navigation: Habitat / Gibson + Matterport3D (closer to real deployment)
-- Spatial reasoning VLMs: VSI-Bench + MMSI-Bench + MindCube or OmniSpatial; for online robotics or AR settings, add VSI-SUPER or OVO-S-Bench
+- Spatial reasoning VLMs: VSI-Bench (reported together with ReVSI) + MMSI-Bench + MindCube or OmniSpatial; for online robotics or AR settings, add VSI-SUPER, VSI-Super-Wild, or OVO-S-Bench
 
 ## 5.5 Dataset trends
 {: id="55-数据集发展趋势"}
@@ -868,13 +887,14 @@ These benchmarks point to several shared problems:
 # 6. Paper readings
 {: id="6-论文精读"}
 
-The 26 paper readings for this survey now live in a separate page, {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='' label='Spatial Intelligence: Paper Readings' %}, in five groups:
+The 27 paper readings for this survey now live in a separate page, {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='' label='Spatial Intelligence: Paper Readings' %}, in six groups:
 
 - **Neural rendering and language fields**: {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#nerf' label='NeRF' %}, {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#3dgs' label='3DGS' %}, {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#splattalk' label='SplatTalk' %}, {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#langsplatv2' label='LangSplatV2' %}, {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#4d-langsplat' label='4D LangSplat' %}, {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#opengaussian' label='OpenGaussian' %}, {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#gaussianvlm' label='GaussianVLM' %}
 - **Feed-forward geometry and visual representation models**: {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#vggt' label='VGGT' %}, {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#mapanything' label='MapAnything' %}, {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#depth-anything-3' label='Depth Anything 3' %}, {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#mum' label='MuM' %}, {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#mdm' label='MDM' %}, {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#genception' label='GenCeption' %}
 - **3D scene language models**: {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#3d-llm' label='3D-LLM' %}, {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#pointllm-v2' label='PointLLM-V2' %}, {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#llava-3d' label='LLaVA-3D' %}, {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#ross3d' label='ROSS3D' %}, {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#stream3d-vlm' label='Stream3D-VLM' %}, {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#qwen-3d' label='Qwen-3D' %}
 - **Spatial reasoning VLMs**: {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#hispatial' label='HiSpatial' %}, {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#vlm3' label='VLM³' %}, {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#depthlm' label='DepthLM' %}, {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#g2vlm' label='G2VLM' %}, {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#s-agent' label='S-Agent' %}
 - **Embodied manipulation and driving**: {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#roborefer' label='RoboRefer' %}, {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#sparseoccvla' label='SparseOccVLA' %}
+- **Spatial data and navigation foundations**: {% include content-link.html path='/Spatial-Intelligence-Papers/' fragment='#journey' label='Journey' %}
 
 LLaVA-Video is general video understanding, so it has moved to {% include content-link.html path='/VLM-Survey/' fragment='#814-llava-video2024' label='VLM Survey §8.14' %}.
 
@@ -886,13 +906,13 @@ LLaVA-Video is general video understanding, so it has moved to {% include conten
 Spatial intelligence is one of the core capabilities on the path to embodied general AI. This survey has traced the field from discrete geometric learning to spatial reasoning driven by large models; three changes stand out in 2025–2026:
 
 - **Geometric perception has become foundation-model territory.** VGGT, MapAnything, and VGGT-Ω produce cameras, depth, and point maps in one forward pass and are starting to show predictable scaling; intermediate representations of geometry models (registers, geometry tokens) are becoming inputs to VLMs and VLAs.
-- **Spatial reasoning is moving from "more data" to changes in training and architecture.** Geometry encoders, spatial datasets of millions of samples, and verifiable-reward reinforcement learning are advancing together, and early benchmarks such as VSI-Bench have reached 60%–70%.
-- **Evaluation is moving to harder settings.** Multi-image correspondence, perspective taking, long-horizon memory, and streaming input are the new weak points; on MMSI-Bench and OVO-S-Bench, models still trail humans by more than 30 percentage points.
+- **Spatial reasoning is moving from "more data" to changes in training and architecture.** Geometry encoders, spatial datasets of millions of samples, and verifiable-reward reinforcement learning are advancing together, joined in the second half of 2026 by a route that hands geometric computation to tools and agents. Scores above 70% have appeared on early benchmarks such as VSI-Bench.
+- **Evaluation is moving to harder settings.** Multi-image correspondence, perspective taking, long-horizon memory, and streaming input are the new weak points; on OVO-S-Bench, models still trail humans by more than 30 percentage points, while tool-using agents have narrowed the gap on MMSI-Bench to about 23 points. ReVSI is also a reminder that the annotation quality of benchmarks needs checking.
 
 ### Spatial intelligence and world models
 {: id="空间智能与世界模型"}
 
-Spatial intelligence is becoming the geometric skeleton of **physical world models**. Cambrian-S places predictive world modeling at the top of spatial supersensing, while SAM 3D and Marble approach the problem from the generative side with editable, explorable 3D worlds. The real difficulty remains **physical reasoning**:
+Spatial intelligence is becoming the geometric skeleton of **physical world models**. Cambrian-S places predictive world modeling at the top of spatial supersensing, while SAM 3D, Marble, Atlas, and Hy-World 3 approach the problem from the generative side with editable, explorable 3D worlds. The real difficulty remains **physical reasoning**:
 - **Causal prediction**: understanding physical constraints between objects (for example, if the bottom block is removed, how will the blocks above collapse?).
 - **Embodied common sense**: understanding an object's material, mass, and friction during interaction.
 

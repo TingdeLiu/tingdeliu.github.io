@@ -3,7 +3,7 @@ layout: post
 lang: zh-CN
 translation_id: spatial-intelligence-survey
 title: "空间智能综述"
-date: 2026-11-14
+date: 2026-12-22
 tags: [Spatial Intelligence, 3D Vision, NeRF, Point Cloud, Embodied AI, Survey]
 categories: research
 comments: true
@@ -30,7 +30,7 @@ excerpt: "空间智能是 AI 系统感知、理解、推理和交互三维物理
 > 💡 **知识体系与关联阅读**：
 > 本篇聚焦于**三维几何感知、神经三维重建（NeRF/3DGS）与空间推理（3D-LLM / Spatial VLM / 具身感知）**。
 > 若您关注 **通用多模态大模型基座（ViT 编码器演进、跨模态 Projector/Q-Former 对齐、多模态预训练与后训练全流程）**，请阅读基座篇综述：[《VLM综述：多模态融合方法全景》](/VLM-Survey/)。
-> 逐篇论文精读见配套页面 [《空间智能论文精读》](/Spatial-Intelligence-Papers/)（26 篇，按五个主题分组）。
+> 逐篇论文精读见配套页面 [《空间智能论文精读》](/Spatial-Intelligence-Papers/)（27 篇，按六个主题分组）。
 
 # 2. 空间智能基本概述
 
@@ -112,13 +112,15 @@ graph TD
         L2 --> L3["SplatTalk / GaussianVLM (2025)"]
         L3 --> L4["Spatial-MLLM / SpaceR / Cambrian-S (2025)"]
         L4 --> L5["HiSpatial / SenseNova-SI / Qwen-3D (2026)"]
+        L5 --> L6["S-Agent 2.0 / CogSpace / SpaceNeXt (2026)"]
     end
 
     %% 几何编码器把重建路径接入语言路径
     R7 -.->|"几何编码器"| L4
+    R9 -.->|"重建结果当工具"| L6
 
     %% 汇聚点
-    P4 & R8 & R9 & L5 --> F["通用空间智能基础模型 (Spatial Foundation Models)"]
+    P4 & R8 & R9 & L6 --> F["通用空间智能基础模型 (Spatial Foundation Models)"]
 
     style F fill:#f96,stroke:#333,stroke-width:4px
 ```
@@ -130,7 +132,7 @@ graph TD
 - **2023**：3D Gaussian Splatting 实现实时高质量渲染；3D-LLM、EmbodiedScan 将语言模型与三维场景理解结合。
 - **2024**：Depth Anything、SpatialVLM、DUSt3R、Uni3D 等工作推动空间感知基础模型形成；VSI-Bench 首次系统评测 MLLM 从视频中"记住空间"的能力。
 - **2025**：VGGT（CVPR 2025 Best Paper）以单次前馈同时输出相机参数、深度、点图与点轨迹，空间智能进入"前馈三维基础模型"阶段；π³ 去掉固定参考视角，StreamVGGT 把前馈重建改成流式。Spatial-MLLM、VLM-3R 把几何编码器接入 VLM，SpaceR、SpatialLadder 用可验证奖励的强化学习训练空间推理。年末，Cambrian-S 提出"空间超感知"与 VSI-SUPER 基准，SAM 3D 把单图三维重建推向真实场景，World Labs 发布可生成三维世界的 Marble。
-- **2026**：前馈重建开始呈现扩展规律。VGGT-Ω（CVPR 2026 Oral）用寄存器注意力把训练显存降到前作约 30%，MapAnything、WorldMirror 接受任意几何先验，LingBot-Map 等流式模型能处理上万帧。空间推理方面，HiSpatial（CVPR 2026）建立分层空间认知，SenseNova-SI 用 800 万条数据把 VSI-Bench 推到 68.8%，VLM³ 证明纯文本 SFT 即可掌握高精度三维几何，Qwen-3D 与 SparseOccVLA 把三维定位和占用预测接入决策。评测上，MMSI-Bench、OVO-S-Bench 等新基准暴露出多视角与流式场景的明显短板。
+- **2026**：前馈重建开始呈现扩展规律。VGGT-Ω（CVPR 2026 Oral）用寄存器注意力把训练显存降到前作约 30%，MapAnything、WorldMirror 接受任意几何先验，LingBot-Map 等流式模型能处理上万帧。空间推理方面，HiSpatial（CVPR 2026）建立分层空间认知，SenseNova-SI 用 800 万条数据把 VSI-Bench 推到 68.8%，VLM³ 证明纯文本 SFT 即可掌握高精度三维几何，Qwen-3D 与 SparseOccVLA 把三维定位和占用预测接入决策。评测上，MMSI-Bench、OVO-S-Bench 等新基准暴露出多视角与流式场景的明显短板，ReVSI（ICML 2026）则发现早期基准的标注和出题方式本身就有问题。下半年，S-Agent 2.0、CogSpace、SpaceNeXt 等工作把几何计算交给外部工具；World Labs 的 Atlas 与腾讯的 Hy-World 3 把三维世界的重建和生成放进同一套系统。
 
 ## 2.6 相机模型与投影几何基础
 
@@ -522,13 +524,13 @@ graph TD
 
 VGGT 之后，前馈重建沿三条线继续推进。
 
-**规模与架构。** **VGGT-Ω**（Wang et al.，CVPR 2026 Oral，arXiv:2605.15195）观察到 VGGT 的全局注意力图高度稀疏，于是用寄存器（register）汇聚场景信息，把部分全局注意力换成只在各帧寄存器之间交互的寄存器注意力，并去掉昂贵的高分辨率卷积层。训练显存降到前作的约 30%，因而能用多 15 倍的有标注数据，再加上大量无标注视频做自监督；Sintel 上的相机估计精度比此前最好结果提升 77%。论文还发现学到的寄存器能提升 VLA 模型、并可与语言对齐，说明重建本身可以作为空间理解的可扩展代理任务。**π³**（Wang et al.，2025，arXiv:2507.13347）则取消了固定参考视角：完全置换等变的架构预测仿射不变的相机位姿和尺度不变的局部点图，对输入顺序天然鲁棒。
+**规模与架构。** **VGGT-Ω**（Wang et al.，CVPR 2026 Oral，arXiv:2605.15195）观察到 VGGT 的全局注意力图高度稀疏，于是用寄存器（register）汇聚场景信息，把部分全局注意力换成只在各帧寄存器之间交互的寄存器注意力，并去掉昂贵的高分辨率卷积层。训练显存降到前作的约 30%，因而能用多 15 倍的有标注数据，再加上大量无标注视频做自监督；Sintel 上的相机估计精度比此前最好结果提升 77%。论文还发现学到的寄存器能提升 VLA 模型、并可与语言对齐，说明重建本身可以作为空间理解的可扩展代理任务。**WorldMirror 3**（arXiv:2612.30758）按网络深度分配注意力：浅层用寄存器注意力交换粗略信息，中间层保留全局注意力建立跨视角对应，深层只让图像块关注三维空间中的邻居。它在 600 帧时比 VGGT 快 4.5 倍，单卡可处理 2,000 帧以上。**GenMap**（arXiv:2612.22925）换的是预训练底座：在相同数据和训练设置下，以视频扩散模型初始化时，精度随参数量提升的幅度明显大于 DINO 初始化的 MapAnything；其 14B 模型在 MapAnything 的基准上取得最好的点图精度。**π³**（Wang et al.，2025，arXiv:2507.13347）则取消了固定参考视角：完全置换等变的架构预测仿射不变的相机位姿和尺度不变的局部点图，对输入顺序天然鲁棒。
 
-**流式与长序列。** 离线批处理不适合机器人和 AR 的在线场景。**StreamVGGT**（arXiv:2507.11539）把 VGGT 改成时间因果注意力，用缓存的历史键值作隐式记忆，并从双向 VGGT 蒸馏知识；**InfiniteVGGT**（arXiv:2601.02281）给 KV 缓存加上有界的滚动裁剪，支持无限长输入，并提出约一万帧的 Long3D 基准；**LingBot-Map**（arXiv:2604.14141）借鉴 SLAM，把锚点上下文、位姿参考窗口和轨迹记忆写进注意力设计，在超过一万帧的序列上以约 20 FPS 稳定运行。下文 4.5 节的 [Stream3D-VLM](/Spatial-Intelligence-Papers/#stream3d-vlm) 正是以 StreamVGGT 作为几何编码器。
+**流式与长序列。** 离线批处理不适合机器人和 AR 的在线场景。**StreamVGGT**（arXiv:2507.11539）把 VGGT 改成时间因果注意力，用缓存的历史键值作隐式记忆，并从双向 VGGT 蒸馏知识；**InfiniteVGGT**（arXiv:2601.02281）给 KV 缓存加上有界的滚动裁剪，支持无限长输入，并提出约一万帧的 Long3D 基准；**LingBot-Map**（arXiv:2604.14141）借鉴 SLAM，把锚点上下文、位姿参考窗口和轨迹记忆写进注意力设计，在超过一万帧的序列上以约 20 FPS 稳定运行。**LinearVGGT**（arXiv:2611.33650）从 StreamVGGT 蒸馏而来，把四分之三的全局层换成 Mamba2，其余层用稀疏注意力找回少量相关的历史帧，在 1,024 帧内每帧延迟稳定在 27 毫秒左右，论文报告速度是 LingBot-Map 的 2.5 倍，显存占用约为其 1/2.7。下文 4.5 节的 [Stream3D-VLM](/Spatial-Intelligence-Papers/#stream3d-vlm) 正是以 StreamVGGT 作为几何编码器。
 
 **任意先验与多种输出。** **WorldMirror**（腾讯混元，ICML 2026，arXiv:2510.10726）与 MapAnything 思路相近：可选地接收位姿、内参和深度，同时输出稠密点云、多视角深度、相机参数、表面法向和三维高斯。论文报告注入先验对所有任务都有增益，输入的灵活性与多任务预测相互促进。
 
-> **小结**：前馈重建的问题正在从"能否一步得到几何"转向"能否扩展"——更大的模型与数据（VGGT-Ω）、更长的输入（流式方法）、更多种类的输入与输出（MapAnything、WorldMirror）。
+> **小结**：前馈重建的问题正在从"能否一步得到几何"转向"能否扩展"——更大的模型与数据（VGGT-Ω、GenMap）、更长的输入（WorldMirror 3 与流式方法）、更多种类的输入与输出（MapAnything、WorldMirror）。
 
 ---
 
@@ -540,13 +542,17 @@ VGGT 之后，前馈重建沿三条线继续推进。
 
 **SAM 3D**（Meta，arXiv:2511.16624）把单图三维重建带到遮挡严重、背景杂乱的自然图像：从一张图同时预测物体的几何、纹理以及在场景中的布局。它依靠"人工 + 模型在环"的标注流程获得规模空前的视觉对齐三维数据，再用合成数据预训练加真实数据对齐的多阶段训练；在真实物体与场景的人类偏好测试中，对近期方法的胜率至少为 5:1。
 
-可生成、可探索的三维世界也开始走向产品。World Labs 在 2025 年 10 月发布实时帧生成模型 **RTFM** 的研究预览，以带位姿的帧作为空间记忆；11 月推出商用世界模型 **Marble**，可从文本、图片、全景图或三维模型生成可下载、可编辑的持久三维环境。这类工作与世界模型的关系见 [世界模型综述](/World-Models-Survey/)。
+可生成、可探索的三维世界也开始走向产品。World Labs 在 2025 年 10 月发布实时帧生成模型 **RTFM** 的研究预览，以带位姿的帧作为空间记忆；11 月推出商用世界模型 **Marble**，可从文本、图片、全景图或三维模型生成可下载、可编辑的持久三维环境。
+
+2026 年的变化是重建与生成开始合流。World Labs 9 月公布的 [**Atlas**](https://www.worldlabs.ai/blog/atlas) 从零预训练，把文本、图像、视频和三维输入放进同一个空间上下文，既能按指定相机轨迹生成画面，也能从一张到几十张图重建真实场景；12 月又发布了从单图生成持久三维世界的 [**Martel**](https://www.worldlabs.ai/blog)，输出三维高斯或带纹理的网格。腾讯的 **Hy-World 3**（arXiv:2612.34622）由生成器、重建器和编辑器三部分组成，其中编辑器用编程智能体拆分场景、加入网格资产，为下游仿真做准备。这类工作与世界模型的关系见 [世界模型综述](/World-Models-Survey/)。
 
 ---
 
 ### 动态场景建模 (4D)
 
 静态 3DGS 在动态场景建模上存在局限。**Dynamic 3D Gaussians**（Luiten et al., 3DV 2024）为每个高斯引入时间轨迹，追踪多帧场景中粒子的动态运动；**4D Gaussian Splatting**（Wu et al., CVPR 2024）通过时间维度的高斯变形场实现动态场景实时渲染；**Deformable 3D Gaussians**（Yang et al., CVPR 2024）则专注于非刚体形变建模，为机器人交互场景动态建模打开了新方向。
+
+上面几种方法都要逐场景优化，前馈路线则试图一次推理得到结果。**MoGe-4D**（Microsoft，arXiv:2611.32198）把几何与运动统一成一种查询：给定源图像的像素和目标时刻，同时预测该点在两个相机坐标系下的位置，由此得到相对位姿、深度和稠密三维轨迹。场景特征只编码一次，之后由轻量解码器按需查询，因此比此前的 4D 基线快得多。
 
 ---
 
@@ -684,9 +690,9 @@ graph LR
 
 ### 空间智能大模型进展
 
-2024 年的 **SpatialBot**（Cai et al.，整合深度图与 RGB 增强机器人场景的空间理解）、**RoboSpatial**（面向机器人操作的空间理解数据集与模型）和 **Chat-3D v2**（对象感知的三维特征注入，支持多轮三维对话）共同说明：通用 VLM 在度量距离、方向、体积比较等定量空间推理上存在系统性短板，专项数据能补上一部分。2025–2026 年的工作沿四条主线推进。
+2024 年的 **SpatialBot**（Cai et al.，整合深度图与 RGB 增强机器人场景的空间理解）、**RoboSpatial**（面向机器人操作的空间理解数据集与模型）和 **Chat-3D v2**（对象感知的三维特征注入，支持多轮三维对话）共同说明：通用 VLM 在度量距离、方向、体积比较等定量空间推理上存在系统性短板，专项数据能补上一部分。2025–2026 年的工作沿五条主线推进。
 
-**1）在 VLM 中接入几何编码器。** 思路是复用前馈重建模型学到的三维结构先验，而不只用为语义设计的 CLIP 类编码器。**Spatial-MLLM**（arXiv:2505.23747）采用双编码器：二维视觉编码器提取语义，以 VGGT 主干初始化的空间编码器提取结构，推理时再按空间信息量挑选关键帧；**VG-LLM**（arXiv:2505.24625）把几何编码器的特征与视觉 token 融合后送入 MLLM，4B 模型在 VSI-Bench 上超过 Gemini-1.5-Pro；**VLM-3R**（arXiv:2505.20279）从单目视频得到隐式三维 token，并配套 20 万条以上的三维重建式指令数据。**SpatialStack**（CVPR 2026，arXiv:2603.27437）指出这些方法大多只融合最深层特征，改为把几何编码器的多层特征逐层对齐到语言主干，同时保留局部几何精度与全局语义。
+**1）在 VLM 中接入几何编码器。** 思路是复用前馈重建模型学到的三维结构先验，而不只用为语义设计的 CLIP 类编码器。**Spatial-MLLM**（arXiv:2505.23747）采用双编码器：二维视觉编码器提取语义，以 VGGT 主干初始化的空间编码器提取结构，推理时再按空间信息量挑选关键帧；**VG-LLM**（arXiv:2505.24625）把几何编码器的特征与视觉 token 融合后送入 MLLM，4B 模型在 VSI-Bench 上超过 Gemini-1.5-Pro；**VLM-3R**（arXiv:2505.20279）从单目视频得到隐式三维 token，并配套 20 万条以上的三维重建式指令数据。**SpatialStack**（CVPR 2026，arXiv:2603.27437）指出这些方法大多只融合最深层特征，改为把几何编码器的多层特征逐层对齐到语言主干，同时保留局部几何精度与全局语义。**GeoZip**（arXiv:2612.15037）进一步省掉了推理时的几何编码器：训练时让一小组几何 token 学习还原三维教师模型的跨视角特征，训练后教师即被丢弃，8B 模型在 VSI-Bench 上达到 73.2。
 
 **2）规模化空间数据。** **SenseNova-SI**（CVPR 2026，arXiv:2511.13719）按空间能力分类体系整理出 800 万条训练数据（SenseNova-SI-8M），在 Qwen3-VL、InternVL3 等基座上训练，VSI-Bench 达到 68.8%、MindCube 达到 85.7%，通用能力基本不降；论文同时讨论了数据扩展带来的泛化迹象，以及过拟合与语言捷径的风险。[HiSpatial](/Spatial-Intelligence-Papers/#hispatial) 走的也是数据路线，但按"几何 → 物体 → 关系 → 抽象推理"分层构造。
 
@@ -694,7 +700,16 @@ graph LR
 
 **4）流式与长时空间记忆。** **Cambrian-S**（ICLR 2026，arXiv:2511.04670）提出"空间超感知"，把能力分成语义感知、流式事件认知、隐式三维空间认知和预测式世界建模四级。它用 59 万条数据（VSI-590K）训练后，VSI-Bench 提升约 30 个百分点，但在新提出的 VSI-SUPER（长时空间回忆与持续计数）上仍然很弱，说明只扩大数据和上下文不够。作者给出的方向是"预测式感知"：用下一帧隐状态的预测误差（惊讶度）驱动记忆写入和事件分割。
 
-这四条线并不互斥：[G2VLM](/Spatial-Intelligence-Papers/#g2vlm) 让几何专家与语义专家共享自注意力，[VLM³](/Spatial-Intelligence-Papers/#vlm3) 证明只靠纯文本 SFT 也能学到度量几何，[S-Agent](/Spatial-Intelligence-Papers/#s-agent) 则让模型调用空间工具，而不是把几何记在参数里。
+**5）把几何计算交给工具与智能体。** 前四条线都希望模型自己学会空间，这条线先用现成的重建和分割模型得到带真实尺度的场景，再让 VLM 去查询和计算，好比先量好尺寸再答题，而不是靠目测。
+- **SpaceMCP**（arXiv:2611.15680）实时构建场景图，让 VLM 通过函数调用查询距离、位置和相机属性，不经训练就把基座模型的 VSI-Bench 成绩从 55.8 提到 71.8。
+- **S-Agent 2.0**（arXiv:2610.28354）给通用编程智能体配上命令行感知工具和持久的场景记忆，并把工具读数翻译成直白的空间描述。配合 Gemini-3.8-Flash，它在 MMSI-Bench 上达到 74.1，在 ReVSI 的 1,000 题子集上达到 90.5。
+- **CogSpace**（AAAI 2027，arXiv:2612.20859）把感知、推理和计算拆开：外部的度量三维表示充当"心理模型"，VLM 只写伪代码式的计划，计算由执行引擎完成。
+- **SpaceNeXt**（arXiv:2612.30876）让 VLM 只负责认出题目提到的物体，距离、方向等由几何计算得出，从而避免同一问题换个问法答案就变。仅用 1.7 万条样本训练的 4B 模型在完整 ReVSI 上达到 76.5。
+- **SpatialDarwin**（arXiv:2612.04338）不再手工设计工具流程，而是由编程智能体自动改进，在 MMSI-Bench 上平均 69.3，接近最强的人工设计方案（70.6），每题推理 token 不到后者的十二分之一。
+
+这条线也帮助定位了瓶颈。一项对照研究（arXiv:2611.38360）把物体的真值三维框以文字形式提供给 Gemini 3.8 Flash，它在 VSI-Bench 抽样题上的准确率从 68.6% 升到 94.8%；CogSpace 的错误归因中，88.1% 的 VSI-Bench 失败来自场景重建不准。两者都说明，前沿模型缺的主要是准确的三维感知，而不是利用几何进行推理的能力。代价是系统要多跑几个感知模型，成绩也受它们的漏检影响。
+
+这五条线并不互斥：[G2VLM](/Spatial-Intelligence-Papers/#g2vlm) 让几何专家与语义专家共享自注意力，[VLM³](/Spatial-Intelligence-Papers/#vlm3) 证明只靠纯文本 SFT 也能学到度量几何，[S-Agent](/Spatial-Intelligence-Papers/#s-agent) 则是第五条线的较早代表，让模型调用空间工具，而不是把几何记在参数里。
 
 ---
 
@@ -755,18 +770,22 @@ graph LR
 |:---|:---|:---|:---|
 | [VSI-Bench](https://arxiv.org/abs/2412.14171) | 室内视频 | 从视频中记住并回忆空间：计数、距离、尺寸、相对方向、路径规划、出现顺序 | 5,000+ 问答 |
 | [VSI-SUPER](https://arxiv.org/abs/2511.04670) | 任意长视频 | 长时空间回忆（VSR）与持续计数（VSC），无法靠扩大上下文解决 | VSR + VSC |
-| [MMSI-Bench](https://arxiv.org/abs/2505.23764) | 多张图像 | 多图空间推理；人类 97%，GPT-5 约 40%，最好的开源模型约 30% | 1,000 道选择题 |
+| [VSI-Super-Wild](https://arxiv.org/abs/2607.13681) | 真实长视频 | 在 8 类真实场景中追踪观察者、物体与环境的状态，最长视频超过 4 小时；弥补 VSI-SUPER 由短片拼接的不足 | 6,980 问答 / 442 段视频 |
+| [ReVSI](https://arxiv.org/abs/2604.24300) | 室内视频 | 重新标注 5 个数据集的 381 个场景，保证每道题在 16 / 32 / 64 / 全部帧的实际输入下都能作答 | 6,616 题（完整集） |
+| [MMSI-Bench](https://arxiv.org/abs/2505.23764) | 多张图像 | 多图空间推理；人类 97%，早期 GPT-5 约 40%、最好的开源模型约 30%，2026 年 10 月 S-Agent 2.0 达到 74.1% | 1,000 道选择题 |
 | [MindCube](https://arxiv.org/abs/2506.21458) | 少量视角 | 从有限视角构建心理地图：位置、朝向与"移动后会怎样" | 21,154 题 / 3,268 张图 |
 | [OmniSpatial](https://arxiv.org/abs/2506.03135) | 图像 | 动态推理、复杂空间逻辑、空间交互、视角转换 4 大类 50 个子类 | 8.4K 问答 |
 | [SITE](https://arxiv.org/abs/2505.05456) | 单图 / 多图 / 视频 | 按认知科学分类统一 31 个已有数据集，新增视角转换与动态场景任务 | 多选题 |
 | [SpatialScore](https://arxiv.org/abs/2505.17012) | 多种视觉输入 | 30 类任务的综合评测，配套 SpatialCorpus 训练集与工具调用的 SpatialAgent | 约 5K 样本 |
 | [Spatial4D-Bench](https://arxiv.org/abs/2601.00092) | 视频 | 4D 时空推理：物体、场景、时空关系、路线规划与物理合理性 | 约 40,000 问答 / 18 类任务 |
 | [OVO-S-Bench](https://arxiv.org/abs/2606.03890) | 流式第一人称视频 | 只看查询时刻之前的前缀，按 4 级抽象评测；Gemini-3.1-Pro 59.2，人类 92.2 | 1,680 题 / 348 段视频 |
+| [FrontierSpatial](https://arxiv.org/abs/2612.33522) | 图像 | 整合 22 个已有数据集，覆盖 7 大类 65 个细分任务；最好的模型 45.2%，人类 91.2% | 7,838 题 / 11,825 张图 |
 
 这些基准反映出几个共同问题：
 - **多视角对应与视角转换最弱**。MMSI-Bench、MindCube、OmniSpatial、SITE 都把错误集中在跨图对应、换位思考和心理旋转上；MindCube 的作者发现，先生成认知地图再推理（map-then-reason）比单纯的语言思维链有效得多。
 - **长时与流式场景会断崖下跌**。VSI-SUPER 上超过 60 分钟的视频几乎全部失败；OVO-S-Bench 中经过流式或空间微调的模型反而不如各自的基座，且不以观测为依据的思维链会放大空间错误。
-- **早期基准接近饱和**。VSI-Bench 已被专项模型推到 60%–70%，SenseNova-SI 也提醒要警惕语言捷径和训练—测试分布重叠。
+- **早期基准接近饱和**。VSI-Bench 上已出现 70% 以上的成绩，但 GeoZip-8B 的 73.2 到了去偏子集上只剩 67.9；SenseNova-SI 也提醒要警惕语言捷径和训练—测试分布重叠。
+- **基准本身也会出错**。VSI-Bench 这类题目多由点云标注自动生成，会漏标视频里看得见的物体，有些题在模型实际看到的几十帧里根本没有答案。ReVSI 修正后，闭源模型成绩持平或上升，开源模型最多下降约 40%；把画面换成全黑，仍有专项微调模型报出不为零的物体数量。因此读 VSI-Bench 分数时，最好同时看 ReVSI。
 
 ## 5.3 常用评测指标（按任务）
 
@@ -791,7 +810,7 @@ graph LR
 - 新视角合成与神经渲染：DTU + Tanks and Temples + Mip-NeRF 360（涵盖合成与真实场景）
 - 自动驾驶：nuScenes + Waymo（多传感器、场景多样、长尾）
 - 具身智能与导航：Habitat / Gibson + Matterport3D（更贴近实际部署）
-- 空间推理 VLM：VSI-Bench + MMSI-Bench + MindCube 或 OmniSpatial；面向机器人或 AR 的在线场景，再加 VSI-SUPER 或 OVO-S-Bench
+- 空间推理 VLM：VSI-Bench（同时报告 ReVSI）+ MMSI-Bench + MindCube 或 OmniSpatial；面向机器人或 AR 的在线场景，再加 VSI-SUPER、VSI-Super-Wild 或 OVO-S-Bench
 
 ## 5.5 数据集发展趋势
 
@@ -805,13 +824,14 @@ graph LR
 
 # 6. 论文精读
 
-本综述的 26 篇论文精读已移至独立页面 [《空间智能论文精读》](/Spatial-Intelligence-Papers/)，按五个主题分组：
+本综述的 27 篇论文精读已移至独立页面 [《空间智能论文精读》](/Spatial-Intelligence-Papers/)，按六个主题分组：
 
 - **神经渲染与语言场**：[NeRF](/Spatial-Intelligence-Papers/#nerf)、[3DGS](/Spatial-Intelligence-Papers/#3dgs)、[SplatTalk](/Spatial-Intelligence-Papers/#splattalk)、[LangSplatV2](/Spatial-Intelligence-Papers/#langsplatv2)、[4D LangSplat](/Spatial-Intelligence-Papers/#4d-langsplat)、[OpenGaussian](/Spatial-Intelligence-Papers/#opengaussian)、[GaussianVLM](/Spatial-Intelligence-Papers/#gaussianvlm)
 - **前馈几何与视觉表征基础模型**：[VGGT](/Spatial-Intelligence-Papers/#vggt)、[MapAnything](/Spatial-Intelligence-Papers/#mapanything)、[Depth Anything 3](/Spatial-Intelligence-Papers/#depth-anything-3)、[MuM](/Spatial-Intelligence-Papers/#mum)、[MDM](/Spatial-Intelligence-Papers/#mdm)、[GenCeption](/Spatial-Intelligence-Papers/#genception)
 - **三维场景大模型**：[3D-LLM](/Spatial-Intelligence-Papers/#3d-llm)、[PointLLM-V2](/Spatial-Intelligence-Papers/#pointllm-v2)、[LLaVA-3D](/Spatial-Intelligence-Papers/#llava-3d)、[ROSS3D](/Spatial-Intelligence-Papers/#ross3d)、[Stream3D-VLM](/Spatial-Intelligence-Papers/#stream3d-vlm)、[Qwen-3D](/Spatial-Intelligence-Papers/#qwen-3d)
 - **空间推理 VLM**：[HiSpatial](/Spatial-Intelligence-Papers/#hispatial)、[VLM³](/Spatial-Intelligence-Papers/#vlm3)、[DepthLM](/Spatial-Intelligence-Papers/#depthlm)、[G2VLM](/Spatial-Intelligence-Papers/#g2vlm)、[S-Agent](/Spatial-Intelligence-Papers/#s-agent)
 - **具身操作与自动驾驶**：[RoboRefer](/Spatial-Intelligence-Papers/#roborefer)、[SparseOccVLA](/Spatial-Intelligence-Papers/#sparseoccvla)
+- **空间数据与导航基础**：[Journey](/Spatial-Intelligence-Papers/#journey)
 
 LLaVA-Video 属于通用视频理解，已移至 [VLM 综述 §8.14](/VLM-Survey/#814-llava-video2024)。
 
@@ -822,12 +842,12 @@ LLaVA-Video 属于通用视频理解，已移至 [VLM 综述 §8.14](/VLM-Survey
 空间智能是迈向具身通用人工智能的核心能力之一。本文从离散几何学习一路梳理到大模型驱动的空间推理，2025–2026 年有三点变化最明显：
 
 - **几何感知被"基础模型化"**。VGGT、MapAnything、VGGT-Ω 让相机、深度和点图一次前馈得到，并开始呈现可预测的扩展规律；几何模型的中间表示（寄存器、几何 token）正成为 VLM 与 VLA 的输入。
-- **空间推理从"补数据"走向"改训练与架构"**。几何编码器接入、千万级空间数据、可验证奖励的强化学习三条路线同时推进，VSI-Bench 这类早期基准已被推到 60%–70%。
-- **评测转向更难的设定**。多图对应、视角转换、长时记忆和流式输入成为新的短板，MMSI-Bench、OVO-S-Bench 上模型与人类仍有 30 个百分点以上的差距。
+- **空间推理从"补数据"走向"改训练与架构"**。几何编码器接入、千万级空间数据、可验证奖励的强化学习同时推进，2026 年下半年又多了把几何计算交给工具与智能体的路线。VSI-Bench 这类早期基准上已出现 70% 以上的成绩。
+- **评测转向更难的设定**。多图对应、视角转换、长时记忆和流式输入成为新的短板，OVO-S-Bench 上模型与人类仍有 30 个百分点以上的差距；MMSI-Bench 的差距已被工具型智能体缩小到约 23 个百分点。ReVSI 还提醒，基准自身的标注质量同样需要检验。
 
 ### 空间智能与世界模型
 
-空间智能正在成为"物理世界模型"的几何骨架。Cambrian-S 把预测式世界建模列为空间超感知的最高一级，SAM 3D 与 Marble 则从生成一侧给出可编辑、可探索的三维世界。真正的难点仍是**物理推理（Physical Reasoning）**：
+空间智能正在成为"物理世界模型"的几何骨架。Cambrian-S 把预测式世界建模列为空间超感知的最高一级，SAM 3D、Marble、Atlas 与 Hy-World 3 则从生成一侧给出可编辑、可探索的三维世界。真正的难点仍是**物理推理（Physical Reasoning）**：
 - **因果关系预测**：理解物体间的物理约束（如：如果撤掉底部的积木，上方的积木会如何塌陷？）。
 - **具身常识推理**：在交互过程中理解物体的材质、质量与摩擦力。
 
