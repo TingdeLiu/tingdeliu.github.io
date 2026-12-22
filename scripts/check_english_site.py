@@ -3,6 +3,7 @@
 import re
 import json
 from collections import Counter
+from functools import cached_property
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
@@ -42,7 +43,7 @@ class Document(HTMLParser):
     def select(self, tag, entry=False):
         return [n for n in self.nodes if n['tag'] == tag and (not entry or n['entry'])]
 
-    @property
+    @cached_property
     def ids(self):
         return [n['attrs']['id'] for n in self.nodes if n['attrs'].get('id')]
 

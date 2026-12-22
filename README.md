@@ -57,16 +57,10 @@ Open [localhost:4000](http://127.0.0.1:4000/). On Windows, use `ruby -S bundle e
 Before publishing, run the same checks as CI:
 
 ```bash
-python scripts/lint_posts.py
-python scripts/check_translations.py
-python scripts/check_translation_drafts.py
-python -m unittest discover -s scripts/tests
-JEKYLL_ENV=production bundle exec jekyll build
-python scripts/check_site_styles.py
-python scripts/check_english_site.py
+python scripts/check_all.py
 ```
 
-For the build step in PowerShell, set `$env:JEKYLL_ENV = "production"`, then run `ruby -S bundle exec jekyll build`.
+It reads the steps from `deploy.yml` and runs them on a temporary copy of the tracked files, so run `git add` on new files first. Your working tree is not changed.
 
 Pushing to `main` runs these checks and deploys through [GitHub Actions](.github/workflows/deploy.yml). See the [contribution guide](.github/CONTRIBUTING.md) for article formatting and maintenance rules.
 

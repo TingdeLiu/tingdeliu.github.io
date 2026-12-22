@@ -174,19 +174,13 @@ ruby -S bundle exec jekyll build
 
 ### 发布前检查
 
-与 GitHub Actions 保持一致，在仓库根目录依次运行：
+在仓库根目录运行与 GitHub Actions 相同的检查：
 
 ```bash
-python scripts/lint_posts.py
-python scripts/check_translations.py
-python scripts/check_translation_drafts.py
-python -m unittest discover -s scripts/tests
-JEKYLL_ENV=production bundle exec jekyll build
-python scripts/check_site_styles.py
-python scripts/check_english_site.py
+python scripts/check_all.py
 ```
 
-PowerShell 中的构建步骤请使用上方的生产构建命令：先设置 `$env:JEKYLL_ENV = "production"`，再运行 `ruby -S bundle exec jekyll build`。
+脚本从 `deploy.yml` 读取检查步骤，在受跟踪文件的临时副本中运行，不会改动工作区。新文件请先 `git add`，否则检查不到。
 
 ### 内容维护约定
 

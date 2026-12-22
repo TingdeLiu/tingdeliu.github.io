@@ -180,16 +180,10 @@ ruby -S bundle exec jekyll build
 Run the same checks as GitHub Actions, from the repository root:
 
 ```bash
-python scripts/lint_posts.py
-python scripts/check_translations.py
-python scripts/check_translation_drafts.py
-python -m unittest discover -s scripts/tests
-JEKYLL_ENV=production bundle exec jekyll build
-python scripts/check_site_styles.py
-python scripts/check_english_site.py
+python scripts/check_all.py
 ```
 
-For the PowerShell build step, use the production command above: set `$env:JEKYLL_ENV = "production"`, then run `ruby -S bundle exec jekyll build`.
+It reads the steps from `deploy.yml` and runs them on a temporary copy of the tracked files, so run `git add` on new files first. Your working tree is not changed.
 
 ### Content Maintenance
 

@@ -141,10 +141,7 @@ def lint(path):
             errs.append((lineno(text, off + m.start()), "math-underscore",
                          f"`${m.group(1)[:40]}...$` contains `}}_`; use $$...$$"))
 
-    pos = off
-    for line in body.split("\n"):
-        ln = lineno(text, pos)
-        pos += len(line) + 1
+    for ln, line in enumerate(body.split("\n"), lineno(text, off)):
         if line.lstrip().startswith("|") or WHOLE_LINE_BLOCK.match(line):
             continue
         for m in MATH_SPAN.finditer(line):
