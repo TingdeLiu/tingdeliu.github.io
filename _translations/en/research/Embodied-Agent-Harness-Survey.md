@@ -5,10 +5,10 @@ translation_id: embodied-agent-harness-survey
 permalink: /en/Embodied-Agent-Harness-Survey/
 source_path: _posts/research/2026-09-07-Embodied-Agent-Harness-Survey.md
 source_url: /Embodied-Agent-Harness-Survey/
-source_revision_date: 2026-10-24
-translation_updated: 2026-11-19
+source_revision_date: 2026-12-22
+translation_updated: 2026-12-22
 title: "Embodied Agents: Harness and Runtime Architecture"
-date: 2026-10-24
+date: 2026-12-22
 tags: [Embodied-AI, Agent, Harness-Engineering, System-Architecture, Distributed-Systems, ZeroMQ, ROS2, Python]
 categories: research
 comments: false
@@ -20,11 +20,11 @@ excerpt: "Spatial memory, skill contracts, execution evaluation, runtime monitor
 
 **An embodied-agent harness turns model-generated task intentions into a traceable execution loop in a physical world with noise, latency, and failures.** The model handles understanding and planning; the harness manages context, skill calls, and outcome evaluation; the robot runtime handles execution, feedback, and local protection.
 
-This survey unfolds along the line "upper-layer harness → lower-layer operating system → the interface contract between them". Take "go to the kitchen to get a cup" as an example: the scene graph helps locate the cup, the skill interface describes navigation and grasping, the executor reports progress, and the evaluator confirms whether the cup has actually been obtained; if communication drops or an obstacle appears, the robot must still handle it locally.
+This article is a system architecture guide. It unfolds along the line "upper-layer harness → lower-layer operating system → the interface contract between them". Take "go to the kitchen to get a cup" as an example: the scene graph helps locate the cup, the skill interface describes navigation and grasping, the executor reports progress, and the evaluator confirms whether the cup has actually been obtained; if communication drops or an obstacle appears, the robot must still handle it locally.
 
 > **Scope and evidence boundary**: Descriptions of paper mechanisms follow the linked originals; the layering, message fields, state machines, and code examples are this survey's own engineering synthesis and are not an industry standard. Frequencies and time budgets marked as examples are only meant to illustrate a design method and must not be taken as hardware performance or safety parameters.
 >
-> Companion reading: {% include content-link.html path='/Embodied-Agent-Papers/' fragment='' label='"Embodied Agents: Paper Readings"' %} covers the details of individual papers, {% include content-link.html path='/Harness-Engineering/' fragment='' label='"Harness Engineering"' %} discusses general agent engineering. This survey focuses on how the two connect inside a robot system.
+> Companion reading: {% include content-link.html path='/RUA-Survey/' fragment='' label='"Robot-Use Agents: A Survey"' %} reviews research progress, benchmarks, and representative papers on operating robots with general multimodal models, {% include content-link.html path='/Embodied-Agent-Papers/' fragment='' label='"Embodied Agents: Paper Readings"' %} covers the details of individual papers, {% include content-link.html path='/Harness-Engineering/' fragment='' label='"Harness Engineering"' %} discusses general agent engineering. This article covers only the systems engineering: how the upper-layer harness and the robot runtime divide work, communicate, and recover from failures.
 
 # 1. Introduction
 {: id="1-引言"}

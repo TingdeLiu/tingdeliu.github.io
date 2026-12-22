@@ -2,8 +2,8 @@
 layout: post
 lang: zh-CN
 translation_id: embodied-agent-harness-survey
-title: "Embodied Agent 综述"
-date: 2026-10-24
+title: "Embodied Agent：Harness 与运行系统架构"
+date: 2026-12-22
 permalink: /Embodied-Agent-Harness-Survey/
 tags: [Embodied-AI, Agent, Harness-Engineering, System-Architecture, Distributed-Systems, ZeroMQ, ROS2, Python]
 categories: research
@@ -15,11 +15,11 @@ excerpt: "从空间记忆、技能契约、执行评估与运行时监控出发�
 
 **具身 Agent Harness 要解决的核心问题，是让模型提出的任务意图，在有噪声、有时延、可能失败的物理世界中形成可追踪的执行闭环。** 模型负责理解与规划，Harness 管理上下文、技能调用和结果判断，机器人运行系统负责执行、反馈及本地保护。
 
-本文沿着“上层 Harness → 下层运行系统 → 两者之间的接口契约”展开。以“去厨房拿杯子”为例：场景图帮助定位杯子，技能接口描述导航与抓取，执行端报告进度，评估器确认杯子是否拿到；若通信中断或出现障碍，机器人仍需在本地处理。
+本文是一份系统架构指南，沿着“上层 Harness → 下层运行系统 → 两者之间的接口契约”展开。以“去厨房拿杯子”为例：场景图帮助定位杯子，技能接口描述导航与抓取，执行端报告进度，评估器确认杯子是否拿到；若通信中断或出现障碍，机器人仍需在本地处理。
 
 > **阅读范围与证据边界**：论文机制以链接的原文为依据；分层方式、消息字段、状态机和代码示例属于本文的工程归纳，不是统一行业标准。文中的频率与时间预算若标为示例，仅用于说明设计方法，不能直接视为硬件性能或安全参数。
 >
-> 配套阅读：[《Embodied Agent 论文精读》](/Embodied-Agent-Papers/) 聚焦论文细节，[《Harness Engineering》](/Harness-Engineering/) 讨论通用 Agent 工程。本文侧重二者在机器人系统中的连接方式。
+> 配套阅读：[《Robot-Use Agent 综述》](/RUA-Survey/) 梳理用通用多模态模型操作机器人的研究进展、基准与代表论文，[《Embodied Agent 论文精读》](/Embodied-Agent-Papers/) 聚焦论文细节，[《Harness Engineering》](/Harness-Engineering/) 讨论通用 Agent 工程。本文只讲系统工程：上层 Harness 与机器人运行系统怎样分工、通信和从故障中恢复。
 
 # 1. 引言
 

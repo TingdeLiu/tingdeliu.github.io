@@ -5,10 +5,10 @@ translation_id: embodied-agent-papers
 permalink: /en/Embodied-Agent-Papers/
 source_path: _posts/research/2026-03-06-Embodied-Agent-Papers.md
 source_url: /Embodied-Agent-Papers/
-source_revision_date: 2026-12-21
-translation_updated: 2026-12-21
+source_revision_date: 2026-12-22
+translation_updated: 2026-12-22
 title: "Embodied Agents: Paper Readings"
-date: 2026-12-21
+date: 2026-12-22
 tags: [Agent, Embodied AI, Robotics, VLA, Deep Learning]
 categories: research
 comments: false

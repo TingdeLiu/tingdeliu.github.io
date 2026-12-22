@@ -29,7 +29,7 @@
 
 - **了解视觉语言导航**：先看 [VLN 综述](https://tingdeliu.github.io/VLN-Survey/)，再进入[指令跟随论文精读](https://tingdeliu.github.io/VLN-Papers/)与[目标导航篇](https://tingdeliu.github.io/VLN-Papers-Extended/)与 [Agentic 导航篇](https://tingdeliu.github.io/Agentic-Navigation-Papers/)，按任务、方法和评测结果比较工作。
 - **研究机器人操作**：从 [VLA 综述](https://tingdeliu.github.io/VLA-Survey/)建立技术框架，再看 [VLA 论文精读](https://tingdeliu.github.io/VLA-Papers/)。
-- **搭建具身智能体**：阅读 [Embodied Agent 综述](https://tingdeliu.github.io/Embodied-Agent-Harness-Survey/)，了解执行闭环与运行时架构。
+- **搭建具身智能体**：阅读 [Embodied Agent：Harness 与运行系统架构](https://tingdeliu.github.io/Embodied-Agent-Harness-Survey/)，了解执行闭环与运行时架构。
 - **动手做工程**：进入 [ROS 2 指南](https://tingdeliu.github.io/ROS2-Survey/)与 [Python 工程实践](https://tingdeliu.github.io/Python-Engineering-Survey/)。
 - **持续跟进新论文**：浏览[具身导航周报](https://tingdeliu.github.io/blog/)，根据要点、精读与阅读优先级筛选工作。
 
@@ -52,7 +52,7 @@
 | **世界模型与智能体** | [世界模型综述](https://tingdeliu.github.io/World-Models-Survey/) | 环境建模与预测、视频生成式世界模型及其在具身任务中的应用 |
 | | [AI Agent 综述](https://tingdeliu.github.io/AI-Agent-Survey/) | 推理范式、记忆与技能、上下文工程、多智能体协作，以及 MCP / WebMCP / A2A / MHS 四层连接协议与安全 |
 | | [Embodied Agent 论文精读](https://tingdeliu.github.io/Embodied-Agent-Papers/) | 具身智能体闭环运行时（AgentOS / Harness）、类型化动作抽象、物理编排、场景图退出码评估与自演化治理 |
-| | [Embodied Agent 综述](https://tingdeliu.github.io/Embodied-Agent-Harness-Survey/) | 上层 Agent Harness（物理护栏/退出码评估/在线Critic）与下层软件系统工程（微服务/ZeroMQ/快慢双循环）深度协同 |
+| | [Embodied Agent：Harness 与运行系统架构](https://tingdeliu.github.io/Embodied-Agent-Harness-Survey/) | 上层 Agent Harness（物理护栏/退出码评估/在线Critic）与下层软件系统工程（微服务/ZeroMQ/快慢双循环）深度协同 |
 | **学习与训练方法** | [LLM 训练综述](https://tingdeliu.github.io/LLM-Training-Survey/) | 预训练、后训练、对齐、并行策略与推理加速 |
 | | [强化学习综述](https://tingdeliu.github.io/Reinforcement-Learning-Survey/) | 从理论基础到具身智能场景的算法全景 |
 | | [深度学习综述](https://tingdeliu.github.io/Deep-Learning-Survey/) | 网络结构、优化方法与训练技巧的系统梳理 |

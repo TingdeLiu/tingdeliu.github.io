@@ -5,7 +5,7 @@
   "source_revision_date": "2026-12-22",
   "sections": {
     "metadata": "48a233c6985f70cf23d0b77783dfecde6595a2be5985274e69866861a455f2bb",
-    "introduction": "a8ff4bfde71d69fe3af15203d116bbb388230276f07cd9b1a5c52853fbef82be",
+    "introduction": "c790c198c149afcd8fa525656d10f120693848b904e7b03bb7bb94d18a4e5322",
     "1. 什么是 Robot-Use Agent {#what-is-rua}": "9d41d79ca78a19d95869aaf142b428d6b28b52553fc60f34855b6febbd832c8b",
     "1.1 从 Computer-Use 到 Robot-Use {#from-cua-to-rua}": "a2af1189ea1015c30bd8d123642dc1a2f5cf7a358cc8f8845cccbd577838a13e",
     "1.2 与 VLA、WAM 的分工 {#rua-vs-vla}": "fc3a378b2b4067ded1a98ce547c6a5504c27d9876a4faa2b8bfca3705d0e8926",

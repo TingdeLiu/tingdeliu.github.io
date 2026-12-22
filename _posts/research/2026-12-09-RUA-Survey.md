@@ -20,7 +20,7 @@ excerpt: "Robot-Use Agent 让通用多模态大模型像操作电脑一样操作
 
 > **阅读范围与证据边界**：论文结论以链接的原文为准，文中数字均为作者自报结果，除非特别注明，不同论文的数字来自不同的任务子集、评测轮次和 Harness，不能直接横向比较。RoboDojo 排行榜数字取自 2026-12-09 的官方页面快照。分类方式与谱系划分属于本文的归纳，不是领域共识。精读部分有少量细节来自论文附录，已尽量核对正文；若与原文冲突，以原文为准。
 >
-> 配套阅读：[《AI Agent 综述》](/AI-Agent-Survey/) 讲 Code as Policies 等前史，[《Embodied Agent 综述》](/Embodied-Agent-Harness-Survey/) 讲 Harness 与机器人运行系统的工程架构，[《Embodied Agent 论文精读》](/Embodied-Agent-Papers/) 收录了 uni-robot-agent、GPT-6-Astra-JRT 等 RUA 论文的逐篇精读。本文侧重把这些工作放到同一张图里比较。
+> 配套阅读：[《AI Agent 综述》](/AI-Agent-Survey/) 讲 Code as Policies 等前史，[《Embodied Agent：Harness 与运行系统架构》](/Embodied-Agent-Harness-Survey/) 讲 Harness 与机器人运行系统的工程架构，[《Embodied Agent 论文精读》](/Embodied-Agent-Papers/) 收录了 uni-robot-agent、GPT-6-Astra-JRT 等 RUA 论文的逐篇精读。本文侧重把这些工作放到同一张图里比较。
 
 # 1. 什么是 Robot-Use Agent {#what-is-rua}
 

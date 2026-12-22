@@ -1,11 +1,11 @@
 {
   "source": "_posts/research/2026-09-07-Embodied-Agent-Harness-Survey.md",
   "translation": "_translations/en/research/Embodied-Agent-Harness-Survey.md",
-  "reviewed_on": "2026-11-19",
-  "source_revision_date": "2026-10-24",
+  "reviewed_on": "2026-12-22",
+  "source_revision_date": "2026-12-22",
   "sections": {
-    "metadata": "1bb05ed9991e5906233d7cb1bfb9c69b555871ada134b6add0e6e704b4ba3802",
-    "introduction": "801ae77b8f76596a22f8b73d57d75f0fbda7792029ceb77f023b911ddbb9ca2b",
+    "metadata": "7f190a30e6bfee6ca321075a7946ac2a3a486aad0df107d921f2119781fa5ede",
+    "introduction": "d56e4f8a73def220a53813e327c372b5836ecc4668a574a409f5428a23b4d7f3",
     "1. 引言": "c8eb5f8c45ec436b75d9df3d4e1d347ae0cd5e4745175f4a41cfa54b2db23aa7",
     "1.1 三个问题": "d55b606537e664a2819ee615db1f1900b6a4678b7d61c028723e1f9edef175af",
     "1.2 双层视角与本地保护": "f0fb69436172dc932a846a4006e95bcea7068168d2ddb1eb6f909232bfb10568",

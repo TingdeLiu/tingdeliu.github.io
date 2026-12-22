@@ -1,11 +1,11 @@
 {
   "source": "_posts/research/2026-03-06-Embodied-Agent-Papers.md",
   "translation": "_translations/en/research/Embodied-Agent-Papers.md",
-  "reviewed_on": "2026-12-21",
-  "source_revision_date": "2026-12-21",
+  "reviewed_on": "2026-12-22",
+  "source_revision_date": "2026-12-22",
   "sections": {
-    "metadata": "a6dfabec933746d15a5ce4b5cc458a57f04891e84df4af269c0eb05aabbe1548",
-    "introduction": "8c17bc1d22a44c667d3673775811d9cf4f0f4d7c5e66bc908245222485388b05",
+    "metadata": "fee30bf1d5a25080e300807967b5181dd3e03673dde776f53d961cec0c149121",
+    "introduction": "ca11140ef233d3c9abeef2ec9675cb7709dc1aaae8a3cc67add47e20883d6df1",
     "具身智能体论文精读": "417710a39acdb7984ef99c764b8c40990ea8d76c19623003ab258eb5917e2fd0",
     "paper:holoagent-0 / 1. HoloAgent-0 (2026) {#holoagent-0}": "4cc92a362c7b424cc7a5e880c873144a6dd851bdfdd1e523c749b64861e1580c",
     "paper:holoagent-0 / 精华": "baeffd64d95f90fb8d914888810e60f1190f9f00c85dc8d42d3b83021e7f628f",
