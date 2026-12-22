@@ -3,7 +3,7 @@ layout: post
 lang: zh-CN
 translation_id: rua-survey
 title: "Robot-Use Agent 综述"
-date: 2026-12-21
+date: 2026-12-22
 rua_survey: true
 permalink: /RUA-Survey/
 tags: [Robot-Use-Agent, Agent, Computer-Use, Embodied-AI, Harness-Engineering, Robotics, VLA, Benchmark]
@@ -637,7 +637,7 @@ Isola 在随笔中提到，让云端智能体直接驱动传感器与执行器�
 | 11.15 | [ORA](#read-ora) | 开源 Harness | 开源模型零样本 RoboDojo 39.9% 的公共底座 |
 | 11.16 | [StreamRUA](#read-streamrua) | 实时性 | 机械臂边接收指令边执行，下发前按目标位移决定修正坐标或重新规划 |
 | 11.17 | [SPAR](#read-spar) | 原生位姿控制 | 训练时学习简短推理，部署时直接输出位姿 |
-| 11.18 | [Native-RUA](#read-native-rua) | 代码与几何 | 用标定相机把图像点变成可以重复使用的三维锚点 |
+| 11.18 | [Native-RUA](#read-native-rua) | 代码与几何 | 用标定相机把图像点变成可以重复使用的 3D 锚点 |
 | 11.19 | [Lento 1.0](#read-lento) | 接口设计 | 用五类原语测试接口要保留哪些能力 |
 | 11.20 | [COHERE](#read-cohere) | 真机自我改进 | 让机器人复位场景，后台从整段记录提炼可共享的技能 |
 | 11.21 | [Uni-MapX](#read-uni-mapx) | 共享空间状态 | 让规划器和控制器查询同一份有尺度的点云 |

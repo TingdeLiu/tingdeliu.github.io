@@ -5,10 +5,10 @@ translation_id: vln-papers
 permalink: /en/VLN-Papers/
 source_path: _posts/research/2026-01-05-VLN-Papers-InstructionFollowing.md
 source_url: /VLN-Papers/
-source_revision_date: 2026-12-21
-translation_updated: 2026-12-21
+source_revision_date: 2026-12-22
+translation_updated: 2026-12-22
 title: "VLN Papers: Instruction Following"
-date: 2026-12-21
+date: 2026-12-22
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: false

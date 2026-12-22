@@ -41,7 +41,7 @@
     {"model": "Navigent (多目)", "link": "navigent", "api": true, "year": 2026, "paradigm": "免训练", "base": "GPT-6", "SR": "86.0", "SPL": "69.1", "NE": "1.92", "OSR": "–", "code": "https://github.com/MarsLab-Navigent/Navigent"},
     {"model": "NavBrain-VLN (全景)", "link": "navbrain-vln", "year": 2026, "paradigm": "训练", "base": "Qwen3.5-9B", "SR": "83.8", "SPL": "75.9", "NE": "2.08", "OSR": "–", "code": "否"},
     {"model": "NavBrain-VLN (单目)", "link": "navbrain-vln", "api": true, "suffix": "<sup>†</sup>", "year": 2026, "paradigm": "训练", "base": "Qwen3.5-9B", "SR": "82.2", "SPL": "63.5", "NE": "2.14", "OSR": "–", "code": "否"},
-    {"model": "ATHENA", "link": "athena", "year": 2026, "paradigm": "免训练", "base": "GPT-6-Astra", "code": "–", "api": true, "flag": "MIP 百条子集", "flag_en": "MIP 100-episode subset", "SR": "82.0", "SPL": "59.9", "NE": "2.47", "OSR": "87.0"},
+    {"model": "ATHENA", "link": "athena", "year": 2026, "paradigm": "免训练", "base": "GPT-6-Astra", "code": "–", "api": true, "flag": "MIP 100 条子集", "flag_en": "MIP 100-episode subset", "SR": "82.0", "SPL": "59.9", "NE": "2.47", "OSR": "87.0"},
     {"model": "SimpleVLN (单目)", "link": "simplevln", "year": 2026, "paradigm": "训练", "base": "Qwen3.5-9B", "SR": "80.1", "SPL": "69.9", "NE": "2.51", "OSR": "–", "code": "否"},
     {"model": "NavBrain-VLN (单目)", "link": "navbrain-vln", "year": 2026, "paradigm": "训练", "base": "Qwen3.5-9B", "SR": "78.7", "SPL": "61.0", "NE": "2.60", "OSR": "–", "code": "否"},
     {"model": "NavGPT VLA 8B (四视角)", "link": "navgpt-3", "year": 2026, "paradigm": "训练", "base": "Qwen3-VL-8B", "SR": "78.19", "SPL": "68.98", "NE": "3.05", "OSR": "–", "code": "https://github.com/metacognitionai/NavGPT-3"},

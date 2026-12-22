@@ -1,14 +1,14 @@
 {
   "source": "_posts/research/2026-01-05-VLN-Papers-InstructionFollowing.md",
   "translation": "_translations/en/research/VLN-Papers.md",
-  "reviewed_on": "2026-12-21",
-  "source_revision_date": "2026-12-21",
+  "reviewed_on": "2026-12-22",
+  "source_revision_date": "2026-12-22",
   "sections": {
-    "metadata": "e44d6c7355147d982f2d9a380ed33ce757b78da5389200e0681923b6157cc551",
+    "metadata": "e8af8455201486aca3c9e3cd96a9c8a19b3e4ff83ec039ebe2da23c15ae56d46",
     "introduction": "7caf0387a9c47c333b829209049d38eaad551309ee0ec4f179e0d92fb09e4767",
     "性能排行榜": "f3c2c6abb83a0c720a6b0bf842fca7c0bf564af2922ca8ff70e6c4ba0cd4afd3",
     "① R2R-CE": "6e83d6a5e51e8d3bed033c8d9166c74d6a155a32a2f9b4048a989f6bcb8d4415",
-    "② RxR-CE": "1c2824b441c7a990d6088c6cee24cfdf5ac345acb2947ecb40d51025e1a42ac1",
+    "② RxR-CE": "115a33f26d27352b951cca76854da1d236870b8cc3c13690f1b6ae1d1bd833d0",
     "③ R2R · REVERIE · SOON": "ae2c120b5be2f96dbd908b55e1af2d75970a799ce5a38cfb5ead0f3aebf23497",
     "⑨ LHPR-VLN · 长程多阶段导航": "6ef291d96245d3d677c52da69148ccabab298ed74187a7c7a313ccb4d26140c5",
     "⑩ 物理真实仿真 · VLN-PE（R2R · 人形机器人）": "0a214a3deb84ca215e441e93349aff71f2b869c2675935a0f655116e1e2d7763",

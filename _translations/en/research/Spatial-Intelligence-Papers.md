@@ -3234,7 +3234,7 @@ The processed data includes 11,904 × 5,952 panoramas, stabilized and unstabiliz
 {: id="journey-outdoor-evaluation"}
 
 #### Application 1 — Geospatially anchored world models (Journey-WorldBench)
-{: id="outdoor-24-应用一地理锚定的世界模型journey-worldbench"}
+{: id="应用一地理锚定的世界模型journey-worldbench"}
 
 **Task setup.** The benchmark selects 80 clips from three held-out days, with 20 each from fields, beaches, forests, and cities. Given 7.7 s of real video context, the recorded camera trajectory, and panoramas captured during the segment, a model generates 28.8 s of video along the trajectory. Metrics include static-region PSNR (mPSNR), mLPIPS, DreamSim, and camera-pose errors RotErr and TransErr. Depth Anything 3 estimates poses from generated video. SAM 3 masks dynamic objects such as cars, people, and animals because panoramas do not determine their motion.
 
@@ -3264,7 +3264,7 @@ graph TD
 **Why use real video instead of interpolated panorama video?** Street-view datasets often lack video, so the original SWM method interpolates between adjacent panoramas to create pseudo-video for training. Journey contains real video, enabling a controlled comparison that changes only whether the target video is real or interpolated while keeping panoramas the same.
 
 #### Application 2 — Long-range SLAM evaluation (Journey-SlamBench)
-{: id="outdoor-25-应用二长距离-slam-评测journey-slambench"}
+{: id="应用二长距离-slam-评测journey-slambench"}
 
 - **Terrain subset.** 32 five-minute clips, with eight each from fields, beaches, forests, and cities.
 - **Long-duration subset.** 24 recordings lasting 20–70 minutes, plus three full-day recordings lasting 4.8–8.4 hours and covering 21.9–36.0 km.
@@ -3277,7 +3277,7 @@ RPE (relative pose error) asks how much a system drifts over each 100 m, like ch
 > **Example.** Suppose the system drifts only 1.1% per 100 m, about 1.1 m, matching OKVIS2-X's RPE. After a five-minute walk of roughly 0.3 km, the error remains a few meters, and the paper reports 3.62 m ATE. If every 100 m also adds 0.5° of heading error, after 300 such windows—about 30 km, a full day's distance—the heading has accumulated by more than 100°. The remaining route then points in the wrong direction, and endpoint error can reach kilometers. The paper reports 1,754 m full-day ATE for OKVIS2-X while RPE remains 1.23%. Long Journey routes expose problems that short benchmarks miss.
 
 #### Application 3 — Cross-view localization off road (Journey-CVL)
-{: id="outdoor-26-应用三非道路场景的跨视角定位journey-cvl"}
+{: id="应用三非道路场景的跨视角定位journey-cvl"}
 
 Cross-view localization takes a ground panorama and an aerial image centered near the camera, in the VIGOR format, and estimates the camera's location in the aerial image, plus heading when it is unknown. The test set contains 9,729 panoramas grouped by scene (city, field, forest, beach) and route type (road, dirt road, off road). Four methods pretrained on VIGOR are evaluated: CCVPE, HC-Net, FG², and Loc². Each is tested zero-shot and after fine-tuning on Journey data from other days.
 

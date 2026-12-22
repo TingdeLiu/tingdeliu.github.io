@@ -5,10 +5,10 @@ translation_id: rua-survey
 permalink: /en/RUA-Survey/
 source_path: _posts/research/2026-12-09-RUA-Survey.md
 source_url: /RUA-Survey/
-source_revision_date: 2026-12-21
-translation_updated: 2026-12-21
+source_revision_date: 2026-12-22
+translation_updated: 2026-12-22
 title: "Robot-Use Agents: A Survey"
-date: 2026-12-21
+date: 2026-12-22
 rua_survey: true
 tags: [Robot-Use-Agent, Agent, Computer-Use, Embodied-AI, Harness-Engineering, Robotics, VLA, Benchmark]
 categories: research

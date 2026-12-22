@@ -4,7 +4,7 @@ lang: zh-CN
 translation_id: vln-leaderboard
 permalink: /VLN-Leaderboard/
 title: "具身导航排行榜"
-date: 2026-12-21
+date: 2026-12-22
 tags: [VLN, Embodied Navigation, Benchmark, Robotics]
 categories: research
 comments: true
@@ -154,7 +154,7 @@ ScoutNav 两行同样只在 R2R-CE-100 上单次运行：本地 Qwen3.8-27B 负�
 | [Navigent (多目)](/Agentic-Navigation-Papers/#navigent) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | 免训练 | GPT-6 | 86.0 | 69.1 | 1.92 | – | [是](https://github.com/MarsLab-Navigent/Navigent) |
 | [NavBrain-VLN (全景)](/VLN-Papers/#navbrain-vln) | 2026 | 训练 | Qwen3.5-9B | 83.8 | **75.9** | 2.08 | – | 否 |
 | [NavBrain-VLN (单目)](/VLN-Papers/#navbrain-vln) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span><sup>†</sup> | 2026 | 训练 | Qwen3.5-9B | 82.2 | 63.5 | 2.14 | – | 否 |
-| [ATHENA](/Agentic-Navigation-Papers/#athena) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">MIP 百条子集</span> | 2026 | 免训练 | GPT-6-Astra | 82.0 | 59.9 | 2.47 | 87.0 | – |
+| [ATHENA](/Agentic-Navigation-Papers/#athena) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">MIP 100 条子集</span> | 2026 | 免训练 | GPT-6-Astra | 82.0 | 59.9 | 2.47 | 87.0 | – |
 | [SimpleVLN (单目)](/VLN-Papers/#simplevln) | 2026 | 训练 | Qwen3.5-9B | 80.1 | 69.9 | 2.51 | – | 否 |
 | [NavBrain-VLN (单目)](/VLN-Papers/#navbrain-vln) | 2026 | 训练 | Qwen3.5-9B | 78.7 | 61.0 | 2.60 | – | 否 |
 | [NavGPT VLA 8B (四视角)](/Agentic-Navigation-Papers/#navgpt-3) | 2026 | 训练 | Qwen3-VL-8B | 78.19 | 68.98 | 3.05 | – | [是](https://github.com/metacognitionai/NavGPT-3) |

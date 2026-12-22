@@ -1,10 +1,10 @@
 {
   "source": "_posts/research/2026-12-09-RUA-Survey.md",
   "translation": "_translations/en/research/RUA-Survey.md",
-  "reviewed_on": "2026-12-21",
-  "source_revision_date": "2026-12-21",
+  "reviewed_on": "2026-12-22",
+  "source_revision_date": "2026-12-22",
   "sections": {
-    "metadata": "d5478c35db1050258c2d46827a3cb02140c1613c679e40d4303ee2cadfb02b45",
+    "metadata": "48a233c6985f70cf23d0b77783dfecde6595a2be5985274e69866861a455f2bb",
     "introduction": "a8ff4bfde71d69fe3af15203d116bbb388230276f07cd9b1a5c52853fbef82be",
     "1. 什么是 Robot-Use Agent {#what-is-rua}": "9d41d79ca78a19d95869aaf142b428d6b28b52553fc60f34855b6febbd832c8b",
     "1.1 从 Computer-Use 到 Robot-Use {#from-cua-to-rua}": "a2af1189ea1015c30bd8d123642dc1a2f5cf7a358cc8f8845cccbd577838a13e",
@@ -62,7 +62,7 @@
     "10.2 可靠性与验证 {#reliability}": "6efc29b06e1d84d290d41770d1c10c59b38973a65fe8ec332e21e167d284b483",
     "10.3 安全与权限 {#safety}": "4a2cf8e15e42d5069f9124b5094d71c357110f64107b28a8f9f4ad8c054ad65b",
     "10.4 从单次任务到长期自主 {#long-term-autonomy}": "f657bba1a8252ef13956ebbbf00bad4ec20530912a55851231922d7905e453bf",
-    "11. 代表论文精读 {#paper-readings}": "551d0366ebc6c03488596bc11c07209666e3e0241688e78371ed9e4c4b8e4134",
+    "11. 代表论文精读 {#paper-readings}": "46833db6df36281c46bd5adfcc9ff9db5a53fe601aadc26f8d99ee341be6f369",
     "11.1 OpenRUA (2026) {#read-openrua}": "567ec0194f2109c83ca9575e8597f4d19b73d54f1a1b41d0e636b9efa03ac301",
     "精华 {#openrua-takeaways}": "46a197cea9e2f3b7969452d92b47b686513f33989839fc9bf17bf81d032eb2b5",
     "背景/问题 {#openrua-background}": "cc74ba6f2bbabad025bed049650a38135bb22ae070b6262fce6cb8898719cae6",
