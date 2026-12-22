@@ -4,7 +4,7 @@ lang: zh-CN
 translation_id: vln-weekly-2026-11-21
 title: "具身导航周报 · 第 14 期"
 date: 2026-11-21
-last_modified_at: 2026-11-21
+last_modified_at: 2026-12-22
 issue_number: 14
 period_start: 2026-11-13
 period_end: 2026-11-20
@@ -41,7 +41,7 @@ excerpt: "本期选读 26 项工作。VLN-Flash 在固定输入上将动作解�
 **方法。** 用树形注意力在一次前向中给候选动作前缀评分，再根据候选前缀的分数差动态选择本轮执行长度。导航骨干保持冻结。
 
 <div align="center">
-<img src="https://arxiv.org/html/2611.19287v1/Architecture.png" alt="VLN-Flash 并行动作解码架构" width="100%" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+<img src="/images/vln/weekly-20261121-vln-flash.webp" alt="VLN-Flash 并行动作解码架构" width="100%" loading="lazy" decoding="async" style="aspect-ratio:2000/736" />
 <figcaption>图 1：树形注意力让模型在一次前向中为多条候选动作前缀评分。 <a href="https://arxiv.org/html/2611.19287v1/Architecture.png">论文原图</a></figcaption>
 </div>
 
@@ -63,7 +63,7 @@ excerpt: "本期选读 26 项工作。VLN-Flash 在固定输入上将动作解�
 **方法。** 成败记忆按指令相似度检索历史回合，并补充随机样本。更新策略时相对于冻结的预训练先验提高成功轨迹的偏好、压低失败轨迹的偏好，以约束行为漂移。
 
 <div align="center">
-<img src="https://arxiv.org/html/2611.19901v1/pipeline.png" alt="R2A 在线导航适应流程" width="100%" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+<img src="/images/vln/weekly-20261121-r2a.webp" alt="R2A 在线导航适应流程" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1680/680" />
 <figcaption>图 2：检索与当前指令相关的成功和失败回合，结合当前反馈更新导航策略。 <a href="https://arxiv.org/html/2611.19901v1/pipeline.png">论文原图</a></figcaption>
 </div>
 
@@ -85,7 +85,7 @@ excerpt: "本期选读 26 项工作。VLN-Flash 在固定输入上将动作解�
 **方法。** 冻结策略先预测一串航点，再依据保留的视觉上下文、完成线索与控制器反馈决定是否刷新。策略发出停止信号时，可利用访问历史做至多一次移动修正，无需额外调用模型。
 
 <div align="center">
-<img src="https://arxiv.org/html/2611.25587v1/workflow.png" alt="CHAC 航点预测与缓存刷新流程" width="100%" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+<img src="/images/vln/weekly-20261121-chac.webp" alt="CHAC 航点预测与缓存刷新流程" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1404/993" />
 <figcaption>图 1：策略先预测航点，执行中根据视觉上下文和控制器反馈决定何时刷新。 <a href="https://arxiv.org/html/2611.25587v1/workflow.png">论文原图</a></figcaption>
 </div>
 
@@ -107,7 +107,7 @@ excerpt: "本期选读 26 项工作。VLN-Flash 在固定输入上将动作解�
 **方法。** 执行器联合学习进度推理和动作预测。停止后，验证器决定推进、续跑或回到最近一次确认的锚点，重新取景并重试当前子任务。
 
 <div align="center">
-<img src="https://arxiv.org/html/2611.20676v1/framework_overview_v2.png" alt="LeaP-VLN 进度验证与恢复框架" width="100%" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+<img src="/images/vln/weekly-20261121-leap-vln.webp" alt="LeaP-VLN 进度验证与恢复框架" width="100%" loading="lazy" decoding="async" style="aspect-ratio:2000/688" />
 <figcaption>图 2：验证器在子任务停止后核验进展，并决定推进、续跑或从已确认的锚点恢复。 <a href="https://arxiv.org/html/2611.20676v1/framework_overview_v2.png">论文原图</a></figcaption>
 </div>
 
@@ -129,7 +129,7 @@ excerpt: "本期选读 26 项工作。VLN-Flash 在固定输入上将动作解�
 **方法。** 阻塞、执行失败或连续两段低进展才触发 Jev，复核范围限于规划器授权的动作集。单执行器在动作前检查版本、时效和是否已消费，另由本地 RGB 反射模块拦截前进动作。
 
 <div align="center">
-<img src="https://arxiv.org/html/2611.19912v1/figures/1.png" alt="AgenticJevNav 的物体搜索与事件触发复核示例" width="100%" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+<img src="/images/vln/weekly-20261121-agenticjevnav.webp" alt="AgenticJevNav 的物体搜索与事件触发复核示例" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1591/1019" />
 <figcaption>图 1：搜索中的受阻和低进展等异常可触发 Jev 复核，目标更新后会撤销过时请求。 <a href="https://arxiv.org/html/2611.19912v1/figures/1.png">论文原图</a></figcaption>
 </div>
 

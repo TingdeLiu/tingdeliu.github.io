@@ -1,10 +1,10 @@
 {
   "source": "_posts/research/2026-03-05-VLM-Survey.md",
   "translation": "_translations/en/research/VLM-Survey.md",
-  "reviewed_on": "2026-11-19",
-  "source_revision_date": "2026-11-14",
+  "reviewed_on": "2026-12-22",
+  "source_revision_date": "2026-12-22",
   "sections": {
-    "metadata": "65becc11785de50527a60180a35c12381ef9a4f8cb808bf1a5a922a848d87948",
+    "metadata": "d9866e0f3d2cd5c81e17cd5607d2d9047eb6367632799d59c560104b293be2a3",
     "introduction": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "1. 引言": "8a4ab365ea1ef3036947c9a32f9feba81a8d9a0b5112f9622d1168016545ec7c",
     "2. VLM 基本概述": "d312bbac4691a20e7fa3681e0415a38f64febb591d41c725c05450755314c9c4",
@@ -31,7 +31,7 @@
     "BLIP-2": "3b43dfc3ff482df4ff466ebef6a75fb002e0feb637ed5f559734d991a3143252",
     "InstructBLIP": "910cdf02a1f44aa9c3cc6917c1019ccc329bd977b0653dd71a66db7a2e6b4bce",
     "4.4 视觉指令微调": "f6b4fccf03ebffe0289b9378b5afa4efeef0c065066ac816d71e254befe37260",
-    "LLaVA": "4afcc452a194559e88ae4870519588e4ae6e6eeff428d2c858760cb944baef4d",
+    "LLaVA": "b4c04b60f48853f44fdd28b4c5dd2f6ff1965f323ff7ca92c94e1c37ff3001fb",
     "LLaVA-1.5 与高分辨率扩展": "959f2d5f4c1b02f677d8527eea3b0382f901189cd1fe4c645dd551d38c3ecb06",
     "4.5 多模态理解与统一生成": "3a840a54a684c7b7a8c41a10de5802683d11875ad68d9d1cf9482d8275ebfa61",
     "Gemini": "750c3d1e10708a52cccc8321a6730d7f42dd9b228bcae98b17d383d4a36f9288",

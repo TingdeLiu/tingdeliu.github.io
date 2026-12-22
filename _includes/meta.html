@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 {% assign meta_description = page.excerpt | default: site.description | strip_html | normalize_whitespace %}
 {% assign meta_title = page.title | default: site.name %}
-{% assign meta_image = page.image | default: site.avatar %}
+{% assign meta_image = page.image | default: page.share_image | default: site.avatar %}
 <meta name="author" content="{{ page.author | default: site.name | escape }}" />
 <meta name="description" content="{{ meta_description | escape }}" />
 <link rel="canonical" href="{{ page.url | absolute_url }}" />
@@ -14,7 +14,7 @@
 <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}" />
 <meta property="og:locale" content="{% if page_lang == 'en' %}en_US{% else %}zh_CN{% endif %}" />
 <meta property="og:image" content="{{ meta_image | absolute_url }}" />
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="{% if page.image or page.share_image %}summary_large_image{% else %}summary{% endif %}" />
 <meta name="twitter:title" content="{{ meta_title | escape }}" />
 <meta name="twitter:description" content="{{ meta_description | escape }}" />
 {% if language_source and language_translation %}

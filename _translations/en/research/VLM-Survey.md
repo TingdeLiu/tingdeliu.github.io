@@ -5,10 +5,10 @@ translation_id: vlm-survey
 permalink: /en/VLM-Survey/
 source_path: _posts/research/2026-03-05-VLM-Survey.md
 source_url: /VLM-Survey/
-source_revision_date: 2026-11-14
-translation_updated: 2026-11-19
+source_revision_date: 2026-12-22
+translation_updated: 2026-12-22
 title: "Vision-Language Models: A Survey"
-date: 2026-11-14
+date: 2026-12-22
 tags: [VLM, Computer Vision, Deep Learning, Multimodal]
 categories: research
 comments: false
@@ -439,7 +439,7 @@ LLaVA proposes a minimalist yet effective visual instruction tuning framework:
 $$H_v = W \cdot Z_v, \quad Z_v = f_{CLIP}(X_v)$$
 
 <div align="center">
-  <img src="https://llava-vl.github.io/images/llava_arch.png" width="80%" alt="Figure: LLaVA visual instruction tuning framework (Source: LLaVA project)" />
+  <img src="/images/vlm/llava-architecture.webp" width="80%" alt="Figure: LLaVA visual instruction tuning framework (Source: LLaVA project)" />
 <figcaption>Figure: LLaVA visual instruction tuning framework (Source: LLaVA project)</figcaption>
 </div>
 

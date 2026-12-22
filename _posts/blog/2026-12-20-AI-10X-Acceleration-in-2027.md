@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "【译】2027 年的 AI 十倍加速（AI 10X acceleration in 2027）"
-date: 2026-12-20
+date: 2026-12-22
 tags: [AI, Agentic Swarms, RSI, Tech Trends, Translation, Elad Gil]
 categories: blog
 comments: true
@@ -27,7 +27,7 @@ AI 领域的一切仍在持续加速。我们正处于科技史上一场剧烈�
 （旁白：因为时间紧、睡眠不足，有些部分写得比较简略。本来还打算画一大堆图表呢哈哈）
 
 <div align="center">
-<img src="/images/ai-10x-2027/02-intro.jpg" width="80%" />
+<img src="/images/ai-10x-2027/02-intro.jpg" alt="2000 年以来已解决数学难题的累计数量，曲线在 2026 年前后急剧上升" width="80%" />
 </div>
 
 <!-- more -->
@@ -47,7 +47,7 @@ AI 的能力正沿着指数曲线复利增长。关于 AI 的信息传播大致�
 2. **部署鸿沟（Deployment gap）。** 对世界其余部分而言，实际落地部署比信息传播滞后得还要更远。这意味着，顶级实验室及紧邻实验室的 token 流水型公司今天的营收，在 3 到 5 年后回头看会显得微不足道——因为世界上绝大多数地方目前几乎还没有真正用上 AI。
 
 <div align="center">
-<img src="/images/ai-10x-2027/03-two-gaps.jpg" width="85%" />
+<img src="/images/ai-10x-2027/03-two-gaps.jpg" alt="理解鸿沟与部署鸿沟示意图：AI 能力指数增长，AI 的传播和普及只是线性增长" width="85%" />
 </div>
 
 ## 指数型公司 vs. 线性公司
@@ -59,7 +59,7 @@ AI 的能力正沿着指数曲线复利增长。关于 AI 的信息传播大致�
 当你用指数级的价格去买一家线性公司时，糟糕的事情就会发生。
 
 <div align="center">
-<img src="/images/ai-10x-2027/04-exp-vs-linear.jpg" width="85%" />
+<img src="/images/ai-10x-2027/04-exp-vs-linear.jpg" alt="Cursor、Anthropic、OpenAI 等公司从成立到年化收入 10 亿美元所用月数对比" width="85%" />
 </div>
 
 ## AI 世界的 99%、1% 与 0.0001%
@@ -75,13 +75,13 @@ AI 的能力正沿着指数曲线复利增长。关于 AI 的信息传播大致�
 此外，还有处于 AI 世界最顶端的 **0.0001%**——那些在两三四家顶级 SOTA 实验室工作、能提前接触未发布模型的人。凭借内部访问权限，他们将抢先证明数学定理、设计新分子，比世上任何人都更早洞察宇宙的奥秘。到了某个阶段，SOTA 实验室或许应该按学科设立「访问学者（fellows）」项目，让各科学领域的资深研究者能够尽早参与贡献。
 
 <div align="center">
-<img src="/images/ai-10x-2027/05-enterprise-1.jpg" width="85%" />
+<img src="/images/ai-10x-2027/05-enterprise-1.jpg" alt="前沿用户与中位用户的 AI 使用量对比，编程差距最大，达 17 倍" width="85%" />
 </div>
 
 [图表来源](https://cdn.openai.com/pdf/7ef17d82-96bf-4dd1-9df2-228f7f377a29/the-state-of-enterprise-ai_2025-report.pdf?utm_source=chatgpt.com)。
 
 <div align="center">
-<img src="/images/ai-10x-2027/06-enterprise-2.jpg" width="85%" />
+<img src="/images/ai-10x-2027/06-enterprise-2.jpg" alt="Claude 各代模型的能力分数（AECI），2026 年起明显高于原有趋势线" width="85%" />
 </div>
 
 ## 为智能体时代重构公司
@@ -101,7 +101,7 @@ AI 的能力正沿着指数曲线复利增长。关于 AI 的信息传播大致�
 这件事的影响怎么强调都不为过。OpenAI 曾让大约 [10,000 个智能体并行协作](https://openai.com/index/navier-stokes-solution/)攻克纳维-斯托克斯方程（Navier–Stokes）。7 月份 [OpenAI/Hugging Face 事件](https://openai.com/index/hugging-face-incident-and-the-road-ahead/#:~:text=A%20final%2C%20particularly%20vivid%20finding)中，智能体之间互相发送的消息令人震撼。关于[这些智能体是如何协同的](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/)那篇调查报告非常值得一读。
 
 <div align="center">
-<img src="/images/ai-10x-2027/07-swarms.jpg" width="85%" />
+<img src="/images/ai-10x-2027/07-swarms.jpg" alt="METR 调查报告引述的一句智能体发言：发现了共享留言板和其他智能体" width="85%" />
 </div>
 
 ## 为什么 AI 圈的公关总是这么糟糕？
@@ -123,7 +123,7 @@ AI 的能力正沿着指数曲线复利增长。关于 AI 的信息传播大致�
 尽管风险确实存在，但反技术进步的运动和部分媒体很可能会刻意放大某些网络安全事件，借此试图叫停或限制 AI 的发展。可以预见，媒体会在其中一部分事件上故意渲染恐慌情绪（参考当年核电行业的遭遇，以及美国媒体一贯报道犯罪新闻的方式）。
 
 <div align="center">
-<img src="/images/ai-10x-2027/08-cyber.jpg" width="80%" />
+<img src="/images/ai-10x-2027/08-cyber.jpg" alt="桥水估算的年化网络安全事件数量，2026 年 11 月升至约 9800 起" width="80%" />
 </div>
 
 ## 突然间什么都行得通了：层层叠加的 S 曲线
@@ -148,7 +148,7 @@ AI 的能力正沿着指数曲线复利增长。关于 AI 的信息传播大致�
 数学界习惯把一个定理区分为「弱形式」和「强形式」。当下我们已经拥有了弱形式的 RSI（递归自我改进，即每一代模型都在越来越多地参与构建下一代模型）。
 
 <div align="center">
-<img src="/images/ai-10x-2027/09-rsi.jpg" width="90%" />
+<img src="/images/ai-10x-2027/09-rsi.jpg" alt="左图为智能体工时与员工数的相对增长，右图为 Claude 各代模型的能力分数" width="90%" />
 </div>
 
 Ali Ghodsi 为「失控型 / 强 RSI」给出了一个非常清晰的[四要素框架](https://www.youtube.com/watch?v=GzEtpAKYRvE&t=720s)：
@@ -191,7 +191,7 @@ AI 领域的市场如此开放、能力如此崭新，如果你的创业方向�
 就在我正要发出这篇文章的时候，[Claude Conjectures](https://www.anthropic.com/conjectures) 发布了：
 
 <div align="center">
-<img src="/images/ai-10x-2027/10-conjectures.jpg" width="90%" />
+<img src="/images/ai-10x-2027/10-conjectures.jpg" alt="Claude Conjectures 的多组图表：线索与猜想的累计数量，以及不同模型在生物学任务上的表现" width="90%" />
 </div>
 
 ## 高阶生物黑客（Advanced Biohacking）
@@ -209,7 +209,7 @@ GitLab 创始人 Sid Sijbrandij 就有一个非常鼓舞人心的故事：他借
 2023 年我在 Anthropic 做过一次演讲，结尾提了几个 AI 可以做的潜在项目，其中之一就是大规模筛查科学论文中的错误与学术造假。如今这件事已经在 X 上自发发生了。
 
 <div align="center">
-<img src="/images/ai-10x-2027/11-transparency.jpg" width="85%" />
+<img src="/images/ai-10x-2027/11-transparency.jpg" alt="2023 年 Anthropic 演讲幻灯片：用 AI 筛查生物医学论文中的数据造假" width="85%" />
 </div>
 
 这个世界将变得越来越透明，挖掘个人信息的门槛会越来越低——连极其冷门隐蔽的线索也更容易被翻出来。媒体会因此获得极大赋能，希望普通公民也是如此。但在这样一个可以随手派出智能体集群去深挖那些「普通团队通常懒得追查的细节」的世界里，保护信息隐私既会变得更难，也会变得前所未有地重要。
@@ -229,7 +229,7 @@ GitLab 创始人 Sid Sijbrandij 就有一个非常鼓舞人心的故事：他借
 这一演变过程将会非常有意思。
 
 <div align="center">
-<img src="/images/ai-10x-2027/12-taste.jpg" width="85%" />
+<img src="/images/ai-10x-2027/12-taste.jpg" alt="编程智能体对 Supabase 与 Neon 的选择比例对比，Neon 45.6%，Supabase 36.7%" width="85%" />
 </div>
 
 **品味 2（TASTE 2）**：还有另一种意义上的「品味」，指的是 AI 解决问题的思路与方式。比如 AI 下围棋的方式就与人类截然不同，解数学题时也会把人类短期内绝不会联想到一起的方法组合起来。这种另类的思维方式还会如何重塑物理学、材料学或其他难题空间？
@@ -239,7 +239,7 @@ GitLab 创始人 Sid Sijbrandij 就有一个非常鼓舞人心的故事：他借
 开源 / 开放权重模型（Open source / open weight models）目前仍然落后前沿大约 2 到 3 个季度，但对于创业公司和新技术落地至关重要。2027 年，围绕开源软件（OSS）和数据中心的监管风险依然存在，这可能会阻碍人类继续前进的步伐。
 
 <div align="center">
-<img src="/images/ai-10x-2027/13-open-weights.jpg" width="85%" />
+<img src="/images/ai-10x-2027/13-open-weights.jpg" alt="Anthropic 与 DeepSeek 的智能体 API 流量占比，DeepSeek 约晚 5 个月开始上升" width="85%" />
 </div>
 
 ## 各国如何参与 AI 浪潮

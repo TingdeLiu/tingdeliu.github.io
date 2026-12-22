@@ -3,7 +3,7 @@ layout: post
 lang: zh-CN
 translation_id: vlm-survey
 title: "VLM 综述"
-date: 2026-11-14
+date: 2026-12-22
 tags: [VLM, Computer Vision, Deep Learning, Multimodal]
 categories: research
 comments: true
@@ -407,7 +407,7 @@ LLaVA提出了一套极简而有效的视觉指令微调框架：
 $$H_v = W \cdot Z_v, \quad Z_v = f_{CLIP}(X_v)$$
 
 <div align="center">
-  <img src="https://llava-vl.github.io/images/llava_arch.png" width="80%" />
+  <img src="/images/vlm/llava-architecture.webp" width="80%" />
   <figcaption>图：LLaVA视觉指令微调框架（来源：LLaVA项目）</figcaption>
 </div>
 

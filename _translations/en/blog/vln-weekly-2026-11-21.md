@@ -5,11 +5,11 @@ translation_id: vln-weekly-2026-11-21
 permalink: /en/vln-weekly-2026-11-21/
 source_path: _posts/weekly-reports/2026-11-21-VLN-Weekly.md
 source_url: /vln-weekly-2026-11-21/
-source_revision_date: 2026-11-21
-translation_updated: 2026-11-21
+source_revision_date: 2026-12-22
+translation_updated: 2026-12-22
 title: "Embodied Navigation Weekly · Issue 14"
 date: 2026-11-21
-last_modified_at: 2026-11-21
+last_modified_at: 2026-12-22
 period_start: 2026-11-13
 period_end: 2026-11-20
 issue_number: 14
@@ -45,7 +45,7 @@ excerpt: "This issue covers 26 selected works. VLN-Flash speeds up action decodi
 **Method.** Tree attention scores candidate action prefixes in one forward pass. The gap between candidate scores determines how many actions to execute before the next observation. The navigation backbone stays frozen.
 
 <div align="center">
-<img src="https://arxiv.org/html/2611.19287v1/Architecture.png" alt="VLN-Flash parallel action decoding architecture" width="100%" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+<img src="/images/vln/weekly-20261121-vln-flash.webp" alt="VLN-Flash parallel action decoding architecture" width="100%" loading="lazy" decoding="async" style="aspect-ratio:2000/736" />
 <figcaption>Figure 1. Tree attention lets the model score multiple candidate action prefixes in one forward pass. <a href="https://arxiv.org/html/2611.19287v1/Architecture.png">Original figure</a></figcaption>
 </div>
 
@@ -67,7 +67,7 @@ excerpt: "This issue covers 26 selected works. VLN-Flash speeds up action decodi
 **Method.** The success–failure memory retrieves episodes by instruction similarity and adds randomly sampled experiences. Policy updates favor successful trajectories and disfavor failed ones relative to a frozen pretrained prior, limiting behavioral drift.
 
 <div align="center">
-<img src="https://arxiv.org/html/2611.19901v1/pipeline.png" alt="R2A online navigation adaptation pipeline" width="100%" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+<img src="/images/vln/weekly-20261121-r2a.webp" alt="R2A online navigation adaptation pipeline" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1680/680" />
 <figcaption>Figure 2. The agent retrieves successful and failed episodes and uses them alongside current feedback to update its navigation policy. <a href="https://arxiv.org/html/2611.19901v1/pipeline.png">Original figure</a></figcaption>
 </div>
 
@@ -89,7 +89,7 @@ excerpt: "This issue covers 26 selected works. VLN-Flash speeds up action decodi
 **Method.** A frozen policy predicts a sequence of waypoints. Retained visual context, completion cues, and controller feedback determine when to refresh. When the policy calls for a stop, visitation history can inform at most one corrective move without another model call.
 
 <div align="center">
-<img src="https://arxiv.org/html/2611.25587v1/workflow.png" alt="CHAC waypoint prediction and cache refresh workflow" width="100%" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+<img src="/images/vln/weekly-20261121-chac.webp" alt="CHAC waypoint prediction and cache refresh workflow" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1404/993" />
 <figcaption>Figure 1. The policy predicts waypoints, then uses visual context and controller feedback to decide when to refresh them. <a href="https://arxiv.org/html/2611.25587v1/workflow.png">Original figure</a></figcaption>
 </div>
 
@@ -111,7 +111,7 @@ excerpt: "This issue covers 26 selected works. VLN-Flash speeds up action decodi
 **Method.** The executor jointly learns progress reasoning and action prediction. On a stop, a verifier chooses whether to advance, continue, or return to the last verified anchor, observe the scene again, and retry the current subtask.
 
 <div align="center">
-<img src="https://arxiv.org/html/2611.20676v1/framework_overview_v2.png" alt="LeaP-VLN progress verification and recovery framework" width="100%" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+<img src="/images/vln/weekly-20261121-leap-vln.webp" alt="LeaP-VLN progress verification and recovery framework" width="100%" loading="lazy" decoding="async" style="aspect-ratio:2000/688" />
 <figcaption>Figure 2. At a subtask stop, the verifier checks progress and decides whether to advance, continue, or recover from a confirmed anchor. <a href="https://arxiv.org/html/2611.20676v1/framework_overview_v2.png">Original figure</a></figcaption>
 </div>
 
@@ -133,7 +133,7 @@ excerpt: "This issue covers 26 selected works. VLN-Flash speeds up action decodi
 **Method.** Blockage, execution failure, or two consecutive low-progress segments trigger Jev to review an authorized action set. A single executor checks version, freshness, and prior consumption before acting. A local RGB reflex can veto forward motion.
 
 <div align="center">
-<img src="https://arxiv.org/html/2611.19912v1/figures/1.png" alt="AgenticJevNav object search and event-driven verification examples" width="100%" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+<img src="/images/vln/weekly-20261121-agenticjevnav.webp" alt="AgenticJevNav object search and event-driven verification examples" width="100%" loading="lazy" decoding="async" style="aspect-ratio:1591/1019" />
 <figcaption>Figure 1. Blockage and low progress can trigger Jev review during search, while goal revisions revoke obsolete requests. <a href="https://arxiv.org/html/2611.19912v1/figures/1.png">Original figure</a></figcaption>
 </div>
 
