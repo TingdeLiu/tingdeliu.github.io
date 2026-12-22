@@ -5,10 +5,10 @@ translation_id: reinforcement-learning-survey
 permalink: /en/Reinforcement-Learning-Survey/
 source_path: _posts/research/2026-04-25-Reinforcement-Learning-Survey.md
 source_url: /Reinforcement-Learning-Survey/
-source_revision_date: 2026-11-14
-translation_updated: 2026-11-19
+source_revision_date: 2026-12-22
+translation_updated: 2026-12-22
 title: "Reinforcement Learning: A Survey"
-date: 2026-11-14
+date: 2026-12-22
 tags: [Reinforcement Learning, RL, Embodied AI, Robotics, World Models, Diffusion Policy, PPO, SAC, TD3, DDPG, Actor-Critic, MDP]
 categories: research
 comments: false
@@ -628,6 +628,20 @@ Two changes stand out:
 
 For robotics the second point matters more: real-world interaction is slow and unsafe, and "offline data + world model + RL in imagination" is a route around trial and error on the real robot.
 
+## 8.5 Training VLAs inside world models
+{: id="85-在世界模型里训练-vla"}
+
+In the second half of 2026 this route reached VLAs: a pretrained VLA practises by "dreaming" inside a learned world model and uses less robot time. It is like putting a pilot in a flight simulator, with the same difficulty: **an inaccurate simulator teaches bad habits**. A policy will seek out the places where the world model is wrong and score points there, so recent work concentrates on how far imagined data should be trusted.
+
+| Work | How it avoids being misled by imagination | Reported results |
+| :--- | :--- | :--- |
+| [WoVR+](https://arxiv.org/abs/2610.17922) (2026.10) | Multi-view prediction with synchronised proprioceptive updates; long tasks are imagined stage by stage to shorten each generated segment | 16.7% improvement over SFT across 6 real-robot tasks; long-horizon phone packaging 30% → 75% |
+| [MERL](https://arxiv.org/abs/2610.16517) (2026.10) | Updates the world model online during training and sets the share and length of imagined rollouts by its reliability | 79.7% average success on perturbed LIBERO-PRO |
+| [LS-MBPO](https://arxiv.org/abs/2611.27645) (2026.11) | Generates no pixels and unrolls short segments in latent space; the VLA is frozen and only a residual policy is trained | Outperforms the compared methods on LIBERO, RoboTwin and a real ALOHA robot, with more efficient training |
+| [ReCal-VLA](https://arxiv.org/abs/2611.41252) (2026.11) | Replays real actions through the world model and weights imagined data by how well the two sets of advantages agree | Real-world cloth folding with 72% fewer robot episodes, within 2 percentage points of robot-only training |
+
+These results come from different tasks and base models and cannot be ranked against one another. The shared lesson is that imagined data can replace much of the real interaction, but a small amount of real data is still needed for calibration.
+
 ---
 
 # 9. Diffusion policies
@@ -690,13 +704,14 @@ The paper reports that it can fine-tune Rectified Flow and Shortcut Model polici
 
 **Core idea**: Treat the $K$-step denoising chain as a $K$-step MDP. The output of each denoising step is regarded as a "sub-action", and a PPO-Clip constraint is applied to the policy update at every step to prevent excessive distribution drift during iterative updates.
 
-**Differences from ReinFlow**:
+**Differences from ReinFlow** (both imitate first and reinforce later; they differ in policy type and in how the likelihood is obtained):
 
 |Dimension| ReinFlow | DPPO |
 | :--- | :--- | :--- |
-|**Training paradigm**|BC pre-training → RL fine-tuning (two stages)|Online RL directly inside the diffusion chain (end-to-end)|
-|**Constraint granularity**|Whole-policy level|Per-denoising-step level|
-|**Suitable scenarios**|Sufficient demonstration data is available|Demonstrations are limited and exploration must be purely online|
+|**What is fine-tuned**|Flow matching policies (Rectified Flow, Shortcut Model)|Diffusion policies|
+|**Where the likelihood comes from**|The deterministic ODE has no usable one, so learnable noise is injected|Each denoising step is already a Gaussian transition and can be evaluated directly|
+|**Training paradigm**|BC pre-training → RL fine-tuning|BC pre-training → RL fine-tuning (the paper's main setting)|
+|**Denoising steps**|As few as 1|Usually several|
 
 ## 9.4 Flow-policy RL without likelihoods
 {: id="94-不算似然的流策略-rl"}
@@ -766,6 +781,21 @@ graph LR
 
 > **Key insight**: Failed experience is not useless. Once the goal is relabeled with what was actually achieved, the failed trajectory becomes a "successful experience", which effectively alleviates reward sparsity.
 
+## 10.5 Learned reward models
+{: id="105-学出来的奖励模型"}
+
+The methods above all need people to design rewards or goals. Another route in 2026 is to train a **general-purpose reward model**: it watches a video of the execution, reads the task instruction and assigns a score, so the reward function need not be rewritten for each task.
+
+- **[RoboReward](https://arxiv.org/abs/2601.00675)**: real-robot datasets contain almost only successes, so it creates failures and near-misses by rewriting instructions and clipping videos, then trains 4B and 8B scoring models. In real-robot RL the 8B model beats scoring with Gemini Robotics-ER 1.5 but still falls short of human-provided rewards.
+- **[Robometer](https://arxiv.org/abs/2603.02115)**: besides predicting progress frame by frame, it compares two trajectories of the same task, which lets it learn from large numbers of failures. Its dataset holds over one million trajectories.
+- **[Robotic Reward-R1](https://arxiv.org/abs/2612.19314)** (2026.12): reasons before it scores, and replaces the success classifier trained separately for each task in world models like those in Section 8.5.
+
+**Learned rewards can be gamed too.** [CriticHack](https://arxiv.org/abs/2610.02527) fine-tunes a drawer-opening policy against Robometer. Success rises by 10.2 percentage points, but opening the wrong drawer also rises by 10.9 points, because that failure looks like progress and outscores the others. With the simulator's true completion signal, only success goes up.
+
+> **Practical advice**: Do not watch the success curve alone; count failures by type as well. Before training, roll out the initial policy and see which kind of failure scores unusually high. That is the kind most likely to be amplified.
+
+Another remedy is to add a judge. [Dern et al.](https://arxiv.org/abs/2612.33811) (2026.12) let vision-language models check each rollout for cheating and find that small penalties suppress it nearly as well as heavy ones, at a much lower cost when the judge is wrong.
+
 ---
 
 # 11. 2026 frontiers
@@ -799,6 +829,8 @@ Once GRPO was public, the community quickly found several flaws and proposed cor
 | [DAPO](https://arxiv.org/abs/2503.14476) (2025) | Decoupled clipping bounds (looser upper bound), dynamic sampling (drop groups that are all right or all wrong, whose advantages are all 0), token-level loss, reward shaping for overlong answers | Entropy collapse, wasted samples, long answers being diluted; reaches 50 points on AIME 2024 from the Qwen2.5-32B base model |
 | [Dr. GRPO](https://arxiv.org/abs/2503.20783) (2025) | Removes normalisation by answer length and by standard deviation | The original objective makes **wrong answers grow longer and longer**, producing a spurious "length increase" |
 | [GSPO](https://arxiv.org/abs/2507.18071) (2025) | Importance ratio, clipping and optimisation all at the **whole-sequence** level | Token-level ratios are noisy and MoE training is unstable; used to train Qwen3 |
+
+For other variants such as VAPO and CISPO, see [Section 4.6.4 of the LLM training survey](/en/LLM-Training-Survey/#464-grpo-之后的改进算法).
 
 ### From language to embodiment
 {: id="从语言到具身"}
@@ -874,12 +906,26 @@ By 2026 the focus has shifted to **exploration efficiency and generalisation of 
 - **Generative 3D worlds**: [Choi et al.](https://arxiv.org/abs/2603.18532) combine a 3D world generative model with a language-driven scene designer to generate 100 diverse interactive scenes automatically, RL fine-tune a VLA in simulation and transfer it to the real robot, raising real-world success from 21.7% to 75%. It targets another hazard of real-robot RL: a policy trained in a single scene overfits and loses the generality that pretraining provided.
 - **Off-policy value estimation**: [ALOE](https://arxiv.org/abs/2602.12691) points out that a replay buffer mixes data from past policies, demonstrations and human interventions, so "progress-style" value signals misjudge the current policy. It instead evaluates the current policy off-policy with chunked TD bootstrapping and conservative value aggregation, outperforming other VLA post-training methods on four real tasks including laundry folding and phone assembly.
 
+**Cutting real-robot practice to tens of minutes.** Since April 2026 this has been another focus of real-robot RL. Most of the work resembles the residual schemes of Section 11.2: the VLA proposes an approximate action, a lightweight policy corrects it online, and RL gradients need not pass through the whole large model.
+
+| Work | How it learns online | Reported results |
+| :--- | :--- | :--- |
+| [RL Token](https://arxiv.org/abs/2604.23073) (2026.04) | Freezes the VLA and has it output a compact "RL token", from which a small actor-critic refines the actions | 4 tasks including screw installation and Ethernet insertion, with minutes to a few hours of practice; up to 3× faster on the hardest part, and faster than human teleoperation on some tasks |
+| [EXPO-FT](https://arxiv.org/abs/2605.25477) (2026.05) | Trains a lightweight edit policy with a Q-function while the VLA keeps receiving supervised updates | 30/30 successes on every evaluated task with 19.1 minutes of online data on average |
+| [VLA-Precision](https://arxiv.org/abs/2609.04355) (2026.09) | Freezes the vision-language backbone and trains the action expert: learns quickly from human interventions first, then gradually calibrates its value estimates | 98.3% mean success on 9 high-precision chemistry tasks, 45.8 minutes per task |
+| [PARTS](https://arxiv.org/abs/2609.21788) (2026.09) | Freezes the VLA and applies residual corrections only on failure-prone subtasks | Full-task success: bimanual YAM 32% → 61%, single-arm Franka 50% → 95% |
+
+Two caveats. First, whether to freeze the large model is unsettled: in EXPO-FT's ablation, freezing the VLA fails to reach 30/30 within the same interaction budget, so the saved compute is not free. Second, the minutes in the table count online robot data only, not pretraining, demonstration collection or scene resets. For Real-Time EXPO-FT, which handles inference latency, see the [VLA paper readings](/en/VLA-Papers/#5-35-real-time-expo-ft-2026).
+
+Several December 2026 preprints are worth following: [GigaBrain-R0](https://arxiv.org/abs/2612.26856) lets a large model replace people in judging outcomes and resetting scenes; [DEPO](https://arxiv.org/abs/2612.15351) studies how to learn on the real robot when initial success is close to zero; [ReOPD](https://arxiv.org/abs/2612.26675) learns from a teacher first and then surpasses it through environment feedback, with 1B students ending up ahead of their 4B teachers.
+
 ## 11.4 Scaling RL
 {: id="114-rl-的规模化"}
 
-The lesson from LLMs is "bigger models and more data are better", yet RL has long stayed with small 2–5 layer networks. Two threads from 2025 suggest this is changing:
+The lesson from LLMs is "bigger models and more data are better", yet RL has long stayed with small 2–5 layer networks. Several threads since 2025 suggest this is changing:
 
 - **Parallel simulation + off-policy learning**: [FastTD3](https://arxiv.org/abs/2505.22642) adds massively parallel simulation, large-batch updates and a distributional critic to TD3, solving a range of HumanoidBench tasks in under 3 hours on a single A100. "Parallel simulation with PPO" used to be the default (Section 6); work like this shows that off-policy algorithms can also profit from parallelism, with better sample efficiency.
+- **From simulation to real humanoids**: the [FastSAC / FastTD3 recipe](https://arxiv.org/abs/2512.01996) (2025.12) trains humanoid locomotion policies in 15 minutes on a single RTX 4090 and deploys them on the Unitree G1 and Booster T1. [FlashSAC](https://arxiv.org/abs/2604.04539) (2026.04) makes fewer gradient updates in exchange for larger networks and higher data throughput, and bounds weight, feature and gradient norms to stabilise the critic. Real-world stair climbing on the G1 takes about 4 hours of simulation training, against nearly 20 hours for PPO.
 - **Deeper networks**: [1000 Layer Networks for Self-Supervised RL](https://arxiv.org/abs/2503.14858) (NeurIPS 2025 Best Paper) deepens contrastive RL networks to 1024 layers in a goal-conditioned setting with no rewards or demonstrations, improving performance by 2–50× and producing qualitatively new behaviours as depth grows. RL can scale after all; the key is finding objectives and architectures that benefit from scale.
 
 ---
@@ -914,13 +960,13 @@ Training and evaluating embodied RL algorithms depends heavily on simulation pla
 
 |Property|Details|
 | :--- | :--- |
-|**Physics engine**|PhysX (GPU-accelerated)|
+|**Physics engine**|PhysX (GPU-accelerated); switchable to Newton since Isaac Lab 3.0|
 |**Parallel scale**|A single GPU can run **4096+ parallel environments**|
 |**Main tasks**|Quadruped walking, biped running, dexterous hand manipulation (Shadow Hand, Allegro)|
-|**Suitable algorithms**|PPO (its on-policy nature suits large-scale parallelism)|
+|**Suitable algorithms**|PPO (its on-policy nature suits large-scale parallelism); parallel off-policy algorithms such as FastTD3 and FlashSAC|
 |**Features**|The standard academic and industrial platform for embodied RL, part of the NVIDIA Omniverse ecosystem|
 
-Isaac Lab is the next-generation successor to Isaac Gym. Built on the USD scene format, it supports more realistic rendering and sensor simulation, and is currently the mainstream choice for training quadruped and biped robot policies.
+Isaac Lab is the next-generation successor to Isaac Gym. Built on the USD scene format, it supports more realistic rendering and sensor simulation, and is currently the mainstream choice for training quadruped and biped robot policies. [Isaac Lab 3.0](https://forums.developer.nvidia.com/t/nvidia-isaac-lab-3-0-now-available/387354), released in October 2026, can swap physics and rendering backends without changes to task logic and adds experimental RL post-training for VLAs.
 
 ## 12.3 Manipulation environments
 {: id="123-操作任务环境"}
@@ -959,13 +1005,14 @@ When developing an embodied intelligence project, you can choose an algorithm al
 
 |Task type|Recommended algorithm|Core rationale|Difficulty|
 | :--- | :--- | :--- | :---: |
-|**Quadruped / biped walking**| **PPO** |Most stable and unfazed by motor limits; native support in Isaac Lab| ⭐⭐ |
+|**Quadruped / biped walking**| **PPO**; **FastSAC / FlashSAC** when training speed matters |PPO is the most stable and best documented; parallel off-policy algorithms train faster, especially on high-dimensional humanoids (Section 11.4)| ⭐⭐ |
 |**Precision assembly with a robot arm**| **SAC / TD3** |Off-policy with high sample efficiency; SAC's automatic temperature tuning is more convenient| ⭐⭐⭐ |
 |**Dexterous hand grasping**| **SAC** |Entropy regularization encourages diverse actions and copes with multimodal action distributions| ⭐⭐⭐⭐ |
 |**Long-horizon navigation and manipulation**| **TD-MPC2** |Latent-space planning suits multi-step sequential decisions| ⭐⭐⭐⭐ |
 |**Multi-task / generalizable manipulation**| **Diffusion Policy + ReinFlow** |Natural, smooth action trajectories that can handle conflicting goals| ⭐⭐⭐⭐⭐ |
 |**Fine-tuning large VLA models**| **Residual-RL** |Preserves pretrained knowledge while adapting quickly to a specific scenario| ⭐⭐⭐⭐ |
 | **Full RL post-training of VLAs** | **GRPO / PPO (SimpleVLA-RL, πRL)** | Task success in simulation as a verifiable reward, going beyond the demonstration distribution | ⭐⭐⭐⭐⭐ |
+| **Fast on-robot adaptation of VLAs** | **RL Token / EXPO-FT / PARTS** | A lightweight policy corrects actions online, with gains after tens of minutes to a few hours of robot data (Section 11.3) | ⭐⭐⭐⭐ |
 |**Sparse-reward environments**| **SAC + ICM / HER** |Intrinsic rewards plus experience reuse alleviate reward sparsity| ⭐⭐⭐⭐⭐ |
 
 **Algorithm selection decision tree**:
@@ -980,7 +1027,7 @@ graph TD
     E -->|Limited, stability first| G["PPO"]
     F -->|Yes| H["DreamerV3 / TD-MPC2"]
     F -->|No| I{"Task characteristics?"}
-    I -->|Locomotion| J["PPO"]
+    I -->|Locomotion| J["PPO / FlashSAC"]
     I -->|Manipulation or grasping| K{"Action distribution?"}
     K -->|Unimodal| L["SAC / TD3"]
     K -->|Multimodal| M["Diffusion Policy"]
@@ -1015,7 +1062,7 @@ graph TD
     end
 
     subgraph "Generation 4: the real world and post-training"
-        P11["14.11 π*₀.₆ (Physical Intelligence 2025)<br/>Real-robot RL driven by expert interventions"]
+        P11["14.11 π*₀.₆ (Physical Intelligence 2025)<br/>Advantage-conditioned real-robot RL"]
         P12["14.12 X-NavDP (Intern Robotics 2026)<br/>Q-value-weighted diffusion RL across multiple robot embodiments"]
     end
 
@@ -1828,36 +1875,36 @@ The global advantage estimate $\hat{A}(s, a)$ is assigned to the denoising chain
 
 ---
 
-## 14.11 Π*₀.₆ (2025)
+## 14.11 π*₀.₆ (2025)
 {: id="1411-π-2025"}
-——— Evolving from expert interventions: reinforcement learning for real-robot policies
+——— Learning from its own experience: RL for VLAs through advantage labels
 
-📄 **Paper**: [Physical Intelligence (2025)](https://www.physicalintelligence.company/blog/pistar06)  
-💻 **Project**: [Physical Intelligence Research](https://www.physicalintelligence.company/)
+📄 **Paper**: [arXiv:2511.14759 (Physical Intelligence 2025)](https://arxiv.org/abs/2511.14759)  
+💻 **Project**: [Physical Intelligence Blog](https://www.physicalintelligence.company/blog/pistar06)
 
 ### Key takeaways
 {: id="精华-10"}
-1. **Reinforcement learning from expert interventions**: Autonomous exploration of the real physical world easily crashes the hardware or leaves the safe range. To address this, it builds a post-training system that deeply couples real-time human expert intervention with autonomous reinforcement learning.
-2. **Eliminating the distribution shift of behavior cloning**: Traditional DAgger only fits the intervention trajectories by supervised learning, whereas $\pi^*_{0.6}$ uses an RL value function that treats "being intervened on" as a negative-feedback penalty and "completing the task autonomously" as a positive reward, proactively correcting the policy's bad precursor behaviors.
-3. **Large-scale online closed-loop learning in the real world**: It ran dozens of hours of continuous online RL post-training on multiple physical robots, on tasks including bimanual clothes folding, cleaning a messy desktop and precision assembly.
-4. **An embodied alignment paradigm for large VLA models**: It verifies that going from large-scale offline pre-training ($\pi_0$) to expert-in-the-loop RL fine-tuning ($\pi^*_{0.6}$) is the necessary path to industrial-grade reliability (99%+ success rate).
-5. **Hardware and software safety boundaries**: Torque limits and emergency-stop safety layers make intensive physical trial and error practical in real environments.
+1. **Turning RL into supervised learning with labels**: a flow matching VLA has no convenient action likelihood, so policy gradients are hard to apply. The paper's RECAP method first uses a value function to judge whether each action is better or worse than usual, then feeds that label to the policy as an input and trains it with ordinary supervision. At deployment the model is asked only for "good" actions.
+2. **Using good and bad data alike**: demonstrations, autonomous runs (failures included) and human corrections share one training set. Advantage-weighted regression (AWR), by contrast, discards or heavily down-weights much of the data.
+3. **Human corrections count as good actions**: actions taken by the expert are always labelled as having positive advantage. The method has no penalty for being taken over.
+4. **A minimal reward**: each episode needs only a success or failure label, so no new reward has to be designed for a new task.
+5. **Faster as well as more accurate**: on diverse laundry folding and espresso making, successes per hour more than double and the failure rate roughly halves.
 
 ---
 
 ### 1. Background and problem
 {: id="1-研究背景问题-10"}
 
-Applying RL to real physical robots has always faced three natural barriers:
-- **Safety and hardware wear**: Unconstrained random exploration can cause violent arm collisions that damage the equipment or the environment.
-- **High reset cost**: Objects dropped after a failed attempt cannot recover without human help.
-- **Demonstrations rarely cover long-tail edge cases**: Pure imitation learning easily stalls or breaks down on unseen, complex cases such as tangled clothes or scattered objects.
+A VLA trained by imitation accumulates errors and can at best approach the demonstrator's level. Improving it from its own deployment experience raises three difficulties:
+- **Algorithms do not fit easily**: methods such as PPO need action likelihoods, which flow matching models do not readily provide.
+- **The data is mixed**: demonstrations, trajectories from old and new policies and human corrections vary widely in quality.
+- **Real-robot rewards are hard to design**: it is difficult to write a reliable reward for every step of a long task.
 
 ---
 
 <div align="center">
-  <img src="/images/vla/pistar06-teaser.webp" width="90%" />
-<figcaption>Figure 14.11: Overview of the π*₀.₆ training system combining expert interventions with reinforcement learning</figcaption>
+  <img src="/images/vla/pistar06-recap.webp" width="1438" height="678" style="width: 100%;" alt="The RECAP loop: deploy the VLA to collect autonomous trajectories and human corrections, update the value function, then train the policy with advantage labels" />
+  <figcaption>Figure 14.11: The RECAP loop: collect experience by deployment → update the value function → train the policy with advantage labels</figcaption>
 </div>
 
 ### 2. Method and innovations
@@ -1865,38 +1912,61 @@ Applying RL to real physical robots has always faced three natural barriers:
 
 ```mermaid
 graph LR
-    A["Robot autonomously executes the VLA policy"] --> B{"Real-time monitoring by a human expert"}
-    B -->|Safe / normal| C["Robot continues autonomously<br/>(+ accumulate positive reward for autonomous execution)"]
-    B -->|About to collide / stuck| D["Expert takes over via joystick intervention"]
-    D --> E["Record the intervention entry point and correction trajectory<br/>(- intervention penalty + correction samples)"]
-    C --> F["Off-policy RL: hybrid policy update with a critic value network"]
-    E --> F
+    A["Deploy the current policy"] --> B["Collect autonomous trajectories<br/>keep successes and failures"]
+    A --> C["Expert takes over when needed<br/>and leaves corrective actions"]
+    B --> D["Train the value function<br/>predict steps left until success"]
+    C --> D
+    D --> E["Label each action<br/>positive / negative advantage"]
+    C -->|always labelled positive| E
+    E --> F["Supervised VLA training<br/>with the label as an input"]
+    F --> A
 ```
 
-#### ① Intervention-aware Markov modeling
-{: id="-干预感知马尔可夫建模"}
-- When the human does not take over, the action is generated autonomously by the robot, $a_t \sim \pi_\theta$; when the human steps on the pedal or pushes the joystick to take over, the action is the expert command $a_t = a_t^E$.
-- **Reward design**: A large positive reward is given for completing the task independently, and an intervention penalty $r_{\mathrm{int}} < 0$ is applied each time a human intervention is triggered. This incentivizes the policy to minimize dependence on human takeover while still making task progress.
+#### ① The value function predicts how far away success is
+{: id="-价值函数预测离成功还有多远"}
+Each episode is labelled only as a success or a failure, which gives a general-purpose reward (0 for success at the last step, a large constant penalty for failure, and −1 for every other step):
 
-#### ② Mixed policy optimization
-{: id="-混合策略优化机制"}
-The state-transition data from before and after interventions is also used to update the critic, so the critic learns to anticipate which potentially dangerous postures will lead to human intervention, and the policy spontaneously avoids dangerous actions.
+$$
+r_t = \begin{cases} 0, & t = T,\ \mathrm{success} \\ -C_{\mathrm{fail}}, & t = T,\ \mathrm{failure} \\ -1, & \mathrm{otherwise} \end{cases}
+$$
+
+The value of a successful episode is then the negative number of remaining steps, and that of a failed episode is a very low number. The paper discretises the value into 201 bins and trains a distributional value function with cross-entropy. It shares the VLA's architecture but uses a smaller backbone (about 670M parameters).
+
+#### ② The advantage label as a policy input
+{: id="-优势标签作为策略输入"}
+When the advantage of an action exceeds the task's threshold $$\epsilon_\ell$$, the label $I_t$ is positive; otherwise it is negative:
+
+$$
+I_t = \mathbb{1}\left[ A^{\pi_{\mathrm{ref}}}(o_t, a_t, \ell) > \epsilon_\ell \right]
+$$
+
+The policy learns $$\pi_\theta(a_t \mid I_t, o_t, \ell)$$. It sees good and bad samples during training, and the label is fixed to "positive" at inference. It is like having students read essays marked "excellent" and "fail" and then asking them in the exam to write only the excellent kind.
+
+#### ③ Iterating after pre-training
+{: id="-预训练后反复迭代"}
+Offline RL on multi-task data first produces the generalist $$\pi^*_{0.6}$$, which is fine-tuned on demonstrations of the target task. The loop "collect experience → update the value function → update the policy" then repeats. Each update is an **offline retraining on a collected batch**, not learning while acting.
 
 ---
 
 ### 3. Results and findings
 {: id="3-核心结果发现-10"}
 
-- On the extremely challenging tasks of **folding clothes of varied materials** and **cleaning up and packing**, after several days of intervention-based RL post-training the rate of consecutive failure-free success of $\pi^*_{0.6}$ rose from **65% to above 98%** for the pretrained model.
-- **Self-recovery under disturbance**: When a human deliberately messes up the folded clothes, the policy senses the regression of the state and autonomously re-executes the earlier unfolding actions, showing strong closed-loop resilience.
+- **Throughput and failures**: adding real-robot experience more than doubles successes per hour on diverse laundry and espresso, and roughly halves the failure rate.
+- **Success rate**: the final success rate is above 90% on every task except diverse laundry.
+- **Long runs**: 13 hours of continuous espresso making, and more than two hours of folding new laundry items in a new home without interruption.
+- **Gains without human corrections**: the iteration experiment on T-shirts and shorts uses autonomous data only, 300 trajectories on 4 robots per round. Success exceeds 90% after the first round, and the second mainly improves speed.
+- **Comparison of methods**: on laundry folding, advantage conditioning has clearly higher throughput than AWR and PPO. AWR reaches a reasonable success rate but acts slowly, and PPO performs poorly in this off-policy setting.
 
 ---
 
 ### 4. Limitations
 {: id="4-局限性-10"}
 
-1. **Reliance on intensive human-in-the-loop expert supervision**: Training requires professional operators on standby to take over, so labor costs remain high.
-2. **Complicated multi-robot generalization**: Differences in takeover style across operators may introduce noisy labels.
+1. **People are still needed** for outcome labels, takeovers when necessary and scene resets.
+2. **Exploration is conservative**: new solutions come mainly from the policy's own randomness and human corrections, which is limiting when the initial policy is poor.
+3. **It is not real-time online RL**: the method collects a batch and retrains, and the paper leaves a fully concurrent online version to future work.
+
+For a fuller reading, see the [VLA paper readings](/en/VLA-Papers/#5-12-pi06-2025).
 
 ---
 
@@ -1992,7 +2062,7 @@ The evolution of reinforcement learning in embodied intelligence mirrors the tra
 - **Model-free era (DQN / PPO / SAC / TD3)**: It laid the mathematical foundation for deep policy learning in discrete and continuous action spaces and overcame the problems of policy variance and value overestimation.
 - **World-model era (World Models / DreamerV3 / TD-MPC2)**: It broke the absolute dependence on massive real-world sampling and enabled self-supervised learning of physical dynamics and long-horizon planning in latent space.
 - **Generative era (Diffusion Policy / DPPO / X-NavDP)**: It fundamentally reshaped how action-space distributions are represented, using the diffusion denoising mechanism to reconcile multimodal continuous control with temporal smoothness.
-- **Real-world and post-training era (π\*₀.₆ / RLVR / GRPO / Residual-VLA)**: Algorithms such as GRPO first proved "verifiable rewards + large-scale RL" on LLM reasoning and were then carried over to VLAs; SimpleVLA-RL, πRL, RL-100 and others moved RL from training small policies to fine-tuning large models, and from simulation to real robots.
+- **Real-world and post-training era (π\*₀.₆ / RLVR / GRPO / Residual-VLA)**: Algorithms such as GRPO first proved "verifiable rewards + large-scale RL" on LLM reasoning and were then carried over to VLAs; SimpleVLA-RL, πRL, RL-100 and others moved RL from training small policies to fine-tuning large models, and from simulation to real robots. In 2026 the focus is on cutting real-robot practice to tens of minutes, replacing part of the real interaction with world models, and keeping learned rewards from being gamed.
 
 Each generation of algorithms builds on its predecessors to overcome new theoretical and engineering bottlenecks. As physical-world perception, multimodal foundation models and high-fidelity parallel simulation integrate further, reinforcement learning is driving embodied robots to accelerate from "pattern reproduction" to "autonomous cognition and general-purpose action in the physical world".
 
