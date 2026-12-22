@@ -1,3 +1,5 @@
+import contextlib
+import io
 import sys
 import tempfile
 import unittest
@@ -46,6 +48,22 @@ class StaleResearchTranslationTests(unittest.TestCase):
             chinese = self.document(directory, 'zh.html', slug, 'new', 'article')
             errors = research_pair_errors(slug, {'stale': False}, english, chinese, '', '')
         self.assertIn(f'{slug}: heading structure/IDs differ', errors)
+
+    def test_table_number_difference_warns_but_column_difference_fails(self):
+        slug = 'Embodied-Agent-Papers'
+        with tempfile.TemporaryDirectory() as directory:
+            english = self.document(directory, 'en.html', slug, 'same', 'article')
+            chinese = self.document(directory, 'zh.html', slug, 'same', 'article')
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                numbers = research_pair_errors(slug, {'stale': False}, english, chinese,
+                                               '| 百条子集 |\n', '| 100 episodes |\n')
+                columns = research_pair_errors(slug, {'stale': False}, english, chinese,
+                                               '| 1 | 2 |\n', '| 1 2 |\n')
+        self.assertEqual(numbers, [])
+        self.assertIn(f"WARNING: {slug}: table numbers differ (only in Chinese: []; only in English: ['100'])",
+                      output.getvalue())
+        self.assertEqual(columns, [f'{slug}: table_row_widths differ'])
 
 
 if __name__ == '__main__':

@@ -72,6 +72,15 @@ def features(section):
     }
 
 
+def warn_table_numbers(name, before, after):
+    """Report differing table numbers without failing: wording such as 百条 vs 100 also triggers this."""
+    source, english = before['table_numbers'], after['table_numbers']
+    if source != english:
+        print(f'WARNING: {name}: table numbers differ '
+              f'(only in Chinese: {sorted((source - english).elements())}; '
+              f'only in English: {sorted((english - source).elements())})')
+
+
 def normalize_agent_table_labels(body):
     """Canonicalize reviewed date/unit conversions in agent-survey tables only."""
     months = 'January February March April May June July August September October November December'.split()
@@ -216,8 +225,9 @@ def main():
                 print(f'{identity}: SOURCE CHANGED; review this draft section')
             else:
                 before, after = features(originals[identity]), features(translated[identity])
+                warn_table_numbers(identity, before, after)
                 for feature in before:
-                    if before[feature] != after[feature]:
+                    if feature != 'table_numbers' and before[feature] != after[feature]:
                         errors.append(f'{identity}: {feature} differ between source and draft')
             visible_text = re.sub(r'\{: id="[^"]+"\}', '', translated[identity])
             if re.search(r'[\u4e00-\u9fff]', visible_text):

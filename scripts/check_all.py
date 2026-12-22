@@ -50,7 +50,7 @@ def copy_tracked(target):
 
 
 def run(command, cwd):
-    """运行一条检查，打印结果；失败时附上关键输出。"""
+    """运行一条检查，打印结果；失败时附上关键输出，通过时只附上 WARNING 行。"""
     label = ' '.join(command)
     if command[0] != 'ruby':
         command = [sys.executable, *command]
@@ -63,8 +63,12 @@ def run(command, cwd):
     message = f'{"通过" if code == 0 else "失败"}  {label}  ({time.monotonic() - start:.0f}s)'
     if code:
         # lint 的 warning 有上百行，不影响结果，略去以免淹没真正的错误
-        lines = [line for line in output.splitlines() if ': warning [' not in line]
-        message += ''.join(f'\n      {line}' for line in lines[-40:])
+        lines = [line for line in output.splitlines() if ': warning [' not in line][-40:]
+    elif command[0] == 'ruby':
+        lines = []  # Sass 的弃用警告与内容无关
+    else:
+        lines = [line for line in output.splitlines() if line.startswith('WARNING:')]
+    message += ''.join(f'\n      {line}' for line in lines)
     print(message, flush=True)
     return code == 0
 

@@ -8,6 +8,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 from check_translations import read_document
+from check_translation_drafts import warn_table_numbers
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / '_site'
@@ -75,7 +76,8 @@ def research_pair_errors(slug, status, translated, original, source_body, englis
                      else normalize_large_model_labels if slug in ('LLM-Training-Survey', 'VLM-Survey', 'Spatial-Intelligence-Survey', 'Spatial-Intelligence-Papers')
                      else normalize_ml_labels if 'Learning-Survey' in slug else normalize_agent_table_labels)
         before, after = features(normalize(source_body)), features(normalize(english_body))
-        for feature in ('math', 'links', 'table_numbers', 'table_row_widths'):
+        warn_table_numbers(slug, before, after)
+        for feature in ('math', 'links', 'table_row_widths'):
             if before[feature] != after[feature]:
                 errors.append(f'{slug}: {feature} differ')
     for doc in (translated, original):
@@ -275,9 +277,12 @@ def main():
                 originals, readings = paper_sections(source_body), paper_sections(english_body)
                 check(set(originals) == set(readings), f'{slug}: incomplete paper set')
                 for anchor in originals.keys() & readings.keys():
-                    check(features(originals[anchor]) == features(readings[anchor]), f'{slug}: {anchor} source features differ')
+                    before, after = features(originals[anchor]), features(readings[anchor])
+                    warn_table_numbers(f'{slug}: {anchor}', before, after)
+                    check(all(before[key] == after[key] for key in before if key != 'table_numbers'),
+                          f'{slug}: {anchor} source features differ')
                 # Include the opening leaderboards and comparison matrix in numeric checks.
-                check(features(source_body)['table_numbers'] == features(english_body)['table_numbers'], f'{slug}: table numbers differ')
+                warn_table_numbers(slug, features(source_body), features(english_body))
                 check(features(source_body)['table_row_widths'] == features(english_body)['table_row_widths'], f'{slug}: table columns differ')
             for doc in (papers, original):
                 switches = [n['attrs']['data-language-switch'] for n in doc.select('a') if 'data-language-switch' in n['attrs']]
@@ -326,7 +331,8 @@ def main():
             }.items():
                 source_body = source_body.replace(zh_label, en_label)
             before, after = features(source_body), features(english_body)
-            for feature in ('math', 'links', 'table_numbers', 'table_row_widths'):
+            warn_table_numbers('Robot navigation', before, after)
+            for feature in ('math', 'links', 'table_row_widths'):
                 check(before[feature] == after[feature], f'Robot navigation: {feature} differ')
             videos = lambda doc: [n['attrs'].get('src') for n in doc.select('video', True)]
             check(videos(navigation) == videos(original), 'Robot navigation: demonstration videos differ')
