@@ -116,13 +116,14 @@ flowchart LR
     D["2023<br/>BLIP-2 / LLaVA / InstructBLIP<br/>LLM bridging and visual instruction tuning"]
     E["2024<br/>LLaVA-NeXT / InternVL2 / Qwen2-VL<br/>High resolution and video"]
     F["2025<br/>Qwen2.5-VL / Qwen3-VL / o3<br/>Fine-grained perception, long context and reasoning"]
-    A --> B --> C --> D --> E --> F
+    G["2026<br/>Kimi K2.5 / Qwen3.5 / SenseNova-U1<br/>Early fusion and encoder-free designs"]
+    A --> B --> C --> D --> E --> F --> G
     style B fill:#fef3c7,stroke:#d97706
     style D fill:#dbeafe,stroke:#2563eb
     style F fill:#dcfce7,stroke:#16a34a
 ```
 
-The year is that in which the paper was first posted on arXiv (for example, [BLIP-2](https://arxiv.org/abs/2301.12597) is January 2023 and the [Qwen2.5-VL Technical Report](https://arxiv.org/abs/2502.13923) is February 2025). For the 2026 streaming-video direction, see Section 8.13 Mage-VL.
+The year is that in which the paper was first posted on arXiv (for example, [BLIP-2](https://arxiv.org/abs/2301.12597) is January 2023 and the [Qwen2.5-VL Technical Report](https://arxiv.org/abs/2502.13923) is February 2025). For early fusion and encoder-free designs in 2026, see Section 4.5; for the streaming-video direction, see Section 8.13 Mage-VL.
 
 > 🔗 **Extending into 3D physical space**: As VLMs move from the 2D pixel plane toward embodied physical interaction, integrating geometric representations such as 3D point clouds, depth, and Gaussian Splatting into VLMs has become an important technical thread from 2024 to 2026 (e.g., 3D-LLM, LLaVA-3D, VGGT). For the complete picture of 3D multimodal large models, see {% include content-link.html path='/Spatial-Intelligence-Survey/' fragment='#45-空间感知语言模型' label='"Spatial Intelligence Survey: 4.5 Spatial-Perception Language Models" ' %}.
 
@@ -460,7 +461,7 @@ A "generative VLM" and a "unified understanding and generation model" should be 
 |Category|Input and output|Representative work|Key difference|
 |---|---|---|---|
 |Multimodal understanding and text generation|Image, video, and text input → text or structured results| LLaVA, Qwen2.5-VL, InternVL2 |Continuous visual features serve as conditions for outputting text tokens|
-|Unified image-text understanding and generation|Image-text input → text or images| Chameleon, Janus / Janus-Pro, Show-o |Requires additional visual representations and an image decoding mechanism|
+|Unified image-text understanding and generation|Image-text input → text or images| Chameleon, Janus / Janus-Pro, Show-o, SenseNova-U1 |Requires additional visual representations or an image output mechanism|
 
 "Native multimodality" also does not mean removing the visual encoder or training all weights from scratch. When comparing models, look specifically at the input representation, the fusion location, the training pipeline, and the output modality; the internal structure of closed-source models is described only according to public information.
 
@@ -496,6 +497,25 @@ These results must be interpreted together with the evaluation version and input
 {: id="全模态与推理增强"}
 
 GPT-4o, o3, and Gemini 2.5 are often used as commercial reference models for multimodal interaction and reasoning evaluation, but their visual training procedures cannot be inferred from their outputs alone. When analyzing such models, distinguish **whether perception is accurate, reasoning is valid, and tool calls are reliable**; a longer reasoning process cannot make up for visual details lost at the input stage. For the training mechanism of an open-source model, see Section 8.10 Qwen3-VL.
+
+### Early fusion: vision joins from pretraining
+{: id="早期融合视觉从预训练起就参与"}
+
+Models such as LLaVA start from a trained LLM and attach vision afterwards. Several open flagship models of 2026 instead **mix in visual tokens early in pretraining**, so language and vision develop together. What changes is the timing of training; the visual encoder usually stays.
+
+[Kimi K2.5](https://arxiv.org/abs/2602.02276) provides a rare controlled experiment: with the total image-text token budget fixed, only the timing and share of the visual data change.
+
+|Vision added at|Vision : text|Vision knowledge|Vision reasoning|OCR|Text knowledge|Text reasoning|Code|
+|---|---|---|---|---|---|---|---|
+|Early (0%)| 10 : 90 | **25.8** | **43.8** | **65.7** | **45.5** | 58.5 | **24.8** |
+|Middle (50%)| 20 : 80 | 25.0 | 40.7 | 64.1 | 43.9 | **58.6** | 24.0 |
+|Late (80%)| 50 : 50 | 24.2 | 39.0 | 61.5 | 43.1 | 57.8 | 24.0 |
+
+Adding a little vision early beats cramming it in late, with no loss of text ability. The same report has two more notable findings:
+- **Zero-vision SFT**: text-only SFT is enough to activate visual reasoning and tool calling. In preliminary experiments, adding image-text SFT data was much worse; the authors suspect a lack of high-quality visual data.
+- **Visual reinforcement learning also helps text**: after visual RL, MMLU-Pro rises from 84.7 to 86.4 and GPQA-Diamond from 84.3 to 86.4.
+
+[Qwen3.5](https://huggingface.co/Qwen/Qwen3.5-9B) also uses early-fusion training; Section 6.7 covers what changed.
 
 ### Decoupled understanding and generation
 {: id="理解与生成解耦"}
@@ -543,6 +563,41 @@ flowchart TD
 1. **Decoupled input paths with a unified Transformer**: understanding uses the SigLIP encoder to map continuous features, while generation uses a discrete VQ tokenizer; the unified autoregressive language model needs no backbone changes and uses only the standard next-token prediction loss.
 2. **Serving both objectives**: the visual representations required for understanding and for generation are optimized separately; an advantage on a single benchmark should not be extrapolated directly to image quality or understanding ability in all scenarios.
 3. **Comparison with other routes**: [Chameleon](https://arxiv.org/abs/2405.09818) uses early fusion and autoregressive modeling of discrete image tokens and text tokens; [Show-o](https://arxiv.org/abs/2408.12528) combines autoregressive modeling with discrete diffusion. Both appeared in 2024 and should be compared as different design routes, not described as follow-ups to Janus-Pro.
+
+### Encoder-free designs: is the ViT still needed?
+{: id="无编码器架构还需要-vit-吗"}
+
+A more radical option is to **remove the separate visual encoder**: image patches pass through one or two lightweight layers and go straight into the LLM, which learns to see by itself.
+
+```mermaid
+flowchart LR
+    classDef enc fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f;
+    classDef llm fill:#eff6ff,stroke:#2563eb,stroke-width:1.5px,color:#1e3a8a;
+
+    subgraph M ["With an encoder"]
+        direction LR
+        I1["Image patches"] --> V["Visual encoder<br/>encodes the image"]:::enc --> L1["LLM<br/>reads the image and reasons"]:::llm
+    end
+    subgraph N ["Encoder-free"]
+        direction LR
+        I2["Image patches"] --> P["Linear or shallow conv layers"] --> L2["LLM<br/>encodes, reads and reasons"]:::llm
+    end
+```
+
+- **Gemma 4 12B Unified** (Google, 2026): lightweight linear layers project image patches and audio waveforms directly into the LLM's embedding space, with no visual or audio encoder. Other models in the family keep their encoders; the 31B version, for example, has a visual encoder of about 550M parameters ([model card](https://huggingface.co/google/gemma-4-12B-it)).
+- **SenseNova-U1** (SenseTime, 2026): removes both the visual encoder and the VAE, turns each 32×32 image patch into one token with two convolutional layers, and handles understanding and image generation in one model. The paper reports that its 8B version consistently beats Qwen3-VL-8B, built on the same LLM, on multimodal reasoning benchmarks ([arXiv:2605.12500](https://arxiv.org/abs/2605.12500)). SenseNova-U1.5 keeps this architecture and focuses on better image generation and editing ([arXiv:2609.11929](https://arxiv.org/abs/2609.11929)).
+
+**Removing the encoder is not free, however.** In the comparison above, the two sides differ in training data and recipe. [How Native Are Native Vision-Language Models?](https://arxiv.org/abs/2612.15118) (2026) builds both kinds of model from the same visual layers, almost the same number of parameters, and the same data:
+
+|Metric|Encoder-free|With an encoder|
+|---|---|---|
+|Caption coverage (higher is better)| 41.2 | **45.2** |
+|Caption precision (higher is better)| 40.3 | **47.2** |
+|Caption perplexity (lower is better)| 107.1 | **76.2** |
+
+The authors' explanation is **a shortage of depth**: encoding an image and reading it each need many layers, and the two jobs compete when squeezed into one LLM. Removing the encoder saves a module, not the depth that encoding requires.
+
+These experiments mainly use a 0.6B language model trained on image captions, and the model with an encoder spends about twice the compute on the image, so the result cannot be extrapolated directly to large models. A cautious reading for now: encoder-free designs are usable, and their appeal is a simple structure that makes it easier to unify understanding and generation. If understanding is the only goal, keeping an encoder remains the safe default.
 
 ---
 
@@ -989,6 +1044,18 @@ flowchart LR
 4. **Test-time scaling**:
    - By allocating more compute at inference time (generating longer chains of thinking tokens, sampling multiple thinking paths in parallel, and reranking them by majority voting or a PRM process reward model), higher accuracy can be achieved on tasks such as mathematical and chart reasoning. The cost is higher latency and inference cost, and the benefit is limited for perception-centric tasks.
 
+**Zooming in is not the same as looking.** When a model calls a zoom tool and answers correctly, it is tempting to conclude that it saw the detail. Recent studies find that the two often come apart:
+
+|Study|What it checks|Main finding|
+|---|---|---|
+| [CodeV](https://arxiv.org/abs/2511.19661) (2025) |Whether the crop really contains the target when the answer is correct|Only 57% of DeepEyes' tool calls crop the right place; 43% for Pixel-Reasoner|
+| [Ma et al.](https://arxiv.org/abs/2602.01334) (2026) |Whether RL gains come from the tool or from the model itself|Gains come mainly from what the model can do without the tool; on the tool side, RL mostly reduces misuse and rarely fixes errors|
+| [FaithTwI](https://arxiv.org/abs/2611.26199) (2026) |Whether the model describes the zoomed image truthfully|Three models call tools on more than 94% of questions, yet accuracy rises by at most 3.0 points|
+
+The cause is a reward that looks only at the final answer: if a question can be answered without zooming, the model has no incentive to read the zoomed image. There are two kinds of fix. CodeV directly rewards correct tool inputs and outputs. FaithTwI keeps selecting questions that zooming makes easier to answer as training proceeds, and rewards skipping the tool when it is unnecessary, for a gain of 11.6% on V*.
+
+When evaluating such models, report at least two controls besides accuracy: **the score with tools disabled**, and **the score when the crop is replaced by an unrelated region**. If the score barely changes, the tool is only decoration.
+
 ---
 
 ## 6.3 Key training techniques
@@ -1309,7 +1376,7 @@ Several high-frequency "hidden pitfalls" deserve special emphasis:
 ## 6.7 Case study: Qwen-VL
 {: id="67-案例qwen-vl-训练演进"}
 
-Alibaba's open-source Qwen-VL (Tongyi Qianwen vision-language model) series is a widely used open-source VLM. From Qwen-VL to Qwen2-VL, Qwen2.5-VL, and Qwen3-VL, the technical reports of the four generations disclose a relatively complete breakdown of training stages, which makes them well suited to observing how training recipes evolve.
+Alibaba's open-source Qwen-VL (Tongyi Qianwen vision-language model) series is a widely used open-source VLM. From Qwen-VL to Qwen2-VL, Qwen2.5-VL, and Qwen3-VL, the technical reports of the four generations disclose a relatively complete breakdown of training stages, which makes them well suited to observing how training recipes evolve. Qwen3.5 and Qwen4 (2026) fold vision into the main model line; they are described here mainly from model cards and configuration files.
 
 ```mermaid
 flowchart TD
@@ -1319,8 +1386,9 @@ flowchart TD
     V2["Qwen2-VL (2024)\nNative dynamic resolution\nTwo-frame 3D convolution patches + M-RoPE\nNative video support"]:::qwen
     V3["Qwen2.5-VL (2025)\nWindow-attention ViT + absolute-time MRoPE\n4.1 trillion tokens pretraining · SFT + DPO"]:::qwen
     V4["Qwen3-VL (2025)\nSigLIP 2 + DeepStack · 256K context\nSFT + distillation + reinforcement learning"]:::qwen
+    V5["Qwen3.5 / Qwen4 (2026)\nEarly fusion · vision in the main model line\nHybrid attention · DeepStack no longer used"]:::qwen
 
-    V1 --> V2 --> V3 --> V4
+    V1 --> V2 --> V3 --> V4 --> V5
 ```
 
 ### 1. Qwen-VL (2023)
@@ -1410,7 +1478,26 @@ flowchart TD
 
 Qwen3-VL extends post-training to **SFT → strong-to-weak distillation → reinforcement learning** and offers two variants, Instruct and Thinking. Reinforcement learning is split into reasoning RL for mathematics, code, and logic, and general RL for instruction following and format control. The architecture switches to the SigLIP 2 visual encoder with DeepStack multi-layer feature injection, adds Interleaved MRoPE and text timestamps, and extends the native context to 256K. See Section 8.10 for the complete four-stage pretraining and post-training pipeline.
 
-From Qwen-VL to Qwen3-VL, three directions of change stand out: **resolution from fixed to native**, **pretraining from short sequences to long context**, and **post-training from SFT to preference optimization and then to reinforcement learning**.
+### 5. Qwen3.5 and Qwen4 (2026)
+{: id="5-qwen35-与-qwen4-2026"}
+
+From Qwen3.5 on, visual understanding is no longer handled by a separate VL series but enters the main models directly through **early-fusion training**. In the model card, the smaller Qwen3.5-9B beats Qwen3-VL-30B-A3B on most visual benchmarks:
+
+|Benchmark|Qwen3-VL-30B-A3B|Qwen3.5-9B|
+|---|---|---|
+| MMMU-Pro | 63.0 | **70.1** |
+| MathVision | 65.7 | **78.9** |
+| CharXiv (RQ) | 56.6 | **73.0** |
+| Video-MME (without subtitles) | 73.3 | **78.4** |
+| OSWorld-Verified | 30.6 | **41.8** |
+
+The figures are self-reported in the [Qwen3.5-9B model card](https://huggingface.co/Qwen/Qwen3.5-9B). The two generations also differ in language backbone and training data, so the gap cannot be attributed entirely to early fusion.
+
+Two structural changes stand out:
+- **The language backbone moves to hybrid attention**: in Qwen3.5, 3 of every 4 layers use Gated DeltaNet, a form of linear attention. [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) (December 2026) also replaces the remaining full-attention layers with sparse attention and reaches a native context of about 1 million tokens, which helps with long documents and long videos.
+- **The visual encoder stays, DeepStack goes**: both generations are still labeled "Causal Language Model with Vision Encoder", but `deepstack_visual_indexes` is empty in the public configurations, whereas Qwen3-VL has `[8, 16, 24]`. This suggests that multi-layer feature injection was dropped; Qwen has not explained why.
+
+From Qwen-VL to Qwen4, four directions of change stand out: **resolution from fixed to native**, **pretraining from short sequences to long context**, **post-training from SFT to preference optimization and then to reinforcement learning**, and **vision from an attached module to part of the main model**.
 
 ---
 
@@ -1423,11 +1510,12 @@ From Qwen-VL to Qwen3-VL, three directions of change stand out: **resolution fro
 
 |Evaluation goal|Relevant benchmarks in this chapter|Key points for interpretation|
 |---|---|---|
-|General understanding and knowledge| VQA v2, MMBench, MMMU / MMMU-Pro |Perception errors and knowledge errors must be analyzed separately|
+|General understanding and knowledge| VQA v2, MMBench, MMMU / MMMU-Pro |Perception errors and knowledge errors must be analyzed separately; also test the score without images|
+|Basic visual ability| BabyVision (see Section 7.12) |Note whether code tools are allowed|
 |Text, documents, and charts| TextVQA, OCRBench |Check the resolution, metric definition, and data split|
 |Mathematical and visual reasoning| MathVista, MathVision, ScienceQA |The reasoning budget and the answer-extraction method affect scores|
 |Temporal video understanding| Video-MME |Check the number of frames, subtitle condition, and video-duration grouping|
-|Interface grounding and interaction| ScreenSpot, OSWorld |Grounding accuracy and end-to-end task success rate are different metrics|
+|Interface grounding and interaction| ScreenSpot, OSWorld / OSWorld 2.0 |Grounding accuracy and end-to-end task success rate are different metrics|
 |Multilingual coverage| MVL-SIB |A high English score does not mean low-resource languages are equally reliable|
 
 When reproducing an experiment, record the model and weight versions, input budget, prompt template, decoding parameters, evaluation script version, and sample split; check the overlap between training and test data, and analyze failure cases rather than only comparing total scores.
@@ -1526,7 +1614,9 @@ Understanding text in images (OCR) is an important VLM capability. TextVQA requi
 |Scenes|College exams, professional certifications, academic charts and diagrams|
 |Characteristics|Designed to evaluate expert-level domain knowledge and deep multimodal reasoning; MMMU-Pro further filters out text-only shortcuts and requires deep reasoning that combines the image|
 
-MMMU (Massive Multi-discipline Multimodal Understanding) is widely regarded as the "MMLU" of the multimodal field. It covers disciplines such as art and design, business, science, medicine, the humanities, and engineering, and includes complex modalities such as charts, musical notation, chemical formulas, medical images, and engineering drawings. It is currently a key benchmark for measuring the cognitive ceiling of frontier models such as GPT-4o, Gemini 2.5 Pro, and Qwen2.5-VL/Qwen3-VL.
+MMMU (Massive Multi-discipline Multimodal Understanding) is often called the "MMLU" of the multimodal field. It covers disciplines such as art and design, business, science, medicine, the humanities, and engineering, and includes complex modalities such as charts, musical notation, chemical formulas, medical images, and engineering drawings. It has long been used to compare models such as GPT-4o, Gemini 2.5 Pro, and Qwen2.5-VL/Qwen3-VL.
+
+A high MMMU score does not prove that a model understood the image, however. [MMGist](https://arxiv.org/abs/2606.22437) (2026) gave models only the question text, without the image, and accuracy on MMMU was still **51.2%**: many questions can be answered from subject knowledge and the options alone. MMMU is therefore better suited to measuring knowledge and vision combined. To judge visual ability, look at MMMU-Pro first and compare against the score without images.
 
 ---
 
@@ -1570,6 +1660,8 @@ As VLM input expands from single images to continuous video streams, Video-MME f
 
 As multimodal large models move from "looking at pictures and talking" to "computer use / GUI agents", OSWorld and ScreenSpot have become the two most commonly cited benchmarks. ScreenSpot tests only single-step grounding (given an instruction, click the correct UI element), whereas OSWorld has the model complete a full task in a virtual machine and checks the final state with scripts. The two differ greatly in difficulty: high grounding accuracy does not imply a high success rate on multi-step tasks.
 
+**OSWorld 2.0** (2026) stretches tasks to something close to real work: 108 long workflows across applications, with a median completion time of about 1.6 hours for a skilled user. The strongest configuration at publication (Claude Opus 4.8) fully completed only 20.6% of tasks, with a partial score of 54.8%. Most failures are not wrong clicks but forgotten constraints, missed information that arrives midway, and skipped checks ([arXiv:2606.29537](https://arxiv.org/abs/2606.29537)). Scores on OSWorld, OSWorld-Verified, and OSWorld 2.x must not be mixed.
+
 ---
 
 ## 7.11 MVL-SIB
@@ -1590,6 +1682,14 @@ MVL-SIB exposes a multimodal "language fairness" bottleneck: in low-resource lan
 {: id="712-评测趋势"}
 
 Since 2025, VLM evaluation has shown three important trends: **agent-oriented evaluation** (binding multimodal tasks to tool calls to test perception, planning, and execution uniformly), **knowledge freshness over time** (specially compiling news and rare knowledge from after training ended to test the timeliness of knowledge), and **spatial and 3D reasoning** (multi-view scene question answering and 3D QA with spatial constraints have entered the mainstream). The focus of evaluation is shifting from "static perception" to the **"integration of perception, reasoning, and action"**, and multilingual fairness (MVL-SIB) has also become a new dimension of concern.
+
+In 2026 a more basic question joined them: **does a high score mean the model understood the image, or that it guessed the question?**
+
+- **Does the question need the image at all?** [MMGist](https://arxiv.org/abs/2606.22437) examined 18 widely used benchmarks and found that many questions can be answered without the image, while many others are close to saturated for current models. After removing these and the faulty questions, it keeps 7,262 of 23,250 items; model rankings barely change (Spearman correlation 0.98), while discrimination between models improves by 78%.
+- **How much can models see without leaning on language?** [BabyVision](https://arxiv.org/abs/2601.06521) (ICML 2026) uses 388 questions that need almost no knowledge to test fine-grained discrimination, visual tracking, spatial perception, and pattern recognition. The strongest model in the paper, Gemini 3 Pro Preview, scores only 49.7, against an adult average of 94.1.
+- **Tools change what a score means.** With Python allowed, the [Kimi K3.1 Pro model card](https://huggingface.co/moonshotai/Kimi-K3.1-Pro) reports 95.4 on BabyVision. That reflects a model plus image-processing tools. It is not directly comparable with the tool-free 49.7, nor does it show that the model's own visual weaknesses are gone.
+
+Three questions help when reading a leaderboard: **What is the score without images? Were tools used? Which version of the benchmark is it?**
 
 <a id="vlm-papers"></a>
 
@@ -2899,9 +2999,9 @@ The videos come from multiple platforms and inherit the inherent biases of their
 To understand a VLM, you can examine it along the path of **input representation → cross-modal access → training objective → output and evaluation**, without having to arrange all models into a single chain of architectural evolution.
 
 1. **Input representation determines what information can be retained**: The visual encoder, resolution, tiling, and video sampling affect the coverage of detail and temporal information; later inference cannot reliably recover lost evidence.
-2. **The connection method determines how visual information is used**: MLP projection, the Q-Former, and cross-attention between layers make different trade-offs in implementation cost, degree of compression, and fusion location. Outside a specific task, there is no universal winner.
+2. **The connection method determines how visual information is used**: MLP projection, the Q-Former, and cross-attention between layers make different trade-offs in implementation cost, degree of compression, and fusion location. Outside a specific task, there is no universal winner. Encoder-free designs drop the separate module, but the LLM still has to supply the depth needed to encode images.
 3. **Training determines whether the interface can be turned into capability**: Image-text alignment, multi-task training, instruction tuning, and preference optimization solve different problems; the number of training stages and the freezing strategy should be chosen according to the data, initialization, and budget.
-4. **Evaluation determines whether a conclusion is valid**: Beyond accuracy, you also need to look at hallucination, fine-grained grounding, video temporal understanding, retention of text-only ability, and latency and GPU memory cost.
+4. **Evaluation determines whether a conclusion is valid**: First confirm that the questions require the image and that tool results are actually used. Beyond accuracy, you also need to look at hallucination, fine-grained grounding, video temporal understanding, retention of text-only ability, and latency and GPU memory cost.
 
 When running experiments, first fix the target task and evaluation set, then choose the input budget and model structure; after reproducing a complete recipe, change only a few variables at a time and judge the benefit from validation results. A single leaderboard score or the model size cannot replace this process.
 
