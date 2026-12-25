@@ -5,22 +5,22 @@ translation_id: rua-survey
 permalink: /en/RUA-Survey/
 source_path: _posts/research/2026-12-09-RUA-Survey.md
 source_url: /RUA-Survey/
-source_revision_date: 2026-12-22
-translation_updated: 2026-12-22
+source_revision_date: 2026-12-25
+translation_updated: 2026-12-25
 title: "Robot-Use Agents: A Survey"
-date: 2026-12-22
+date: 2026-12-25
 rua_survey: true
 tags: [Robot-Use-Agent, Agent, Computer-Use, Embodied-AI, Harness-Engineering, Robotics, VLA, Benchmark]
 categories: research
 comments: false
 author: Tingde Liu
 toc: true
-excerpt: "Robot-use agents let general multimodal models operate robots the way they operate computers. This survey first traces their origin in a decade of computer use, then covers observation and action interfaces, the harness spectrum, design lessons, self-improvement, open-model post-training, real-time operation, benchmarks and leaderboard integrity, and closes with detailed readings of 22 representative papers."
+excerpt: "Robot-use agents let general multimodal models operate robots the way they operate computers. This survey first traces their origin in a decade of computer use, then covers observation and action interfaces, the harness spectrum, design lessons, self-improvement, open-model post-training, real-time operation, benchmarks and leaderboard integrity, and closes with detailed readings of 23 representative papers."
 ---
 
 **A Robot-Use Agent (RUA) uses a multimodal model to read camera views and robot state, call tools, write code or emit motion targets, and adapt to execution feedback.** Some systems use general models directly. Others train them on robot trajectories and interaction feedback. In the second half of 2026 such systems quickly matched, and on several manipulation benchmarks surpassed, purpose-trained VLA and WAM policies, making them one of the most discussed directions in embodied AI.
 
-The survey follows the line "what it is → where it came from → how it is built → which designs work → how it improves itself → how to move beyond closed models → how to make it fast → how to evaluate it → what is still missing", and Chapter 11 reads 22 representative papers in detail. It covers more than fifty papers, projects, and the official RoboDojo leaderboard from July to December 2026, plus representative computer-use work since 2017.
+The survey follows the line "what it is → where it came from → how it is built → which designs work → how it improves itself → how to move beyond closed models → how to make it fast → how to evaluate it → what is still missing", and Chapter 11 reads 23 representative papers in detail. It covers more than fifty papers, projects, and the official RoboDojo leaderboard from July to December 2026, plus representative computer-use work since 2017.
 
 > **Scope and evidence boundary**: Paper conclusions follow the linked originals, and all numbers are self-reported by the authors. Unless stated otherwise, numbers from different papers come from different task subsets, evaluation runs, and harnesses and cannot be compared directly. RoboDojo leaderboard numbers come from a snapshot of the official page taken on 2026-12-09. The taxonomy and the harness spectrum are this survey's own synthesis, not a field consensus. A few details in the paper readings come from appendices; they were checked against the main text where possible, and the original papers take precedence in case of conflict.
 >
@@ -483,6 +483,18 @@ Three details worth remembering: removing CaPtain's critic-based credit assignme
 
 The authors therefore argue that robot-use RL can become a routine part of foundation-model post-training. If this route holds, RUAs will move from "harness bolted on" to a native capability of foundation models, just as computer use moved from Agent S-style frameworks to UI-TARS-style native models. Fast-RUA's comparison suggests, however, that "no harness at all" may not be the cheapest path: the same Qwen3.8-27B starts at about 20% instead of 1.6% just by adding a harness, and with SFT and RL uses roughly one thirtieth of PEAR's compute.
 
+[Datum](#read-datum) keeps the setup of no harness and direct pose output but changes the starting point: teach first, then practice. Applying PEAR's recipe directly to Qwen3.5-4B gave 4 successes in 1,952 attempts, too few for one parameter update. The authors instead write scripts that read object positions from the simulator and generate both the reasoning text and the action command for SFT, with no human demonstrations and no teacher model.
+
+| Item | PEAR (LIBERO only) | Datum-4B |
+| :--- | :--- | :--- |
+| Model size | 27B | 4B |
+| How it starts | RL directly, with an easy-to-hard curriculum | SFT on scripted demonstrations, then optional RL |
+| LIBERO success | 74.4% | 74.3% with SFT, 80.6% with RL added |
+| Training compute (H100-equivalent GPU-hours) | About 33,000 (estimated by the Datum authors) | 37.5 for SFT, 130.1 in total with RL |
+| Inference cost (GPU-seconds per episode) | 948 | 86 with SFT, 84 with RL added |
+
+Taken together, Fast-RUA raises the starting point with a harness and Datum raises it with scripted demonstrations. Both avoid the cost of RL exploring from scratch. Going without a harness can therefore be cheap too, provided someone first writes the skills as scripts. Datum trains and evaluates on the same 40 LIBERO tasks, and once knob turning is removed from the demonstrations, the stove task stays at 0/20 even after 20 RL updates.
+
 ## 7.5 What Should Each Turn Produce? {#native-output}
 
 [SPAR](#read-spar) learns to emit end-effector targets directly. [Native-RUA](#read-native-rua) writes Python subgoals and delegates multiview geometry to calibrated routines. [Lento](#read-lento) limits generation to a small set of primitives with execution receipts. Comparisons of model size should identify the external modules responsible for localization and verification.
@@ -620,7 +632,7 @@ Almost all current evaluations are single-episode tasks. [Envisioning Agentic Ro
 
 # 11. Paper Readings {#paper-readings}
 
-This chapter reads 22 representative papers in detail, covering zero-shot harnesses, controlled studies, self-improvement, real-time manipulation and post-training. Each reading covers takeaways, background, method, results, and limitations. uni-robot-agent and GPT-6-Astra-JRT, already covered in [Embodied Agent Paper Readings](/en/Embodied-Agent-Papers/), are not repeated.
+This chapter reads 23 representative papers in detail, covering zero-shot harnesses, controlled studies, self-improvement, real-time manipulation and post-training. Each reading covers takeaways, background, method, results, and limitations. uni-robot-agent and GPT-6-Astra-JRT, already covered in [Embodied Agent Paper Readings](/en/Embodied-Agent-Papers/), are not repeated.
 
 | No. | Paper | Category | One-line summary |
 | :--- | :--- | :--- | :--- |
@@ -646,6 +658,7 @@ This chapter reads 22 representative papers in detail, covering zero-shot harnes
 | 11.20 | [COHERE](#read-cohere) | Unattended practice | Automate resets and use complete traces to build shared skills |
 | 11.21 | [Uni-MapX](#read-uni-mapx) | Shared spatial state | Let the planner and controller query the same metric cloud |
 | 11.22 | [Glancer](#read-glancer) | Online monitoring | Use one small model for completion and anomaly checks |
+| 11.23 | [Datum](#read-datum) | SFT on scripted demos | Simulator scripts write both reasoning and actions; a 4B model matches PEAR-27B with SFT alone |
 
 ## 11.1 OpenRUA (2026) {#read-openrua}
 
@@ -1806,6 +1819,104 @@ On one A800 a standalone query takes 52.4 ms. Reusing computation across adjacen
 
 Detecting a failure does not ensure the planner can fix it. Deployment also requires weighing missed alarms, unnecessary stops and replanning costs.
 
+## 11.23 Datum (2026) {#read-datum}
+
+📄 **Paper**: [arXiv:2612.35146v1](https://arxiv.org/abs/2612.35146v1) (Datum: A Simple yet Surprisingly Strong Baseline for Native Robot-Use Agents) · [Code](https://github.com/bennidict23/Datum-4B) · [Project](https://bennidict23.github.io/Datum-4B/) · The University of Hong Kong, Nanyang Technological University, Peking University, A\*STAR, Sun Yat-sen University (corresponding author Lingkai Kong)
+
+### Takeaways {#datum-takeaways}
+
+1. **Let the simulator write the worked examples**: a script knows where objects really are, so at each step it writes both why to move and how far. The 4B model learns from these.
+2. **SFT alone matches PEAR-27B**: 74.3% versus 74.4% on LIBERO, with 37.5 H100-equivalent GPU-hours for SFT.
+3. **RL polished skills but did not teach a new one**: 40 updates raise success to 80.6%. Without knob turning in the demonstrations, the agent still cannot turn on the stove after 20 updates.
+4. **Teach one motion in many notations**: varying coordinate frames and field names during training makes the model read the rules in the prompt instead of memorizing a mapping from images to commands.
+
+### Background {#datum-background}
+
+PEAR learns only from success or failure. It needs both outcomes from the same initial state to tell which behavior is better. A 27B model occasionally succeeds by chance, but a 4B model almost never does: 240 of 244 groups of attempts failed completely, and 47.9 H200-hours did not yield enough groups for one update.
+
+SFT avoids this cold start, but the demonstrations must come from somewhere. Human collection takes time, and distillation needs a teacher that can already do the task. Datum has the simulator set the problems and supply the solutions.
+
+### Method {#datum-method}
+
+<figure class="rua-fig">
+<div class="rua-compare">
+<div class="head">Script (data generation only)</div><div></div><div class="head">4B model (training and deployment)</div>
+<div class="rua-node harness">Simulator ground truth: object poses, contacts</div><div class="lab">Sees</div><div class="rua-node model">External and wrist images, gripper pose, finger separation, task instruction</div>
+<div class="rua-node harness">Picks an action for the task phase and fills a reasoning template with measurements</div><div class="lab">Does</div><div class="rua-node model">Infers the same offsets from images, then writes the command</div>
+<div class="rua-node robot shared"><b>One shared training target: reasoning + command</b><small>The grasp point is offset by (9.8, −1.6, −23.3) cm; stop 12 cm above it, so Δz = 12 − 23.3 = −11.3 cm<br>Command: x = 9.8, y = −1.6, z = −11.3, gripper unchanged</small></div>
+</div>
+<div class="rua-legend"><span class="harness">Script side</span><span class="model">Model side</span><span class="robot">Training target</span></div>
+<figcaption>How Datum generates data: the script computes the answer from ground truth, and the model must learn to reach the same answer from images and robot state alone. Drawn for this survey from Section 3.2 of the paper, with numbers from the example in its Fig. 3.</figcaption>
+</figure>
+
+**Interface.** At each step the model sees only the current observation and instructions, with no history. It writes its reasoning and then one JSON pose command. There are no perception tools and no motion planner; a controller executes the command. Each step generates about 280 tokens, compared with about 3,300 for PEAR-27B.
+
+**Scripted demonstrations.** Six skill scripts (pick-and-place, opening drawers, closing drawers, closing doors, turning knobs, pushing) cover 40 LIBERO tasks and 2,543 training layouts. Layouts too close to an evaluation layout are rejected.
+
+**Two augmentations.**
+
+- **Action representation**: the images and the physical motion stay fixed while the origin, axis directions, angle units, field names, or the use of absolute targets vary at random. The reasoning and command are rewritten to match. These changes or prompt rewording apply to 75% of robot examples.
+- **Recovery examples**: the gripper is made to miss, close early, or put an object back down, and the script explains the error and the fix. An example is kept only if the script can still finish the task from the error state.
+
+**Mixing in general questions.** Robot examples make up 70% of training records (98,832 records from 69,177 distinct examples). The other 30% pair general questions with the model's own answers from before training, to reduce forgetting. SFT uses LoRA for 13,383 steps.
+
+**Online RL.** As in PEAR, the reward is binary and attempts are compared within a group. Each update uses 16 groups of 8 attempts, for 40 updates in total.
+
+### Results {#datum-results}
+
+**LIBERO** (50 episodes per task, 2,000 in total; Tables 2 and 10 of the paper, with baseline scores taken from the PEAR paper)
+
+| Model | Spatial | Object | Goal | Long | Average | Training compute (H100-equivalent GPU-hours) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| PEAR-27B (LIBERO only) | 85.8 | 97.0 | 61.4 | 53.2 | 74.4 | About 33,000 (estimate) |
+| **Datum-4B, SFT** | 84.0 | 97.0 | 73.6 | 42.4 | **74.3** | 37.5 |
+| **Datum-4B, SFT + RL** | 89.0 | 99.4 | 78.6 | 55.4 | **80.6** | 130.1 |
+| GPT-6 Astra (max) | 82.6 | 82.2 | 80.2 | 77.4 | 80.6 | — |
+| π0.5 (SFT on LIBERO) | 98.8 | 98.2 | 98.0 | 92.4 | 96.9 | — |
+
+The averages match but the strengths differ: the SFT model is 12.2 points above PEAR on Goal and 10.8 points below it on the multi-stage Long suite. RL helps Long the most, adding 13 points.
+
+**Perturbation tests** (112 episodes per condition; Table 11 of the paper)
+
+| Model | New task | Swapped positions | Reworded instruction | New object appearance | LIBERO-Pro average | LIBERO-Plus |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| PEAR-27B | 53.6 | 60.7 | 74.1 | 58.9 | 61.8 | 60.3 |
+| Datum-4B, SFT | 65.2 | 67.9 | 73.2 | 47.3 | 63.4 | 63.6 |
+| Datum-4B, SFT + RL | 61.6 | 74.1 | 75.0 | 62.5 | 68.3 | 73.2 |
+
+The Datum authors reran PEAR here, so its numbers differ slightly from the self-reported ones in [11.12](#read-pear). With SFT alone, Datum is clearly weaker than PEAR when object appearance changes.
+
+**What does RL actually teach?** (20 held-out layouts each, 20 updates; Table 13 of the paper)
+
+| Turning on the stove | After SFT | After SFT + RL |
+| :--- | ---: | ---: |
+| Knob turning in the demonstrations | 8/20 | 16/20 |
+| Knob turning removed | 0/20 | 0/20 |
+
+On the other 38 tasks the two agents complete 606 and 605 of 760 episodes after RL, so the gap appears only in the skill that lacked demonstrations. If every attempt from a state fails, there is nothing to compare within the group and RL receives no signal.
+
+**What the data design contributes.**
+
+- **Varied action representations**: with a shifted coordinate origin, the model trained on a fixed representation succeeds in 11/100 episodes and the one trained on varied representations in 86/100. On standard LIBERO they are close (585 and 595 of 800).
+- **Recovery examples**: LIBERO rises from 72.8% to 74.3% and LIBERO-Plus from 59.6% to 63.6%. The authors note that it is unclear how much of this comes from better recovery.
+- **General questions**: at a quarter of the training budget, the average on general benchmarks rises from 57.1% to 67.3% with no loss on LIBERO.
+
+**Zero-shot on a real robot.** After training only on a simulated Franka, the SFT and RL models each complete 15/20 pick-and-place trials on a real arm of a different design; the base model scores 0/20. When the agent must work out the matching block and basket colors by itself, the SFT model succeeds in 2/10 trials and the RL model in 4/10.
+
+**General capabilities.** The average over four benchmarks moves from 70.4% to 69.5% after SFT and 67.9% after RL.
+
+### Limitations {#datum-limitations}
+
+The authors raise three open questions: how to divide SFT and RL according to how well each skill is learned; the low sample efficiency of a binary reward that gives no credit for partial progress; and whether longer tasks transfer, since real-robot tests cover only two pick-and-place variants on one arm.
+
+Also keep in mind:
+
+- **The 1/880 figure covers SFT only.** The authors derive the PEAR side by prorating the roughly 50,000 hours of its original run by update count. With RL the ratio is 1/254. PEAR estimates about 30,000 hours in total with newer software; prorated the same way, the SFT ratio is about 1/530 (this survey's calculation). Script development effort and exploratory runs are not counted.
+- **Training and evaluation use the same tasks.** All 40 tasks have scripts, and only object layouts are held out. The result shows that tasks one can script can be learned cheaply. It does not show that the model can perform skills it has no demonstrations for.
+- **The RL behind 80.6% samples directly from the evaluation initial states.** In a separate held-out test, success on 800 episodes not used in RL rises from 74.4% to 80.3% after 20 updates, so the gain is not just familiarity with evaluation layouts.
+- **Some memorization remains.** When gripper commands take effect only beyond ±5, the SFT model scores 0/100 and the RL model 1/100, against 90/100 for PEAR. Adding a seven-step example to the prompt lifts the SFT model to 91/100.
+- **Each model was trained once, and RoboDojo was not tested.** The code repository also notes that the full GPU pipeline has not been rerun with the released code.
+
 # 12. Conclusion {#conclusion}
 
 The core claim of RUAs is that most capabilities robot control needs (understanding instructions, spatial reasoning, writing code, recovering from failure) already exist in general large models, and what is missing is the right interface. In hindsight, this claim was validated once already in computer use: from World of Bits to OSWorld, and then Claude computer use, OpenAI CUA, and UI-TARS, "reading screenshots and clicking buttons" went from research toy to a routine capability of frontier models. The RUA work of late 2026 largely confirms the first half of the claim, and also shows the second half is far more complicated than it looks: the same model can differ by tens of points across harnesses, compliant and non-compliant entries on the same leaderboard differ by more than forty points, and the physical world's irreversibility, poor verifiability, and real-time demands have no "undo" key.
@@ -1898,3 +2009,4 @@ Four lines are worth watching next: whether harness design converges from empiri
 77. Wu, G., et al. "Smoke Before Fire: Sequential VLA Failure Detection for Timely Robot-Use Agent Intervention." arXiv:2612.24820v1, 2026. [Link](https://arxiv.org/abs/2612.24820v1)
 78. RUABench Team. "RUABench: A Real-Time Dynamic Manipulation Benchmark for Robot-Use Agents." arXiv:2612.25287v1, 2026. [Link](https://arxiv.org/abs/2612.25287v1)
 79. Hu, W., et al. "RoboRSIBench: Benchmarking Recursive Self-Improvement in Embodied Agents." arXiv:2612.25122v1, 2026. [Link](https://arxiv.org/abs/2612.25122v1)
+80. Zhang, C., et al. "Datum: A Simple yet Surprisingly Strong Baseline for Native Robot-Use Agents." arXiv:2612.35146v1, 2026. [Link](https://arxiv.org/abs/2612.35146v1) · [Code](https://github.com/bennidict23/Datum-4B)

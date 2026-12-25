@@ -10,6 +10,11 @@
 #
 # 新条目加在最上面；同一篇文章只显示最新的一条，旧条目可以保留。
 
+- slug: RUA-Survey
+  date: "2026-12-25"
+  zh: 新增 Datum 精读：用仿真脚本写示范，4B 模型只做监督微调就在 LIBERO 上追平 PEAR-27B，并对比两条路线的成本与适用范围
+  en: "New reading on Datum: scripted simulator demonstrations let a 4B model match PEAR-27B on LIBERO with fine-tuning alone, with a comparison of cost and scope"
+
 - slug: VLM-Survey
   date: "2026-12-22"
   zh: 新增早期融合、无编码器架构与 Qwen3.5 / Qwen4 演进，补充“带图思考”是否真的看图，以及 MMMU、BabyVision 等评测的可信度

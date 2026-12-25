@@ -1,11 +1,11 @@
 {
   "source": "_posts/research/2026-12-09-RUA-Survey.md",
   "translation": "_translations/en/research/RUA-Survey.md",
-  "reviewed_on": "2026-12-22",
-  "source_revision_date": "2026-12-22",
+  "reviewed_on": "2026-12-25",
+  "source_revision_date": "2026-12-25",
   "sections": {
-    "metadata": "48a233c6985f70cf23d0b77783dfecde6595a2be5985274e69866861a455f2bb",
-    "introduction": "c790c198c149afcd8fa525656d10f120693848b904e7b03bb7bb94d18a4e5322",
+    "metadata": "5db19ec7c1555e1d76bd612ed602432eea45b6d82ddfaef300640e04efedf5bf",
+    "introduction": "0eaa5b85c2ca99ad35efb032a892856ce885a0330e2cbef97cdcebc4e878c072",
     "1. 什么是 Robot-Use Agent {#what-is-rua}": "9d41d79ca78a19d95869aaf142b428d6b28b52553fc60f34855b6febbd832c8b",
     "1.1 从 Computer-Use 到 Robot-Use {#from-cua-to-rua}": "a2af1189ea1015c30bd8d123642dc1a2f5cf7a358cc8f8845cccbd577838a13e",
     "1.2 与 VLA、WAM 的分工 {#rua-vs-vla}": "fc3a378b2b4067ded1a98ce547c6a5504c27d9876a4faa2b8bfca3705d0e8926",
@@ -47,7 +47,7 @@
     "7.1 为什么要摆脱闭源模型 {#why-open}": "48ac79606d609f20eee563f090d268b474d8105fb25de786659b7a1ba2783821",
     "7.2 统一 Harness 下的开源基线 {#open-baselines}": "6f170a2465c3417678ebbf64863f31e0379f95f6639e142f68a8466d0da0b004",
     "7.3 SFT 加强化学习 {#sft-rl}": "3833b0e5d1fdcda53890c8e3327411bc467625bb658bd4e8b3b7f26436743a81",
-    "7.4 不用 Harness 的仿真强化学习 {#rurl}": "ecdabe5a806de1d018b36161ad956d1b8cafa8acf270fd53e9b294699954e330",
+    "7.4 不用 Harness 的仿真强化学习 {#rurl}": "3768276d446d8f4db00ded4117bccbac1c46ec514b2f012feec9f9797e24e798",
     "7.5 模型每轮应该输出什么？ {#native-output}": "9f0accff58746aa13976b5263eece3d43219b8b4148007ffe2bbd5b209851471",
     "8. 实时性：延迟从哪里来，怎么压 {#real-time}": "fafe9ab198b82f0468b6c95b1cf102c10df6033de15eb3d1fd259c9946d87779",
     "8.1 时间花在哪里 {#where-time-goes}": "7e7b08963419a63e48ce8c44c809dc066671ff701dc864138677cd9b055d1b70",
@@ -62,7 +62,7 @@
     "10.2 可靠性与验证 {#reliability}": "6efc29b06e1d84d290d41770d1c10c59b38973a65fe8ec332e21e167d284b483",
     "10.3 安全与权限 {#safety}": "4a2cf8e15e42d5069f9124b5094d71c357110f64107b28a8f9f4ad8c054ad65b",
     "10.4 从单次任务到长期自主 {#long-term-autonomy}": "f657bba1a8252ef13956ebbbf00bad4ec20530912a55851231922d7905e453bf",
-    "11. 代表论文精读 {#paper-readings}": "46833db6df36281c46bd5adfcc9ff9db5a53fe601aadc26f8d99ee341be6f369",
+    "11. 代表论文精读 {#paper-readings}": "95c8e9ceeffdf9df88b3a2fcc7c2c11525ff04b0cf8063885781d3336597328a",
     "11.1 OpenRUA (2026) {#read-openrua}": "567ec0194f2109c83ca9575e8597f4d19b73d54f1a1b41d0e636b9efa03ac301",
     "精华 {#openrua-takeaways}": "46a197cea9e2f3b7969452d92b47b686513f33989839fc9bf17bf81d032eb2b5",
     "背景/问题 {#openrua-background}": "cc74ba6f2bbabad025bed049650a38135bb22ae070b6262fce6cb8898719cae6",
@@ -191,7 +191,13 @@
     "方法 {#glancer-method}": "f1adee4f55605b96bfe0c6176df5f2993da2f7ac7a4358363032609acb46b3a6",
     "结果 {#glancer-results}": "e1f14f1bebff1147c3645d064ffe3e82c2f114470c8af4aeb1874a06b70aff26",
     "局限 {#glancer-limitations}": "990e2049539209b964f8229ebc57944e099ca2f5e281e57f62652c79de8e3c03",
+    "11.23 Datum (2026) {#read-datum}": "014f030951ecf123567346268c1d62bd7a934cfc5dbcb346bf3f3d5877045b83",
+    "精华 {#datum-takeaways}": "20c01b0ccff720cdccbea9bf415273e506b33b0859809c4a22b2e50efd6008d9",
+    "背景 {#datum-background}": "855f402147dc13a6b3688f6bd51c292bff6fdfd3576bd31fb2b8d6d9b2910aaa",
+    "方法 {#datum-method}": "8a22e4b087b1b9625c396acb1cf87b3a5c75c10142c632ecce025861eb506607",
+    "结果 {#datum-results}": "e8bf0aebd5b6c98ccd2413be64b4b8822610debc166cdf086518df292a82728f",
+    "局限 {#datum-limitations}": "5f589c0925dae50c7552020bfae16be32a2fd28701938a14e2fc38c337daae64",
     "12. 结语 {#conclusion}": "275c977c3d690df235388f3939414b792c22b08b152cc7d0d5fc6f939063fef7",
-    "参考文献 {#references}": "5aecd203231e99e148938e8c8f580a7daab35ae78004deffa1b2e5733f69d35c"
+    "参考文献 {#references}": "965bc4fb0cc6d0fc320243e3ebbde5c8b257a4c53ed6485cc180b2ae2f94aa6b"
   }
 }
