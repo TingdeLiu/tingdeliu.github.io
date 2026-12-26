@@ -655,6 +655,7 @@ Habitat 3.0 里最多 6 名行人在场景中走动，机器人只用深度图�
 <!-- /leaderboard:social-nav -->
 
 ## 2.8 离散长路线与多语言导航
+{: id="discrete-routes"}
 
 ### ⑭ R4R · Val Unseen
 {: id="r4r"}
@@ -697,6 +698,7 @@ RxR 测试集覆盖英语、印地语和泰卢固语。这里评测离散图上�
 <!-- /leaderboard:rxr -->
 
 ## 2.9 对话与需求导向导航
+{: id="dialog-and-demand"}
 
 ### ⑯ CVDN · Test Unseen
 {: id="cvdn"}
@@ -734,6 +736,7 @@ RxR 测试集覆盖英语、印地语和泰卢固语。这里评测离散图上�
 <!-- /leaderboard:ddn -->
 
 ## 2.10 空中导航的未见场景评测
+{: id="aerial-unseen"}
 
 ### ⑱ AerialVLN / AerialVLN-S · Test Unseen
 {: id="aerialvln"}
@@ -779,6 +782,7 @@ RxR 测试集覆盖英语、印地语和泰卢固语。这里评测离散图上�
 <!-- /leaderboard:openfly -->
 
 ## 2.11 多模态终身导航
+{: id="lifelong-navigation"}
 
 ### ⑳ GOAT-Bench
 {: id="goat-bench"}

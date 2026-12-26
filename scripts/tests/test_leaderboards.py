@@ -13,6 +13,17 @@ def board(rows, group=None, metrics=('SR', 'SPL')):
 
 
 class LeaderboardTests(unittest.TestCase):
+    def test_leaderboard_heading_ids_match_across_languages(self):
+        def heading_ids(path):
+            page = (L.ROOT / path).read_text(encoding='utf-8')
+            ids = re.findall(r'^#+ .+\n\{: id="([^"]+)"\}', page, re.M)
+            self.assertEqual(len(ids), len(re.findall(r'^#+ ', page, re.M)), path)
+            self.assertEqual(len(ids), len(set(ids)), path)
+            return ids
+
+        zh, en, _ = L.PAGES['leaderboard']
+        self.assertEqual(heading_ids(zh), heading_ids(en))
+
     def test_primary_metric_controls_ranking_without_sr(self):
         for metric in ('GP', 'NSR'):
             b = board([{'model': 'A', metric: '8', 'flag': 'subset'},

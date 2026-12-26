@@ -670,6 +670,7 @@ Note: the Social-HM3D and Social-MP3D groups use the numbers reported in the Fal
 <!-- /leaderboard:social-nav -->
 
 ## 2.8 Long and multilingual routes on discrete graphs
+{: id="discrete-routes"}
 
 ### ⑭ R4R · Val Unseen
 {: id="r4r"}
@@ -712,6 +713,7 @@ RxR covers English, Hindi and Telugu. This table evaluates route choices on a di
 <!-- /leaderboard:rxr -->
 
 ## 2.9 Dialog and demand-driven navigation
+{: id="dialog-and-demand"}
 
 ### ⑯ CVDN · Test Unseen
 {: id="cvdn"}
@@ -749,6 +751,7 @@ The agent infers which object can meet a need, navigates to it and selects it. N
 <!-- /leaderboard:ddn -->
 
 ## 2.10 Aerial navigation in unseen scenes
+{: id="aerial-unseen"}
 
 ### ⑱ AerialVLN / AerialVLN-S · Test Unseen
 {: id="aerialvln"}
@@ -794,6 +797,7 @@ This split measures generalization to unseen flight scenes. OSR credits entering
 <!-- /leaderboard:openfly -->
 
 ## 2.11 Multimodal lifelong navigation
+{: id="lifelong-navigation"}
 
 ### ⑳ GOAT-Bench
 {: id="goat-bench"}
