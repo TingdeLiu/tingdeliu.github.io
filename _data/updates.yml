@@ -10,6 +10,21 @@
 #
 # 新条目加在最上面；同一篇文章只显示最新的一条，旧条目可以保留。
 
+- slug: VLN-Papers
+  date: "2026-12-26"
+  zh: 新增 Canvas-VLN 和 NaviWAM 精读，拆解历史关键帧选择和无航点视频训练各自带来的导航收益
+  en: "New readings on Canvas-VLN and NaviWAM examine how much navigation improves with selected keyframes and training videos without waypoints"
+
+- slug: Agentic-Navigation-Papers
+  date: "2026-12-26"
+  zh: 新增 Etak 和 SCOPE 精读，看看机器人怎样拼接两段旧路线，以及知道房间位置后为什么还会走错门
+  en: "Etak connects routes learned on separate trips. SCOPE investigates why a robot can know the room layout and still choose the wrong door"
+
+- slug: VLN-Papers-Outdoor
+  date: "2026-12-26"
+  zh: 新增 OpenXNav、CoCo 和 GRONav 精读，分别看真机出行需要哪些人工协助、城市交通中的安全到达率和长路线上的导航进度
+  en: "New readings on OpenXNav, CoCo and GRONav cover human assistance on real trips, safe arrival in traffic and progress on long routes"
+
 - slug: RUA-Survey
   date: "2026-12-25"
   zh: 新增 Datum 精读：用仿真脚本写示范，4B 模型只做监督微调就在 LIBERO 上追平 PEAR-27B，并对比两条路线的成本与适用范围
