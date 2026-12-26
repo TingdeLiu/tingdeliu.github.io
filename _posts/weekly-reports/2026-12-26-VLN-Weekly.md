@@ -4,6 +4,7 @@ lang: zh-CN
 translation_id: vln-weekly-2026-12-26
 title: "具身导航周报 · 第 19 期"
 date: 2026-12-26
+last_modified_at: 2026-12-26
 issue_number: 19
 period_start: 2026-12-17
 period_end: 2026-12-24
@@ -24,6 +25,8 @@ excerpt: "Canvas-VLN 先选关键帧，再把走过的路线写回画面，RxR-C
 - **记住走过的路，先要选对画面。** [Canvas-VLN](#canvas-vln) 在连续环境中用关键帧替换最近八帧，带来的成功率增益大于后续补画轨迹和标注转向的增益。
 - **跨任务记忆要能回查。** [Etak](#etak) 用语义区域拼接不同任务走过的路，遇到文字记录说不清的细节，再调出原始画面。
 - **城市导航有两种不同的考验。** [CoCo](#coco) 在持续运行的交通中测安全到达，[OpenXNav](#openxnav) 则记录真机怎样换乘、认路，以及哪些环节还需要人帮忙。
+
+- **导航失败可以追到具体一步。** [GRONav](#gronav) 分开报告路线进度和到达率，[SCOPE](#scope) 则在走错门的那一步给提示，检验哪种线索能挽回任务。
 
 ## 二、精读
 {: id="deep-reads"}
@@ -116,12 +119,77 @@ excerpt: "Canvas-VLN 先选关键帧，再把走过的路线写回画面，RxR-C
 
 **下一步。** 跟踪。复测同一路线的昼夜版本，分别记录问路、物理协助和运动接管。
 
+### 5. GRONav
+{: id="gronav"}
+
+**走过大半条路，仍可能认错最后一个路口。**
+
+**[论文](https://arxiv.org/abs/2612.36646v1)** · 主线：VLN · 长距离语言导航 · CARLA 与四足真机
+
+**问题。** 沿路有两栋外观相似的楼，指令说的是右转后经过的那栋。压缩地图时，怎样保留区分它们的线索？
+
+**方法。** GRONav 先把地标和转向顺序一起用于检索，再按场景中物体的组合选择关键帧。局部策略从单目深度中学习几何关系，沿拓扑路线逐段行走。
+
+<div align="center">
+<img src="/images/vln/weekly-20261226-gronav.webp" alt="GRONav · 检索、选帧和局部行走分别使用动作、语义和几何线索。" width="100%" loading="lazy" decoding="async" />
+<figcaption>图 2。检索、选帧和局部行走分别使用动作、语义和几何线索。 <a href="https://arxiv.org/pdf/2612.36646v1#page=4">论文原图</a></figcaption>
+</div>
+
+**证据。** 论文表 6 中，四足机器人在 12 条长 60–200 米的路线上各跑 3 次。室内成功率为 66.7%，室外为 44.4%，室外平均路线进度为 74.2%。
+
+**判断。** 室外路线平均更长，不能把成功率差距全归给环境。平均进度也无法说明失败是否集中在终点附近。
+
+**下一步。** 复现。匹配路线长度和转弯数，逐段标出第一次选错路的位置。
+
+### 6. NaviWAM
+{: id="naviwam"}
+
+**没有航点标注的视频也能教机器人跟随指令。**
+
+**[论文](https://arxiv.org/abs/2612.30565v1)** · 主线：VLN · 连续环境指令跟随 · RxR-CE
+
+**问题。** 现成的路线视频记录了沿途画面，却很少告诉机器人每一步该往哪里走。怎样让这类视频参与策略训练？
+
+**方法。** 训练时，轨迹预测和下一帧特征预测分开调用，共享参数。有航点的数据同时教两项任务，只有视频和指令的数据只教后者。部署时只预测轨迹。
+
+<div align="center">
+<img src="/images/vln/weekly-20261226-naviwam.webp" alt="NaviWAM · 两条预测路径共享网络，视频监督可以更新导航时使用的参数。" width="100%" loading="lazy" decoding="async" />
+<figcaption>图 2。两条预测路径共享网络，视频监督可以更新导航时使用的参数。 <a href="https://arxiv.org/pdf/2612.30565v1#page=3">论文原图</a></figcaption>
+</div>
+
+**证据。** 论文报告，在匹配数据和优化预算的对照中，下一帧监督使 RxR-CE 成功率和路径长度加权成功率分别提高 1.5 和 2.2 个百分点。补充视频后又提高 3.2 和 2.4 个百分点，最终为 63.6% 和 52.5%。
+
+**判断。** 这两步对照分开了训练目标与额外数据的贡献。与只用官方示范的 [Canvas-VLN](#canvas-vln) 比较时，也应对齐视频用量。
+
+**下一步。** 复现。固定视频时长，比较重复路线与陌生路线对未见场景的帮助。
+
+### 7. SCOPE
+{: id="scope"}
+
+**知道厨房在哪，不代表能从眼前的几扇门里选对出口。**
+
+**[论文](https://arxiv.org/abs/2612.37020v1)** · 主线：具身 Agentic 导航 · 室内导航记忆诊断 · HM3D 与真机
+
+**问题。** 机器人刚从卧室走到走廊，明明知道厨房在走廊旁边，却又折回卧室。它漏记了什么，还是没认出来路？
+
+**方法。** 研究者固定策略和执行方式，改变可用记忆，再在出错的那一步提供针对性纠正或对照提示。由此设计的 ESM 保留来路上的关键位置，帮助机器人把当前视野与走过的路线对应起来。
+
+<div align="center">
+<img src="/images/vln/weekly-20261226-scope.webp" alt="SCOPE · 同一套闭环评测在不同场景记忆与回合记忆条件下运行。" width="100%" loading="lazy" decoding="async" />
+<figcaption>图 2。同一套闭环评测在不同场景记忆与回合记忆条件下运行。 <a href="https://arxiv.org/pdf/2612.37020v1#page=4">论文原图</a></figcaption>
+</div>
+
+**证据。** 论文报告，64 个 HM3D 场景的 128 项任务中，给出真实场景知识后仍有 35 项失败，其中 24 项涉及定位或匹配。单次针对性纠正挽回 15 项，对照提示挽回 5 项。真机上 ESM 完成 20 项中的 12 项，结构化回合记忆完成 8 项。
+
+**判断。** 逐步纠正能检验哪次决策改变了结果。真机样本较少，还需验证换一栋楼后能否保留收益。
+
+**下一步。** 复现。在相似门口分别提供房间名称和来路方向，比较误返率。
+
 ## 三、也值得一看
 {: id="also-worth"}
 
 **导航记忆与实时执行**
 
-- **[SCOPE](https://arxiv.org/abs/2612.37020v1)** · 真机完成 20 项中的 12 项，结构化回合记忆对照完成 8 项。
 - **[ResetGuard](https://arxiv.org/abs/2612.38133v1)** · 在 800 毫秒决策周期下，提前重建上下文将迟到率从 55.4% 降至 4.1%。
 - **[RING-Nav](https://arxiv.org/abs/2612.34244v1)** · 用工具调用的结果指导下一回合的选择，无需更新模型权重。
 
@@ -167,7 +235,7 @@ A 为两条导航主线，B 为可迁移工作与相关评测，C 按主题归�
 - [SPM-Nav](https://arxiv.org/abs/2612.39390v1) · 按房间和通道保存搜索进度
 - [Propose, then Execute](https://arxiv.org/abs/2612.38127v1) · 用格点规划器绕开移动行人
 - [Fast-CogNav](https://arxiv.org/abs/2612.38771v1) · 减少寻物时重复的视觉推理
-- [GRONav](https://arxiv.org/abs/2612.36646v1) · 用动作和轨迹区分相似地标
+- [GRONav](#gronav) · 见精读
 - [Diffusion navigation](https://arxiv.org/abs/2612.36216v1) · 从机载观测生成连续轨迹
 - [Quarry](https://arxiv.org/abs/2612.38041v1) · 把语言约束映射到三维区域
 - [STORM](https://arxiv.org/abs/2612.35226v1) · 在视角改变后重新识别目标
@@ -177,7 +245,7 @@ A 为两条导航主线，B 为可迁移工作与相关评测，C 按主题归�
 - [ConfluxNav](https://arxiv.org/abs/2612.34907v1) · 将多项任务的专家策略蒸馏到同一模型
 - [FLARE-Nav](https://arxiv.org/abs/2612.34667v1) · 结合频域学习与动作修正
 - [NavCompose](https://arxiv.org/abs/2612.32110v1) · 学习可组合的图像目标导航表示
-- [NaviWAM](https://arxiv.org/abs/2612.30565v1) · 联合预测轨迹和下一帧特征
+- [NaviWAM](#naviwam) · 见精读
 - [D2AVN](https://arxiv.org/abs/2612.30171v1) · 在多声源干扰中定位目标声音
 - [Canvas-VLN](#canvas-vln) · 见精读
 - [Alpamayo2 vs. Nav2](https://arxiv.org/abs/2612.31680v1) · 闭环比较视觉策略与模块化导航
@@ -191,7 +259,7 @@ A 为两条导航主线，B 为可迁移工作与相关评测，C 按主题归�
 - [ResetGuard](https://arxiv.org/abs/2612.38133v1) · 提前安排流式导航的上下文重建
 - [OpenXNav](#openxnav) · 见精读
 - [CoCo](#coco) · 见精读
-- [SCOPE](https://arxiv.org/abs/2612.37020v1) · 分开检验记忆内容与使用能力
+- [SCOPE](#scope) · 见精读
 - [NavInOne](https://arxiv.org/abs/2612.37792v1) · 联合学习寻物顺序、行动与完成判定
 - [OrbitVLN](https://arxiv.org/abs/2612.34840v2) · 在全景观测上调度导航技能
 - [FS-Nav](https://arxiv.org/abs/2612.34800v1) · 协调快慢两套零样本寻物系统

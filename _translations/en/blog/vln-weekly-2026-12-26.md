@@ -9,6 +9,7 @@ source_revision_date: 2026-12-26
 translation_updated: 2026-12-26
 title: "Embodied Navigation Weekly · Issue 19"
 date: 2026-12-26
+last_modified_at: 2026-12-26
 period_start: 2026-12-17
 period_end: 2026-12-24
 issue_number: 19
@@ -28,6 +29,8 @@ excerpt: "Canvas-VLN selects key views and adds executed paths, reaching 60.56% 
 - **Frame selection matters most for route memory.** In continuous navigation, [Canvas-VLN](#canvas-vln) gains more from replacing the last eight frames with selected views than from adding path overlays and turn descriptions afterward.
 - **Cross-task memory needs a way to check details.** [Etak](#etak) links routes through semantic regions and retrieves original views when text leaves a question unanswered.
 - **Urban navigation poses two distinct tests.** [CoCo](#coco) measures safe arrival as traffic keeps moving. [OpenXNav](#openxnav) documents how a robot finds its way across transport modes and where people still help.
+
+- **A wrong turn can be tested directly.** [GRONav](#gronav) separates route progress from arrival. [SCOPE](#scope) tests which cues rescue a task at the decision where the robot picks the wrong door.
 
 ## Deep reads
 {: id="deep-reads"}
@@ -120,12 +123,77 @@ excerpt: "Canvas-VLN selects key views and adds executed paths, reaching 60.56% 
 
 **Next step.** Repeat each route by day and night, logging requests for directions, physical assistance and motion takeovers separately.
 
+### 5. GRONav
+{: id="gronav"}
+
+**A robot can cover most of a route and still miss the final turn.**
+
+**[Paper](https://arxiv.org/abs/2612.36646v1)** · Track · VLN · Long-range language navigation · CARLA and a physical quadruped
+
+**Problem.** Two buildings look alike, but the instruction refers to the one after a right turn. Which clues must survive map compression?
+
+**Method.** GRONav matches landmarks together with the sequence of turns and selects keyframes by the combination of objects in view. A local policy learns geometry from monocular depth to follow each segment of the topological route.
+
+<div align="center">
+<img src="/images/vln/weekly-20261226-gronav.webp" alt="GRONav · Retrieval, frame selection and local navigation use action, semantic and geometric cues respectively." width="100%" loading="lazy" decoding="async" />
+<figcaption>Figure 2. Retrieval, frame selection and local navigation use action, semantic and geometric cues respectively. <a href="https://arxiv.org/pdf/2612.36646v1#page=4">Source figure</a></figcaption>
+</div>
+
+**Evidence.** In Table 6, the quadruped attempts each of 12 routes spanning 60–200 m 3 times. Success reaches 66.7% indoors and 44.4% outdoors. Mean outdoor route progress reaches 74.2%.
+
+**Assessment.** Outdoor routes were longer on average, so the gap cannot be attributed entirely to the environment. Mean progress alone cannot locate failures near the goal.
+
+**Next step.** Match route length and turn count, then mark the first wrong turn on each run.
+
+### 6. NaviWAM
+{: id="naviwam"}
+
+**Video without waypoint labels can help robots follow instructions.**
+
+**[Paper](https://arxiv.org/abs/2612.30565v1)** · Track · VLN · Continuous instruction following · RxR-CE
+
+**Problem.** Route videos show what a traveler sees but rarely specify the correct waypoint at each step. How can they help train a policy?
+
+**Method.** Trajectory prediction and next-frame feature prediction run separately with shared parameters. Labeled routes train both tasks. Video and instruction pairs train only the latter. At deployment the model predicts trajectories alone.
+
+<div align="center">
+<img src="/images/vln/weekly-20261226-naviwam.webp" alt="NaviWAM · The prediction paths share a network, so video supervision updates the navigation policy." width="100%" loading="lazy" decoding="async" />
+<figcaption>Figure 2. The prediction paths share a network, so video supervision updates the navigation policy. <a href="https://arxiv.org/pdf/2612.30565v1#page=3">Source figure</a></figcaption>
+</div>
+
+**Evidence.** With matched data and optimization budgets, the paper reports gains of 1.5 and 2.2 percentage points in RxR-CE success and path-length-weighted success. Additional videos add another 3.2 and 2.4 points, reaching 63.6% and 52.5%.
+
+**Assessment.** These comparisons separate the effect of the training objective from that of extra data. A comparison with [Canvas-VLN](#canvas-vln), which uses official demonstrations alone, should match video exposure too.
+
+**Next step.** Hold video duration constant and compare repeated versus novel routes on unseen scenes.
+
+### 7. SCOPE
+{: id="scope"}
+
+**Knowing where the kitchen is may still leave the robot unsure which door to take.**
+
+**[Paper](https://arxiv.org/abs/2612.37020v1)** · Track · Embodied agentic navigation · Indoor navigation memory diagnostics · HM3D and a physical robot
+
+**Problem.** A robot reaches the hallway, knows the kitchen is nearby and walks back into the bedroom. Did it forget a fact or fail to recognize the way back?
+
+**Method.** The researchers hold policy and execution fixed, vary memory and compare targeted corrections with sham prompts at the diagnosed decision. Their Experience Skeleton Memory (ESM) keeps key locations along the incoming path to match the current view to past travel.
+
+<div align="center">
+<img src="/images/vln/weekly-20261226-scope.webp" alt="SCOPE · The same closed-loop evaluation runs with different combinations of scene and episode memory." width="100%" loading="lazy" decoding="async" />
+<figcaption>Figure 2. The same closed-loop evaluation runs with different combinations of scene and episode memory. <a href="https://arxiv.org/pdf/2612.37020v1#page=4">Source figure</a></figcaption>
+</div>
+
+**Evidence.** Across 128 tasks in 64 HM3D scenes, the paper reports 35 failures even with ground-truth scene knowledge. Localization or matching accounted for 24. A targeted correction rescued 15 tasks versus 5 for sham prompts. On a physical robot, ESM completed 12 of 20 tasks versus 8 with structured episode memory.
+
+**Assessment.** Intervening at one decision helps isolate which choice changed the outcome. The small physical trial leaves transfer to other buildings open.
+
+**Next step.** At similar doorways, compare wrong returns after providing room names versus the incoming direction.
+
 ## Also worth reading
 {: id="also-worth"}
 
 **Memory and timing**
 
-- **[SCOPE](https://arxiv.org/abs/2612.37020v1)** · The robot completes 12 of 20 tasks versus 8 with structured episode memory.
 - **[ResetGuard](https://arxiv.org/abs/2612.38133v1)** · With an 800 ms decision period, early context rebuilds cut late responses from 55.4% to 4.1%.
 - **[RING-Nav](https://arxiv.org/abs/2612.34244v1)** · Tool outcomes inform the next episode without weight updates.
 
@@ -171,7 +239,7 @@ A covers both navigation tracks, B covers related methods and evaluations, and C
 - [SPM-Nav](https://arxiv.org/abs/2612.39390v1) · Tracks search progress across spaces and portals
 - [Propose, then Execute](https://arxiv.org/abs/2612.38127v1) · Uses a lattice planner to avoid pedestrians
 - [Fast-CogNav](https://arxiv.org/abs/2612.38771v1) · Cuts repeated visual reasoning during object search
-- [GRONav](https://arxiv.org/abs/2612.36646v1) · Disambiguates landmarks using actions and trajectories
+- [GRONav](#gronav) · See review
 - [Diffusion navigation](https://arxiv.org/abs/2612.36216v1) · Generates continuous paths from onboard views
 - [Quarry](https://arxiv.org/abs/2612.38041v1) · Grounds language constraints in three-dimensional volumes
 - [STORM](https://arxiv.org/abs/2612.35226v1) · Redetects objects after viewpoint changes
@@ -181,7 +249,7 @@ A covers both navigation tracks, B covers related methods and evaluations, and C
 - [ConfluxNav](https://arxiv.org/abs/2612.34907v1) · Distills task specialists into one policy
 - [FLARE-Nav](https://arxiv.org/abs/2612.34667v1) · Combines frequency learning with action refinement
 - [NavCompose](https://arxiv.org/abs/2612.32110v1) · Learns composable transitions for image goals
-- [NaviWAM](https://arxiv.org/abs/2612.30565v1) · Predicts paths and next-frame features together
+- [NaviWAM](#naviwam) · See review
 - [D2AVN](https://arxiv.org/abs/2612.30171v1) · Locates a target among multiple sound sources
 - [Canvas-VLN](#canvas-vln) · See review
 - [Alpamayo2 vs. Nav2](https://arxiv.org/abs/2612.31680v1) · Compares a visual policy with a modular stack in closed loop
@@ -195,7 +263,7 @@ A covers both navigation tracks, B covers related methods and evaluations, and C
 - [ResetGuard](https://arxiv.org/abs/2612.38133v1) · Schedules context rebuilds ahead of demand
 - [OpenXNav](#openxnav) · See review
 - [CoCo](#coco) · See review
-- [SCOPE](https://arxiv.org/abs/2612.37020v1) · Separates memory quality from the ability to use it
+- [SCOPE](#scope) · See review
 - [NavInOne](https://arxiv.org/abs/2612.37792v1) · Learns goal order, actions and completion together
 - [OrbitVLN](https://arxiv.org/abs/2612.34840v2) · Orchestrates skills over panoramic observations
 - [FS-Nav](https://arxiv.org/abs/2612.34800v1) · Coordinates fast and slow systems for zero-shot search
