@@ -114,7 +114,7 @@ excerpt: "Canvas-VLN selects key views and adds executed paths, reaching 60.56% 
 <figcaption>Figure 1. Slow reasoning selects tools and goals while fast control handles local movement. <a href="https://arxiv.org/pdf/2612.39195v1#page=3">Source figure</a></figcaption>
 </div>
 
-**Evidence.** Section 2.1 documents 16 trials covering 5.270 km, including a 1.723 km meal delivery round trip. Nobody took over motion control, but 3 trials required help with lift controls, gate access or loading food.
+**Evidence.** The paper (§2.1) documents 16 trials covering 5.270 km, including a 1.723 km meal delivery round trip. Nobody took over motion control, but 3 trials required help with lift controls, gate access or loading food.
 
 **Assessment.** The trials demonstrate travel across settings but cannot estimate unaided success on randomly sampled routes. The [repository](https://github.com/ZYT-AIM/OpenXNav) currently contains a README and assets only.
 
