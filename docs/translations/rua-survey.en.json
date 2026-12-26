@@ -4,8 +4,8 @@
   "reviewed_on": "2026-12-26",
   "source_revision_date": "2026-12-26",
   "sections": {
-    "metadata": "61b6556d0504519d79d5563985a8d05ca90ad820f8ddead64a6e1cdeba452c65",
-    "introduction": "0eaa5b85c2ca99ad35efb032a892856ce885a0330e2cbef97cdcebc4e878c072",
+    "metadata": "26a9f95e1c8f1f7e030ab47fcaeb88b5b2c0cb19b4db795e3037707d90c56131",
+    "introduction": "be127b78b7dd911d29b8f58356faf8528c60132a87de803ade3198860b40ef4d",
     "1. 什么是 Robot-Use Agent {#what-is-rua}": "9d41d79ca78a19d95869aaf142b428d6b28b52553fc60f34855b6febbd832c8b",
     "1.1 从 Computer-Use 到 Robot-Use {#from-cua-to-rua}": "a2af1189ea1015c30bd8d123642dc1a2f5cf7a358cc8f8845cccbd577838a13e",
     "1.2 与 VLA、WAM 的分工 {#rua-vs-vla}": "fc3a378b2b4067ded1a98ce547c6a5504c27d9876a4faa2b8bfca3705d0e8926",
@@ -37,7 +37,7 @@
     "5.5 少做无用决策，保留关键反馈 {#fewer-decisions}": "ba4f5ce92f838e6a846cf55872ba10d8fc34cea4659599de0a4bbb208536893f",
     "5.6 研究之间的分歧 {#open-disagreements}": "4f2963b29209896924f93e84738b151fccf83cd1fde6b9324cadbbc1a4b6afd2",
     "6. 自我改进与经验积累 {#self-improvement}": "22fe3e1160b1af9726642bdf4f8483e1b3284f7a2eb10e351a04b0b7e1f86222",
-    "6.1 四种经验形态 {#experience-forms}": "8b1cad0affa4d4cd96e0250338253f09bf568422f69e2ff3bcc1e63e0427e04f",
+    "6.1 四种经验形态 {#experience-forms}": "351e8b55a735684ec361fa95ee0739622375183fa54cde214b8419fed1111333",
     "6.2 练习：AMP1+ 与 Kinex {#practice}": "5df93fa26dfb1ba20db526bceb0e4774256eea39742353eeefd1c975d1e859f5",
     "6.3 预训练一个通用 Harness：Robota-RSI {#robota-rsi}": "f35053833ef6253b330ef59d4903211c0f81943fea78fbab793bd891fc916abf",
     "6.4 经验不是越多越好：SnowBall 与 RegHarness {#experience-governance}": "e1884fc5d938f74021bce4099dd507cef1963baf3059bc40829fe23809ea31c2",
@@ -62,7 +62,7 @@
     "10.2 可靠性与验证 {#reliability}": "6efc29b06e1d84d290d41770d1c10c59b38973a65fe8ec332e21e167d284b483",
     "10.3 安全与权限 {#safety}": "4a2cf8e15e42d5069f9124b5094d71c357110f64107b28a8f9f4ad8c054ad65b",
     "10.4 从单次任务到长期自主 {#long-term-autonomy}": "f657bba1a8252ef13956ebbbf00bad4ec20530912a55851231922d7905e453bf",
-    "11. 代表论文精读 {#paper-readings}": "95c8e9ceeffdf9df88b3a2fcc7c2c11525ff04b0cf8063885781d3336597328a",
+    "11. 代表论文精读 {#paper-readings}": "a8a24666eb0770f2a6c15dc663d97a20f51dc7d6ab81289bf73f774889065d45",
     "11.1 OpenRUA (2026) {#read-openrua}": "567ec0194f2109c83ca9575e8597f4d19b73d54f1a1b41d0e636b9efa03ac301",
     "精华 {#openrua-takeaways}": "46a197cea9e2f3b7969452d92b47b686513f33989839fc9bf17bf81d032eb2b5",
     "背景/问题 {#openrua-background}": "cc74ba6f2bbabad025bed049650a38135bb22ae070b6262fce6cb8898719cae6",
@@ -197,7 +197,13 @@
     "方法 {#datum-method}": "8a22e4b087b1b9625c396acb1cf87b3a5c75c10142c632ecce025861eb506607",
     "结果 {#datum-results}": "e8bf0aebd5b6c98ccd2413be64b4b8822610debc166cdf086518df292a82728f",
     "局限 {#datum-limitations}": "5f589c0925dae50c7552020bfae16be32a2fd28701938a14e2fc38c337daae64",
+    "11.24 When Should Robot-Use Agents Forget? (2026) {#read-rua-forget}": "f34f9afadc55ad4e6638f46e27b32881d3dd344796d9dd1e0cefd6d15f66e864",
+    "精华 {#rua-forget-takeaways}": "6cf24a3095934810d6406aba6322aecfa984a31fc16b6622b95878503edac8c9",
+    "背景 {#rua-forget-background}": "93ff67e0635e9c1788dded985c5939dbe054abe5f116a85212d0131defce11d0",
+    "方法 {#rua-forget-method}": "65edf4c589f40d29034fb3c254b5ae5f70b292f9ca4ad77581b76ee0cf019e15",
+    "结果 {#rua-forget-results}": "b95aa15f8d70da5bb7dc530d94ae80a763293abeac5f6884894e468f4d04aaf7",
+    "局限 {#rua-forget-limitations}": "10d71bd55956526ff6c9e87250c09ee58038932f107e75c85e3117b14c7237e1",
     "12. 结语 {#conclusion}": "275c977c3d690df235388f3939414b792c22b08b152cc7d0d5fc6f939063fef7",
-    "参考文献 {#references}": "965bc4fb0cc6d0fc320243e3ebbde5c8b257a4c53ed6485cc180b2ae2f94aa6b"
+    "参考文献 {#references}": "892459ec20cce3c11be23ba9af25920cc0d6f0061b9a44ea93bbdd6bb75611fe"
   }
 }

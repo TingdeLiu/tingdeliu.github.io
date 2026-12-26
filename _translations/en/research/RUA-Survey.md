@@ -15,12 +15,12 @@ categories: research
 comments: false
 author: Tingde Liu
 toc: true
-excerpt: "Robot-use agents let general multimodal models operate robots the way they operate computers. This survey first traces their origin in a decade of computer use, then covers observation and action interfaces, the harness spectrum, design lessons, self-improvement, open-model post-training, real-time operation, benchmarks and leaderboard integrity, and closes with detailed readings of 23 representative papers."
+excerpt: "Robot-use agents let general multimodal models operate robots the way they operate computers. This survey first traces their origin in a decade of computer use, then covers observation and action interfaces, the harness spectrum, design lessons, self-improvement, open-model post-training, real-time operation, benchmarks and leaderboard integrity, and closes with detailed readings of 24 representative papers."
 ---
 
 **A Robot-Use Agent (RUA) uses a multimodal model to read camera views and robot state, call tools, write code or emit motion targets, and adapt to execution feedback.** Some systems use general models directly. Others train them on robot trajectories and interaction feedback. In the second half of 2026 such systems quickly matched, and on several manipulation benchmarks surpassed, purpose-trained VLA and WAM policies, making them one of the most discussed directions in embodied AI.
 
-The survey follows the line "what it is → where it came from → how it is built → which designs work → how it improves itself → how to move beyond closed models → how to make it fast → how to evaluate it → what is still missing", and Chapter 11 reads 23 representative papers in detail. It covers more than fifty papers, projects, and the official RoboDojo leaderboard from July to December 2026, plus representative computer-use work since 2017.
+The survey follows the line "what it is → where it came from → how it is built → which designs work → how it improves itself → how to move beyond closed models → how to make it fast → how to evaluate it → what is still missing", and Chapter 11 reads 24 representative papers in detail. It covers more than fifty papers, projects, and the official RoboDojo leaderboard from July to December 2026, plus representative computer-use work since 2017.
 
 > **Scope and evidence boundary**: Paper conclusions follow the linked originals, and all numbers are self-reported by the authors. Unless stated otherwise, numbers from different papers come from different task subsets, evaluation runs, and harnesses and cannot be compared directly. RoboDojo leaderboard numbers come from a snapshot of the official page taken on 2026-12-09. The taxonomy and the harness spectrum are this survey's own synthesis, not a field consensus. A few details in the paper readings come from appendices; they were checked against the main text where possible, and the original papers take precedence in case of conflict.
 >
@@ -416,7 +416,7 @@ Grouped by "what the experience is finally stored as":
 | Conditional cases and knowledge | SnowBall | Three layers: raw evidence, cases with applicability conditions, reusable knowledge | Yes |
 | Trained tools | Harness2, DynaHarness | VLA skills, keypoint localizers, tuned capability parameters | Yes (as dispatcher) |
 
-**When should an agent forget?** [When Should Robot-Use Agents Forget?](https://arxiv.org/abs/2612.41181v1) varies dialogue history while providing fresh views from matched physical states. For the primary policy, clearing history adds 44.3 success points after slips and costs 42.0 points on intact grasps. A balanced mixture shows only a 1.15-point change.
+**When should an agent forget?** [When Should Robot-Use Agents Forget?](#read-rua-forget) varies dialogue history while providing fresh views from matched physical states. For the primary policy, clearing history adds 44.3 success points after slips and costs 42.0 points on intact grasps. A balanced mixture shows only a 1.15-point change.
 
 [Continual RUA](https://arxiv.org/abs/2612.31068v1) keeps evidence and task state in a shared world state. Over eight successive requests in each of three scenes, the full runtime raises completion from 91.7% to 99.2% over conventional tool use and reduces travel by 27.5%. Coordination also contributes. To isolate memory, hold scheduling fixed and revoke only the grasp assumption after a slip, retaining the destination and pending steps.
 
@@ -636,7 +636,7 @@ Almost all current evaluations are single-episode tasks. [Envisioning Agentic Ro
 
 # 11. Paper Readings {#paper-readings}
 
-This chapter reads 23 representative papers in detail, covering zero-shot harnesses, controlled studies, self-improvement, real-time manipulation and post-training. Each reading covers takeaways, background, method, results, and limitations. uni-robot-agent and GPT-6-Astra-JRT, already covered in [Embodied Agent Paper Readings](/en/Embodied-Agent-Papers/), are not repeated.
+This chapter reads 24 representative papers in detail, covering zero-shot harnesses, controlled studies, self-improvement, real-time manipulation and post-training. Each reading covers takeaways, background, method, results, and limitations. uni-robot-agent and GPT-6-Astra-JRT, already covered in [Embodied Agent Paper Readings](/en/Embodied-Agent-Papers/), are not repeated.
 
 | No. | Paper | Category | One-line summary |
 | :--- | :--- | :--- | :--- |
@@ -663,6 +663,7 @@ This chapter reads 23 representative papers in detail, covering zero-shot harnes
 | 11.21 | [Uni-MapX](#read-uni-mapx) | Shared spatial state | Let the planner and controller query the same metric cloud |
 | 11.22 | [Glancer](#read-glancer) | Online monitoring | Use one small model for completion and anomaly checks |
 | 11.23 | [Datum](#read-datum) | SFT on scripted demos | Simulator scripts write both reasoning and actions; a 4B model matches PEAR-27B with SFT alone |
+| 11.24 | [When Should Robot-Use Agents Forget?](#read-rua-forget) | Grasp monitoring and dialogue memory | How can a robot stop and recover when a carton slips? |
 
 ## 11.1 OpenRUA (2026) {#read-openrua}
 
@@ -1921,6 +1922,75 @@ Also keep in mind:
 - **Some memorization remains.** When gripper commands take effect only beyond ±5, the SFT model scores 0/100 and the RL model 1/100, against 90/100 for PEAR. Adding a seven-step example to the prompt lifts the SFT model to 91/100.
 - **Each model was trained once, and RoboDojo was not tested.** The code repository also notes that the full GPU pipeline has not been rerun with the released code.
 
+## 11.24 When Should Robot-Use Agents Forget? (2026) {#read-rua-forget}
+
+📄 **Paper**: [arXiv:2612.41181v1](https://arxiv.org/abs/2612.41181v1) · [Code](https://github.com/yikise/RUA-Forget) · Yi Zhang, Linseng Zhang, Xiqiao Xiong, Xiang Fan, Hongwei Du
+
+### Takeaways {#rua-forget-takeaways}
+
+A milk carton slides back onto the table just after the robot confirms its grasp. The cameras show the change, yet the arm carries an empty gripper toward the basket. The same record that helps the robot finish a placement can keep it from trying another grasp. **When should the controller interrupt a move and look again?**
+
+### Background {#rua-forget-background}
+
+A confirmed grasp tells the agent to carry and place the object next. If the tool reports no slip, that record conflicts with the new images. Clearing history at every turn has a cost too. The robot may start another grasp by opening its fingers and dropping the carton it still holds.
+
+<div align="center">
+  <img src="/images/agent/RUA-Forget-grasp.webp" alt="Figure 1. Clearing history makes the robot release a carton it still holds, but helps it pick the carton up again after a slip." width="100%" loading="lazy" decoding="async" />
+<figcaption>Figure 1. Clearing history makes the robot release a carton it still holds, but helps it pick the carton up again after a slip.</figcaption>
+</div>
+
+### Method {#rua-forget-method}
+
+**Separate the value of forgetting from the ability to detect a slip.** The authors save execution states after grasp confirmation in LIBERO and construct both slipped and intact conditions. Within each condition, two runs start from the same state. One retains dialogue and one clears intermediate interactions. Both receive refreshed external and wrist views with the same system prompt, task, execution environment and remaining step budget. This isolates the effect of history at a fixed physical state.
+
+**Why not ask the agent whether it still holds the object?** Table 6 tests binary judgments on identical pairs of views. Fast-RUA 4B-RL detects 0% of slips with the original dialogue and 94.3% with neutral history of the same length. Removing history entirely raises detection to 95.7%, but also labels 62.9% of intact grasps as empty. Detection alone gives a misleading picture of reliability.
+
+<div align="center">
+  <img src="/images/agent/RUA-Forget-monitor.webp" alt="Figure 3. Cache a reference at grasp confirmation and monitor during motion. On a slip, halt, refresh both views, clear dialogue and replan." width="100%" loading="lazy" decoding="async" />
+<figcaption>Figure 3. Cache a reference at grasp confirmation and monitor during motion. On a slip, halt, refresh both views, clear dialogue and replan.</figcaption>
+</div>
+
+**Let a separate visual monitor interrupt motion.** At grasp confirmation, Anchor Preemption caches an empty-gripper score from a frozen visual encoder and a trained linear head. During motion it scores the views again every 12 control steps. The visual trigger in Figure 3 requires two conditions.
+
+1. **Has the score risen enough?** Compare it with the score when this grasp was confirmed. Fingers holding a thin object may already look empty. A reference specific to that grasp helps avoid false alarms.
+2. **Does the gripper look empty now?** If the reference was unusually low, even a large increase can leave the score low. The current score must also exceed a floor.
+
+On a trigger, the controller halts the move, refreshes both views, clears dialogue and asks the original policy to replan. The default version has telemetry fallbacks. The pure-visual version uses only the visual rule. Neither retrains the action policy. The controller selects **when to clear history**. It does not choose individual sentences to delete.
+
+### Results {#rua-forget-results}
+
+**An average gain of 1.15 percentage points hides opposite effects.** Table 1B induces slips through simulated physics during motion. The Fast-RUA 4B-RL comparison uses 131 matched prefixes. The change in task success is clear minus retain.
+
+| Grasp state | Retain dialogue | Clear dialogue | Change (percentage points) |
+|---|---:|---:|---:|
+| Slipped | 18.3% | 62.6% | +44.3 |
+| Intact | 86.3% | 44.3% | −42.0 |
+
+With equal weights, the average change is just (44.3 − 42.0) ÷ 2 = 1.15 percentage points. If slips are rare, frequent resets can disrupt many more successful grasps. The effect also depends on the policy. In the same table, clearing improves intact success by 2.4 points for CAPTAIN-4B.
+
+**Late detection eats into recovery time.** Table 8 uses a separate set of 140 standard drops. Immediate clearing yields 62.1% success. Waiting 30 control steps reduces it to 39.3%. Restoring those 30 steps brings success back to 60.7%, accounting for most of the loss in this experiment.
+
+<div align="center">
+  <img src="/images/agent/RUA-Forget-recovery.webp" alt="Figure 7. After a slip at step 88, the blue run interrupts motion at step 100 and places the can at step 259. The orange run lifts it only at step 260 and times out." width="100%" loading="lazy" decoding="async" />
+<figcaption>Figure 7. After a slip at step 88, the blue run interrupts motion at step 100 and places the can at step 259. The orange run lifts it only at step 260 and times out.</figcaption>
+</div>
+
+**Letting the controller choose when to clear.** Table 10 measures recovery on 131 trajectories where a slip actually occurred across matched controllers. A separate set of 300 control runs measures how often dialogue was cleared. The columns have different denominators.
+
+| Controller | Task success after a slip | Controls with a reset |
+|---|---:|---:|
+| Monitor only | 9.2% | 0.0% |
+| Check only at policy turn boundaries | 26.7% | 6.7% |
+| Single-frame checks during motion | 61.8% | 19.3% |
+| Default Anchor Preemption | 64.9% | 8.0% |
+| Pure-Visual Anchor Preemption | 66.4% | 3.7% |
+
+Single-frame checks recover many slips but interrupt control runs more often. Measure both how often the robot picks up a dropped object and how often the controller interrupts an intact grasp.
+
+### Limitations {#rua-forget-limitations}
+
+The main experiments start from confirmed grasps in simulation. Occlusion, camera latency and natural slip rates could change how the trigger behaves on hardware. Whether the same rule works for other kinds of stale task information remains open.
+
 # 12. Conclusion {#conclusion}
 
 The core claim of RUAs is that most capabilities robot control needs (understanding instructions, spatial reasoning, writing code, recovering from failure) already exist in general large models, and what is missing is the right interface. In hindsight, this claim was validated once already in computer use: from World of Bits to OSWorld, and then Claude computer use, OpenAI CUA, and UI-TARS, "reading screenshots and clicking buttons" went from research toy to a routine capability of frontier models. The RUA work of late 2026 largely confirms the first half of the claim, and also shows the second half is far more complicated than it looks: the same model can differ by tens of points across harnesses, compliant and non-compliant entries on the same leaderboard differ by more than forty points, and the physical world's irreversibility, poor verifiability, and real-time demands have no "undo" key.
@@ -2014,3 +2084,4 @@ Four lines are worth watching next: whether harness design converges from empiri
 78. RUABench Team. "RUABench: A Real-Time Dynamic Manipulation Benchmark for Robot-Use Agents." arXiv:2612.25287v1, 2026. [Link](https://arxiv.org/abs/2612.25287v1)
 79. Hu, W., et al. "RoboRSIBench: Benchmarking Recursive Self-Improvement in Embodied Agents." arXiv:2612.25122v1, 2026. [Link](https://arxiv.org/abs/2612.25122v1)
 80. Zhang, C., et al. "Datum: A Simple yet Surprisingly Strong Baseline for Native Robot-Use Agents." arXiv:2612.35146v1, 2026. [Link](https://arxiv.org/abs/2612.35146v1) · [Code](https://github.com/bennidict23/Datum-4B)
+81. Zhang, Y., et al. "When Should Robot-Use Agents Forget?" arXiv:2612.41181v1, 2026. [Link](https://arxiv.org/abs/2612.41181v1) · [Code](https://github.com/yikise/RUA-Forget)

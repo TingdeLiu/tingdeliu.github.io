@@ -10,6 +10,11 @@
 #
 # 新条目加在最上面；同一篇文章只显示最新的一条，旧条目可以保留。
 
+- slug: RUA-Survey
+  date: "2026-12-26"
+  zh: 新增机器人何时该遗忘的精读。牛奶盒已经滑落，机器人为什么还把空夹爪送向篮子？
+  en: "When should a robot forget? A new reading explains why a robot carries an empty gripper to the basket after the carton slips"
+
 - slug: VLN-Papers
   date: "2026-12-26"
   zh: 新增 Canvas-VLN 和 NaviWAM 精读，拆解历史关键帧选择和无航点视频训练各自带来的导航收益
