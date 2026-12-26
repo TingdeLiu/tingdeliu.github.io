@@ -1,0 +1,42 @@
+{
+  "id": "openfly",
+  "title": {
+    "zh": "OpenFly · Test Unseen",
+    "en": "OpenFly · Test Unseen"
+  },
+  "task": {
+    "zh": "空中导航",
+    "en": "Aerial navigation"
+  },
+  "columns": [
+    "model",
+    "paradigm",
+    "SR",
+    "SPL",
+    "OSR",
+    "NE"
+  ],
+  "metrics": [
+    "SR",
+    "SPL",
+    "OSR",
+    "NE"
+  ],
+  "intro": {
+    "zh": "比较不同方法在未见飞行场景中的泛化表现。OSR 衡量途中是否曾进入成功范围，SR 要求在范围内停止。",
+    "en": "This split measures generalization to unseen flight scenes. OSR credits entering the success region at any point, while SR requires stopping there."
+  },
+  "notes": {
+    "zh": "[来源：论文表 2](https://arxiv.org/pdf/2502.18041)。取 OpenFly 论文在本数据集上重新训练的结果，NE 以米计，其余为百分比。AerialVLN 在这里是方法名。",
+    "en": "[Source, Table 2](https://arxiv.org/pdf/2502.18041). The OpenFly authors retrained the models on their dataset. NE is in meters and other scores are percentages. AerialVLN here names a method."
+  },
+  "rows": [
+    {"model": "OpenFly-Agent", "link": "https://arxiv.org/pdf/2502.18041", "paradigm": "训练", "SR": "22.6", "SPL": "19.1", "OSR": "56.2", "NE": "154"},
+    {"model": "NaVILA", "link": "https://arxiv.org/pdf/2502.18041", "paradigm": "训练", "SR": "14.7", "SPL": "9.6", "OSR": "42.1", "NE": "202"},
+    {"model": "NaVid", "link": "https://arxiv.org/pdf/2502.18041", "paradigm": "训练", "SR": "10.8", "SPL": "5.0", "OSR": "27.2", "NE": "210"},
+    {"model": "See-Point-Fly", "link": "https://arxiv.org/pdf/2502.18041", "paradigm": "训练", "SR": "8.2", "SPL": "6.3", "OSR": "12.7", "NE": "191"},
+    {"model": "AerialVLN", "link": "https://arxiv.org/pdf/2502.18041", "paradigm": "训练", "SR": "7.3", "SPL": "4.4", "OSR": "28.1", "NE": "214"},
+    {"model": "CMA", "link": "https://arxiv.org/pdf/2502.18041", "paradigm": "训练", "SR": "4.6", "SPL": "2.1", "OSR": "24.4", "NE": "217"},
+    {"model": "Seq2Seq", "link": "https://arxiv.org/pdf/2502.18041", "paradigm": "训练", "SR": "2.1", "SPL": "1.1", "OSR": "20.6", "NE": "229"}
+  ]
+}

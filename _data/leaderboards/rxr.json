@@ -1,0 +1,40 @@
+{
+  "id": "rxr",
+  "title": {
+    "zh": "RxR · Test",
+    "en": "RxR · Test"
+  },
+  "task": {
+    "zh": "多语言路线跟随",
+    "en": "Multilingual routes"
+  },
+  "columns": [
+    "model",
+    "paradigm",
+    "SR",
+    "SPL",
+    "nDTW",
+    "SDTW"
+  ],
+  "metrics": [
+    "SR",
+    "SPL",
+    "nDTW",
+    "SDTW"
+  ],
+  "intro": {
+    "zh": "RxR 测试集覆盖英语、印地语和泰卢固语。这里评测离散图上的路线选择，连续动作结果见 [② RxR-CE](/VLN-Leaderboard/#rxr-ce)。",
+    "en": "RxR covers English, Hindi and Telugu. This table evaluates route choices on a discrete graph. See [② RxR-CE](/en/VLN-Leaderboard/#rxr-ce) for continuous actions."
+  },
+  "notes": {
+    "zh": "[来源：论文表 12](https://arxiv.org/pdf/2110.13309)。采用测试集汇总成绩，均为百分制。可对照 SR 与 nDTW，区分到达终点与沿指定路线行走。",
+    "en": "[Source, Table 12](https://arxiv.org/pdf/2110.13309). These are aggregate test scores on a 0–100 scale. Compare SR with nDTW to distinguish reaching the goal from following the specified route."
+  },
+  "rows": [
+    {"model": "Multilingual HAMT", "link": "https://arxiv.org/pdf/2110.13309", "paradigm": "训练", "SR": "53.12", "SPL": "46.62", "nDTW": "59.94", "SDTW": "45.19"},
+    {"model": "CLEAR-CLIP", "link": "https://arxiv.org/pdf/2110.13309", "paradigm": "训练", "SR": "40.29", "SPL": "36.57", "nDTW": "53.69", "SDTW": "34.86"},
+    {"model": "CLIP-ViL", "link": "https://arxiv.org/pdf/2110.13309", "paradigm": "训练", "SR": "38.34", "SPL": "35.17", "nDTW": "51.10", "SDTW": "32.42"},
+    {"model": "Monolingual Baseline", "link": "https://arxiv.org/pdf/2110.13309", "paradigm": "训练", "SR": "25.40", "SPL": "22.59", "nDTW": "41.05", "SDTW": "20.59"},
+    {"model": "Multilingual Baseline", "link": "https://arxiv.org/pdf/2110.13309", "paradigm": "训练", "SR": "20.98", "SPL": "18.55", "nDTW": "41.05", "SDTW": "20.59"}
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "r4r",
+  "title": {
+    "zh": "R4R · Val Unseen",
+    "en": "R4R · Val Unseen"
+  },
+  "task": {
+    "zh": "长路线跟随",
+    "en": "Long routes"
+  },
+  "columns": [
+    "model",
+    "paradigm",
+    "SR",
+    "CLS",
+    "nDTW",
+    "SDTW",
+    "NE"
+  ],
+  "metrics": [
+    "SR",
+    "CLS",
+    "nDTW",
+    "SDTW",
+    "NE"
+  ],
+  "intro": {
+    "zh": "在未见环境的离散导航图上跟随长指令。SR 只看是否到达，CLS 考察路线覆盖和长度，nDTW 衡量轨迹顺序与参考路径的吻合度，SDTW 只给成功轨迹计分。",
+    "en": "Follow long instructions on discrete graphs in unseen environments. SR measures arrival, CLS rewards route coverage and length fidelity, nDTW measures ordered path alignment, and SDTW scores only successful runs."
+  },
+  "notes": {
+    "zh": "[来源：论文表 6](https://arxiv.org/pdf/2110.13309)。NE 以米计，其余指标按百分制列出。RecBERT 为 HAMT 作者复现。RelGraph 的 SR 低于 RecBERT，但 SDTW 更高。",
+    "en": "[Source, Table 6](https://arxiv.org/pdf/2110.13309). NE is in meters. Other metrics use a 0–100 scale. The HAMT authors reran RecBERT. RelGraph trails RecBERT on SR but leads it on SDTW."
+  },
+  "rows": [
+    {"model": "HAMT", "link": "https://arxiv.org/pdf/2110.13309", "paradigm": "训练", "SR": "44.6", "CLS": "57.7", "nDTW": "50.3", "SDTW": "31.8", "NE": "6.09"},
+    {"model": "RecBERT", "link": "https://arxiv.org/pdf/2110.13309", "paradigm": "训练", "SR": "43.6", "CLS": "51.4", "nDTW": "45.1", "SDTW": "29.9", "NE": "6.67"},
+    {"model": "RelGraph", "link": "https://arxiv.org/pdf/2110.13309", "paradigm": "训练", "SR": "36", "CLS": "41", "nDTW": "47", "SDTW": "34", "NE": "7.43"},
+    {"model": "EGP", "link": "https://arxiv.org/pdf/2110.13309", "paradigm": "训练", "SR": "30.2", "CLS": "44.4", "nDTW": "37.4", "SDTW": "17.5", "NE": "8.0"},
+    {"model": "RCM", "link": "https://arxiv.org/pdf/2110.13309", "paradigm": "训练", "SR": "29", "CLS": "35", "nDTW": "30", "SDTW": "13", "NE": "–"},
+    {"model": "PTA", "link": "https://arxiv.org/pdf/2110.13309", "paradigm": "训练", "SR": "24", "CLS": "37", "nDTW": "32", "SDTW": "10", "NE": "8.25"},
+    {"model": "SF", "link": "https://arxiv.org/pdf/2110.13309", "paradigm": "训练", "SR": "24", "CLS": "30", "nDTW": "–", "SDTW": "–", "NE": "8.47"}
+  ]
+}

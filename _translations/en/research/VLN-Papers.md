@@ -33,7 +33,7 @@ excerpt: "56 detailed readings on instruction-following VLN, with benchmark lead
 
 > 📊 **Only here for the numbers?** All leaderboards from this collection and the [goal-navigation collection](/en/VLN-Papers-Extended/#goal-nav-leaderboard) are collected on the [Embodied Navigation Leaderboard](/en/VLN-Leaderboard/), with an overview of every table and a cross-benchmark view of the same models. The tables below are generated from the same data, so the two pages always match.
 
-> ⚠️ **Do not compare scores across different benchmarks.** This page groups instruction-following results by benchmark: ① R2R-CE and ② RxR-CE use continuous environments with step-by-step first-person control; ③ R2R / REVERIE / SOON use panoramic decisions on discrete navigation graphs; ⑨ LHPR-VLN evaluates long-horizon multi-stage instruction following in continuous environments; ⑩ VLN-PE runs R2R instructions in a physics simulation with a locomotion controller; ⑫ OpenUAV is aerial instruction navigation for UAVs. Task definitions and sensor configurations differ, so SR is not comparable across these tables. ObjectNav, HM3D-OVON, image-goal, and point-goal results are in the goal-navigation collection's [leaderboards](/en/VLN-Papers-Extended/#goal-nav-leaderboard).
+> ⚠️ **Do not compare scores across different benchmarks.** This page groups instruction-following results by benchmark: ① R2R-CE and ② RxR-CE use continuous environments with step-by-step first-person control; ③ R2R / REVERIE / SOON use panoramic decisions on discrete navigation graphs; ⑨ LHPR-VLN evaluates long-horizon multi-stage instruction following in continuous environments; ⑩ VLN-PE runs R2R instructions in a physics simulation with a locomotion controller; ⑫ OpenUAV, ⑱ AerialVLN and ⑲ OpenFly evaluate flight. ⑭ R4R and ⑮ RxR use discrete graphs. ⑯ CVDN uses dialog history. Task definitions and sensor configurations differ, so SR is not comparable across these tables. ObjectNav, HM3D-OVON, image-goal, and point-goal results are in the goal-navigation collection's [leaderboards](/en/VLN-Papers-Extended/#goal-nav-leaderboard).
 >
 > **Reading the tables:** **Trained** means trained or fine-tuned on navigation data, including navigation foundation models evaluated through cross-task zero-shot transfer. **Training-free** means no navigation model is trained: the system combines existing large models, detection or segmentation models, and rules or planners. Calling a pretrained low-level point-goal controller does not change this classification. The **Closed API** badge marks methods that call a closed model such as GPT, Gemini or Claude through an API at inference time. This is separate from the paradigm: a trained model can still call one at inference time, as NavGPT-3's planner does, while using a large model only to build training data or for offline preprocessing does not count. In the chart view, bar colors show whether a method calls a closed API. Gray rows use nonstandard protocols, such as validation subsets, and are excluded from best-value bolding. Bold values are the best among non-gray rows within the same benchmark. The filters select paradigm, inference, input configuration, and open-source availability, and can hide gray rows.
 
@@ -348,6 +348,107 @@ A UAV flies to a target object described in language in UE4 / AirSim urban and n
 Note: each row uses the numbers reported in its own paper; CMA is the baseline that the TravelUAV paper modified to output trajectories. Humans score SR 94.51 / SPL 77.84 / NE 14.15 on the Test Seen Full subset, an upper reference. Table 2 of the TravelUAV paper gives SPL 14.30, while its Table 4 and appendix give 39.66; this table follows Table 2. Test Unseen (UO + UM) pools the 1,587 trajectories of both unseen splits. LongFly introduced it and pooled the TravelUAV, NavFoM and CMA numbers from their original results; ProtoVis-Nav reports on the same basis. [AerialVLA](https://arxiv.org/abs/2603.14363) (listed as AeroVLA in FreqNav's comparison table) does not use the L1 assistant's ground-truth hints; it only receives coarse directional prompts derived from the onboard IMU (such as “straight ahead” or “to your right”) and stacks the front and downward views into one image. Its protocol differs from the other rows, so it is shown in gray; the stricter setting does not make it a weaker result. [No Training, Better Flights](https://arxiv.org/abs/2607.19288) applies test-time scaling to TravelUAV (Test Seen SR 24.96) but compares against the authors' own TravelUAV replication (SR 22.94, above the original 16.10), so it is not merged here. Camera setups differ: TravelUAV and the other baselines use several cameras including a downward view, NavFoM uses four views without the downward camera, and LongFly uses five (front, back, left, right, down).
 
 <!-- /leaderboard:openuav -->
+
+## ⑭ R4R · Val Unseen
+{: id="r4r"}
+
+<!-- leaderboard:r4r generated from _data/leaderboards/r4r.json by scripts/leaderboards.py; do not edit -->
+
+Follow long instructions on discrete graphs in unseen environments. SR measures arrival, CLS rewards route coverage and length fidelity, nDTW measures ordered path alignment, and SDTW scores only successful runs.
+
+| Model | Paradigm | SR ↑ | CLS ↑ | nDTW ↑ | SDTW ↑ | NE ↓ |
+|:-----|:----:|:----:|:----:|:----:|:----:|:----:|
+| [HAMT](https://arxiv.org/pdf/2110.13309) | Trained | **44.6** | **57.7** | **50.3** | 31.8 | **6.09** |
+| [RecBERT](https://arxiv.org/pdf/2110.13309) | Trained | 43.6 | 51.4 | 45.1 | 29.9 | 6.67 |
+| [RelGraph](https://arxiv.org/pdf/2110.13309) | Trained | 36 | 41 | 47 | **34** | 7.43 |
+| [EGP](https://arxiv.org/pdf/2110.13309) | Trained | 30.2 | 44.4 | 37.4 | 17.5 | 8.0 |
+| [RCM](https://arxiv.org/pdf/2110.13309) | Trained | 29 | 35 | 30 | 13 | – |
+| [PTA](https://arxiv.org/pdf/2110.13309) | Trained | 24 | 37 | 32 | 10 | 8.25 |
+| [SF](https://arxiv.org/pdf/2110.13309) | Trained | 24 | 30 | – | – | 8.47 |
+
+[Source, Table 6](https://arxiv.org/pdf/2110.13309). NE is in meters. Other metrics use a 0–100 scale. The HAMT authors reran RecBERT. RelGraph trails RecBERT on SR but leads it on SDTW.
+
+<!-- /leaderboard:r4r -->
+
+## ⑮ RxR · Test
+{: id="rxr"}
+
+<!-- leaderboard:rxr generated from _data/leaderboards/rxr.json by scripts/leaderboards.py; do not edit -->
+
+RxR covers English, Hindi and Telugu. This table evaluates route choices on a discrete graph. See [② RxR-CE](/en/VLN-Leaderboard/#rxr-ce) for continuous actions.
+
+| Model | Paradigm | SR ↑ | SPL ↑ | nDTW ↑ | SDTW ↑ |
+|:-----|:----:|:----:|:----:|:----:|:----:|
+| [Multilingual HAMT](https://arxiv.org/pdf/2110.13309) | Trained | **53.12** | **46.62** | **59.94** | **45.19** |
+| [CLEAR-CLIP](https://arxiv.org/pdf/2110.13309) | Trained | 40.29 | 36.57 | 53.69 | 34.86 |
+| [CLIP-ViL](https://arxiv.org/pdf/2110.13309) | Trained | 38.34 | 35.17 | 51.10 | 32.42 |
+| [Monolingual Baseline](https://arxiv.org/pdf/2110.13309) | Trained | 25.40 | 22.59 | 41.05 | 20.59 |
+| [Multilingual Baseline](https://arxiv.org/pdf/2110.13309) | Trained | 20.98 | 18.55 | 41.05 | 20.59 |
+
+[Source, Table 12](https://arxiv.org/pdf/2110.13309). These are aggregate test scores on a 0–100 scale. Compare SR with nDTW to distinguish reaching the goal from following the specified route.
+
+<!-- /leaderboard:rxr -->
+
+## ⑯ CVDN · Test Unseen
+{: id="cvdn"}
+
+<!-- leaderboard:cvdn generated from _data/leaderboards/cvdn.json by scripts/leaderboards.py; do not edit -->
+
+The agent follows dialog history to find the goal. Goal Progress (GP) is the initial distance to the goal minus the remaining distance at the end, in meters. Higher is better.
+
+| Model | Paradigm | GP ↑ |
+|:-----|:----:|:----:|
+| [HAMT](https://arxiv.org/pdf/2110.13309) | Trained | **5.58** |
+| [MT-RCM+EnvAg](https://arxiv.org/pdf/2110.13309) | Trained | 3.91 |
+| [VISITRON](https://arxiv.org/pdf/2110.13309) | Trained | 3.11 |
+| [PREVALENT](https://arxiv.org/pdf/2110.13309) | Trained | 2.44 |
+
+[Source, Table 8](https://arxiv.org/pdf/2110.13309). Only the unseen test split is shown. Mean progress cannot be converted to a success rate.
+
+<!-- /leaderboard:cvdn -->
+
+## ⑱ AerialVLN / AerialVLN-S · Test Unseen
+{: id="aerialvln"}
+
+<!-- leaderboard:aerialvln generated from _data/leaderboards/aerialvln.json by scripts/leaderboards.py; do not edit -->
+
+A drone follows flight instructions. The standard benchmark has 25 scenes. AerialVLN-S has 17 smaller scenes and shorter routes on average. Each group is ranked separately.
+
+| Model | Benchmark | Paradigm | SR ↑ | OSR ↑ | SDTW ↑ | NE ↓ |
+|:-----|:----:|:----:|:----:|:----:|:----:|:----:|
+| [CMA](https://arxiv.org/pdf/2308.06735) | AerialVLN | Trained | **1.6** | 4.1 | **0.5** | **358.6** |
+| [Seq2Seq](https://arxiv.org/pdf/2308.06735) | AerialVLN | Trained | 1.0 | **4.9** | 0.3 | 558.8 |
+| [LAG](https://arxiv.org/pdf/2308.06735) | AerialVLN-S | Trained | **4.5** | 11.6 | 1.3 | 128.3 |
+| [CMA-DA](https://arxiv.org/pdf/2308.06735) | AerialVLN-S | Trained | 4.3 | **14.8** | 1.2 | **125.4** |
+| [CMA](https://arxiv.org/pdf/2308.06735) | AerialVLN-S | Trained | 3.9 | 13.1 | **1.4** | 178.5 |
+| [Seq2Seq-DA](https://arxiv.org/pdf/2308.06735) | AerialVLN-S | Trained | 3.5 | 9.5 | 0.6 | 140.2 |
+| [Seq2Seq](https://arxiv.org/pdf/2308.06735) | AerialVLN-S | Trained | 2.2 | 9.4 | 0.7 | 214.6 |
+| [LingUNet](https://arxiv.org/pdf/2308.06735) | AerialVLN-S | Trained | 0.1 | 3.1 | 0.1 | 399.8 |
+
+[Source, Table 4](https://arxiv.org/pdf/2308.06735). Both groups use Test Unseen. NE is in meters and SR, OSR and SDTW are percentages. The paper reports LAG only on the small-scene variant.
+
+<!-- /leaderboard:aerialvln -->
+
+## ⑲ OpenFly · Test Unseen
+{: id="openfly"}
+
+<!-- leaderboard:openfly generated from _data/leaderboards/openfly.json by scripts/leaderboards.py; do not edit -->
+
+This split measures generalization to unseen flight scenes. OSR credits entering the success region at any point, while SR requires stopping there.
+
+| Model | Paradigm | SR ↑ | SPL ↑ | OSR ↑ | NE ↓ |
+|:-----|:----:|:----:|:----:|:----:|:----:|
+| [OpenFly-Agent](https://arxiv.org/pdf/2502.18041) | Trained | **22.6** | **19.1** | **56.2** | **154** |
+| [NaVILA](https://arxiv.org/pdf/2502.18041) | Trained | 14.7 | 9.6 | 42.1 | 202 |
+| [NaVid](https://arxiv.org/pdf/2502.18041) | Trained | 10.8 | 5.0 | 27.2 | 210 |
+| [See-Point-Fly](https://arxiv.org/pdf/2502.18041) | Trained | 8.2 | 6.3 | 12.7 | 191 |
+| [AerialVLN](https://arxiv.org/pdf/2502.18041) | Trained | 7.3 | 4.4 | 28.1 | 214 |
+| [CMA](https://arxiv.org/pdf/2502.18041) | Trained | 4.6 | 2.1 | 24.4 | 217 |
+| [Seq2Seq](https://arxiv.org/pdf/2502.18041) | Trained | 2.1 | 1.1 | 20.6 | 229 |
+
+[Source, Table 2](https://arxiv.org/pdf/2502.18041). The OpenFly authors retrained the models on their dataset. NE is in meters and other scores are percentages. AerialVLN here names a method.
+
+<!-- /leaderboard:openfly -->
 
 > **Note**: The following papers are excluded from the rankings in this article and its extended companion because they are evaluated on real-world or self-built benchmarks or on non-standard benchmarks (such as Open-Nav, SparseVideoNav, CausalNav, and VL-Nav), because they address non-navigation metrics such as motion control, manipulation, or generation (Skill-Nav, RoboClaw, ABot-Claw, etc.), or because they are foundational work. See the respective sections for details.
 

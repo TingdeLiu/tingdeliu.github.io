@@ -40,10 +40,11 @@ PAGES = {
 PAPER_PAGES = ('main', 'objectnav', 'agentic')
 LEADERBOARD_URL = PAGES['leaderboard'][2]
 
-# 表格顺序即编号顺序：①–③ 指令跟随、④–⑧ 目标导航、⑨ 长程多阶段、⑩ 物理真实仿真、⑪ 具身视觉追踪、⑫ 空中导航、⑬ 社交导航
+# 表格顺序即编号顺序：①–③ 指令跟随、④–⑧ 目标导航、⑨ 长程多阶段、⑩ 物理真实仿真、⑪ 具身视觉追踪、⑫ 空中导航、⑬ 社交导航、⑭–⑮ 离散路线、⑯–⑰ 对话与需求、⑱–⑲ 空中导航、⑳ 多模态终身导航
 ORDER = ['r2r-ce', 'rxr-ce', 'r2r-reverie', 'objectnav', 'hm3d-ovon',
-         'image-goal', 'point-goal', 'multimodal-goal', 'lhpr-vln', 'vln-pe', 'evt-bench', 'openuav', 'social-nav']
-CIRCLED = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮'
+         'image-goal', 'point-goal', 'multimodal-goal', 'lhpr-vln', 'vln-pe', 'evt-bench', 'openuav', 'social-nav',
+         'r4r', 'rxr', 'cvdn', 'ddn', 'aerialvln', 'openfly', 'goat-bench']
+CIRCLED = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳'
 
 COLUMN_LABELS = {
     'model': ('模型', 'Model'), 'year': ('年份', 'Year'), 'benchmark': ('基准', 'Benchmark'),
@@ -55,7 +56,9 @@ COLUMN_LABELS = {
 METRICS = {'SR': 'max', 'SPL': 'max', 'NE': 'min', 'OSR': 'max',
            'ISR': 'max', 'CSR': 'max', 'CGT': 'max',
            'TR': 'max', 'CR': 'min', 'FR': 'min', 'StR': 'min',
-           'PSC': 'max', 'H-Coll': 'min'}
+           'PSC': 'max', 'H-Coll': 'min',
+           'CLS': 'max', 'nDTW': 'max', 'SDTW': 'max', 'GP': 'max',
+           'NSR': 'max', 'NSPL': 'max', 'SSR': 'max'}
 MISSING = '–'
 
 API_BADGE = {
@@ -291,20 +294,21 @@ def render_board(board, lang, host, anchors):
 
 
 def best_row(board):
-    """非灰显行里 SR 最高的一行（并列取先出现的）；分组表只看第一组。"""
+    """非灰显行里 主指标最高的一行（并列取先出现的）；分组表只看第一组。"""
     group_key = board.get('group')
-    rows = [r for r in board['rows'] if not r.get('flag') and num(r.get('SR', MISSING)) is not None]
+    metric = board.get('primary', 'SR')
+    rows = [r for r in board['rows'] if not r.get('flag') and num(r.get(metric, MISSING)) is not None]
     if group_key and rows:
         first = rows[0].get(group_key)
         rows = [r for r in rows if r.get(group_key) == first]
-    return max(rows, key=lambda r: num(r['SR']), default=None)
+    return max(rows, key=lambda r: num(r[metric]), default=None)
 
 
 def render_summary(boards, lang, anchors):
     """汇总页顶部的「各榜速览」。"""
     zh = lang == 'zh'
-    out = ['| 榜单 | 任务 | 收录 | 当前最高 SR（非灰色行） | SR |' if zh else
-           '| Leaderboard | Task | Entries | Highest SR (non-gray rows) | SR |',
+    out = ['| 榜单 | 任务 | 收录 | 领先方法（非灰色行） | 最佳成绩 |' if zh else
+           '| Leaderboard | Task | Entries | Leading method (non-gray rows) | Best score |',
            '|:-----|:-----|:----:|:-----|:----:|']
     for bid in ORDER:
         b = boards[bid]
@@ -313,10 +317,9 @@ def render_summary(boards, lang, anchors):
         if top is not None and b.get('group'):
             scope = f' · {text_field(top, b["group"], lang)}'
         name = model_cell({**top, 'api': False, 'flag': '', 'suffix': ''}, lang, 'leaderboard', anchors) if top else MISSING
-        sr = top['SR'] if top else MISSING
-        if b['id'] == 'lhpr-vln':
-            sr = f'{sr}'
-        out.append(f'| [{board_title(b, lang)}](#{bid}) | {b["task"][lang]} | {len(b["rows"])} | {name}{scope} | {sr} |')
+        metric = b.get('primary', 'SR')
+        score = f'{metric} {top[metric]}' if top else MISSING
+        out.append(f'| [{board_title(b, lang)}](#{bid}) | {b["task"][lang]} | {len(b["rows"])} | {name}{scope} | {score} |')
     return '\n'.join(out)
 
 
@@ -426,8 +429,8 @@ def regenerate_all(check=False):
 # ---------------------------------------------------------------- insertion (供 vln-paper-insert 调用)
 
 def insert_row(board, row):
-    """按现有约定放进表里：有分组列的表插到同组内按 SR 降序的位置（新组放表尾），
-    否则整表按 SR 降序；SR 缺失时放到组尾。返回 (下标, 提示)。"""
+    """按现有约定放进表里：有分组列的表插到同组内按主指标降序的位置（新组放表尾），
+    否则整表按主指标降序；主指标缺失时放到组尾。返回 (下标, 提示)。"""
     rows = board['rows']
     group_key = board.get('group')
     note = ''
@@ -439,11 +442,12 @@ def insert_row(board, row):
         if not candidates:
             note = f'新增分组「{row[group_key]}」放在表尾，确认它不是已有分组的另一种写法'
     at = (candidates[-1] + 1) if candidates else len(rows)
-    new_sr = num(row.get('SR', MISSING))
-    if new_sr is not None:
+    metric = board.get('primary', 'SR')
+    new_score = num(row.get(metric, MISSING))
+    if new_score is not None:
         for i in candidates:
-            sr = num(rows[i].get('SR', MISSING))
-            if sr is None or sr < new_sr:
+            score = num(rows[i].get(metric, MISSING))
+            if score is None or score < new_score:
                 at = i
                 break
     rows.insert(at, row)

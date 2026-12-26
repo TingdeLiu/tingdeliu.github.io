@@ -13,6 +13,16 @@ def board(rows, group=None, metrics=('SR', 'SPL')):
 
 
 class LeaderboardTests(unittest.TestCase):
+    def test_primary_metric_controls_ranking_without_sr(self):
+        for metric in ('GP', 'NSR'):
+            b = board([{'model': 'A', metric: '8', 'flag': 'subset'},
+                       {'model': 'B', metric: '3'}], metrics=(metric,))
+            b['primary'] = metric
+            at, _ = L.insert_row(b, {'model': 'C', metric: '5.5'})
+            self.assertEqual(at, 1)
+            self.assertEqual(L.best_row(b)['model'], 'C')
+            self.assertEqual(L.bold_cells(b), {(1, metric)})
+
     def test_comparison_sections_keep_their_own_links(self):
         anchors = L.paper_anchors()
         for slug in ('sedualvln', 'slow4fast-vln', 'vln-cache'):

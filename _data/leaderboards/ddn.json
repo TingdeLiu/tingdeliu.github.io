@@ -1,0 +1,37 @@
+{
+  "id": "ddn",
+  "title": {
+    "zh": "DDN · Unseen Scene / Unseen Ins.",
+    "en": "DDN · Unseen Scene / Unseen Ins."
+  },
+  "task": {
+    "zh": "需求导向导航",
+    "en": "Demand-driven navigation"
+  },
+  "columns": [
+    "model",
+    "paradigm",
+    "NSR",
+    "NSPL",
+    "SSR"
+  ],
+  "metrics": [
+    "NSR",
+    "NSPL",
+    "SSR"
+  ],
+  "intro": {
+    "zh": "智能体要从需求推断合适的物体，再走近并选中它。NSR 为导航成功率，NSPL 按路径长度加权，SSR 为选物成功率。",
+    "en": "The agent infers which object can meet a need, navigates to it and selects it. NSR measures navigation success, NSPL weights it by path length, and SSR measures selection success."
+  },
+  "notes": {
+    "zh": "[来源：论文表 1](https://arxiv.org/pdf/2309.08138)。取 ProcTHOR 未见场景、未见指令一列的均值（%）。Find What You Want 对应原表 Ours，标准差见原文。",
+    "en": "[Source, Table 1](https://arxiv.org/pdf/2309.08138). Means (%) from the unseen-scene, unseen-instruction column on ProcTHOR. Find What You Want is the row labeled Ours. See the paper for standard deviations."
+  },
+  "primary": "NSR",
+  "rows": [
+    {"model": "Find What You Want", "link": "https://arxiv.org/pdf/2309.08138", "paradigm": "训练", "NSR": "16.1", "NSPL": "8.4", "SSR": "6.0"},
+    {"model": "VTN-CLIP-demand", "link": "https://arxiv.org/pdf/2309.08138", "paradigm": "训练", "NSR": "9.3", "NSPL": "3.9", "SSR": "4.0"},
+    {"model": "VTN-demand", "link": "https://arxiv.org/pdf/2309.08138", "paradigm": "训练", "NSR": "6.6", "NSPL": "4.0", "SSR": "3.3"}
+  ]
+}

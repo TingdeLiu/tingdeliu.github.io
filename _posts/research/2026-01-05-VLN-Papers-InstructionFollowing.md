@@ -28,7 +28,7 @@ excerpt: "本文系统梳理 VLN 指令跟随任务的论文，涵盖 DualVLN、
 
 > 📊 **只想看榜单？** 本篇与[目标导航篇](/VLN-Papers-Extended/#goal-nav-leaderboard)的全部排行榜已汇总到 [具身导航排行榜](/VLN-Leaderboard/)，那里还有各榜速览和同一模型的跨基准对照。下面的表格与汇总页出自同一份数据，内容始终一致。
 
-> ⚠️ **不同基准不可直接混比**：本篇只收指令跟随类基准，按基准分表——① R2R-CE 与 ② RxR-CE 是连续环境（机器人第一视角逐步控制），③ R2R / REVERIE / SOON 是离散导航图上的全景决策，⑨ LHPR-VLN 是连续环境中的长程多阶段指令导航，⑩ VLN-PE 把 R2R 指令放进带运动控制器的物理仿真，⑫ OpenUAV 是无人机的空中指令导航。各表任务定义或传感器设定不同，SR 不可跨表比较。目标导航（ObjectNav、HM3D-OVON、图像 / 点目标等）的排行榜在目标导航篇：[目标导航性能排行榜](/VLN-Papers-Extended/#goal-nav-leaderboard)。
+> ⚠️ **不同基准不可直接混比**：本篇只收指令跟随类基准，按基准分表——① R2R-CE 与 ② RxR-CE 是连续环境（机器人第一视角逐步控制），③ R2R / REVERIE / SOON 是离散导航图上的全景决策，⑨ LHPR-VLN 是连续环境中的长程多阶段指令导航，⑩ VLN-PE 把 R2R 指令放进带运动控制器的物理仿真，⑫ OpenUAV、⑱ AerialVLN 和 ⑲ OpenFly 评测空中导航，⑭ R4R 和 ⑮ RxR 评测离散路线跟随，⑯ CVDN 评测对话导航。各表任务定义或传感器设定不同，SR 不可跨表比较。目标导航（ObjectNav、HM3D-OVON、图像 / 点目标等）的排行榜在目标导航篇：[目标导航性能排行榜](/VLN-Papers-Extended/#goal-nav-leaderboard)。
 >
 > **读表**：「范式」列中，**训练**指在导航数据上训练或微调过模型（含跨任务零样本迁移的导航基础模型）；**免训练**指不训练任何导航模型，由现成的大模型、检测分割模型与规则 / 规划模块组合而成（调用现成的点目标低层控制器不影响归类）。**闭源 API** 角标标出推理时调用 GPT / Gemini / Claude 等闭源大模型 API 的方法，与范式是两回事：训练过的模型也可能在推理时调用（如 NavGPT-3 的 Planner），只在构造训练数据或离线预处理时用到大模型的不算；图视图中条的颜色按是否调用闭源 API 区分。灰色行是非标准口径（如只评测了验证集子集），不参与加粗；加粗为同一基准内非灰色行的最优值。表格上方的筛选栏可按范式、推理方式、输入配置、是否开源筛选，也可以隐藏灰色行。
 
@@ -332,6 +332,107 @@ R2R 指令放进 GRUTopia / Isaac Sim 物理引擎，由 Unitree H1 人形机器
 注：各行取各自论文的报告值，CMA 为 TravelUAV 原文改成输出轨迹的基线。人类在 Test Seen 的 Full 子集上 SR 94.51 / SPL 77.84 / NE 14.15，可作上限参考。TravelUAV 原文表 2 的 SPL 为 14.30，同文表 4 与附录记为 39.66，本表按表 2。Test Unseen (UO + UM) 把两个未见划分的 1,587 条轨迹合并统计，最早由 LongFly 给出，其中 TravelUAV、NavFoM、CMA 的数字由 LongFly 按原始结果合并，ProtoVis-Nav 沿用这一口径。[AerialVLA](https://arxiv.org/abs/2603.14363)（FreqNav 对照表中记作 AeroVLA）不用 L1 辅助的真值提示，只用机载 IMU 推算的粗略方向提示（如“正前方”“在你右边”），并把前视与下视拼成一张图输入；口径与其他行不同，因此灰显。它的条件更严格，灰显不代表成绩更弱。[No Training, Better Flights](https://arxiv.org/abs/2607.19288) 在 TravelUAV 上做测试时扩展（Test Seen SR 24.96），但对照的是作者自己复现的 TravelUAV（SR 22.94，高于原文 16.10），未并入本表。各方法的相机配置不同：TravelUAV 等基线使用含下视在内的多路相机，NavFoM 为四视角、不用下视，LongFly 为前后左右加下视五路。
 
 <!-- /leaderboard:openuav -->
+
+## ⑭ R4R · Val Unseen
+{: id="r4r"}
+
+<!-- leaderboard:r4r generated from _data/leaderboards/r4r.json by scripts/leaderboards.py; do not edit -->
+
+在未见环境的离散导航图上跟随长指令。SR 只看是否到达，CLS 考察路线覆盖和长度，nDTW 衡量轨迹顺序与参考路径的吻合度，SDTW 只给成功轨迹计分。
+
+| 模型 | 范式 | SR ↑ | CLS ↑ | nDTW ↑ | SDTW ↑ | NE ↓ |
+|:-----|:----:|:----:|:----:|:----:|:----:|:----:|
+| [HAMT](https://arxiv.org/pdf/2110.13309) | 训练 | **44.6** | **57.7** | **50.3** | 31.8 | **6.09** |
+| [RecBERT](https://arxiv.org/pdf/2110.13309) | 训练 | 43.6 | 51.4 | 45.1 | 29.9 | 6.67 |
+| [RelGraph](https://arxiv.org/pdf/2110.13309) | 训练 | 36 | 41 | 47 | **34** | 7.43 |
+| [EGP](https://arxiv.org/pdf/2110.13309) | 训练 | 30.2 | 44.4 | 37.4 | 17.5 | 8.0 |
+| [RCM](https://arxiv.org/pdf/2110.13309) | 训练 | 29 | 35 | 30 | 13 | – |
+| [PTA](https://arxiv.org/pdf/2110.13309) | 训练 | 24 | 37 | 32 | 10 | 8.25 |
+| [SF](https://arxiv.org/pdf/2110.13309) | 训练 | 24 | 30 | – | – | 8.47 |
+
+[来源：论文表 6](https://arxiv.org/pdf/2110.13309)。NE 以米计，其余指标按百分制列出。RecBERT 为 HAMT 作者复现。RelGraph 的 SR 低于 RecBERT，但 SDTW 更高。
+
+<!-- /leaderboard:r4r -->
+
+## ⑮ RxR · Test
+{: id="rxr"}
+
+<!-- leaderboard:rxr generated from _data/leaderboards/rxr.json by scripts/leaderboards.py; do not edit -->
+
+RxR 测试集覆盖英语、印地语和泰卢固语。这里评测离散图上的路线选择，连续动作结果见 [② RxR-CE](/VLN-Leaderboard/#rxr-ce)。
+
+| 模型 | 范式 | SR ↑ | SPL ↑ | nDTW ↑ | SDTW ↑ |
+|:-----|:----:|:----:|:----:|:----:|:----:|
+| [Multilingual HAMT](https://arxiv.org/pdf/2110.13309) | 训练 | **53.12** | **46.62** | **59.94** | **45.19** |
+| [CLEAR-CLIP](https://arxiv.org/pdf/2110.13309) | 训练 | 40.29 | 36.57 | 53.69 | 34.86 |
+| [CLIP-ViL](https://arxiv.org/pdf/2110.13309) | 训练 | 38.34 | 35.17 | 51.10 | 32.42 |
+| [Monolingual Baseline](https://arxiv.org/pdf/2110.13309) | 训练 | 25.40 | 22.59 | 41.05 | 20.59 |
+| [Multilingual Baseline](https://arxiv.org/pdf/2110.13309) | 训练 | 20.98 | 18.55 | 41.05 | 20.59 |
+
+[来源：论文表 12](https://arxiv.org/pdf/2110.13309)。采用测试集汇总成绩，均为百分制。可对照 SR 与 nDTW，区分到达终点与沿指定路线行走。
+
+<!-- /leaderboard:rxr -->
+
+## ⑯ CVDN · Test Unseen
+{: id="cvdn"}
+
+<!-- leaderboard:cvdn generated from _data/leaderboards/cvdn.json by scripts/leaderboards.py; do not edit -->
+
+根据对话历史继续寻找目标。GP（Goal Progress，米）为起点到目标的距离减去停止时到目标的距离，越大越好。
+
+| 模型 | 范式 | GP ↑ |
+|:-----|:----:|:----:|
+| [HAMT](https://arxiv.org/pdf/2110.13309) | 训练 | **5.58** |
+| [MT-RCM+EnvAg](https://arxiv.org/pdf/2110.13309) | 训练 | 3.91 |
+| [VISITRON](https://arxiv.org/pdf/2110.13309) | 训练 | 3.11 |
+| [PREVALENT](https://arxiv.org/pdf/2110.13309) | 训练 | 2.44 |
+
+[来源：论文表 8](https://arxiv.org/pdf/2110.13309)。仅取未见测试集。GP 为平均距离变化，不能换算成成功率。
+
+<!-- /leaderboard:cvdn -->
+
+## ⑱ AerialVLN / AerialVLN-S · Test Unseen
+{: id="aerialvln"}
+
+<!-- leaderboard:aerialvln generated from _data/leaderboards/aerialvln.json by scripts/leaderboards.py; do not edit -->
+
+无人机按指令飞行。标准版包含 25 个场景，小场景版 AerialVLN-S 包含 17 个场景，平均路径更短。两组分别排名。
+
+| 模型 | 基准 | 范式 | SR ↑ | OSR ↑ | SDTW ↑ | NE ↓ |
+|:-----|:----:|:----:|:----:|:----:|:----:|:----:|
+| [CMA](https://arxiv.org/pdf/2308.06735) | AerialVLN | 训练 | **1.6** | 4.1 | **0.5** | **358.6** |
+| [Seq2Seq](https://arxiv.org/pdf/2308.06735) | AerialVLN | 训练 | 1.0 | **4.9** | 0.3 | 558.8 |
+| [LAG](https://arxiv.org/pdf/2308.06735) | AerialVLN-S | 训练 | **4.5** | 11.6 | 1.3 | 128.3 |
+| [CMA-DA](https://arxiv.org/pdf/2308.06735) | AerialVLN-S | 训练 | 4.3 | **14.8** | 1.2 | **125.4** |
+| [CMA](https://arxiv.org/pdf/2308.06735) | AerialVLN-S | 训练 | 3.9 | 13.1 | **1.4** | 178.5 |
+| [Seq2Seq-DA](https://arxiv.org/pdf/2308.06735) | AerialVLN-S | 训练 | 3.5 | 9.5 | 0.6 | 140.2 |
+| [Seq2Seq](https://arxiv.org/pdf/2308.06735) | AerialVLN-S | 训练 | 2.2 | 9.4 | 0.7 | 214.6 |
+| [LingUNet](https://arxiv.org/pdf/2308.06735) | AerialVLN-S | 训练 | 0.1 | 3.1 | 0.1 | 399.8 |
+
+[来源：论文表 4](https://arxiv.org/pdf/2308.06735)。均取未见测试集。NE 以米计，SR、OSR 和 SDTW 以百分比计。原表只在小场景版报告 LAG。
+
+<!-- /leaderboard:aerialvln -->
+
+## ⑲ OpenFly · Test Unseen
+{: id="openfly"}
+
+<!-- leaderboard:openfly generated from _data/leaderboards/openfly.json by scripts/leaderboards.py; do not edit -->
+
+比较不同方法在未见飞行场景中的泛化表现。OSR 衡量途中是否曾进入成功范围，SR 要求在范围内停止。
+
+| 模型 | 范式 | SR ↑ | SPL ↑ | OSR ↑ | NE ↓ |
+|:-----|:----:|:----:|:----:|:----:|:----:|
+| [OpenFly-Agent](https://arxiv.org/pdf/2502.18041) | 训练 | **22.6** | **19.1** | **56.2** | **154** |
+| [NaVILA](https://arxiv.org/pdf/2502.18041) | 训练 | 14.7 | 9.6 | 42.1 | 202 |
+| [NaVid](https://arxiv.org/pdf/2502.18041) | 训练 | 10.8 | 5.0 | 27.2 | 210 |
+| [See-Point-Fly](https://arxiv.org/pdf/2502.18041) | 训练 | 8.2 | 6.3 | 12.7 | 191 |
+| [AerialVLN](https://arxiv.org/pdf/2502.18041) | 训练 | 7.3 | 4.4 | 28.1 | 214 |
+| [CMA](https://arxiv.org/pdf/2502.18041) | 训练 | 4.6 | 2.1 | 24.4 | 217 |
+| [Seq2Seq](https://arxiv.org/pdf/2502.18041) | 训练 | 2.1 | 1.1 | 20.6 | 229 |
+
+[来源：论文表 2](https://arxiv.org/pdf/2502.18041)。取 OpenFly 论文在本数据集上重新训练的结果，NE 以米计，其余为百分比。AerialVLN 在这里是方法名。
+
+<!-- /leaderboard:openfly -->
 
 > **说明**：以下论文因评测于真实世界 / 自建或非标准基准（如 Open-Nav、SparseVideoNav、CausalNav、VL-Nav 等），或属运动控制 / 操作 / 生成等非导航指标任务（Skill-Nav、RoboClaw、ABot-Claw 等），或为依赖性基础工作，未列入本篇与扩展篇的排行榜。详见各自章节。
 

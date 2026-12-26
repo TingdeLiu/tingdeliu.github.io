@@ -17,7 +17,7 @@
   var MULTI_KEYS = ['全景', '多目', '三相机', '三视角', '四视角', '五视角', '下视', '180°', 'panoramic', 'multi-view', 'three cameras', 'three views', 'four views', 'five views', 'down views'];
   // 英文版把「基准」列译成了 Baseline，一并识别
   var COLUMNS = { Model: '模型', Year: '年份', Paradigm: '范式', Base: '基模', Open: '开源', Benchmark: '基准', Baseline: '基准', Evaluation: '评测设置' };
-  var CHART_METRICS = ['SR', 'SPL', 'NE', 'ISR', 'CSR', 'CGT', 'TR'];
+  var CHART_METRICS = ['SR', 'SPL', 'NE', 'ISR', 'CSR', 'CGT', 'TR', 'CLS', 'nDTW', 'SDTW', 'GP', 'NSR', 'NSPL', 'SSR', 'OSR'];
   var CHART_TOP = 20;
   // 分组表（带「基准」或「评测设置」列）至少要有一个行数不少于 GROUP_MIN 的组才画图；
   // 画图后行数不少于 TAB_MIN 的组都给切换按钮
@@ -26,7 +26,8 @@
   // 图里分组忽略步数预算后缀：「114 条子集 · 5,000 步」与「· 500 步」是同一子集上的成绩
   var BUDGET_SUFFIX = /\s*·\s*[\d,–-]+\s*(步|steps?)$/;
   // 与 scripts/leaderboards.py 的 METRICS 保持一致
-  var METRICS = { SR: 'max', SPL: 'max', NE: 'min', OSR: 'max', ISR: 'max', CSR: 'max', CGT: 'max', TR: 'max', CR: 'min', FR: 'min', StR: 'min', PSC: 'max', 'H-Coll': 'min' };
+  var METRICS = { SR: 'max', SPL: 'max', NE: 'min', OSR: 'max', ISR: 'max', CSR: 'max', CGT: 'max', TR: 'max', CR: 'min', FR: 'min', StR: 'min', PSC: 'max', 'H-Coll': 'min',
+    CLS: 'max', nDTW: 'max', SDTW: 'max', GP: 'max', NSR: 'max', NSPL: 'max', SSR: 'max' };
   var FOLLOWING = 4; // Node.DOCUMENT_POSITION_FOLLOWING
 
   var state = { paradigm: 'all', api: 'all', input: 'all', open: 'all', nonstd: 'show' };
@@ -119,7 +120,8 @@
     tbl.querySelector('tbody').appendChild(empty);
     var t = { tbl: tbl, rows: rows, empty: empty, chart: null };
     // 单一基准的表直接画图；带「基准」或「评测设置」列的表混了多种口径，按组切换着画，每次只比同一组
-    if (cols.SR != null) {
+    t.primary = ['SR', 'GP', 'NSR'].find(function (m) { return cols[m] != null; });
+    if (t.primary) {
       if (cols['基准'] == null && cols['评测设置'] == null) buildChart(t, null);
       else {
         var groups = chartGroups(rows);
@@ -164,7 +166,7 @@
   }
 
   function buildChart(t, groups) {
-    var c = { view: 'chart', metric: 'SR', expanded: false, open: null, groups: groups, group: groups ? defaultGroup(t.rows, groups) : null };
+    var c = { view: 'chart', metric: t.primary, expanded: false, open: null, groups: groups, group: groups ? defaultGroup(t.rows, groups) : null };
     var box = el('div', 'lb-chart');
     var tools = el('div', 'lb-chart-tools');
     var views = el('span', 'lb-chart-seg');

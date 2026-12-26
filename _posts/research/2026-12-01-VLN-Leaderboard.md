@@ -11,39 +11,46 @@ comments: true
 author: Tingde Liu
 toc: true
 toc_expand: 2
-excerpt: "具身导航排行榜汇总：R2R-CE、RxR-CE、R2R / REVERIE / SOON、ObjectNav、HM3D-OVON、图像目标、点目标、多模态目标、LHPR-VLN、VLN-PE、EVT-Bench、OpenUAV 与 Social-HM3D 共 13 张表，可按范式、推理方式、输入配置和是否开源筛选，并附同一方法的跨基准对照。"
+excerpt: "20 张具身导航榜单，覆盖连续与离散路线跟随、目标导航、对话与需求导航、视觉追踪、空中和社交导航，支持筛选与跨基准对照。"
 ---
 
 
 * 目录
 {:toc}
 
-> 本页只放排行榜，方便只关心成绩的读者直接查看。共 13 张表：指令跟随的 ① R2R-CE、② RxR-CE、③ R2R / REVERIE / SOON，目标导航的 ④ ObjectNav、⑤ HM3D-OVON、⑥ 图像目标、⑦ 点目标、⑧ 多模态目标与自建基准，长程多阶段指令的 ⑨ LHPR-VLN，物理真实仿真中的 ⑩ VLN-PE，具身视觉追踪的 ⑪ EVT-Bench，空中导航的 ⑫ OpenUAV，以及社交导航的 ⑬ Social-HM3D / Social-MP3D。
+> 本页收录 20 张榜单。多模态终身导航见 [⑳ GOAT-Bench](#goat-bench)。与 [VLN 综述第 6 节](/VLN-Survey/#6-vln-主流数据集) 对照时，长路线与多语言导航见 ⑭ R4R、⑮ RxR，对话与需求导航见 ⑯ CVDN、⑰ DDN，空中导航见 ⑫ OpenUAV、⑱ AerialVLN 和 ⑲ OpenFly。
 >
-> 表格与[指令跟随篇](/VLN-Papers/#性能排行榜)、[目标导航篇](/VLN-Papers-Extended/#goal-nav-leaderboard)里的榜单出自同一份数据，两边始终一致。点模型名可跳到对应的论文精读；方法综述见 [VLN 综述](/VLN-Survey/)。
+> 表格与[指令跟随篇](/VLN-Papers/#性能排行榜)、[目标导航篇](/VLN-Papers-Extended/#goal-nav-leaderboard)里的榜单出自同一份数据，两边始终一致。点模型名可查看论文精读或成绩来源；方法综述见 [VLN 综述](/VLN-Survey/)。
 
 # 1. 各榜速览
 {: id="overview"}
 
-「当前最高 SR」只看非灰色行；分组表只看第一组，即 ③ 的 R2R、④ 的 HM3D-v2、⑥ 的 HM3D-IIN、⑦ 的 Clutter/Intern、⑧ 的 GOAT-Bench 与 ⑨ 的汇总结果、⑪ 的 STT 与 ⑫ 的 Test Seen 与 ⑬ 的 Social-HM3D。点击榜单名跳到对应表格。
+速览只比较各表收录的非灰色行，分组表取第一组，组名列在方法后。⑯ CVDN 按 GP（米）排序，⑰ DDN 按 NSR（%）排序，其余按 SR（%）排序。各榜成绩仅代表已收录的方法。
 
 <!-- leaderboard:summary generated from _data/leaderboards/*.json by scripts/leaderboards.py; do not edit -->
 
-| 榜单 | 任务 | 收录 | 当前最高 SR（非灰色行） | SR |
+| 榜单 | 任务 | 收录 | 领先方法（非灰色行） | 最佳成绩 |
 |:-----|:-----|:----:|:-----|:----:|
-| [① R2R-CE](#r2r-ce) | 指令跟随 | 62 | [Navigent (多目)](/Agentic-Navigation-Papers/#navigent) | 84.0 |
-| [② RxR-CE](#rxr-ce) | 指令跟随 | 52 | [NavGPT-3 (四视角 · Astra)](/Agentic-Navigation-Papers/#navgpt-3) | 90.43 |
-| [③ R2R · REVERIE · SOON](#r2r-reverie) | 指令跟随 | 18 | [UAGM (全景)](/VLN-Papers/#uncertainty-aware-gaussian-map) · R2R | 78.3 |
-| [④ 封闭类别物体目标 · ObjectNav（HM3D · MP3D · Gibson）](#objectnav) | 目标导航 | 37 | [Hydra-Nav (单目)](/VLN-Papers-Extended/#hydra-nav) · HM3D-v2 | 84.8 |
-| [⑤ 开放词汇物体目标 · HM3D-OVON](#hm3d-ovon) | 目标导航 | 25 | [Hydra-Nav (单目)](/VLN-Papers-Extended/#hydra-nav) | 66.3 |
-| [⑥ 图像目标 · HM3D-IIN / Image-Goal](#image-goal) | 目标导航 | 5 | [GaussNav (单目)](/VLN-Papers-Extended/#gaussnav) · HM3D-IIN | 72.5 |
-| [⑦ 点目标 · Point-Goal](#point-goal) | 目标导航 | 2 | [WAM-Nav (单目)](/VLN-Papers-Extended/#wam-nav) · Clutter/Intern (Point-Goal) | 80.4 |
-| [⑧ 多模态目标与自建基准](#multimodal-goal) | 目标导航 | 28 | [HSGNav (单目)](/Agentic-Navigation-Papers/#hsgnav) · GOAT-Bench | 71.2 |
-| [⑨ LHPR-VLN · 长程多阶段导航](#lhpr-vln) | 长程多阶段指令 | 23 | [FantasyVLN](https://github.com/Fantasy-AMAP/fantasy-vln) · 汇总 | 2.44 |
-| [⑩ 物理真实仿真 · VLN-PE（R2R · 人形机器人）](#vln-pe) | 指令跟随 | 11 | [DualVLN (单目)](/VLN-Papers/#dualvln) | 51.60 |
-| [⑪ 具身视觉追踪 · EVT-Bench](#evt-bench) | 目标追踪 | 46 | [CoMaTrack (多目)](https://arxiv.org/abs/2603.22846) · 单目标 STT | 92.1 |
-| [⑫ 空中导航 · OpenUAV（TravelUAV）](#openuav) | 无人机指令导航 | 25 | [FreqNav (前视 + 下视)](https://arxiv.org/abs/2608.00970) · Test Seen | 51.55 |
-| [⑬ 社交导航 · Social-HM3D / Social-MP3D](#social-nav) | 社交导航 | 12 | [NavThinker](https://arxiv.org/abs/2603.15359) · Social-HM3D | 59.46 |
+| [① R2R-CE](#r2r-ce) | 指令跟随 | 62 | [Navigent (多目)](/Agentic-Navigation-Papers/#navigent) | SR 84.0 |
+| [② RxR-CE](#rxr-ce) | 指令跟随 | 52 | [NavGPT-3 (四视角 · Astra)](/Agentic-Navigation-Papers/#navgpt-3) | SR 90.43 |
+| [③ R2R · REVERIE · SOON](#r2r-reverie) | 指令跟随 | 18 | [UAGM (全景)](/VLN-Papers/#uncertainty-aware-gaussian-map) · R2R | SR 78.3 |
+| [④ 封闭类别物体目标 · ObjectNav（HM3D · MP3D · Gibson）](#objectnav) | 目标导航 | 37 | [Hydra-Nav (单目)](/VLN-Papers-Extended/#hydra-nav) · HM3D-v2 | SR 84.8 |
+| [⑤ 开放词汇物体目标 · HM3D-OVON](#hm3d-ovon) | 目标导航 | 25 | [Hydra-Nav (单目)](/VLN-Papers-Extended/#hydra-nav) | SR 66.3 |
+| [⑥ 图像目标 · HM3D-IIN / Image-Goal](#image-goal) | 目标导航 | 5 | [GaussNav (单目)](/VLN-Papers-Extended/#gaussnav) · HM3D-IIN | SR 72.5 |
+| [⑦ 点目标 · Point-Goal](#point-goal) | 目标导航 | 2 | [WAM-Nav (单目)](/VLN-Papers-Extended/#wam-nav) · Clutter/Intern (Point-Goal) | SR 80.4 |
+| [⑧ 多模态目标与自建基准](#multimodal-goal) | 目标导航 | 22 | [X-NavDP (单目)](/VLN-Papers-Extended/#x-navdp) · IsaacLab 40-Scenes (Point-Goal) | SR 84.28 |
+| [⑨ LHPR-VLN · 长程多阶段导航](#lhpr-vln) | 长程多阶段指令 | 23 | [FantasyVLN](https://github.com/Fantasy-AMAP/fantasy-vln) · 汇总 | SR 2.44 |
+| [⑩ 物理真实仿真 · VLN-PE（R2R · 人形机器人）](#vln-pe) | 指令跟随 | 11 | [DualVLN (单目)](/VLN-Papers/#dualvln) | SR 51.60 |
+| [⑪ 具身视觉追踪 · EVT-Bench](#evt-bench) | 目标追踪 | 46 | [CoMaTrack (多目)](https://arxiv.org/abs/2603.22846) · 单目标 STT | SR 92.1 |
+| [⑫ 空中导航 · OpenUAV（TravelUAV）](#openuav) | 无人机指令导航 | 25 | [FreqNav (前视 + 下视)](https://arxiv.org/abs/2608.00970) · Test Seen | SR 51.55 |
+| [⑬ 社交导航 · Social-HM3D / Social-MP3D](#social-nav) | 社交导航 | 12 | [NavThinker](https://arxiv.org/abs/2603.15359) · Social-HM3D | SR 59.46 |
+| [⑭ R4R · Val Unseen](#r4r) | 长路线跟随 | 7 | [HAMT](https://arxiv.org/pdf/2110.13309) | SR 44.6 |
+| [⑮ RxR · Test](#rxr) | 多语言路线跟随 | 5 | [Multilingual HAMT](https://arxiv.org/pdf/2110.13309) | SR 53.12 |
+| [⑯ CVDN · Test Unseen](#cvdn) | 对话导航 | 4 | [HAMT](https://arxiv.org/pdf/2110.13309) | GP 5.58 |
+| [⑰ DDN · Unseen Scene / Unseen Ins.](#ddn) | 需求导向导航 | 3 | [Find What You Want](https://arxiv.org/pdf/2309.08138) | NSR 16.1 |
+| [⑱ AerialVLN / AerialVLN-S · Test Unseen](#aerialvln) | 空中导航 | 8 | [CMA](https://arxiv.org/pdf/2308.06735) · AerialVLN | SR 1.6 |
+| [⑲ OpenFly · Test Unseen](#openfly) | 空中导航 | 7 | [OpenFly-Agent](https://arxiv.org/pdf/2502.18041) | SR 22.6 |
+| [⑳ GOAT-Bench · 多模态终身导航](#goat-bench) | 多模态终身导航 | 27 | [GSMem (单目)](/Agentic-Navigation-Papers/#gsmem) · Val Unseen | SR 67.2 |
 
 <!-- /leaderboard:summary -->
 
@@ -248,7 +255,7 @@ ScoutNav 两行同样只在 R2R-CE-100 上单次运行：本地 Qwen3.8-27B 负�
 ## 2.2 目标导航
 {: id="goal-navigation"}
 
-只给目标，不给路线：物体类别、开放词汇描述、目标图像或坐标。ObjectNav 类基准不定义 NE / OSR；GOAT-Bench 的 SR 为子任务成功率。
+只给目标，不给路线：物体类别、开放词汇描述、目标图像或坐标。ObjectNav 类基准不定义 NE / OSR；[⑳ GOAT-Bench](#goat-bench) 的 SR 为子任务成功率。
 
 ### ④ 封闭类别物体目标 · ObjectNav（HM3D · MP3D · Gibson）
 {: id="objectnav"}
@@ -388,16 +395,10 @@ SuperNav-1.5 使用 120 条 val-unseen 子集，要求显式 STOP 且到目标�
 
 <!-- leaderboard:multimodal-goal generated from _data/leaderboards/multimodal-goal.json by scripts/leaderboards.py; do not edit -->
 
-多模态长程目标（GOAT-Bench）、交互实例与连续多阶段任务，以及目前只有一篇论文报告的自建基准
+交互实例、连续多阶段任务与自建基准。多模态终身导航成绩见 [⑳ GOAT-Bench](#goat-bench)。
 
 | 模型 | 年份 | 基准 | 范式 | 基模 | SR ↑ | SPL ↑ | 开源 |
 |:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
-| [EvoLife (四视角)](/Agentic-Navigation-Papers/#evolife) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">50 条序列、特权向导</span> | 2026 | GOAT-Bench | 免训练 | GPT-6 Astra (ultra) | 99.3 | 81.9 | – |
-| [LoopNav](/VLN-Papers-Extended/#loopnav) <span class="lb-flag">论文评测划分</span> | 2026 | GOAT-Bench | 免训练 | Qwen3-8B | 83.0 | 45.7 | – |
-| [ATHENA](/Agentic-Navigation-Papers/#athena) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">278 个子任务</span> | 2026 | GOAT-Bench | 免训练 | GPT-6-Astra | 73.0 | 54.4 | – |
-| [HSGNav (单目)](/Agentic-Navigation-Papers/#hsgnav) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | GOAT-Bench | 免训练 | GPT-4o | **71.2** | **50.3** | 否 |
-| [GSMem (单目)](/Agentic-Navigation-Papers/#gsmem) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2025 | GOAT-Bench | 免训练 | GPT-4o | 67.2 | 46.9 | 否 |
-| [EvoMemNav (单目)](/Agentic-Navigation-Papers/#evomemnav) | 2026 | GOAT-Bench | 免训练 | Qwen-8B | 59.6 | 38.9 | 否 |
 | [X-NavDP (单目)](/VLN-Papers-Extended/#x-navdp) | 2026 | IsaacLab 40-Scenes (Point-Goal) | 训练 | – | 84.28 | 77.19 | [是](https://github.com/InternRobotics/NavDP) |
 | [ABot-N1 (三相机)](/VLN-Papers/#abot-n1) | 2026 | ABotN-PointBench (Indoor) | 训练 | Qwen-3.5-4B + 2B | 95.4 | 93.7 | 否 |
 | [ABot-N1 (三相机)](/VLN-Papers/#abot-n1) | 2026 | ABotN-PointBench (Outdoor) | 训练 | Qwen-3.5-4B + 2B | 92.9 | 91.4 | 否 |
@@ -421,7 +422,7 @@ SuperNav-1.5 使用 120 条 val-unseen 子集，要求显式 STOP 且到目标�
 | [Etak](/Agentic-Navigation-Papers/#etak) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | MMI-Nav (Text) | 免训练 | Gemini 4 Carbon/LightNav-0 | 87.5 | 57.8 | – |
 | [Etak](/Agentic-Navigation-Papers/#etak) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | MMI-Nav (Human) | 免训练 | Gemini 4 Carbon/LightNav-0 | 87.6 | 60.2 | – |
 
-注：GOAT-Bench 为 val-unseen，一个 episode 内依次给出类别、文字描述或图像形式的多个目标。IsaacLab 40-Scenes 为 X-NavDP 的点目标评测；ABotN-PointBench、Short-Horizon OVON 与 ABotN-POIBench 为 ABot-N1 的自建设定，PointBench 室内用零碰撞成功率（SR<1col），室外用三次碰撞内成功率（SR<3col），两者判定不同；POIBench 以到达入口 2 m 内为成功。HM3D (Point-Goal, 先验探索帧) 为 VNT-PA 的设定：规划器只读取一段先验探索轨迹的深度帧与位姿，不看当前视图，以停在目标 0.2 m 内为成功。仅有一行的基准不加粗；自建基准的结果不宜与其他表的数字比较。
+注：IsaacLab 40-Scenes 为 X-NavDP 的点目标评测；ABotN-PointBench、Short-Horizon OVON 与 ABotN-POIBench 为 ABot-N1 的自建设定，PointBench 室内用零碰撞成功率（SR<1col），室外用三次碰撞内成功率（SR<3col），两者判定不同；POIBench 以到达入口 2 m 内为成功。HM3D (Point-Goal, 先验探索帧) 为 VNT-PA 的设定：规划器只读取一段先验探索轨迹的深度帧与位姿，不看当前视图，以停在目标 0.2 m 内为成功。仅有一行的基准不加粗；自建基准的结果不宜与其他表的数字比较。
 
 SuperNav 的 InteriorGS (Single-Object) 与 InteriorGS (Ordered Multi-Object) 是 Habitat-GS 中各 150 项的自建实例导航任务；多目标包含 2–5 个目标，要求按序到达批准视点的可导航距离 1 m 内并显式 STOP。Demand-Bench (Ordered Navigation) 使用 200 项需求驱动任务的改编协议，要求按序进入相关物体水平包围盒的 2 m 范围、不重复使用物体并显式 STOP，没有额外可见性检查；其数字不能直接与 DemandAgent 原协议比较，也不代表完成搬运或整理活动。同组两行比较 SuperNav 的几何与学习式后端，底层几何资源不同。
 
@@ -652,6 +653,177 @@ Habitat 3.0 里最多 6 名行人在场景中走动，机器人只用深度图�
 注：Social-HM3D 与 Social-MP3D 两组取 Falcon 与 NavThinker 各自论文的报告值，A*、ORCA、Proximity-Aware 取 Falcon 原文（PSC 阈值 1.0 m）。NavThinker 论文重跑的 Falcon 为 Social-HM3D SR 56.26 / Social-MP3D 51.67，与 Falcon 原文的 55.15 / 55.05 不同，跨论文比较只作参考；在 Social-MP3D 上 NavThinker 的 SR、SPL 低于 Falcon，PSC 与 H-Coll 更好。ORCA 在评测时能直接拿到行人的位置与速度，标为灰色。RoboSense 2025 一组来自 IROS 2025 RoboSense 挑战赛社交导航赛道的私有测试集（约 500 回合，成功为到达终点 1.0 m 内，PSC 阈值 0.5 m），口径与前两组不同；Proactive Risk Perception 为该赛道第 2 名的技术报告，第 1 名队伍（Are Ivan，SR 66.00 / SPL 59.77 / PSC 86.29 / H-Coll 32.40）没有公开论文，未单列。NavThinker 另报告了多机器人设置（SR 30.04），不并入本表。
 
 <!-- /leaderboard:social-nav -->
+
+## 2.8 离散长路线与多语言导航
+
+### ⑭ R4R · Val Unseen
+{: id="r4r"}
+
+<!-- leaderboard:r4r generated from _data/leaderboards/r4r.json by scripts/leaderboards.py; do not edit -->
+
+在未见环境的离散导航图上跟随长指令。SR 只看是否到达，CLS 考察路线覆盖和长度，nDTW 衡量轨迹顺序与参考路径的吻合度，SDTW 只给成功轨迹计分。
+
+| 模型 | 范式 | SR ↑ | CLS ↑ | nDTW ↑ | SDTW ↑ | NE ↓ |
+|:-----|:----:|:----:|:----:|:----:|:----:|:----:|
+| [HAMT](https://arxiv.org/pdf/2110.13309) | 训练 | **44.6** | **57.7** | **50.3** | 31.8 | **6.09** |
+| [RecBERT](https://arxiv.org/pdf/2110.13309) | 训练 | 43.6 | 51.4 | 45.1 | 29.9 | 6.67 |
+| [RelGraph](https://arxiv.org/pdf/2110.13309) | 训练 | 36 | 41 | 47 | **34** | 7.43 |
+| [EGP](https://arxiv.org/pdf/2110.13309) | 训练 | 30.2 | 44.4 | 37.4 | 17.5 | 8.0 |
+| [RCM](https://arxiv.org/pdf/2110.13309) | 训练 | 29 | 35 | 30 | 13 | – |
+| [PTA](https://arxiv.org/pdf/2110.13309) | 训练 | 24 | 37 | 32 | 10 | 8.25 |
+| [SF](https://arxiv.org/pdf/2110.13309) | 训练 | 24 | 30 | – | – | 8.47 |
+
+[来源：论文表 6](https://arxiv.org/pdf/2110.13309)。NE 以米计，其余指标按百分制列出。RecBERT 为 HAMT 作者复现。RelGraph 的 SR 低于 RecBERT，但 SDTW 更高。
+
+<!-- /leaderboard:r4r -->
+
+### ⑮ RxR · Test
+{: id="rxr"}
+
+<!-- leaderboard:rxr generated from _data/leaderboards/rxr.json by scripts/leaderboards.py; do not edit -->
+
+RxR 测试集覆盖英语、印地语和泰卢固语。这里评测离散图上的路线选择，连续动作结果见 [② RxR-CE](/VLN-Leaderboard/#rxr-ce)。
+
+| 模型 | 范式 | SR ↑ | SPL ↑ | nDTW ↑ | SDTW ↑ |
+|:-----|:----:|:----:|:----:|:----:|:----:|
+| [Multilingual HAMT](https://arxiv.org/pdf/2110.13309) | 训练 | **53.12** | **46.62** | **59.94** | **45.19** |
+| [CLEAR-CLIP](https://arxiv.org/pdf/2110.13309) | 训练 | 40.29 | 36.57 | 53.69 | 34.86 |
+| [CLIP-ViL](https://arxiv.org/pdf/2110.13309) | 训练 | 38.34 | 35.17 | 51.10 | 32.42 |
+| [Monolingual Baseline](https://arxiv.org/pdf/2110.13309) | 训练 | 25.40 | 22.59 | 41.05 | 20.59 |
+| [Multilingual Baseline](https://arxiv.org/pdf/2110.13309) | 训练 | 20.98 | 18.55 | 41.05 | 20.59 |
+
+[来源：论文表 12](https://arxiv.org/pdf/2110.13309)。采用测试集汇总成绩，均为百分制。可对照 SR 与 nDTW，区分到达终点与沿指定路线行走。
+
+<!-- /leaderboard:rxr -->
+
+## 2.9 对话与需求导向导航
+
+### ⑯ CVDN · Test Unseen
+{: id="cvdn"}
+
+<!-- leaderboard:cvdn generated from _data/leaderboards/cvdn.json by scripts/leaderboards.py; do not edit -->
+
+根据对话历史继续寻找目标。GP（Goal Progress，米）为起点到目标的距离减去停止时到目标的距离，越大越好。
+
+| 模型 | 范式 | GP ↑ |
+|:-----|:----:|:----:|
+| [HAMT](https://arxiv.org/pdf/2110.13309) | 训练 | **5.58** |
+| [MT-RCM+EnvAg](https://arxiv.org/pdf/2110.13309) | 训练 | 3.91 |
+| [VISITRON](https://arxiv.org/pdf/2110.13309) | 训练 | 3.11 |
+| [PREVALENT](https://arxiv.org/pdf/2110.13309) | 训练 | 2.44 |
+
+[来源：论文表 8](https://arxiv.org/pdf/2110.13309)。仅取未见测试集。GP 为平均距离变化，不能换算成成功率。
+
+<!-- /leaderboard:cvdn -->
+
+### ⑰ DDN · Unseen Scene / Unseen Ins.
+{: id="ddn"}
+
+<!-- leaderboard:ddn generated from _data/leaderboards/ddn.json by scripts/leaderboards.py; do not edit -->
+
+智能体要从需求推断合适的物体，再走近并选中它。NSR 为导航成功率，NSPL 按路径长度加权，SSR 为选物成功率。
+
+| 模型 | 范式 | NSR ↑ | NSPL ↑ | SSR ↑ |
+|:-----|:----:|:----:|:----:|:----:|
+| [Find What You Want](https://arxiv.org/pdf/2309.08138) | 训练 | **16.1** | **8.4** | **6.0** |
+| [VTN-CLIP-demand](https://arxiv.org/pdf/2309.08138) | 训练 | 9.3 | 3.9 | 4.0 |
+| [VTN-demand](https://arxiv.org/pdf/2309.08138) | 训练 | 6.6 | 4.0 | 3.3 |
+
+[来源：论文表 1](https://arxiv.org/pdf/2309.08138)。取 ProcTHOR 未见场景、未见指令一列的均值（%）。Find What You Want 对应原表 Ours，标准差见原文。
+
+<!-- /leaderboard:ddn -->
+
+## 2.10 空中导航的未见场景评测
+
+### ⑱ AerialVLN / AerialVLN-S · Test Unseen
+{: id="aerialvln"}
+
+<!-- leaderboard:aerialvln generated from _data/leaderboards/aerialvln.json by scripts/leaderboards.py; do not edit -->
+
+无人机按指令飞行。标准版包含 25 个场景，小场景版 AerialVLN-S 包含 17 个场景，平均路径更短。两组分别排名。
+
+| 模型 | 基准 | 范式 | SR ↑ | OSR ↑ | SDTW ↑ | NE ↓ |
+|:-----|:----:|:----:|:----:|:----:|:----:|:----:|
+| [CMA](https://arxiv.org/pdf/2308.06735) | AerialVLN | 训练 | **1.6** | 4.1 | **0.5** | **358.6** |
+| [Seq2Seq](https://arxiv.org/pdf/2308.06735) | AerialVLN | 训练 | 1.0 | **4.9** | 0.3 | 558.8 |
+| [LAG](https://arxiv.org/pdf/2308.06735) | AerialVLN-S | 训练 | **4.5** | 11.6 | 1.3 | 128.3 |
+| [CMA-DA](https://arxiv.org/pdf/2308.06735) | AerialVLN-S | 训练 | 4.3 | **14.8** | 1.2 | **125.4** |
+| [CMA](https://arxiv.org/pdf/2308.06735) | AerialVLN-S | 训练 | 3.9 | 13.1 | **1.4** | 178.5 |
+| [Seq2Seq-DA](https://arxiv.org/pdf/2308.06735) | AerialVLN-S | 训练 | 3.5 | 9.5 | 0.6 | 140.2 |
+| [Seq2Seq](https://arxiv.org/pdf/2308.06735) | AerialVLN-S | 训练 | 2.2 | 9.4 | 0.7 | 214.6 |
+| [LingUNet](https://arxiv.org/pdf/2308.06735) | AerialVLN-S | 训练 | 0.1 | 3.1 | 0.1 | 399.8 |
+
+[来源：论文表 4](https://arxiv.org/pdf/2308.06735)。均取未见测试集。NE 以米计，SR、OSR 和 SDTW 以百分比计。原表只在小场景版报告 LAG。
+
+<!-- /leaderboard:aerialvln -->
+
+### ⑲ OpenFly · Test Unseen
+{: id="openfly"}
+
+<!-- leaderboard:openfly generated from _data/leaderboards/openfly.json by scripts/leaderboards.py; do not edit -->
+
+比较不同方法在未见飞行场景中的泛化表现。OSR 衡量途中是否曾进入成功范围，SR 要求在范围内停止。
+
+| 模型 | 范式 | SR ↑ | SPL ↑ | OSR ↑ | NE ↓ |
+|:-----|:----:|:----:|:----:|:----:|:----:|
+| [OpenFly-Agent](https://arxiv.org/pdf/2502.18041) | 训练 | **22.6** | **19.1** | **56.2** | **154** |
+| [NaVILA](https://arxiv.org/pdf/2502.18041) | 训练 | 14.7 | 9.6 | 42.1 | 202 |
+| [NaVid](https://arxiv.org/pdf/2502.18041) | 训练 | 10.8 | 5.0 | 27.2 | 210 |
+| [See-Point-Fly](https://arxiv.org/pdf/2502.18041) | 训练 | 8.2 | 6.3 | 12.7 | 191 |
+| [AerialVLN](https://arxiv.org/pdf/2502.18041) | 训练 | 7.3 | 4.4 | 28.1 | 214 |
+| [CMA](https://arxiv.org/pdf/2502.18041) | 训练 | 4.6 | 2.1 | 24.4 | 217 |
+| [Seq2Seq](https://arxiv.org/pdf/2502.18041) | 训练 | 2.1 | 1.1 | 20.6 | 229 |
+
+[来源：论文表 2](https://arxiv.org/pdf/2502.18041)。取 OpenFly 论文在本数据集上重新训练的结果，NE 以米计，其余为百分比。AerialVLN 在这里是方法名。
+
+<!-- /leaderboard:openfly -->
+
+## 2.11 多模态终身导航
+
+### ⑳ GOAT-Bench
+{: id="goat-bench"}
+
+<!-- leaderboard:goat-bench generated from _data/leaderboards/goat-bench.json by scripts/leaderboards.py; do not edit -->
+
+每个回合依次给出 5–10 个目标，提示可以是物体类别、文字描述或参考图像。子任务之间场景不重置，智能体可以复用之前探索过的路线。每个子任务最多 500 步，在目标 1 米内停下算成功。SR 是子任务成功率，SPL 再按路径长度加权，两列均为百分比。
+
+| 模型 | 年份 | 评测设置 | 范式 | 基模 | SR ↑ | SPL ↑ | 开源 |
+|:-----|:----:|:----:|:----:|:----:|:----:|:----:|:----:|
+| [GSMem (单目)](/Agentic-Navigation-Papers/#gsmem) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | Val Unseen | 免训练 | GPT-4o | **67.2** | **46.9** | 否 |
+| [3D-Mem](https://arxiv.org/html/2411.17735v5) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2025 | Val Unseen | 免训练 | GPT-4o | 62.9 | 44.7 | [是](https://github.com/UMass-Embodied-AGI/3D-Mem) |
+| [EvoMemNav (单目)](/Agentic-Navigation-Papers/#evomemnav) | 2026 | Val Unseen | 免训练 | Qwen3-VL-8B | 59.6 | 38.9 | 否 |
+| [GOAT-GTSem](https://arxiv.org/html/2404.06609v1) <span class="lb-flag">真实语义标注</span> | 2024 | Val Unseen | 免训练 | – | 54.3 | 41.0 | – |
+| [MTU3D](https://buzz-beater.github.io/assets/publications/2025_mtu3d_iccv/paper.pdf#page=7) | 2025 | Val Unseen | 训练 | – | 47.2 | 27.7 | [是](https://github.com/MTU3D/MTU3D) |
+| [SenseAct-NN Skill Chain](https://arxiv.org/html/2404.06609v1) | 2024 | Val Unseen | 训练 | – | 29.5 | 11.3 | [是](https://github.com/Ram81/goat-bench) |
+| [Modular GOAT](https://arxiv.org/html/2404.06609v1) | 2024 | Val Unseen | 免训练 | – | 24.9 | 17.2 | – |
+| [Modular CLIP on Wheels](https://arxiv.org/html/2404.06609v1) | 2024 | Val Unseen | 免训练 | – | 16.1 | 10.4 | – |
+| [SenseAct-NN Monolithic](https://arxiv.org/html/2404.06609v1) | 2024 | Val Unseen | 训练 | – | 12.3 | 6.8 | [是](https://github.com/Ram81/goat-bench) |
+| [GOAT-GTSem](https://arxiv.org/html/2404.06609v1) <span class="lb-flag">真实语义标注</span> | 2024 | Val Seen | 免训练 | – | 56.7 | 40.3 | – |
+| [MTU3D](https://buzz-beater.github.io/assets/publications/2025_mtu3d_iccv/paper.pdf#page=7) | 2025 | Val Seen | 训练 | – | **52.2** | **30.5** | [是](https://github.com/MTU3D/MTU3D) |
+| [SenseAct-NN Skill Chain](https://arxiv.org/html/2404.06609v1) | 2024 | Val Seen | 训练 | – | 29.2 | 12.8 | [是](https://github.com/Ram81/goat-bench) |
+| [Modular GOAT](https://arxiv.org/html/2404.06609v1) | 2024 | Val Seen | 免训练 | – | 26.3 | 17.5 | – |
+| [SenseAct-NN Monolithic](https://arxiv.org/html/2404.06609v1) | 2024 | Val Seen | 训练 | – | 16.8 | 9.4 | [是](https://github.com/Ram81/goat-bench) |
+| [Modular CLIP on Wheels](https://arxiv.org/html/2404.06609v1) | 2024 | Val Seen | 免训练 | – | 14.8 | 8.71 | – |
+| [GOAT-GTSem](https://arxiv.org/html/2404.06609v1) <span class="lb-flag">真实语义标注</span> | 2024 | Val Seen Synonyms | 免训练 | – | 58.4 | 43.5 | – |
+| [MTU3D](https://buzz-beater.github.io/assets/publications/2025_mtu3d_iccv/paper.pdf#page=7) | 2025 | Val Seen Synonyms | 训练 | – | **48.4** | **30.3** | [是](https://github.com/MTU3D/MTU3D) |
+| [SenseAct-NN Skill Chain](https://arxiv.org/html/2404.06609v1) | 2024 | Val Seen Synonyms | 训练 | – | 38.2 | 15.2 | [是](https://github.com/Ram81/goat-bench) |
+| [Modular GOAT](https://arxiv.org/html/2404.06609v1) | 2024 | Val Seen Synonyms | 免训练 | – | 33.8 | 24.4 | – |
+| [Modular CLIP on Wheels](https://arxiv.org/html/2404.06609v1) | 2024 | Val Seen Synonyms | 免训练 | – | 18.5 | 11.5 | – |
+| [SenseAct-NN Monolithic](https://arxiv.org/html/2404.06609v1) | 2024 | Val Seen Synonyms | 训练 | – | 18.5 | 10.1 | [是](https://github.com/Ram81/goat-bench) |
+| [ATHENA](/Agentic-Navigation-Papers/#athena) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">抽样</span> | 2026 | Val Unseen · 278 个子任务 | 免训练 | GPT-6-Astra | 73.0 | 54.4 | – |
+| [HSGNav (单目)](/Agentic-Navigation-Papers/#hsgnav) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">抽样</span> | 2026 | Val Unseen · 278 个子任务 | 免训练 | GPT-4o | 71.2 | 50.3 | 否 |
+| [3D-Mem](https://arxiv.org/html/2411.17735v5) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">抽样</span> | 2025 | Val Unseen · 278 个子任务 | 免训练 | GPT-4o | 69.1 | 48.9 | [是](https://github.com/UMass-Embodied-AGI/3D-Mem) |
+| [CGFM-Nav](/Agentic-Navigation-Papers/#cgfm-nav) <span class="lb-flag">抽样</span> | 2026 | Val Unseen · 278 个子任务 | 免训练 | Qwen3-VL-8B | 63.0 | 39.6 | – |
+| [EvoLife (四视角)](/Agentic-Navigation-Papers/#evolife) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">50 条序列、特权向导</span> | 2026 | 其他协议 | 免训练 | GPT-6 Astra (ultra) | 99.3 | 81.9 | – |
+| [LoopNav](/VLN-Papers-Extended/#loopnav) <span class="lb-flag">论文评测划分</span> | 2026 | 其他协议 | 免训练 | Qwen3-8B | 83.0 | 45.7 | – |
+
+速览只取 **Val Unseen 全量**（36 个场景，每个场景 10 个回合）。三个验证划分按目标类别区分，Val Seen 使用已见类别，Val Seen Synonyms 使用已见类别的同义词，Val Unseen 使用未见类别。灰色行只供参考，含使用真实语义标注的 GOAT-GTSem、每个场景只测 1 个回合的 278 子任务子集，以及其他单独协议。
+
+[3D-Mem 附录](https://arxiv.org/html/2411.17735v5) 同时报出全量与子集成绩，子集 SR 比全量高 6.2 个百分点。[HSGNav §4.1.1](https://arxiv.org/pdf/2611.10547) 也只测了 278 个子任务。各论文抽到的回合未必一致。ATHENA 的 73.0% 是子任务成功率，完整回合成功率为 25.0%。
+
+三个验证划分的基线见 [GOAT-Bench 表 2](https://arxiv.org/html/2404.06609v1) 和 [MTU3D 表 5](https://buzz-beater.github.io/assets/publications/2025_mtu3d_iccv/paper.pdf#page=7)。全量结果另见 [GSMem 表 2](https://arxiv.org/pdf/2603.19137) 与 [EvoMemNav 表 1](https://arxiv.org/pdf/2606.03509)。
+
+<!-- /leaderboard:goat-bench -->
 
 # 3. 跨基准对照
 {: id="cross-benchmark"}

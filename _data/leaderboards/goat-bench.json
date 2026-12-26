@@ -1,0 +1,63 @@
+{
+  "id": "goat-bench",
+  "title": {
+    "zh": "GOAT-Bench · 多模态终身导航",
+    "en": "GOAT-Bench · Multimodal lifelong navigation"
+  },
+  "task": {
+    "zh": "多模态终身导航",
+    "en": "Multimodal lifelong navigation"
+  },
+  "columns": [
+    "model",
+    "year",
+    "setting",
+    "paradigm",
+    "base",
+    "SR",
+    "SPL",
+    "code"
+  ],
+  "metrics": [
+    "SR",
+    "SPL"
+  ],
+  "group": "setting",
+  "intro": {
+    "zh": "每个回合依次给出 5–10 个目标，提示可以是物体类别、文字描述或参考图像。子任务之间场景不重置，智能体可以复用之前探索过的路线。每个子任务最多 500 步，在目标 1 米内停下算成功。SR 是子任务成功率，SPL 再按路径长度加权，两列均为百分比。",
+    "en": "Each episode presents 5–10 goals as categories, descriptions or reference images. The scene persists between goals, so the agent can reuse routes it explored earlier. Each subtask allows up to 500 actions and requires stopping within 1 m of the goal. SR measures subtask success and SPL weights success by path length. Both are percentages."
+  },
+  "notes": {
+    "zh": "速览只取 **Val Unseen 全量**（36 个场景，每个场景 10 个回合）。三个验证划分按目标类别区分，Val Seen 使用已见类别，Val Seen Synonyms 使用已见类别的同义词，Val Unseen 使用未见类别。灰色行只供参考，含使用真实语义标注的 GOAT-GTSem、每个场景只测 1 个回合的 278 子任务子集，以及其他单独协议。\n\n[3D-Mem 附录](https://arxiv.org/html/2411.17735v5) 同时报出全量与子集成绩，子集 SR 比全量高 6.2 个百分点。[HSGNav §4.1.1](https://arxiv.org/pdf/2611.10547) 也只测了 278 个子任务。各论文抽到的回合未必一致。ATHENA 的 73.0% 是子任务成功率，完整回合成功率为 25.0%。\n\n三个验证划分的基线见 [GOAT-Bench 表 2](https://arxiv.org/html/2404.06609v1) 和 [MTU3D 表 5](https://buzz-beater.github.io/assets/publications/2025_mtu3d_iccv/paper.pdf#page=7)。全量结果另见 [GSMem 表 2](https://arxiv.org/pdf/2603.19137) 与 [EvoMemNav 表 1](https://arxiv.org/pdf/2606.03509)。",
+    "en": "The overview uses **full Val Unseen** only (36 scenes, 10 episodes per scene). The splits distinguish goal categories. Val Seen uses familiar categories, Val Seen Synonyms uses synonyms for them, and Val Unseen uses novel categories. Gray rows are for reference only. They cover GOAT-GTSem with ground-truth semantics, the 278-subtask sample with one episode per scene, and other protocols.\n\n[3D-Mem](https://arxiv.org/html/2411.17735v5) reports both evaluations. Its subset SR exceeds its full-split SR by 6.2 percentage points. [HSGNav §4.1.1](https://arxiv.org/pdf/2611.10547) also evaluates just 278 subtasks. Papers may sample different episodes. ATHENA succeeds on 73.0% of subtasks and completes 25.0% of episodes.\n\nFor the three validation splits see [GOAT-Bench Table 2](https://arxiv.org/html/2404.06609v1) and [MTU3D Table 5](https://buzz-beater.github.io/assets/publications/2025_mtu3d_iccv/paper.pdf#page=7). Additional full-split results come from [GSMem Table 2](https://arxiv.org/pdf/2603.19137) and [EvoMemNav Table 1](https://arxiv.org/pdf/2606.03509)."
+  },
+  "rows": [
+    {"model": "GSMem (单目)", "link": "gsmem", "api": true, "year": 2026, "paradigm": "免训练", "base": "GPT-4o", "SR": "67.2", "SPL": "46.9", "code": "否", "setting": "Val Unseen"},
+    {"model": "3D-Mem", "year": 2025, "link": "https://arxiv.org/html/2411.17735v5", "paradigm": "免训练", "base": "GPT-4o", "api": true, "code": "https://github.com/UMass-Embodied-AGI/3D-Mem", "setting": "Val Unseen", "SR": "62.9", "SPL": "44.7"},
+    {"model": "EvoMemNav (单目)", "link": "evomemnav", "year": 2026, "paradigm": "免训练", "base": "Qwen3-VL-8B", "SR": "59.6", "SPL": "38.9", "code": "否", "setting": "Val Unseen"},
+    {"model": "GOAT-GTSem", "link": "https://arxiv.org/html/2404.06609v1", "year": 2024, "paradigm": "免训练", "base": "–", "code": "–", "flag": "真实语义标注", "flag_en": "Ground-truth semantics", "setting": "Val Unseen", "SR": "54.3", "SPL": "41.0"},
+    {"model": "MTU3D", "link": "https://buzz-beater.github.io/assets/publications/2025_mtu3d_iccv/paper.pdf#page=7", "year": 2025, "paradigm": "训练", "base": "–", "code": "https://github.com/MTU3D/MTU3D", "setting": "Val Unseen", "SR": "47.2", "SPL": "27.7"},
+    {"model": "SenseAct-NN Skill Chain", "link": "https://arxiv.org/html/2404.06609v1", "year": 2024, "paradigm": "训练", "base": "–", "code": "https://github.com/Ram81/goat-bench", "setting": "Val Unseen", "SR": "29.5", "SPL": "11.3"},
+    {"model": "Modular GOAT", "link": "https://arxiv.org/html/2404.06609v1", "year": 2024, "paradigm": "免训练", "base": "–", "code": "–", "setting": "Val Unseen", "SR": "24.9", "SPL": "17.2"},
+    {"model": "Modular CLIP on Wheels", "link": "https://arxiv.org/html/2404.06609v1", "year": 2024, "paradigm": "免训练", "base": "–", "code": "–", "setting": "Val Unseen", "SR": "16.1", "SPL": "10.4"},
+    {"model": "SenseAct-NN Monolithic", "link": "https://arxiv.org/html/2404.06609v1", "year": 2024, "paradigm": "训练", "base": "–", "code": "https://github.com/Ram81/goat-bench", "setting": "Val Unseen", "SR": "12.3", "SPL": "6.8"},
+    {"model": "GOAT-GTSem", "link": "https://arxiv.org/html/2404.06609v1", "year": 2024, "paradigm": "免训练", "base": "–", "code": "–", "flag": "真实语义标注", "flag_en": "Ground-truth semantics", "setting": "Val Seen", "SR": "56.7", "SPL": "40.3"},
+    {"model": "MTU3D", "link": "https://buzz-beater.github.io/assets/publications/2025_mtu3d_iccv/paper.pdf#page=7", "year": 2025, "paradigm": "训练", "base": "–", "code": "https://github.com/MTU3D/MTU3D", "setting": "Val Seen", "SR": "52.2", "SPL": "30.5"},
+    {"model": "SenseAct-NN Skill Chain", "link": "https://arxiv.org/html/2404.06609v1", "year": 2024, "paradigm": "训练", "base": "–", "code": "https://github.com/Ram81/goat-bench", "setting": "Val Seen", "SR": "29.2", "SPL": "12.8"},
+    {"model": "Modular GOAT", "link": "https://arxiv.org/html/2404.06609v1", "year": 2024, "paradigm": "免训练", "base": "–", "code": "–", "setting": "Val Seen", "SR": "26.3", "SPL": "17.5"},
+    {"model": "SenseAct-NN Monolithic", "link": "https://arxiv.org/html/2404.06609v1", "year": 2024, "paradigm": "训练", "base": "–", "code": "https://github.com/Ram81/goat-bench", "setting": "Val Seen", "SR": "16.8", "SPL": "9.4"},
+    {"model": "Modular CLIP on Wheels", "link": "https://arxiv.org/html/2404.06609v1", "year": 2024, "paradigm": "免训练", "base": "–", "code": "–", "setting": "Val Seen", "SR": "14.8", "SPL": "8.71"},
+    {"model": "GOAT-GTSem", "link": "https://arxiv.org/html/2404.06609v1", "year": 2024, "paradigm": "免训练", "base": "–", "code": "–", "flag": "真实语义标注", "flag_en": "Ground-truth semantics", "setting": "Val Seen Synonyms", "SR": "58.4", "SPL": "43.5"},
+    {"model": "MTU3D", "link": "https://buzz-beater.github.io/assets/publications/2025_mtu3d_iccv/paper.pdf#page=7", "year": 2025, "paradigm": "训练", "base": "–", "code": "https://github.com/MTU3D/MTU3D", "setting": "Val Seen Synonyms", "SR": "48.4", "SPL": "30.3"},
+    {"model": "SenseAct-NN Skill Chain", "link": "https://arxiv.org/html/2404.06609v1", "year": 2024, "paradigm": "训练", "base": "–", "code": "https://github.com/Ram81/goat-bench", "setting": "Val Seen Synonyms", "SR": "38.2", "SPL": "15.2"},
+    {"model": "Modular GOAT", "link": "https://arxiv.org/html/2404.06609v1", "year": 2024, "paradigm": "免训练", "base": "–", "code": "–", "setting": "Val Seen Synonyms", "SR": "33.8", "SPL": "24.4"},
+    {"model": "Modular CLIP on Wheels", "link": "https://arxiv.org/html/2404.06609v1", "year": 2024, "paradigm": "免训练", "base": "–", "code": "–", "setting": "Val Seen Synonyms", "SR": "18.5", "SPL": "11.5"},
+    {"model": "SenseAct-NN Monolithic", "link": "https://arxiv.org/html/2404.06609v1", "year": 2024, "paradigm": "训练", "base": "–", "code": "https://github.com/Ram81/goat-bench", "setting": "Val Seen Synonyms", "SR": "18.5", "SPL": "10.1"},
+    {"model": "ATHENA", "link": "athena", "year": 2026, "paradigm": "免训练", "base": "GPT-6-Astra", "code": "–", "api": true, "flag": "抽样", "flag_en": "Subset", "SR": "73.0", "SPL": "54.4", "setting": "Val Unseen · 278 个子任务", "setting_en": "Val Unseen · 278 subtasks"},
+    {"model": "HSGNav (单目)", "link": "hsgnav", "api": true, "year": 2026, "paradigm": "免训练", "base": "GPT-4o", "SR": "71.2", "SPL": "50.3", "code": "否", "setting": "Val Unseen · 278 个子任务", "flag": "抽样", "flag_en": "Subset", "setting_en": "Val Unseen · 278 subtasks"},
+    {"model": "3D-Mem", "year": 2025, "link": "https://arxiv.org/html/2411.17735v5", "paradigm": "免训练", "base": "GPT-4o", "api": true, "code": "https://github.com/UMass-Embodied-AGI/3D-Mem", "SR": "69.1", "SPL": "48.9", "setting": "Val Unseen · 278 个子任务", "flag": "抽样", "flag_en": "Subset", "setting_en": "Val Unseen · 278 subtasks"},
+    {"model": "CGFM-Nav", "link": "cgfm-nav", "year": 2026, "paradigm": "免训练", "base": "Qwen3-VL-8B", "SR": "63.0", "SPL": "39.6", "code": "–", "setting": "Val Unseen · 278 个子任务", "flag": "抽样", "flag_en": "Subset", "setting_en": "Val Unseen · 278 subtasks"},
+    {"model": "EvoLife (四视角)", "link": "evolife", "api": true, "flag": "50 条序列、特权向导", "year": 2026, "paradigm": "免训练", "base": "GPT-6 Astra (ultra)", "SR": "99.3", "SPL": "81.9", "code": "–", "setting": "其他协议", "setting_en": "Other protocols"},
+    {"model": "LoopNav", "link": "loopnav", "year": 2026, "paradigm": "免训练", "base": "Qwen3-8B", "code": "–", "flag": "论文评测划分", "flag_en": "Author protocol", "SR": "83.0", "SPL": "45.7", "setting": "其他协议", "setting_en": "Other protocols"}
+  ]
+}

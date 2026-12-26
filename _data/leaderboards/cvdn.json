@@ -1,0 +1,34 @@
+{
+  "id": "cvdn",
+  "title": {
+    "zh": "CVDN · Test Unseen",
+    "en": "CVDN · Test Unseen"
+  },
+  "task": {
+    "zh": "对话导航",
+    "en": "Dialog navigation"
+  },
+  "columns": [
+    "model",
+    "paradigm",
+    "GP"
+  ],
+  "metrics": [
+    "GP"
+  ],
+  "intro": {
+    "zh": "根据对话历史继续寻找目标。GP（Goal Progress，米）为起点到目标的距离减去停止时到目标的距离，越大越好。",
+    "en": "The agent follows dialog history to find the goal. Goal Progress (GP) is the initial distance to the goal minus the remaining distance at the end, in meters. Higher is better."
+  },
+  "notes": {
+    "zh": "[来源：论文表 8](https://arxiv.org/pdf/2110.13309)。仅取未见测试集。GP 为平均距离变化，不能换算成成功率。",
+    "en": "[Source, Table 8](https://arxiv.org/pdf/2110.13309). Only the unseen test split is shown. Mean progress cannot be converted to a success rate."
+  },
+  "primary": "GP",
+  "rows": [
+    {"model": "HAMT", "link": "https://arxiv.org/pdf/2110.13309", "paradigm": "训练", "GP": "5.58"},
+    {"model": "MT-RCM+EnvAg", "link": "https://arxiv.org/pdf/2110.13309", "paradigm": "训练", "GP": "3.91"},
+    {"model": "VISITRON", "link": "https://arxiv.org/pdf/2110.13309", "paradigm": "训练", "GP": "3.11"},
+    {"model": "PREVALENT", "link": "https://arxiv.org/pdf/2110.13309", "paradigm": "训练", "GP": "2.44"}
+  ]
+}

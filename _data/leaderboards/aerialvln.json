@@ -1,0 +1,45 @@
+{
+  "id": "aerialvln",
+  "title": {
+    "zh": "AerialVLN / AerialVLN-S · Test Unseen",
+    "en": "AerialVLN / AerialVLN-S · Test Unseen"
+  },
+  "task": {
+    "zh": "空中导航",
+    "en": "Aerial navigation"
+  },
+  "columns": [
+    "model",
+    "benchmark",
+    "paradigm",
+    "SR",
+    "OSR",
+    "SDTW",
+    "NE"
+  ],
+  "metrics": [
+    "SR",
+    "OSR",
+    "SDTW",
+    "NE"
+  ],
+  "intro": {
+    "zh": "无人机按指令飞行。标准版包含 25 个场景，小场景版 AerialVLN-S 包含 17 个场景，平均路径更短。两组分别排名。",
+    "en": "A drone follows flight instructions. The standard benchmark has 25 scenes. AerialVLN-S has 17 smaller scenes and shorter routes on average. Each group is ranked separately."
+  },
+  "notes": {
+    "zh": "[来源：论文表 4](https://arxiv.org/pdf/2308.06735)。均取未见测试集。NE 以米计，SR、OSR 和 SDTW 以百分比计。原表只在小场景版报告 LAG。",
+    "en": "[Source, Table 4](https://arxiv.org/pdf/2308.06735). Both groups use Test Unseen. NE is in meters and SR, OSR and SDTW are percentages. The paper reports LAG only on the small-scene variant."
+  },
+  "group": "benchmark",
+  "rows": [
+    {"model": "CMA", "link": "https://arxiv.org/pdf/2308.06735", "paradigm": "训练", "benchmark": "AerialVLN", "SR": "1.6", "OSR": "4.1", "SDTW": "0.5", "NE": "358.6"},
+    {"model": "Seq2Seq", "link": "https://arxiv.org/pdf/2308.06735", "paradigm": "训练", "benchmark": "AerialVLN", "SR": "1.0", "OSR": "4.9", "SDTW": "0.3", "NE": "558.8"},
+    {"model": "LAG", "link": "https://arxiv.org/pdf/2308.06735", "paradigm": "训练", "benchmark": "AerialVLN-S", "SR": "4.5", "OSR": "11.6", "SDTW": "1.3", "NE": "128.3"},
+    {"model": "CMA-DA", "link": "https://arxiv.org/pdf/2308.06735", "paradigm": "训练", "benchmark": "AerialVLN-S", "SR": "4.3", "OSR": "14.8", "SDTW": "1.2", "NE": "125.4"},
+    {"model": "CMA", "link": "https://arxiv.org/pdf/2308.06735", "paradigm": "训练", "benchmark": "AerialVLN-S", "SR": "3.9", "OSR": "13.1", "SDTW": "1.4", "NE": "178.5"},
+    {"model": "Seq2Seq-DA", "link": "https://arxiv.org/pdf/2308.06735", "paradigm": "训练", "benchmark": "AerialVLN-S", "SR": "3.5", "OSR": "9.5", "SDTW": "0.6", "NE": "140.2"},
+    {"model": "Seq2Seq", "link": "https://arxiv.org/pdf/2308.06735", "paradigm": "训练", "benchmark": "AerialVLN-S", "SR": "2.2", "OSR": "9.4", "SDTW": "0.7", "NE": "214.6"},
+    {"model": "LingUNet", "link": "https://arxiv.org/pdf/2308.06735", "paradigm": "训练", "benchmark": "AerialVLN-S", "SR": "0.1", "OSR": "3.1", "SDTW": "0.1", "NE": "399.8"}
+  ]
+}
