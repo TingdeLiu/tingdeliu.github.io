@@ -5,10 +5,10 @@ translation_id: robot-navigation-survey
 permalink: /en/Robot-Navigation-Survey/
 source_path: _posts/research/2026-02-27-Robot-Navigation-Survey.md
 source_url: /Robot-Navigation-Survey/
-source_revision_date: 2026-11-20
-translation_updated: 2026-11-20
+source_revision_date: 2026-12-26
+translation_updated: 2026-12-26
 title: "Traditional Navigation: A Survey"
-date: 2026-11-20
+date: 2026-12-26
 tags: [Robotics, Navigation, SLAM, Localization, Mapping, Path Planning, Path Tracking, Perception]
 categories: research
 comments: false
@@ -2946,6 +2946,8 @@ Tuning a navigation stack means **coordinating its modules**: an upstream parame
 - Factories, warehouses, hospitals, and similar **structured scenarios with high safety requirements** → classical navigation stack
 - Home service, guided tours, and similar **unstructured scenarios that require understanding natural language** → learned navigation
 - **Hybrid architectures** are becoming a trend: use the classical navigation stack for low-level safety and precise control, and use a VLM/LLM for high-level semantic understanding and task decomposition
+
+**Waiting in live traffic.** [CoCo](/en/VLN-Papers-Outdoor/#coco) revises rules offline and filters paths online. Steps average 69.69 ms on CityNav, yet 34.40% of routes time out. Replay identical traffic and log observation-to-action delay, deliberate yielding and missed gaps to separate computation time from waiting.
 
 ---
 

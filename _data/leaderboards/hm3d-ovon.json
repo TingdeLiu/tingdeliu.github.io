@@ -32,6 +32,7 @@
   },
   "rows": [
     {"model": "EvoLife (四视角)", "link": "evolife", "api": true, "flag": "100 条子集、特权向导", "year": 2026, "paradigm": "免训练", "base": "GPT-6 Astra (ultra)", "SR": "100", "SPL": "71.4", "code": "–"},
+    {"model": "Etak", "link": "etak", "api": true, "flag": "清洗版 300 条子集，0.25 m", "year": 2026, "paradigm": "免训练", "base": "Gemini 4 Carbon/LightNav-0", "SR": "82.7", "SPL": "50.8", "code": "–", "flag_en": "300 cleaned tasks, 0.25 m"},
     {"model": "SuperNav-1.5 (四视角)", "link": "supernav-1-5", "api": true, "flag": "120 条子集，1 m，3600 s", "year": 2026, "paradigm": "免训练", "base": "GPT-5.6-terra (high)", "SR": "80.00", "SPL": "43.17", "code": "–"},
     {"model": "SuperNav-Geo-Astra (四视角)", "link": "supernav", "api": true, "flag": "120 条子集，1 m", "year": 2026, "paradigm": "免训练", "base": "GPT-6 Astra (medium)", "SR": "79.17", "SPL": "49.74", "code": "–"},
     {"model": "SuperNav-1.5 (四视角)", "link": "supernav-1-5", "api": true, "flag": "120 条子集，1 m，500 步", "year": 2026, "paradigm": "免训练", "base": "GPT-5.6-terra (high)", "SR": "78.33", "SPL": "43.54", "code": "–"},

@@ -56,6 +56,9 @@
     {"model": "EvoLife (四视角)", "link": "evolife", "api": true, "flag": "100 条子集、特权向导", "year": 2026, "benchmark": "VL-LN", "paradigm": "免训练", "base": "GPT-6 Astra (ultra)", "SR": "99", "SPL": "76.2", "code": "–"},
     {"model": "EvoLife (四视角)", "link": "evolife", "api": true, "flag": "100 条子集、特权向导", "year": 2026, "benchmark": "CoIN", "paradigm": "免训练", "base": "GPT-6 Astra (ultra)", "SR": "100", "SPL": "73.5", "code": "–"},
     {"model": "EvoLife (四视角)", "link": "evolife", "api": true, "flag": "50 条序列、特权向导", "year": 2026, "benchmark": "LHPR-VLN", "paradigm": "免训练", "base": "GPT-6 Astra (ultra)", "SR": "98", "SPL": "–", "code": "–"},
-    {"model": "AgenticJevNav (单目)", "link": "agenticjevnav", "api": true, "year": 2026, "benchmark": "AgenticJevNav（六任务模拟）", "paradigm": "免训练", "base": "GPT-6 Astra (low)", "SR": "73.33", "SPL": "59.1", "code": "–"}
+    {"model": "AgenticJevNav (单目)", "link": "agenticjevnav", "api": true, "year": 2026, "benchmark": "AgenticJevNav（六任务模拟）", "paradigm": "免训练", "base": "GPT-6 Astra (low)", "SR": "73.33", "SPL": "59.1", "code": "–"},
+    {"model": "Etak", "link": "etak", "api": true, "year": 2026, "benchmark": "MMI-Nav (Image)", "paradigm": "免训练", "base": "Gemini 4 Carbon/LightNav-0", "SR": "93.4", "SPL": "63.8", "code": "–"},
+    {"model": "Etak", "link": "etak", "api": true, "year": 2026, "benchmark": "MMI-Nav (Text)", "paradigm": "免训练", "base": "Gemini 4 Carbon/LightNav-0", "SR": "87.5", "SPL": "57.8", "code": "–"},
+    {"model": "Etak", "link": "etak", "api": true, "year": 2026, "benchmark": "MMI-Nav (Human)", "paradigm": "免训练", "base": "Gemini 4 Carbon/LightNav-0", "SR": "87.6", "SPL": "60.2", "code": "–"}
   ]
 }

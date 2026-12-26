@@ -3,7 +3,7 @@ layout: post
 lang: zh-CN
 translation_id: robot-navigation-survey
 title: "传统导航综述"
-date: 2026-11-20
+date: 2026-12-26
 tags: [Robotics, Navigation, SLAM,  Localization, Mapping, Path Planning, Path Tracking, Perception]
 categories: research
 comments: true
@@ -2781,6 +2781,8 @@ flowchart TD
 - 工厂、仓储、医疗等**结构化、安全要求高**的场景 → 传统导航栈
 - 家庭服务、跟随导览等**非结构化、需理解自然语言**的场景 → 学习型导航
 - **混合架构**正成为趋势：用传统导航栈处理底层安全和精准控制，用 VLM/LLM 处理高层语义理解和任务分解
+
+**实时街道导航中的等待代价。** [CoCo](/VLN-Papers-Outdoor/#coco) 离线改写通行规则，在线筛掉不合适的轨迹。CityNav 上每步平均只需 69.69 ms，仍有 34.40% 的路线超时。调试时可用同一段交通回放，分别记录感知到执行的延迟、主动让行时长和错过的可通行间隙，区分算得慢和等得久。
 
 ---
 

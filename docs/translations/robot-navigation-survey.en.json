@@ -1,10 +1,10 @@
 {
   "source": "_posts/research/2026-02-27-Robot-Navigation-Survey.md",
   "translation": "_translations/en/research/Robot-Navigation-Survey.md",
-  "reviewed_on": "2026-11-20",
-  "source_revision_date": "2026-11-20",
+  "reviewed_on": "2026-12-26",
+  "source_revision_date": "2026-12-26",
   "sections": {
-    "metadata": "06661b406aede31edbfd7d8d0e6b1914184d49f17018321d2b480cdc430ea8e9",
+    "metadata": "f368a9baeec32851e6db33becd6aac40907d5e51e8d4a12a226f8818b6dd004a",
     "introduction": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "1. 引言": "b968f1f3f8960b540c41930426830a6742961e1b91e2406903e41bccead0b32e",
     "1.1 为什么需要自主导航？": "ee1c2d72000a4b23d5fcef82cc71ffbb88650e9388239691e505e5cc47bbb267",
@@ -160,7 +160,7 @@
     "恢复行为": "373c9f53395f95ed615b4a27565ad95f6d5fcc3828abb8ce07c1d19147975cc0",
     "Nav2 核心全局参数": "431b35f8f22e8b0ad3696d531c04902493809e989a4d283bc68552a6e0527c78",
     "调优顺序建议": "91d522731c90c5da3b1fc2a56089b372e7c4a9b5e47392f42c0a67f696c5055b",
-    "10. 传统导航与端到端导航": "391e8305c1970c7fdd79a40e8bbc8ed305da12544051d8aa7724407d430217a8",
+    "10. 传统导航与端到端导航": "fc0e025ff9932aae7af069cac3d04b10e80b15cc7152608905760ab7bfb576d4",
     "11. 常用开源工具与框架汇总": "20410bb8796497dcfed777f72d1d44aca5186d19f53d245fb1bbebf11894334c",
     "传感器驱动与处理": "cfcd80d9e64e95b81c6a325d58e426ff8204f1c7e40cb511e2f637723ec1751a",
     "定位": "9da0c4227984d01b9f964c8cac72ec03077434b20acb56f1d7572b81f53c12c2",

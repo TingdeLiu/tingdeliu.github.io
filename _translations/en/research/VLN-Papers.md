@@ -5,24 +5,24 @@ translation_id: vln-papers
 permalink: /en/VLN-Papers/
 source_path: _posts/research/2026-01-05-VLN-Papers-InstructionFollowing.md
 source_url: /VLN-Papers/
-source_revision_date: 2026-12-22
-translation_updated: 2026-12-22
+source_revision_date: 2026-12-26
+translation_updated: 2026-12-26
 title: "VLN Papers: Instruction Following"
-date: 2026-12-22
+date: 2026-12-26
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: false
 author: Tingde Liu
 toc: true
 toc_expand: 2
-excerpt: "54 detailed readings on instruction-following VLN, with benchmark leaderboards, technical comparisons, methods, experiments, and limitations."
+excerpt: "56 detailed readings on instruction-following VLN, with benchmark leaderboards, technical comparisons, methods, experiments, and limitations."
 ---
 
 
 
 > This collection accompanies the [VLN survey](/en/VLN-Survey/) with detailed readings on instruction-following navigation and its supporting foundations.
 >
-> It covers 51 representative methods, benchmarks, and foundational works. Goal navigation, agentic navigation, and supporting work on locomotion and mobile manipulation appear in [Goal Navigation](/en/VLN-Papers-Extended/) and [Agentic Navigation](/en/Agentic-Navigation-Papers/). The collections are organized by research focus and reading sequence; publication status is not the sole criterion.
+> It covers 56 representative methods, benchmarks, and foundational works. Goal navigation, agentic navigation, and supporting work on locomotion and mobile manipulation appear in [Goal Navigation](/en/VLN-Papers-Extended/) and [Agentic Navigation](/en/Agentic-Navigation-Papers/). The collections are organized by research focus and reading sequence; publication status is not the sole criterion.
 
 > Instruction-following leaderboards and cross-method comparisons remain here. Readings focused on agent systems or goal navigation live in their respective collections; paper names in the tables link directly to those readings.
 
@@ -94,6 +94,7 @@ Continuous environment · English commands · val-unseen (1839 items in total)
 | [GA-VLN (monocular)](#ga-vln) | 2026 | Trained | LLaVA-Video-7B | 61.0 | 55.2 | 4.80 | 67.6 | [Yes](https://github.com/jahhaoyang/GA-VLN) |
 | [HarnessVLN (monocular)](/en/Agentic-Navigation-Papers/#harnessvln) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | Training-free | GPT-5.5 | 60.8 | 43.5 | 4.01 | 72.7 | No |
 | [JanusVLN (monocular)](#janusvln) | 2026 | Trained | Janus-Pro-7B | 60.5 | 56.8 | 4.78 | 65.2 | [Yes](https://github.com/MIV-XJTU/JanusVLN) |
+| [NaviWAM (monocular)](#naviwam) | 2026 | Trained | Qwen3-VL-4B | 59.8 | 54.7 | 5.01 | 67.4 | No |
 | [RynnBrain-Nav (monocular)](#rynnbrain) | 2026 | Trained | – | 58.6 | 49.6 | 4.92 | 71.6 | [Yes](https://github.com/alibaba-damo-academy/RynnBrain) |
 | [DGNav (panoramic)](#dgnav) | 2026 | Trained | – | 58.56 | 50.08 | 4.66 | 64.82 | [Yes](https://github.com/shannanshouyin/DGNav) |
 | [MemVLN-8B (monocular)](#memvln) | 2026 | Trained | Qwen3-VL-8B | 58.4 | 51.2 | 4.98 | 65.3 | No |
@@ -102,6 +103,7 @@ Continuous environment · English commands · val-unseen (1839 items in total)
 | [DecoVLN (monocular)](#decovln) | 2026 | Trained | LLaVA-Video-7B | 56.3 | 50.5 | 5.01 | 63.5 | No |
 | [AgenticNav (panoramic)](/en/Agentic-Navigation-Papers/#agenticnav) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">100-episode subset</span> | 2026 | Training-free | GPT-5.5 | 55.0 | 48.41 | 5.19 | 65.0 | No |
 | [Goal2Pixel (monocular)](#goal2pixel) | 2025 | Trained | LLaVA-1.5-7B | 54.1 | 52.5 | 4.85 | 59.9 | No |
+| [Canvas-VLN (two views)](#canvas-vln) | 2026 | Trained | Qwen3-VL-8B | 53.83 | 48.03 | 5.45 | 61.2 | [Yes](https://github.com/Haidarshow/Canvas-VLN) |
 | [HSGM (monocular)](#hsgm) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | Training-free | GPT-5 | 47.9 | 32.8 | 5.42 | 58.7 | [Yes](https://github.com/Teacher-Tom/HSGM_public) |
 | [SparseNav (monocular)](/en/Agentic-Navigation-Papers/#sparsenav) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | Training-free | GPT-5 | 42.8 | 35.2 | 5.96 | 53.4 | No |
 | [MapNav (monocular)](#mapnav) | 2025 | Trained | LLaVA-Onevision-7B | 39.7 | 37.2 | 5.43 | 53.0 | [Yes](https://github.com/linglingxiansen/MapNav) |
@@ -127,6 +129,8 @@ These rows are placed in the table by SR and are not bolded. They are for refere
 Supplement: the two NavGPT-3 rows are the full system (a GPT-6 Astra Planner + 8B VLA) and the standalone NavGPT VLA 8B; both use four views and the full Val-Unseen split. Their VLA is trained on navigation data, so both rows are classified as "Trained"; the Planner having no navigation fine-tuning does not make the system training-free. 81.51 is the full system's SR, while its SPL of 70.42 is still below Robostral Navigate's 74.2. The released code covers VLA inference, the Harness, and simulation evaluation; the real-robot deployment runtime is still to be released separately.
 
 The two ScoutNav rows are likewise single runs on R2R-CE-100: a local Qwen3.8-27B gathers evidence and the API model selects actions; the Astra row uses GPT-6-Astra at maximum reasoning effort and the Gemini row uses Gemini-3.8-Flash. The authors state that the SR gap to the API-only baseline with the same model (82.0 / 77.0) is not significant; the main contribution is cutting API cost roughly in half.
+
+Training data and views. Canvas-VLN uses only official demonstrations from both tasks, with horizontal RGB and RGB-D pitched down 35°. NaviWAM uses monocular input and additional videos for next-frame feature supervision.
 
 <!-- /leaderboard:r2r-ce -->
 
@@ -169,9 +173,11 @@ Continuous environment · Multilingual commands (English/Hindi/Telugu) · val-un
 | [TAMP-Nav (multi-view)](#tamp-nav) | 2026 | Trained | Qwen2.5-VL-7B | 65.7 | 56.9 | 4.32 | – | [Yes](https://github.com/ZJU-OmniAI/Embodied-Omni) |
 | [NavFoM (multi-view)](#navfom) | 2025 | Trained | Qwen2-7B | 64.4 | 56.2 | 4.74 | – | No |
 | [SEDualVLN (monocular)](#sedualvln) | 2026 | Trained | LLaVA-Video-7B | 63.9 | 52.4 | 4.12 | – | No |
+| [NaviWAM (monocular)](#naviwam) | 2026 | Trained | Qwen3-VL-4B | 63.6 | 52.5 | 5.35 | – | No |
 | [Talk2Escape + GTA (four views)](/en/Agentic-Navigation-Papers/#talk2escape) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">260-episode subset</span> | 2026 | Training-free | Gemini 3.1 Pro | 62.9 | 34.2 | 5.89 | – | No |
 | [Dual-Anchoring (monocular)](#dual-anchoring) | 2026 | Trained | LLaVA-Video-7B | 61.7 | 53.3 | – | – | No |
 | [DualVLN (monocular)](#dualvln) | 2025 | Trained | Qwen2.5-VL-7B | 61.4 | 51.8 | 4.58 | – | [Yes](https://github.com/InternRobotics/InternNav) |
+| [Canvas-VLN (two views)](#canvas-vln) | 2026 | Trained | Qwen3-VL-8B | 60.56 | 49.77 | 5.16 | – | [Yes](https://github.com/Haidarshow/Canvas-VLN) |
 | [SeekVLN (monocular, three views on demand)](#seekvln) | 2026 | Trained | Aux-Think / NVILA-lite-8B | 59.7 | 50.3 | 4.9 | – | No |
 | [JanusVLN (monocular)](#janusvln) | 2026 | Trained | Janus-Pro-7B | 56.2 | 47.5 | 6.06 | – | [Yes](https://github.com/MIV-XJTU/JanusVLN) |
 | [RynnBrain-Nav (monocular)](#rynnbrain) | 2026 | Trained | – | 56.1 | 49.6 | 6.20 | – | [Yes](https://github.com/alibaba-damo-academy/RynnBrain) |
@@ -193,6 +199,8 @@ Continuous environment · Multilingual commands (English/Hindi/Telugu) · val-un
 Note: StreamVLN uses the arXiv v2 numbers (v1 is 52.9 / 46.0); the comparison between Dual-Anchoring and the StreamVLN baseline (52.9%) comes from the original Dual-Anchoring paper. Both Qwen-RobotNav rows are 8B (the 8B monocular result of 73.4 is higher than the 4B result of 71.3).
 
 Supplement: the nDTW of the NavGPT-3 full system and the standalone VLA 8B is 78.47 and 74.85; the paper does not report RxR-CE OSR for these rows, so they are marked –. Its [public evaluation code](https://github.com/metacognitionai/NavGPT-3) selects English guide instructions by default. A benchmark that supports multiple languages does not mean every row aggregates all three, so cross-paper comparisons should check the language and instruction split. The English human followers the paper compares against (SR 90.4 / nDTW 77.7) used a discrete environment, while the system runs in a continuous environment; approaching that historical baseline is not a human comparison under the same real-robot control protocol.
+
+Training data and views. Canvas-VLN uses only official demonstrations from both tasks, with horizontal RGB and RGB-D pitched down 35°. NaviWAM uses monocular input and additional videos for next-frame feature supervision. Both papers report RxR-CE nDTW in Table 1 and omit OSR.
 
 <!-- /leaderboard:rxr-ce -->
 
@@ -8118,6 +8126,110 @@ Hybrid rollout process for online post-training.
 
 ---
 
+## 55. Canvas-VLN (2026)
+{: id="canvas-vln"}
+———Keeping plans separate from executed paths
+
+📄 **Paper**: [arXiv:2612.29957v1](https://arxiv.org/abs/2612.29957v1) · [Code](https://github.com/Haidarshow/Canvas-VLN)
+
+### Takeaways
+{: id="精华-55"}
+
+On R2R-CE, selecting anchors added 10.11 percentage points of success. Drawing executed paths and adding turns contributed another 1.74 points.
+
+---
+
+### 1. Background / problem
+{: id="1-研究背景问题-54"}
+
+A planned route crosses a doorway and turns right. If the controller stops short of the door, treating the entire plan as history can make the agent skip the turn.
+
+---
+
+### 2. Method / contributions
+{: id="2-主要方法创新点-52"}
+
+<div align="center">
+  <img src="/images/vln/weekly-20261226-canvas-vln.webp" width="100%" alt="Figure 2. The current view holds a plan and earlier views record executed waypoints." loading="lazy" decoding="async" />
+<figcaption>Figure 2. The current view holds a plan and earlier views record executed waypoints.</figcaption>
+</div>
+
+**Plan and execute.** Qwen3-VL-8B-Instruct reads the instruction, history and current view and predicts an image-space route. A horizontal RGB view preserves distant landmarks. A second RGB-D view pitched down 35° provides the ground view and depth for execution. The controller executes a prefix before replanning.
+
+**Choose anchors.** Visibility of executed waypoints in the anchor view, a waypoint budget and turns determine where to split the path. A straight corridor may fit in one view. A corner needs another.
+
+**Write back.** Project visited waypoints into their anchors and describe turns between views. If the robot stops at the door, the trace ends there and the turn remains pending.
+
+---
+
+### 3. Results / findings
+{: id="3-核心结果发现-53"}
+
+Table 4 uses only official R2R-CE and RxR-CE demonstrations. Val-Unseen SR / SPL in percent follow.
+
+| History | R2R-CE | RxR-CE |
+|---|---:|---:|
+| Latest eight frames | 41.98 / 36.46 | 51.62 / 41.80 |
+| Raw anchors | 52.09 / 45.99 | 58.95 / 48.28 |
+| Full memory | 53.83 / 48.03 | 60.56 / 49.77 |
+
+---
+
+### 4. Limitations
+{: id="4-局限性-53"}
+
+In Table 3, turn text alone reaches 54.75% R2R-CE SR, above the full system, but SPL falls to 47.36%. Both metrics matter when detours are costly.
+
+---
+
+## 56. NaviWAM (2026)
+{: id="naviwam"}
+———Learning navigation from next-frame features
+
+📄 **Paper**: [arXiv:2612.30565v1](https://arxiv.org/abs/2612.30565v1) · 🏛️ **ICLR 2027**
+
+### Takeaways
+{: id="精华-56"}
+
+Matching the training corpus and optimization budget isolates the effect of prediction. Adding videos in a second experiment measures the contribution of extra data.
+
+---
+
+### 1. Background / problem
+{: id="1-研究背景问题-55"}
+
+An instruction video shows stairs appearing around a corner but lacks waypoints. How can the policy learn from it while keeping inference cheap?
+
+---
+
+### 2. Method / contributions
+{: id="2-主要方法创新点-53"}
+
+<div align="center">
+  <img src="/images/vln/weekly-20261226-naviwam.webp" width="100%" alt="Figure 2. Separate policy and next-frame calls share a backbone. Only the policy runs at deployment." loading="lazy" decoding="async" />
+<figcaption>Figure 2. Separate policy and next-frame calls share a backbone. Only the policy runs at deployment.</figcaption>
+</div>
+
+**Shared context.** Qwen3-VL-4B encodes the task and selected views. One flow-matching call predicts a trajectory. Another predicts DINOv2 patch features for the next image using the same backbone. Separate calls accommodate targets with different dimensions.
+
+**Route each sample by its labels.** Demonstrations with waypoints supervise both tasks. A corridor video supervises only the next frame, so the appearance of stairs after a turn still updates shared parameters. At deployment the policy predicts a path directly.
+
+---
+
+### 3. Results / findings
+{: id="3-核心结果发现-54"}
+
+On unseen RxR-CE scenes, SR / SPL rises from 58.9% / 47.9% with policy training alone to 60.4% / 50.1% with next-frame training on the same Habitat data. Extra videos bring it to 63.6% / 52.5%. Table 1 also reports 59.8% / 54.7% on R2R-CE.
+
+---
+
+### 4. Limitations
+{: id="4-局限性-54"}
+
+The final result includes extra videos. Comparisons with [Canvas-VLN](#canvas-vln) should identify the data sources. The RxR-CE value of 63.1 in Table 1 measures nDTW, not OSR.
+
+---
+
 # References
 {: id="参考资料"}
 
@@ -8129,7 +8241,7 @@ The following table organizes papers with publication information tagged by conf
 | Conference/Journal | Paper |
 |---|---|
 | **CVPR** | [VLN-Imagine](#vln-imagine) (2025)、[Slow4fast-VLN](#slow4fast-vln) (2026)、[AwareVLN](#awarevln) (2026)、[GA-VLN](#ga-vln) (2026)、[HSGM](#hsgm) (2026)、[DecoVLN](#decovln) (2026)、[R2R](#r2r) (2018, Spotlight)、[DUET](#duet) (2022) |
-| **ICLR** | [NavFoM](#navfom) (2026)、[JanusVLN](#janusvln) (2026)、[OmniNav](#omninav) (2026, Poster)、[TuckerNav](#tuckernav) (2026)、[Uncertainty-Aware Gaussian Map](#uncertainty-aware-gaussian-map) (2026)、[DualVLN](#dualvln) (2026) |
+| **ICLR** | [NavFoM](#navfom) (2026)、[JanusVLN](#janusvln) (2026)、[OmniNav](#omninav) (2026, Poster)、[TuckerNav](#tuckernav) (2026)、[Uncertainty-Aware Gaussian Map](#uncertainty-aware-gaussian-map) (2026)、[DualVLN](#dualvln) (2026)、[NaviWAM](#naviwam) (2027)、[SCOPE](/en/Agentic-Navigation-Papers/#scope) (2027)、[GRONav](/en/VLN-Papers-Outdoor/#gronav) (2027) |
 | **ICRA** | [NoMaD](/en/VLN-Papers-Extended/#nomad) (2024)、[VLFM](/en/VLN-Papers-Extended/#vlfm) (2024)、[Open-Nav](/en/Agentic-Navigation-Papers/#open-nav) (2025)、[NavDP](/en/VLN-Papers-Extended/#navdp) (2026)、[StreamVLN](#streamvln) (2026) |
 | **ECCV** | [VLN-CE](#vln-ce) (2020)、[NavGPT-2](#navgpt-2) (2024)、[AgentVLN](/en/Agentic-Navigation-Papers/#agentvln) (2026)、[Route2Step](#route2step) (2026) |
 | **AAAI** | [ODYSSEY](/en/Agentic-Navigation-Papers/#odyssey) (2026)、[CorrectNav](#correctnav) (2026)、[R³](#r3) (2026)、[PanoNav](/en/Agentic-Navigation-Papers/#panonav) (2026, Poster) |
@@ -8198,6 +8310,8 @@ The following table organizes papers with publication information tagged by conf
 52. **FantasyVLN** (2026). Unified multimodal Chain-of-Thought inference for vision-language navigation. arXiv: [2601.13976](https://arxiv.org/abs/2601.13976)
 53. **LookStep** (2026). Efficient end-to-end vision-language navigation based on language look-ahead deduction and event-driven memory. arXiv: [2609.02350](https://arxiv.org/abs/2609.02350)
 54. **VLingNav** (2026). Embodied Navigation with Adaptive Reasoning and Visual-Assisted Linguistic Memory. arXiv: [2601.08665](https://arxiv.org/abs/2601.08665) · Project Page: [wsakobe/VLingNav-web](https://github.com/wsakobe/VLingNav-web)
+55. **Canvas-VLN** (2026). Hansheng Liang et al. *Canvas-VLN: From Future Plans to Execution-Grounded Memories for Vision-Language Navigation*. [arXiv:2612.29957v1](https://arxiv.org/abs/2612.29957v1)
+56. **NaviWAM** (2026). Lu Yue et al. *NaviWAM: Coupled World–Action Prediction for Embodied Navigation*. [arXiv:2612.30565v1](https://arxiv.org/abs/2612.30565v1)
 {: .paper-references}
 
 
@@ -8272,6 +8386,8 @@ The following table organizes papers with publication information tagged by conf
     { m: "FantasyVLN", t: ['World models', 'Data augmentation', 'Continuous environments', 'CoT'] },
     { m: "LookStep", t: ['End-to-end', 'Continuous environments', 'Inference optimization', 'Real-robot deployment'] },
     { m: "VLingNav", t: ['Dual systems', 'Continuous environments', 'CoT'] },
+    { m: "Canvas-VLN", t: ['Continuous environments'] },
+    { m: "NaviWAM", t: ['Continuous environments', 'World models', 'Data augmentation'] },
   ];
 
 
@@ -8289,6 +8405,9 @@ The following table organizes papers with publication information tagged by conf
     { n: "11. STEMFly (2026)", a: "stemfly", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Datasets', 'Continuous environments'] },
     { n: "12. WorldVLN (2026)", a: "worldvln", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['World models', 'Reinforcement learning', 'End-to-end', 'Real-robot deployment'] },
     { n: "13. RAC-Nav (2026)", a: "rac-nav", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Real-robot deployment', 'Datasets', 'Continuous environments'] },
+    { n: "14. OpenXNav (2026)", a: "openxnav", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Agentic', 'Dual systems', 'Real-robot deployment'] },
+    { n: "15. CoCo (2026)", a: "coco", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Agentic', 'Continuous environments'] },
+    { n: "16. GRONav (2026)", a: "gronav", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Topological maps', 'Real-robot deployment'] },
     { n: "1. VLFM (2023)", a: "vlfm", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['SLAM', 'Zero-shot', 'Real-robot deployment'] },
     { n: "2. NoMaD (2023)", a: "nomad", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['End-to-end', 'Diffusion models', 'Zero-shot', 'Real-robot deployment'] },
     { n: "3. VL-Nav (2025)", a: "vl-nav", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['End-to-end', 'Zero-shot', 'Real-robot deployment'] },
@@ -8343,6 +8462,8 @@ The following table organizes papers with publication information tagged by conf
     { n: "29. TERN (2026)", a: "tern", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Continuous environments', 'Real-robot deployment', 'Zero-shot'] },
     { n: "30. ATHENA (2026)", a: "athena", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'BEV', 'Zero-shot', 'Real-robot deployment'] },
     { n: "31. Nav-RUA (2026)", a: "nav-rua", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Topological maps', 'Zero-shot', 'Continuous environments'] },
+    { n: "32. Etak (2026)", a: "etak", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Topological maps', 'Continuous environments'] },
+    { n: "33. SCOPE (2026)", a: "scope", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Real-robot deployment'] },
   ];
 
   var ALL_TAGS = ['Dual systems', 'End-to-end', 'Agentic', 'CoT', 'Diffusion models', 'Topological maps', 'SLAM', 'Gaussian representations',

@@ -5,22 +5,22 @@ translation_id: agentic-navigation-papers
 permalink: /en/Agentic-Navigation-Papers/
 source_path: _posts/research/2026-11-07-VLN-Papers-AgenticNav.md
 source_url: /Agentic-Navigation-Papers/
-source_revision_date: 2026-12-21
-translation_updated: 2026-12-21
+source_revision_date: 2026-12-26
+translation_updated: 2026-12-26
 title: "VLN Papers: Agentic Navigation"
-date: 2026-12-21
+date: 2026-12-26
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: false
 author: Tingde Liu
 toc: true
 toc_expand: 2
-excerpt: "31 readings on tool use, active interaction, spatial memory, and continuing navigation."
+excerpt: "33 readings on tool use, active interaction, spatial memory, and continuing navigation."
 ---
 
 
 
-> This collection covers 31 works on how LLM/VLM agents call perception and movement tools, request help, read and write spatial memory, and replan or resume tasks using execution feedback. It includes supporting work on mobile manipulation and spatial mapping; individual papers need not implement every mechanism.
+> This collection covers 33 works on how LLM/VLM agents call perception and movement tools, request help, read and write spatial memory, and replan or resume tasks using execution feedback. It includes supporting work on mobile manipulation and spatial mapping; individual papers need not implement every mechanism.
 >
 > Papers are grouped by research focus. Agent systems evaluated on goal navigation, such as SuperNav, NavHarness, and EvoLife, are read here. See [Goal Navigation](/en/VLN-Papers-Extended/) for goal-navigation methods and leaderboards, and [Instruction Following](/en/VLN-Papers/) for instruction-following methods and results. Results that papers here report on standard benchmarks appear in those leaderboards, and all leaderboards are collected on the [Embodied Navigation Leaderboard](/en/VLN-Leaderboard/).
 
@@ -30,6 +30,8 @@ excerpt: "31 readings on tool use, active interaction, spatial memory, and conti
 {: id="agentic-navigation-readings"}
 
 **Further reading** <span id="harness-robotic-os"></span>[Harness Robotic OS](/en/Embodied-Agent-Papers/#harness-robotic-os) · <span id="navharness"></span>[NavHarness](/en/Embodied-Agent-Papers/#navharness) · <span id="odyssey"></span>[ODYSSEY](/en/Embodied-Agent-Papers/#odyssey)
+
+**Three approaches to tool use.** [RING-Nav](https://arxiv.org/abs/2612.34244v1) retrieves outcomes of past tool calls. [WorldWalker](https://arxiv.org/abs/2612.30215v1) trains a general agent with closed-loop reinforcement learning. [OpenXNav](/en/VLN-Papers-Outdoor/#openxnav) queries maps asynchronously while walking. [Survey section 3.6](/en/VLN-Survey/#survey-agent) compares training and deployment conditions.
 
 ## 1. PanoNav (2025)
 {: id="panonav"}
@@ -4058,6 +4060,102 @@ The agent inspected frames in 81 of 89 mapped episodes. Logs cannot establish th
 
 ---
 
+## 32. Etak (2026)
+{: id="etak"}
+———Joining routes across tasks and checking each leg
+
+📄 **Paper**: [arXiv:2612.30218v2](https://arxiv.org/abs/2612.30218v2) · [Code](https://github.com/I-ESC/Etak)
+
+### Takeaways
+{: id="精华-59"}
+
+Store reusable route segments with their original frames. Later observations can revise the connections between segments.
+
+---
+
+### 1. Background / problem
+{: id="1-研究背景问题-58"}
+
+A robot knows bedroom to kitchen and kitchen to lounge. How can it tell whether both memories refer to the same kitchen?
+
+---
+
+### 2. Method / contributions
+{: id="2-主要方法创新点-56"}
+
+<div align="center">
+  <img src="/images/vln/weekly-20261226-etak.webp" width="100%" alt="Figure 2. Memory connects routes across tasks. A reasoner chooses the route and an executor follows local instructions." loading="lazy" decoding="async" />
+<figcaption>Figure 2. Memory connects routes across tasks. A reasoner chooses the route and an executor follows local instructions.</figcaption>
+</div>
+
+**Associate evidence.** Evolving associative memory (EAM) groups trajectories by semantic region and links views, paths and outcomes. Summaries retrieve candidates. Original frames can resolve similar kitchens by their doors and windows.
+
+**Check at three scales.** Gemini 4 Carbon reasons and verifies by default, while LightNav-0 executes. Rules check individual moves, periodic checks assess local progress and a task verifier decides when to finish. A loop around a table can trigger a new subgoal.
+
+---
+
+### 3. Results / findings
+{: id="3-核心结果发现-57"}
+
+On 300 cleaned HM3D-OVON Val-Unseen tasks with a 0.25 m threshold, SR / SPL is 82.7% / 50.8%. In Figure 10, MMI-Nav image instances, text instances and human requests score 93.4% / 63.8%, 87.5% / 57.8% and 87.6% / 60.2%. In Table 1, hierarchical checks add 24.8 SR points over task-only verification with Uni-NaVid and 1.3 with LightNav-0.
+
+---
+
+### 4. Limitations
+{: id="4-局限性-57"}
+
+The effect depends on the executor. Report scene history, subset and stopping rule. The paper links to [MMI-Nav](https://huggingface.co/datasets/iesc/MMI-Nav) and code. Public access remains unconfirmed.
+
+---
+
+## 33. SCOPE (2026)
+{: id="scope"}
+———Why a correct room map can still lead to the wrong door
+
+📄 **Paper**: [arXiv:2612.37020v1](https://arxiv.org/abs/2612.37020v1) · 🏛️ **ICLR 2027**
+
+### Takeaways
+{: id="精华-60"}
+
+Replay a failed decision with the same policy and change the cue. Check whether this intervention rescues the entire task.
+
+---
+
+### 1. Background / problem
+{: id="1-研究背景问题-59"}
+
+The map puts the kitchen next to the hallway. Yet a robot leaving the bedroom may choose its entrance again. The error could lie in the map or in matching doors to the map.
+
+---
+
+### 2. Method / contributions
+{: id="2-主要方法创新点-57"}
+
+<div align="center">
+  <img src="/images/vln/weekly-20261226-scope.webp" width="100%" alt="Figure 2. The protocol varies scene knowledge and episode history while keeping execution fixed." loading="lazy" decoding="async" />
+<figcaption>Figure 2. The protocol varies scene knowledge and episode history while keeping execution fixed.</figcaption>
+</div>
+
+**Trace the error.** Vary accessible memory and compare decision logs with independent scene evidence. At the diagnosed step, give a targeted correction or a matched control prompt and let the policy finish unaided.
+
+**Record the approach.** Experience Skeleton Memory (ESM) anchors judgments to decision locations, allows earlier location estimates to change and projects the traveled route onto current views. Even with identical doors, the agent can see which one it just left.
+
+---
+
+### 3. Results / findings
+{: id="3-核心结果发现-58"}
+
+Across 128 tasks in 64 HM3D scenes, 35 failed with ground-truth scene knowledge. Localization or matching contributed to 24. One correction rescued 15 tasks versus five with a control prompt. In separate runs, ESM completed 105/128 and 12/20 on hardware, where structured episode memory completed 8/20.
+
+---
+
+### 4. Limitations
+{: id="4-局限性-58"}
+
+The intervention targets failed tasks only. A rescue rate of 15/35 cannot estimate overall success. The hardware gap amounts to four tasks and needs replication in other buildings.
+
+---
+
 # References
 {: id="navigation-references"}
 
@@ -4095,6 +4193,8 @@ The agent inspected frames in 81 of 89 mapped episodes. Logs cannot establish th
 29. **TERN** (2026). Yuhan Xiao et al. *TERN: Training-Free, Interaction-Efficient Reasoning and Execution for Agentic Navigation*. [arXiv:2612.18284v2](https://arxiv.org/abs/2612.18284v2)
 30. **ATHENA** (2026). Zeyuan Yang et al. *ATHENA: A Task-agnostic Harness for Embodied Navigation Agents*. [arXiv:2612.27944v1](https://arxiv.org/abs/2612.27944v1)
 31. **Nav-RUA** (2026). Lei Zhang *Nav-RUA: A Robot-Use Agent for Generalized Navigation Tasks*. [arXiv:2612.20497v1](https://arxiv.org/abs/2612.20497v1)
+32. **Etak** (2026). Yuxuan Yan et al. *Etak: General Embodied Navigation with Evolving Associative Memory and Agentic Harness*. [arXiv:2612.30218v2](https://arxiv.org/abs/2612.30218v2)
+33. **SCOPE** (2026). Zhaocheng Li et al. *Situating Memory for Embodied Navigation*. [arXiv:2612.37020v1](https://arxiv.org/abs/2612.37020v1)
 
 <script>
 (function () {
@@ -4130,6 +4230,8 @@ The agent inspected frames in 81 of 89 mapped episodes. Logs cannot establish th
     { m: "TERN", t: ['Agentic', 'Continuous environments', 'Real-robot deployment', 'Zero-shot'] },
     { m: "ATHENA", t: ['Agentic', 'BEV', 'Zero-shot', 'Real-robot deployment'] },
     { m: "Nav-RUA", t: ['Agentic', 'Topological maps', 'Zero-shot', 'Continuous environments'] },
+    { m: "Etak", t: ['Agentic', 'Topological maps', 'Continuous environments'] },
+    { m: "SCOPE", t: ['Agentic', 'Real-robot deployment'] },
   ];
 
 
@@ -4146,6 +4248,9 @@ The agent inspected frames in 81 of 89 mapped episodes. Logs cannot establish th
     { n: "11. STEMFly (2026)", a: "stemfly", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Datasets', 'Continuous environments'] },
     { n: "12. WorldVLN (2026)", a: "worldvln", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['World models', 'Reinforcement learning', 'End-to-end', 'Real-robot deployment'] },
     { n: "13. RAC-Nav (2026)", a: "rac-nav", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Real-robot deployment', 'Datasets', 'Continuous environments'] },
+    { n: "14. OpenXNav (2026)", a: "openxnav", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Agentic', 'Dual systems', 'Real-robot deployment'] },
+    { n: "15. CoCo (2026)", a: "coco", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Agentic', 'Continuous environments'] },
+    { n: "16. GRONav (2026)", a: "gronav", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Topological maps', 'Real-robot deployment'] },
     { n: "1. R2R (2018)", a: "r2r", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Discrete environments', 'Datasets'] },
     { n: "2. VLN-CE (2020)", a: "vln-ce", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Datasets', 'Continuous environments', 'Foundational work'] },
     { n: "3. DUET (2022)", a: "duet", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Topological maps', 'End-to-end', 'Discrete environments'] },
@@ -4200,6 +4305,8 @@ The agent inspected frames in 81 of 89 mapped episodes. Logs cannot establish th
     { n: "52. FantasyVLN (2026)", a: "fantasyvln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['World models', 'Data augmentation', 'Continuous environments', 'CoT'] },
     { n: "53. LookStep (2026)", a: "lookstep", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'Continuous environments', 'Inference optimization', 'Real-robot deployment'] },
     { n: "54. VLingNav (2026)", a: "vlingnav", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Dual systems', 'Continuous environments', 'CoT'] },
+    { n: "55. Canvas-VLN (2026)", a: "canvas-vln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Continuous environments'] },
+    { n: "56. NaviWAM (2026)", a: "naviwam", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Continuous environments', 'World models', 'Data augmentation'] },
     { n: "1. VLFM (2023)", a: "vlfm", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['SLAM', 'Zero-shot', 'Real-robot deployment'] },
     { n: "2. NoMaD (2023)", a: "nomad", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['End-to-end', 'Diffusion models', 'Zero-shot', 'Real-robot deployment'] },
     { n: "3. VL-Nav (2025)", a: "vl-nav", url: "/en/VLN-Papers-Extended/", label: "Goal navigation", t: ['End-to-end', 'Zero-shot', 'Real-robot deployment'] },

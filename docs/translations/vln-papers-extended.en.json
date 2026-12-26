@@ -1,20 +1,20 @@
 {
   "source": "_posts/research/2026-01-06-VLN-Papers-ObjectNav.md",
   "translation": "_translations/en/research/VLN-Papers-Extended.md",
-  "reviewed_on": "2026-12-21",
-  "source_revision_date": "2026-12-21",
+  "reviewed_on": "2026-12-26",
+  "source_revision_date": "2026-12-26",
   "sections": {
-    "metadata": "a065f5699b36b8b031acc94c7fa26c4e658d67971179650ed396a25350864779",
+    "metadata": "cefced0fdf7671c026ba670a4606a959f55631cd4667b7abea3a5fc881bb2cca",
     "introduction": "380b3a6d4c608d52da1495c8d63fd5ad480b4bc1b83af3067f8a99cb82d4db42",
     "目标导航性能排行榜": "86451859b2afe949aa72380e68680c64d76f2a9e5ffe3e58bfe0b519fd047461",
     "④ 封闭类别物体目标 · ObjectNav（HM3D · MP3D · Gibson）": "217d67d70bffa7dea8f40fb3577b2bf41748a25d4aada2b313b12b2616839a0e",
-    "⑤ 开放词汇物体目标 · HM3D-OVON": "d65055b3743ab1d9d657d135cc2ebe27cdd4a61e514e7b9ea67a4b53527b5fc3",
+    "⑤ 开放词汇物体目标 · HM3D-OVON": "5e4b9b1fd6f635cbfde5c55751add6ff2e455bcdf30dae7e509d2c9343c42f6f",
     "⑥ 图像目标 · HM3D-IIN / Image-Goal": "0178fff489ffcdf01b7090bd65a494d06ddde3a9a7e46e73c572d5fc6731bf85",
     "⑦ 点目标 · Point-Goal": "6bfbff8a6ff2daf0b880ab0a469e74f5b62f42b77b62adc9bb5702cf3049d542",
-    "⑧ 多模态目标与自建基准": "e99bb564e811ebba743ff5e048bad427792005e849fed1631d2d631c11fba6e0",
+    "⑧ 多模态目标与自建基准": "aaa192c34edcb166acd92463accbac7f19b7024756c53f41a3d8ef8eaf9e43cc",
     "⑪ 具身视觉追踪 · EVT-Bench": "923dad6633e66be5acc45efcbd8e22f1b3b5b142338a62287054a62ae0a98da2",
     "⑬ 社交导航 · Social-HM3D / Social-MP3D": "a617d58a2e88fafe5d0d2b580a08fbe8c6800c05ad65031751ea9a0084ad6359",
-    "目标导航论文精读": "e0c1a780c5a2a7568918e2c3de6fa71e52c8bcee187e5dfec1d8d94370ca99e9",
+    "目标导航论文精读": "33c147836fb3cc5cf3f5d61f569d6b35db3ecd33d9bf1e2f0d6ec73acfdc7877",
     "paper:vlfm / 1. VLFM (2023)": "4f3c9215a77857d1f095baf86c2ee7569b3b30a591a4cb374d1d8ea9b6ce2b2b",
     "paper:nomad / 2. NoMaD (2023)": "7b9d6604f53ac524b4bf94822075f722fe5c265bf5478ab80b4d28b4b348bb64",
     "paper:nomad / 核心思路": "ab384516cf2421ee12dad60a1a4051aebfc509d12cf800626c8d03315b21c65c",
@@ -155,6 +155,6 @@
     "paper:firenav / 4. 局限性": "87015300a62c0dc5a8923d31983e74fadeaf1bb88770270f70d2beab1e65b281",
     "参考资料": "c6909a34733f06b163d2f52bf177742b01cc4b7963a27bbf7c699ec4da5e31d1",
     "论文引用": "5783cc65b63aca2fcf3a1daab826d76aad842ffb49c1fec532b75a90423b9ed2",
-    "已迁移的 Agentic 导航精读": "e1544037df013cedd0b6cde8d3496d62b6ee428ad3a65f0c3ed67378bc27fffb"
+    "已迁移的 Agentic 导航精读": "b10882c99afedfc8a17e9b8319b1f2a36bfd030065da5121012b4408355c10db"
   }
 }

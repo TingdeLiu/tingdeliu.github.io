@@ -3,7 +3,7 @@ layout: post
 lang: zh-CN
 translation_id: vln-papers-outdoor
 title: "VLN 论文精读：户外导航"
-date: 2026-12-21
+date: 2026-12-26
 permalink: /VLN-Papers-Outdoor/
 tags: [VLN, Outdoor Navigation, Robotics, Computer Vision, Deep Learning]
 categories: research
@@ -11,11 +11,11 @@ comments: true
 author: Tingde Liu
 toc: true
 toc_expand: 2
-excerpt: "户外具身导航论文精读，聚焦地图指引、城市街道与野外步道中的长距离导航；收录 13 篇精读，覆盖城市级请求到抵达评测、公里级 UAV 指令导航、定位扰动、高山徒步与 空中导航世界模型，分别记录评测协议和实机部署条件。"
+excerpt: "户外具身导航论文精读，聚焦地图指引、城市街道与野外步道中的长距离导航；收录 16 篇精读，覆盖城市级请求到抵达评测、公里级 UAV 指令导航、定位扰动、高山徒步与 空中导航世界模型，分别记录评测协议和实机部署条件。"
 ---
 
 
-> 本篇是 [VLN 综述](/VLN-Survey/)的配套户外导航阅读，关注机器人如何结合地图、语言与视觉，在城市街道、人行道和野外步道上完成长距离任务。当前收录 13 篇精读：WayTrace、CausalNav、DA-Nav、CityWalker、UrbanNav、MOSU2、LM-Nav、Compass 1、ROAM、CityLoop、STEMFly、WorldVLN 与 RAC-Nav。内容从地图指引与语义检索，延伸到网络视频学习、语言地标落地、偏航恢复、交通交互、长历史回溯、城市级路线闭环、公里级空中导航和四足机器人高山徒步。MOSU 作为 MOSU2 的前置方法介绍，不重复计篇。Compass 1 是覆盖室内外的通用导航方法，本篇重点关注其户外部署与持久记忆机制，不将其汇总成绩视为纯户外指标。
+> 本篇是 [VLN 综述](/VLN-Survey/)的配套户外导航阅读，关注机器人如何结合地图、语言与视觉，在城市街道、人行道和野外步道上完成长距离任务。当前收录 16 篇精读：WayTrace、CausalNav、DA-Nav、CityWalker、UrbanNav、MOSU2、LM-Nav、Compass 1、ROAM、CityLoop、STEMFly、WorldVLN、RAC-Nav、OpenXNav、CoCo 与 GRONav。内容从地图指引与语义检索，延伸到网络视频学习、语言地标落地、偏航恢复、交通交互、长历史回溯、城市级路线闭环、公里级空中导航和四足机器人高山徒步。MOSU 作为 MOSU2 的前置方法介绍，不重复计篇。Compass 1 是覆盖室内外的通用导航方法，本篇重点关注其户外部署与持久记忆机制，不将其汇总成绩视为纯户外指标。
 >
 > 相关方向见[指令跟随篇](/VLN-Papers/)、[目标导航篇](/VLN-Papers-Extended/)与 [Agentic 导航篇](/Agentic-Navigation-Papers/)。户外评测单独记录路线、定位误差和人工干预条件。
 >
@@ -57,6 +57,14 @@ SPL 沿用原表尺度。混合城镇评测的 CSR 98.15% 是**偏航事件的�
 | [STEMFly](#stemfly-results) | 训练：UAV 视觉语言导航 | OpenUAV 原始与修订协议下的未见目标 / 地图划分 | 原始 Test Unseen Object：SR +7.89 个百分点、SPL +6.32 个百分点、NE −9.25 m | 协议版本分别报告；航空平台结果不与地面导航直接排名 |
 
 MOSU 的 GND 可通行比例、CityWalker/UrbanNav 的离线轨迹误差和 LM-Nav 的规划成功率不混入任务 SR；具体分项、传感器依赖和证据限制见各篇结果段。
+
+**如何读三组不同的户外结果**
+
+| 工作 | 评测单位 | 结果 | 必须保留的条件 |
+|---|---|---|---|
+| [OpenXNav](#openxnav) | 16 次真机出行 | 0 次运动接管 | 3 次需要物理协助 |
+| [CoCo](#coco) | CityNav 500 条路线 | 安全成功率 33.60% | 交通持续运行，超时率 34.40% |
+| [GRONav](#gronav) | 四足机器人室外路线 | SR 44.4%，平均进度 74.2% | 平均长 132.4 m，每条重复 3 次 |
 
 # 户外导航论文精读
 {: id="outdoor-navigation-readings"}
@@ -1351,6 +1359,152 @@ $$
 
 ---
 
+## 14. OpenXNav (2026)
+{: id="openxnav"}
+———跨越地铁、街道与楼宇的真机导航
+
+📄 **Paper**: [arXiv:2612.39195v1](https://arxiv.org/abs/2612.39195v1) · [Code](https://github.com/ZYT-AIM/OpenXNav)
+
+### 精华
+{: id="openxnav-overview"}
+
+评价长程真机任务，要分别记录运动接管和完成任务所需的人力。机器人能自行抵达电梯口，仍可能需要乘客替它按键。
+
+---
+
+### 1. 研究背景/问题
+{: id="openxnav-background"}
+
+从地铁站送餐到校园，数字地图能提供街道方向，却未必知道站内出口在哪里。机器人还要决定何时停下看标牌、何时继续走。
+
+---
+
+### 2. 主要方法/创新点
+{: id="openxnav-method"}
+
+<div align="center">
+  <img src="/images/vln/weekly-20261226-openxnav.webp" width="100%" alt="图 1　上层根据全景历史选择地图工具或图像目标，下层持续控制运动。" loading="lazy" decoding="async" />
+<figcaption>图 1　上层根据全景历史选择地图工具或图像目标，下层持续控制运动。</figcaption>
+</div>
+
+**从任务选到像素。** 基础模型结合全景观测和位姿历史，在需要全局方位时查询数字地图，看到站内导览牌后可在图像上选定下一个目标点。
+
+**从像素走到现场。** 执行系统将目标投到三维空间，局部规划器负责通行。推理和运动异步进行，机器人可以在走向路口时准备下一次决策。
+
+---
+
+### 3. 核心结果/发现
+{: id="openxnav-results"}
+
+第 2.1 节记录 16 次真机出行，累计 5.270 km，包含一次 1.723 km 的室内外送餐往返。全程没有人工接管运动，3 次任务需要协助操作电梯、过门禁或放餐。
+
+---
+
+### 4. 局限性
+{: id="openxnav-limitations"}
+
+这些路线来自现场演示。把 13/16 写成独立导航成功率会混淆路线选择、物理交互和运动控制。
+
+---
+
+## 15. CoCo (2026)
+{: id="coco"}
+———把城市通行规则编译成可执行策略
+
+📄 **Paper**: [arXiv:2612.38342v1](https://arxiv.org/abs/2612.38342v1) · [Code](https://github.com/SII-ESILab/CoCo)
+
+### 精华
+{: id="coco-overview"}
+
+在离线回放中修改规则，在线只运行代码。省下推理时间后，还需要检查策略是否因为不断让行而错过通行机会。
+
+---
+
+### 1. 研究背景/问题
+{: id="coco-background"}
+
+城市交通在模型思考时仍会向前演化。等上一帧的过街决定返回，骑车人可能已经驶入原先的空隙。
+
+---
+
+### 2. 主要方法/创新点
+{: id="coco-method"}
+
+<div align="center">
+  <img src="/images/vln/weekly-20261226-coco.webp" width="100%" alt="图 2　让行、绕行和信号规则分别排除不合适的轨迹。" loading="lazy" decoding="async" />
+<figcaption>图 2　让行、绕行和信号规则分别排除不合适的轨迹。</figcaption>
+</div>
+
+**离线改规则。** 编程智能体分析策略运行记录，在配对回放中检验修改，再决定是否更新技能库。旧策略决定了机器人会遇到哪些路况，更新后需要继续收集新轨迹。
+
+**在线筛轨迹。** 每项技能按条件排除候选动作。例如面对骑车人和红灯，绕行规则可以排除相撞路线，信号规则再排除越线轨迹。执行期间无需逐步请求语言模型。
+
+---
+
+### 3. 核心结果/发现
+{: id="coco-results"}
+
+表 3 的 CityNav 共 500 条路线，安全成功率 33.60%，碰撞率 17.60%，超时率 34.40%。平均每步用时 69.69 ms，对照 Qwen3.8-27B 为 258.83 ms。原生街区与合成街区的安全成功率分别为 5.34% 和 43.63%。
+
+---
+
+### 4. 局限性
+{: id="coco-limitations"}
+
+减少延迟并未消除超时。两类街区的路线和交通条件不同，需要匹配路口数、人流量及路线长度再解释差距。
+
+---
+
+## 16. GRONav (2026)
+{: id="gronav"}
+———用转向顺序区分相似地标
+
+📄 **Paper**: [arXiv:2612.36646v1](https://arxiv.org/abs/2612.36646v1) · 🏛️ **ICLR 2027**
+
+### 精华
+{: id="gronav-overview"}
+
+长距离导航的三个环节需要不同证据。找路线要看动作顺序，压缩地图要保留能区分地点的视角，局部行走则需要几何信息。
+
+---
+
+### 1. 研究背景/问题
+{: id="gronav-background"}
+
+两栋外观相似的楼分别位于转角前后。只按图像相似度找楼，会忽略指令中“右转之后”的限制。
+
+---
+
+### 2. 主要方法/创新点
+{: id="gronav-method"}
+
+<div align="center">
+  <img src="/images/vln/weekly-20261226-gronav.webp" width="100%" alt="图 2　检索路线、压缩拓扑地图和跟随局部目标分别使用动作、语义与空间线索。" loading="lazy" decoding="async" />
+<figcaption>图 2　检索路线、压缩拓扑地图和跟随局部目标分别使用动作、语义与空间线索。</figcaption>
+</div>
+
+**检索。** 将语言拆成地标和动作，在图上搜索满足次序约束的轨迹。“右转后经过教学楼”要求转向节点先于楼前的视点。
+
+**选帧。** 保留视觉变化大或语义熵高的帧。长墙前连续几帧信息相近，到了路口，路牌、建筑和支路同时出现，更能区分位置。
+
+**执行。** 用单目深度提供空间监督，让局部策略沿拓扑节点逐段接近目标。
+
+---
+
+### 3. 核心结果/发现
+{: id="gronav-results"}
+
+表 6 在 12 条 60–200 m 路线上各跑 3 次。室内平均长 98.2 m，成功率 66.7%，平均进度 82.6%。室外平均长 132.4 m，成功率 44.4%，平均进度 74.2%。
+
+---
+
+### 4. 局限性
+{: id="gronav-limitations"}
+
+平均进度不能定位第一次走错的路口。室外路线平均还长 34.2 m，应按长度和转向次数分组比较。
+
+---
+
 # 相关工作与跨篇阅读
 {: id="outdoor-related-readings"}
 
@@ -1381,3 +1535,6 @@ $$
 11. **STEMFly** (2026). *STEMFly: Enhancing UAV Vision-Language Navigation via Sensor Grounding, Temporal Diversity and Episodic Memory*. arXiv: [2612.11683](https://arxiv.org/abs/2612.11683).
 12. **WorldVLN** (2026). Autoregressive World Action Model for Aerial Vision-Language Navigation. arXiv: [2605.15964](https://arxiv.org/abs/2605.15964)
 13. **RAC-Nav** (2026). Mengyang Li et al. *RAC-Nav: Benchmarking and Improving Social Robot Navigation in Dynamic Human Environments*. [arXiv:2612.28726v1](https://arxiv.org/abs/2612.28726v1)
+14. **OpenXNav** (2026). Han Zheng et al. *OpenXNav: A Generalist Physical Agent for Any Open-World Navigation*. [arXiv:2612.39195v1](https://arxiv.org/abs/2612.39195v1)
+15. **CoCo** (2026). Alan Liang et al. *Code of Conduct: Code-Only Policies for Embodied Urban Navigation*. [arXiv:2612.38342v1](https://arxiv.org/abs/2612.38342v1)
+16. **GRONav** (2026). Yufei Zhang et al. *Grounding Visual Evidence for Long-Range Language-Conditioned Navigation*. [arXiv:2612.36646v1](https://arxiv.org/abs/2612.36646v1)

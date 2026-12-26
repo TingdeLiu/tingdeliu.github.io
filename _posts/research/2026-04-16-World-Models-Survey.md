@@ -3,7 +3,7 @@ layout: post
 lang: zh-CN
 translation_id: world-models-survey
 title: "世界模型综述"
-date: 2026-11-18
+date: 2026-12-26
 tags: [VLA, World Models, Robotics, Embodied AI, Survey]
 categories: research
 comments: true
@@ -1580,6 +1580,10 @@ NavWAM 基于预训练 Cosmos-Predict2（2B）底座，构建了一个统一的 
 
 - 当前主要聚焦于静态/准静态室内环境，对于穿梭行人等动态障碍物的复杂物理交互仍需引入动态流场建模；
 - 目标输入主要针对图像目标导航（Image-Goal），未来需与全模态语言指令进一步深度融合。
+
+**世界模型辅助的导航策略学习。** 判断未来预测的作用，可以问一句，删掉部署时的未来预测调用，机器人还能不能选动作？[NaviWAM](/VLN-Papers/#naviwam) 把下一帧特征作为训练目标，两类预测共享参数，执行时只请求轨迹。无航点视频因此也能提供监督。
+
+在 RxR-CE 上，固定 Habitat 数据和优化预算后，加入下一帧预测让 SR / SPL 提高 1.5 / 2.2 个百分点。再加视频提高 3.2 / 2.4 个百分点。前一组测训练目标，后一组还改变了数据来源。与部署时需要推演候选动作的方法比较，还要列出每次决策的模型调用次数。
 
 ---
 

@@ -4,7 +4,7 @@ lang: zh-CN
 translation_id: vln-leaderboard
 permalink: /VLN-Leaderboard/
 title: "具身导航排行榜"
-date: 2026-12-22
+date: 2026-12-26
 tags: [VLN, Embodied Navigation, Benchmark, Robotics]
 categories: research
 comments: true
@@ -31,14 +31,14 @@ excerpt: "具身导航排行榜汇总：R2R-CE、RxR-CE、R2R / REVERIE / SOON�
 
 | 榜单 | 任务 | 收录 | 当前最高 SR（非灰色行） | SR |
 |:-----|:-----|:----:|:-----|:----:|
-| [① R2R-CE](#r2r-ce) | 指令跟随 | 60 | [Navigent (多目)](/Agentic-Navigation-Papers/#navigent) | 84.0 |
-| [② RxR-CE](#rxr-ce) | 指令跟随 | 50 | [NavGPT-3 (四视角 · Astra)](/Agentic-Navigation-Papers/#navgpt-3) | 90.43 |
+| [① R2R-CE](#r2r-ce) | 指令跟随 | 62 | [Navigent (多目)](/Agentic-Navigation-Papers/#navigent) | 84.0 |
+| [② RxR-CE](#rxr-ce) | 指令跟随 | 52 | [NavGPT-3 (四视角 · Astra)](/Agentic-Navigation-Papers/#navgpt-3) | 90.43 |
 | [③ R2R · REVERIE · SOON](#r2r-reverie) | 指令跟随 | 18 | [UAGM (全景)](/VLN-Papers/#uncertainty-aware-gaussian-map) · R2R | 78.3 |
 | [④ 封闭类别物体目标 · ObjectNav（HM3D · MP3D · Gibson）](#objectnav) | 目标导航 | 37 | [Hydra-Nav (单目)](/VLN-Papers-Extended/#hydra-nav) · HM3D-v2 | 84.8 |
-| [⑤ 开放词汇物体目标 · HM3D-OVON](#hm3d-ovon) | 目标导航 | 24 | [Hydra-Nav (单目)](/VLN-Papers-Extended/#hydra-nav) | 66.3 |
+| [⑤ 开放词汇物体目标 · HM3D-OVON](#hm3d-ovon) | 目标导航 | 25 | [Hydra-Nav (单目)](/VLN-Papers-Extended/#hydra-nav) | 66.3 |
 | [⑥ 图像目标 · HM3D-IIN / Image-Goal](#image-goal) | 目标导航 | 5 | [GaussNav (单目)](/VLN-Papers-Extended/#gaussnav) · HM3D-IIN | 72.5 |
 | [⑦ 点目标 · Point-Goal](#point-goal) | 目标导航 | 2 | [WAM-Nav (单目)](/VLN-Papers-Extended/#wam-nav) · Clutter/Intern (Point-Goal) | 80.4 |
-| [⑧ 多模态目标与自建基准](#multimodal-goal) | 目标导航 | 25 | [HSGNav (单目)](/Agentic-Navigation-Papers/#hsgnav) · GOAT-Bench | 71.2 |
+| [⑧ 多模态目标与自建基准](#multimodal-goal) | 目标导航 | 28 | [HSGNav (单目)](/Agentic-Navigation-Papers/#hsgnav) · GOAT-Bench | 71.2 |
 | [⑨ LHPR-VLN · 长程多阶段导航](#lhpr-vln) | 长程多阶段指令 | 23 | [FantasyVLN](https://github.com/Fantasy-AMAP/fantasy-vln) · 汇总 | 2.44 |
 | [⑩ 物理真实仿真 · VLN-PE（R2R · 人形机器人）](#vln-pe) | 指令跟随 | 11 | [DualVLN (单目)](/VLN-Papers/#dualvln) | 51.60 |
 | [⑪ 具身视觉追踪 · EVT-Bench](#evt-bench) | 目标追踪 | 46 | [CoMaTrack (多目)](https://arxiv.org/abs/2603.22846) · 单目标 STT | 92.1 |
@@ -113,6 +113,7 @@ excerpt: "具身导航排行榜汇总：R2R-CE、RxR-CE、R2R / REVERIE / SOON�
 | [GA-VLN (单目)](/VLN-Papers/#ga-vln) | 2026 | 训练 | LLaVA-Video-7B | 61.0 | 55.2 | 4.80 | 67.6 | [是](https://github.com/jahhaoyang/GA-VLN) |
 | [HarnessVLN (单目)](/Agentic-Navigation-Papers/#harnessvln) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | 免训练 | GPT-5.5 | 60.8 | 43.5 | 4.01 | 72.7 | 否 |
 | [JanusVLN (单目)](/VLN-Papers/#janusvln) | 2026 | 训练 | Janus-Pro-7B | 60.5 | 56.8 | 4.78 | 65.2 | [是](https://github.com/MIV-XJTU/JanusVLN) |
+| [NaviWAM (单目)](/VLN-Papers/#naviwam) | 2026 | 训练 | Qwen3-VL-4B | 59.8 | 54.7 | 5.01 | 67.4 | 否 |
 | [RynnBrain-Nav (单目)](/VLN-Papers/#rynnbrain) | 2026 | 训练 | – | 58.6 | 49.6 | 4.92 | 71.6 | [是](https://github.com/alibaba-damo-academy/RynnBrain) |
 | [DGNav (全景)](/VLN-Papers/#dgnav) | 2026 | 训练 | – | 58.56 | 50.08 | 4.66 | 64.82 | [是](https://github.com/shannanshouyin/DGNav) |
 | [MemVLN-8B (单目)](/VLN-Papers/#memvln) | 2026 | 训练 | Qwen3-VL-8B | 58.4 | 51.2 | 4.98 | 65.3 | 否 |
@@ -121,6 +122,7 @@ excerpt: "具身导航排行榜汇总：R2R-CE、RxR-CE、R2R / REVERIE / SOON�
 | [DecoVLN (单目)](/VLN-Papers/#decovln) | 2026 | 训练 | LLaVA-Video-7B | 56.3 | 50.5 | 5.01 | 63.5 | 否 |
 | [AgenticNav (全景)](/Agentic-Navigation-Papers/#agenticnav) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">100 条子集</span> | 2026 | 免训练 | GPT-5.5 | 55.0 | 48.41 | 5.19 | 65.0 | 否 |
 | [Goal2Pixel (单目)](/VLN-Papers/#goal2pixel) | 2025 | 训练 | LLaVA-1.5-7B | 54.1 | 52.5 | 4.85 | 59.9 | 否 |
+| [Canvas-VLN (双视角)](/VLN-Papers/#canvas-vln) | 2026 | 训练 | Qwen3-VL-8B | 53.83 | 48.03 | 5.45 | 61.2 | [是](https://github.com/Haidarshow/Canvas-VLN) |
 | [HSGM (单目)](/VLN-Papers/#hsgm) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | 免训练 | GPT-5 | 47.9 | 32.8 | 5.42 | 58.7 | [是](https://github.com/Teacher-Tom/HSGM_public) |
 | [SparseNav (单目)](/Agentic-Navigation-Papers/#sparsenav) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | 免训练 | GPT-5 | 42.8 | 35.2 | 5.96 | 53.4 | 否 |
 | [MapNav (单目)](/VLN-Papers/#mapnav) | 2025 | 训练 | LLaVA-Onevision-7B | 39.7 | 37.2 | 5.43 | 53.0 | [是](https://github.com/linglingxiansen/MapNav) |
@@ -136,6 +138,8 @@ excerpt: "具身导航排行榜汇总：R2R-CE、RxR-CE、R2R / REVERIE / SOON�
 Navigent 以冻结的 GPT-6 运行，离线用训练路线筛选提示词和执行检查代码补丁，全程冻结导航模型权重，归为免训练。84.0 SR 为全量结果，82.0 SR 来自 Open-Nav100 消融子集。
 
 ScoutNav 两行同样只在 R2R-CE-100 上单次运行：本地 Qwen3.8-27B 负责取证，API 模型负责选动作，Astra 行为最高推理强度的 GPT-6-Astra，Gemini 行为 Gemini-3.8-Flash。作者说明它与同模型 API-only 基线（82.0 / 77.0）的 SR 差异不显著，主要贡献是 API 费用降到约一半。
+
+训练数据与视角。Canvas-VLN 只使用两套官方示范，输入为水平 RGB 和下俯 35° 的 RGB-D。NaviWAM 使用单目画面，训练时加入额外视频的下一帧特征监督。
 
 <!-- /leaderboard:r2r-ce -->
 
@@ -178,9 +182,11 @@ ScoutNav 两行同样只在 R2R-CE-100 上单次运行：本地 Qwen3.8-27B 负�
 | [TAMP-Nav (多目)](/VLN-Papers/#tamp-nav) | 2026 | 训练 | Qwen2.5-VL-7B | 65.7 | 56.9 | 4.32 | – | [是](https://github.com/ZJU-OmniAI/Embodied-Omni) |
 | [NavFoM (多目)](/VLN-Papers/#navfom) | 2025 | 训练 | Qwen2-7B | 64.4 | 56.2 | 4.74 | – | 否 |
 | [SEDualVLN (单目)](/VLN-Papers/#sedualvln) | 2026 | 训练 | LLaVA-Video-7B | 63.9 | 52.4 | 4.12 | – | 否 |
+| [NaviWAM (单目)](/VLN-Papers/#naviwam) | 2026 | 训练 | Qwen3-VL-4B | 63.6 | 52.5 | 5.35 | – | 否 |
 | [Talk2Escape + GTA (四视角)](/Agentic-Navigation-Papers/#talk2escape) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">260 条子集</span> | 2026 | 免训练 | Gemini 3.1 Pro | 62.9 | 34.2 | 5.89 | – | 否 |
 | [Dual-Anchoring (单目)](/VLN-Papers/#dual-anchoring) | 2026 | 训练 | LLaVA-Video-7B | 61.7 | 53.3 | – | – | 否 |
 | [DualVLN (单目)](/VLN-Papers/#dualvln) | 2025 | 训练 | Qwen2.5-VL-7B | 61.4 | 51.8 | 4.58 | – | [是](https://github.com/InternRobotics/InternNav) |
+| [Canvas-VLN (双视角)](/VLN-Papers/#canvas-vln) | 2026 | 训练 | Qwen3-VL-8B | 60.56 | 49.77 | 5.16 | – | [是](https://github.com/Haidarshow/Canvas-VLN) |
 | [SeekVLN (单目，按需三视角)](/VLN-Papers/#seekvln) | 2026 | 训练 | Aux-Think / NVILA-lite-8B | 59.7 | 50.3 | 4.9 | – | 否 |
 | [JanusVLN (单目)](/VLN-Papers/#janusvln) | 2026 | 训练 | Janus-Pro-7B | 56.2 | 47.5 | 6.06 | – | [是](https://github.com/MIV-XJTU/JanusVLN) |
 | [RynnBrain-Nav (单目)](/VLN-Papers/#rynnbrain) | 2026 | 训练 | – | 56.1 | 49.6 | 6.20 | – | [是](https://github.com/alibaba-damo-academy/RynnBrain) |
@@ -202,6 +208,8 @@ ScoutNav 两行同样只在 R2R-CE-100 上单次运行：本地 Qwen3.8-27B 负�
 注：StreamVLN 取 arXiv v2 数字（v1 为 52.9 / 46.0）；Dual-Anchoring 与 StreamVLN 基线（52.9%）对比来自 Dual-Anchoring 原文。 Qwen-RobotNav 两行均为 8B（单目下 8B 的 73.4 高于 4B 的 71.3）。
 
 补充：NavGPT-3 完整系统与独立 VLA 8B 的 nDTW 分别为 78.47 与 74.85，原文未给出这两行的 RxR-CE OSR，故记为 –。其[公开评测代码](https://github.com/metacognitionai/NavGPT-3)默认选择英语 guide 指令；基准支持多语言不代表每行都汇总三种语言，跨论文比较还需核对语种与指令划分。论文对比的英文人类跟随者 SR 90.4 / nDTW 77.7 来自离散环境，系统使用连续环境；接近该历史基线不等同于同一实机控制协议下的人类对照。
+
+训练数据与视角。Canvas-VLN 只使用两套官方示范，输入为水平 RGB 和下俯 35° 的 RGB-D。NaviWAM 使用单目画面，训练时加入额外视频的下一帧特征监督。 两篇表 1 的末组指标包含 nDTW，均未报告 RxR-CE OSR。
 
 <!-- /leaderboard:rxr-ce -->
 
@@ -307,6 +315,7 @@ ScoutNav 两行同样只在 R2R-CE-100 上单次运行：本地 Qwen3.8-27B 负�
 | 模型 | 年份 | 范式 | 基模 | SR ↑ | SPL ↑ | 开源 |
 |:-----|:----:|:----:|:----:|:----:|:----:|:----:|
 | [EvoLife (四视角)](/Agentic-Navigation-Papers/#evolife) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">100 条子集、特权向导</span> | 2026 | 免训练 | GPT-6 Astra (ultra) | 100 | 71.4 | – |
+| [Etak](/Agentic-Navigation-Papers/#etak) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">清洗版 300 条子集，0.25 m</span> | 2026 | 免训练 | Gemini 4 Carbon/LightNav-0 | 82.7 | 50.8 | – |
 | [SuperNav-1.5 (四视角)](/Agentic-Navigation-Papers/#supernav-1-5) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">120 条子集，1 m，3600 s</span> | 2026 | 免训练 | GPT-5.6-terra (high) | 80.00 | 43.17 | – |
 | [SuperNav-Geo-Astra (四视角)](/Agentic-Navigation-Papers/#supernav) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">120 条子集，1 m</span> | 2026 | 免训练 | GPT-6 Astra (medium) | 79.17 | 49.74 | – |
 | [SuperNav-1.5 (四视角)](/Agentic-Navigation-Papers/#supernav-1-5) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">120 条子集，1 m，500 步</span> | 2026 | 免训练 | GPT-5.6-terra (high) | 78.33 | 43.54 | – |
@@ -408,6 +417,9 @@ SuperNav-1.5 使用 120 条 val-unseen 子集，要求显式 STOP 且到目标�
 | [EvoLife (四视角)](/Agentic-Navigation-Papers/#evolife) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">100 条子集、特权向导</span> | 2026 | CoIN | 免训练 | GPT-6 Astra (ultra) | 100 | 73.5 | – |
 | [EvoLife (四视角)](/Agentic-Navigation-Papers/#evolife) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">50 条序列、特权向导</span> | 2026 | LHPR-VLN | 免训练 | GPT-6 Astra (ultra) | 98 | – | – |
 | [AgenticJevNav (单目)](/Agentic-Navigation-Papers/#agenticjevnav) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | AgenticJevNav（六任务模拟） | 免训练 | GPT-6 Astra (low) | 73.33 | 59.1 | – |
+| [Etak](/Agentic-Navigation-Papers/#etak) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | MMI-Nav (Image) | 免训练 | Gemini 4 Carbon/LightNav-0 | 93.4 | 63.8 | – |
+| [Etak](/Agentic-Navigation-Papers/#etak) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | MMI-Nav (Text) | 免训练 | Gemini 4 Carbon/LightNav-0 | 87.5 | 57.8 | – |
+| [Etak](/Agentic-Navigation-Papers/#etak) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | MMI-Nav (Human) | 免训练 | Gemini 4 Carbon/LightNav-0 | 87.6 | 60.2 | – |
 
 注：GOAT-Bench 为 val-unseen，一个 episode 内依次给出类别、文字描述或图像形式的多个目标。IsaacLab 40-Scenes 为 X-NavDP 的点目标评测；ABotN-PointBench、Short-Horizon OVON 与 ABotN-POIBench 为 ABot-N1 的自建设定，PointBench 室内用零碰撞成功率（SR<1col），室外用三次碰撞内成功率（SR<3col），两者判定不同；POIBench 以到达入口 2 m 内为成功。HM3D (Point-Goal, 先验探索帧) 为 VNT-PA 的设定：规划器只读取一段先验探索轨迹的深度帧与位姿，不看当前视图，以停在目标 0.2 m 内为成功。仅有一行的基准不加粗；自建基准的结果不宜与其他表的数字比较。
 
@@ -684,8 +696,10 @@ Habitat 3.0 里最多 6 名行人在场景中走动，机器人只用深度图�
 | [ReflectVLN (单目)](/Agentic-Navigation-Papers/#reflectvln) | Qwen2.5-VL-3B | 62.8 | 66.0 | – | – |
 | [Dual-Anchoring (单目)](/VLN-Papers/#dual-anchoring) | LLaVA-Video-7B | 65.6 | 61.7 | – | – |
 | [DualVLN (单目)](/VLN-Papers/#dualvln) | Qwen2.5-VL-7B | 64.3 | 61.4 | – | – |
+| [NaviWAM (单目)](/VLN-Papers/#naviwam) | Qwen3-VL-4B | 59.8 | 63.6 | – | – |
 | [GA-VLN (单目)](/VLN-Papers/#ga-vln) | LLaVA-Video-7B | 61.0 | 55.4 | – | – |
 | [HarnessVLN (单目)](/Agentic-Navigation-Papers/#harnessvln) | GPT-5.5 | 60.8 | 53.9 | – | – |
+| [Canvas-VLN (双视角)](/VLN-Papers/#canvas-vln) | Qwen3-VL-8B | 53.83 | 60.56 | – | – |
 | [RynnBrain-Nav (单目)](/VLN-Papers/#rynnbrain) | – | 58.6 | 56.1 | – | – |
 | [DGNav (全景)](/VLN-Papers/#dgnav) | – | 58.56 | 53.78 | – | – |
 | [StreamVLN (单目)](/VLN-Papers/#streamvln) | LLaVA-Video-7B | 56.4 | 54.4 | – | – |

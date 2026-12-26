@@ -5,10 +5,10 @@ translation_id: world-models-survey
 permalink: /en/World-Models-Survey/
 source_path: _posts/research/2026-04-16-World-Models-Survey.md
 source_url: /World-Models-Survey/
-source_revision_date: 2026-11-18
-translation_updated: 2026-11-19
+source_revision_date: 2026-12-26
+translation_updated: 2026-12-26
 title: "World Models: A Survey"
-date: 2026-11-18
+date: 2026-12-26
 tags: [VLA, World Models, Robotics, Embodied AI, Survey]
 categories: research
 comments: false
@@ -1717,6 +1717,10 @@ To address long-horizon drift under severe rotation, WAM-Nav proposes two core i
 
 - The work currently focuses on static or quasi-static indoor environments; complex physical interactions with dynamic obstacles such as pedestrians will require dynamic flow-field modeling;
 - The goal input is mainly image goals (image-goal navigation); deeper integration with full-modality language instructions is left for future work.
+
+**World models as navigation supervision.** Can the robot still act if future prediction is removed at inference? [NaviWAM](/en/VLN-Papers/#naviwam) shares parameters across trajectory and next-frame feature prediction but requests only a trajectory at deployment. Videos without waypoints can supervise the shared model.
+
+With Habitat data and optimization budget fixed, next-frame training adds 1.5 / 2.2 percentage points of RxR-CE SR / SPL. Extra videos add another 3.2 / 2.4 points. The first comparison isolates the objective. The second changes the data. For methods that simulate candidate actions online, also report model calls per decision.
 
 ---
 

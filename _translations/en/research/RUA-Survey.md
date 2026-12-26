@@ -5,10 +5,10 @@ translation_id: rua-survey
 permalink: /en/RUA-Survey/
 source_path: _posts/research/2026-12-09-RUA-Survey.md
 source_url: /RUA-Survey/
-source_revision_date: 2026-12-25
-translation_updated: 2026-12-25
+source_revision_date: 2026-12-26
+translation_updated: 2026-12-26
 title: "Robot-Use Agents: A Survey"
-date: 2026-12-25
+date: 2026-12-26
 rua_survey: true
 tags: [Robot-Use-Agent, Agent, Computer-Use, Embodied-AI, Harness-Engineering, Robotics, VLA, Benchmark]
 categories: research
@@ -415,6 +415,10 @@ Grouped by "what the experience is finally stored as":
 | Task program | Kinex Code-as-Policy | A standalone task program | No |
 | Conditional cases and knowledge | SnowBall | Three layers: raw evidence, cases with applicability conditions, reusable knowledge | Yes |
 | Trained tools | Harness2, DynaHarness | VLA skills, keypoint localizers, tuned capability parameters | Yes (as dispatcher) |
+
+**When should an agent forget?** [When Should Robot-Use Agents Forget?](https://arxiv.org/abs/2612.41181v1) varies dialogue history while providing fresh views from matched physical states. For the primary policy, clearing history adds 44.3 success points after slips and costs 42.0 points on intact grasps. A balanced mixture shows only a 1.15-point change.
+
+[Continual RUA](https://arxiv.org/abs/2612.31068v1) keeps evidence and task state in a shared world state. Over eight successive requests in each of three scenes, the full runtime raises completion from 91.7% to 99.2% over conventional tool use and reduces travel by 27.5%. Coordination also contributes. To isolate memory, hold scheduling fixed and revoke only the grasp assumption after a slip, retaining the destination and pending steps.
 
 ## 6.2 Practice: AMP1+ and Kinex {#practice}
 

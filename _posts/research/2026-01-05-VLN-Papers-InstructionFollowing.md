@@ -4,7 +4,7 @@ lang: zh-CN
 translation_id: vln-papers
 permalink: /VLN-Papers/
 title: "VLN 论文精读：指令跟随篇"
-date: 2026-12-22
+date: 2026-12-26
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: true
@@ -17,7 +17,7 @@ excerpt: "本文系统梳理 VLN 指令跟随任务的论文，涵盖 DualVLN、
 
 > 本文是 [VLN综述：基于视觉语言的导航](/VLN-Survey/) 的配套论文精读，聚焦 VLN 指令跟随任务与其依赖的基础工作。
 >
-> 本篇精选 54 篇工作，以指令跟随 VLN 的代表性方法、评测基准与相关基础工作为主；目标导航、Agentic 导航及其运动控制、移动操作等支撑研究见 [VLN 论文精读：目标导航](/VLN-Papers-Extended/)与 [Agentic 导航](/Agentic-Navigation-Papers/)。各篇按研究重点与阅读脉络安排，不以是否发表作为唯一分篇依据。
+> 本篇精选 56 篇工作，以指令跟随 VLN 的代表性方法、评测基准与相关基础工作为主；目标导航、Agentic 导航及其运动控制、移动操作等支撑研究见 [VLN 论文精读：目标导航](/VLN-Papers-Extended/)与 [Agentic 导航](/Agentic-Navigation-Papers/)。各篇按研究重点与阅读脉络安排，不以是否发表作为唯一分篇依据。
 
 > 本篇按评测任务保留指令跟随排行榜和跨方法比较；以 Agent 系统或目标导航为重点的论文，精读正文分别收录于对应篇目，榜单中的论文名可直接跳转。
 
@@ -88,6 +88,7 @@ excerpt: "本文系统梳理 VLN 指令跟随任务的论文，涵盖 DualVLN、
 | [GA-VLN (单目)](#ga-vln) | 2026 | 训练 | LLaVA-Video-7B | 61.0 | 55.2 | 4.80 | 67.6 | [是](https://github.com/jahhaoyang/GA-VLN) |
 | [HarnessVLN (单目)](/Agentic-Navigation-Papers/#harnessvln) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | 免训练 | GPT-5.5 | 60.8 | 43.5 | 4.01 | 72.7 | 否 |
 | [JanusVLN (单目)](#janusvln) | 2026 | 训练 | Janus-Pro-7B | 60.5 | 56.8 | 4.78 | 65.2 | [是](https://github.com/MIV-XJTU/JanusVLN) |
+| [NaviWAM (单目)](#naviwam) | 2026 | 训练 | Qwen3-VL-4B | 59.8 | 54.7 | 5.01 | 67.4 | 否 |
 | [RynnBrain-Nav (单目)](#rynnbrain) | 2026 | 训练 | – | 58.6 | 49.6 | 4.92 | 71.6 | [是](https://github.com/alibaba-damo-academy/RynnBrain) |
 | [DGNav (全景)](#dgnav) | 2026 | 训练 | – | 58.56 | 50.08 | 4.66 | 64.82 | [是](https://github.com/shannanshouyin/DGNav) |
 | [MemVLN-8B (单目)](#memvln) | 2026 | 训练 | Qwen3-VL-8B | 58.4 | 51.2 | 4.98 | 65.3 | 否 |
@@ -96,6 +97,7 @@ excerpt: "本文系统梳理 VLN 指令跟随任务的论文，涵盖 DualVLN、
 | [DecoVLN (单目)](#decovln) | 2026 | 训练 | LLaVA-Video-7B | 56.3 | 50.5 | 5.01 | 63.5 | 否 |
 | [AgenticNav (全景)](/Agentic-Navigation-Papers/#agenticnav) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">100 条子集</span> | 2026 | 免训练 | GPT-5.5 | 55.0 | 48.41 | 5.19 | 65.0 | 否 |
 | [Goal2Pixel (单目)](#goal2pixel) | 2025 | 训练 | LLaVA-1.5-7B | 54.1 | 52.5 | 4.85 | 59.9 | 否 |
+| [Canvas-VLN (双视角)](#canvas-vln) | 2026 | 训练 | Qwen3-VL-8B | 53.83 | 48.03 | 5.45 | 61.2 | [是](https://github.com/Haidarshow/Canvas-VLN) |
 | [HSGM (单目)](#hsgm) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | 免训练 | GPT-5 | 47.9 | 32.8 | 5.42 | 58.7 | [是](https://github.com/Teacher-Tom/HSGM_public) |
 | [SparseNav (单目)](/Agentic-Navigation-Papers/#sparsenav) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> | 2026 | 免训练 | GPT-5 | 42.8 | 35.2 | 5.96 | 53.4 | 否 |
 | [MapNav (单目)](#mapnav) | 2025 | 训练 | LLaVA-Onevision-7B | 39.7 | 37.2 | 5.43 | 53.0 | [是](https://github.com/linglingxiansen/MapNav) |
@@ -111,6 +113,8 @@ excerpt: "本文系统梳理 VLN 指令跟随任务的论文，涵盖 DualVLN、
 Navigent 以冻结的 GPT-6 运行，离线用训练路线筛选提示词和执行检查代码补丁，全程冻结导航模型权重，归为免训练。84.0 SR 为全量结果，82.0 SR 来自 Open-Nav100 消融子集。
 
 ScoutNav 两行同样只在 R2R-CE-100 上单次运行：本地 Qwen3.8-27B 负责取证，API 模型负责选动作，Astra 行为最高推理强度的 GPT-6-Astra，Gemini 行为 Gemini-3.8-Flash。作者说明它与同模型 API-only 基线（82.0 / 77.0）的 SR 差异不显著，主要贡献是 API 费用降到约一半。
+
+训练数据与视角。Canvas-VLN 只使用两套官方示范，输入为水平 RGB 和下俯 35° 的 RGB-D。NaviWAM 使用单目画面，训练时加入额外视频的下一帧特征监督。
 
 <!-- /leaderboard:r2r-ce -->
 
@@ -153,9 +157,11 @@ ScoutNav 两行同样只在 R2R-CE-100 上单次运行：本地 Qwen3.8-27B 负�
 | [TAMP-Nav (多目)](#tamp-nav) | 2026 | 训练 | Qwen2.5-VL-7B | 65.7 | 56.9 | 4.32 | – | [是](https://github.com/ZJU-OmniAI/Embodied-Omni) |
 | [NavFoM (多目)](#navfom) | 2025 | 训练 | Qwen2-7B | 64.4 | 56.2 | 4.74 | – | 否 |
 | [SEDualVLN (单目)](#sedualvln) | 2026 | 训练 | LLaVA-Video-7B | 63.9 | 52.4 | 4.12 | – | 否 |
+| [NaviWAM (单目)](#naviwam) | 2026 | 训练 | Qwen3-VL-4B | 63.6 | 52.5 | 5.35 | – | 否 |
 | [Talk2Escape + GTA (四视角)](/Agentic-Navigation-Papers/#talk2escape) <span class="lb-api" title="推理时调用 GPT / Gemini / Claude 等闭源大模型的 API">闭源 API</span> <span class="lb-flag">260 条子集</span> | 2026 | 免训练 | Gemini 3.1 Pro | 62.9 | 34.2 | 5.89 | – | 否 |
 | [Dual-Anchoring (单目)](#dual-anchoring) | 2026 | 训练 | LLaVA-Video-7B | 61.7 | 53.3 | – | – | 否 |
 | [DualVLN (单目)](#dualvln) | 2025 | 训练 | Qwen2.5-VL-7B | 61.4 | 51.8 | 4.58 | – | [是](https://github.com/InternRobotics/InternNav) |
+| [Canvas-VLN (双视角)](#canvas-vln) | 2026 | 训练 | Qwen3-VL-8B | 60.56 | 49.77 | 5.16 | – | [是](https://github.com/Haidarshow/Canvas-VLN) |
 | [SeekVLN (单目，按需三视角)](#seekvln) | 2026 | 训练 | Aux-Think / NVILA-lite-8B | 59.7 | 50.3 | 4.9 | – | 否 |
 | [JanusVLN (单目)](#janusvln) | 2026 | 训练 | Janus-Pro-7B | 56.2 | 47.5 | 6.06 | – | [是](https://github.com/MIV-XJTU/JanusVLN) |
 | [RynnBrain-Nav (单目)](#rynnbrain) | 2026 | 训练 | – | 56.1 | 49.6 | 6.20 | – | [是](https://github.com/alibaba-damo-academy/RynnBrain) |
@@ -177,6 +183,8 @@ ScoutNav 两行同样只在 R2R-CE-100 上单次运行：本地 Qwen3.8-27B 负�
 注：StreamVLN 取 arXiv v2 数字（v1 为 52.9 / 46.0）；Dual-Anchoring 与 StreamVLN 基线（52.9%）对比来自 Dual-Anchoring 原文。 Qwen-RobotNav 两行均为 8B（单目下 8B 的 73.4 高于 4B 的 71.3）。
 
 补充：NavGPT-3 完整系统与独立 VLA 8B 的 nDTW 分别为 78.47 与 74.85，原文未给出这两行的 RxR-CE OSR，故记为 –。其[公开评测代码](https://github.com/metacognitionai/NavGPT-3)默认选择英语 guide 指令；基准支持多语言不代表每行都汇总三种语言，跨论文比较还需核对语种与指令划分。论文对比的英文人类跟随者 SR 90.4 / nDTW 77.7 来自离散环境，系统使用连续环境；接近该历史基线不等同于同一实机控制协议下的人类对照。
+
+训练数据与视角。Canvas-VLN 只使用两套官方示范，输入为水平 RGB 和下俯 35° 的 RGB-D。NaviWAM 使用单目画面，训练时加入额外视频的下一帧特征监督。 两篇表 1 的末组指标包含 nDTW，均未报告 RxR-CE OSR。
 
 <!-- /leaderboard:rxr-ce -->
 
@@ -7742,6 +7750,110 @@ VLingNav的自适应CoT标注流程图。
 
 ---
 
+## 55. Canvas-VLN (2026)
+{: id="canvas-vln"}
+———从计划路线到实际走过的路
+
+📄 **Paper**: [arXiv:2612.29957v1](https://arxiv.org/abs/2612.29957v1) · [Code](https://github.com/Haidarshow/Canvas-VLN)
+
+### 精华
+{: id="精华-55"}
+
+先选对历史视角，再决定往画面上写什么。在 R2R-CE 上，单换选帧策略就带来 10.11 个百分点的成功率增益，随后加上轨迹和转向信息又提升 1.74 个百分点。
+
+---
+
+### 1. 研究背景/问题
+{: id="1-研究背景问题-54"}
+
+机器人画出一条穿门右转的路线，控制器却只走到了门前。若下一轮把整条计划当成历史，模型就可能误以为已经右转。
+
+---
+
+### 2. 主要方法/创新点
+{: id="2-主要方法创新点-52"}
+
+<div align="center">
+  <img src="/images/vln/weekly-20261226-canvas-vln.webp" width="100%" alt="图 2　当前画面承载未来计划，历史画面记录已经执行的航点。" loading="lazy" decoding="async" />
+<figcaption>图 2　当前画面承载未来计划，历史画面记录已经执行的航点。</figcaption>
+</div>
+
+**规划与执行。** Qwen3-VL-8B-Instruct 根据指令、历史视角和当前画面预测图像中的路线。水平 RGB 保留远处地标，下俯 35° 的 RGB-D 提供近处路面和执行所需的深度。控制器只执行前段，下一轮再观察和规划。
+
+**选择历史视角。** 系统检查已执行航点能否投回锚帧、航点数是否超出预算，以及途中是否发生转向。直走时一帧可以覆盖多个位置，转弯后则要保留新视角。
+
+**写回记忆。** 将实际经过的航点投影到对应锚帧，用转向文字串起相邻视角。门前停下时，画线也停在门前，下一轮仍需完成转向。
+
+---
+
+### 3. 核心结果/发现
+{: id="3-核心结果发现-53"}
+
+表 4 的 Val-Unseen 消融只用 R2R-CE 和 RxR-CE 官方示范训练。下表均为 SR / SPL（%）。
+
+| 历史输入 | R2R-CE | RxR-CE |
+|---|---:|---:|
+| 最近八帧 | 41.98 / 36.46 | 51.62 / 41.80 |
+| 原始关键帧 | 52.09 / 45.99 | 58.95 / 48.28 |
+| 完整记忆 | 53.83 / 48.03 | 60.56 / 49.77 |
+
+---
+
+### 4. 局限性
+{: id="4-局限性-53"}
+
+表 3 中仅加转向文字时，R2R-CE 的 SR 达到 54.75%，高于完整方案，但 SPL 为 47.36%。若关心绕路代价，选模型时要同时看两项指标。
+
+---
+
+## 56. NaviWAM (2026)
+{: id="naviwam"}
+———用下一帧特征训练导航策略
+
+📄 **Paper**: [arXiv:2612.30565v1](https://arxiv.org/abs/2612.30565v1) · 🏛️ **ICLR 2027**
+
+### 精华
+{: id="精华-56"}
+
+固定训练数据和优化预算，先测下一帧预测本身的贡献，再加视频。两步实验可以区分训练目标和数据规模的影响。
+
+---
+
+### 1. 研究背景/问题
+{: id="1-研究背景问题-55"}
+
+一段带指令的走廊视频能展示拐弯后出现的楼梯，却没有每一步的航点。怎样让它参与训练，并控制部署时的计算量？
+
+---
+
+### 2. 主要方法/创新点
+{: id="2-主要方法创新点-53"}
+
+<div align="center">
+  <img src="/images/vln/weekly-20261226-naviwam.webp" width="100%" alt="图 2　策略和下一帧预测分别调用同一骨干网络，部署时只调用策略。" loading="lazy" decoding="async" />
+<figcaption>图 2　策略和下一帧预测分别调用同一骨干网络，部署时只调用策略。</figcaption>
+</div>
+
+**共享上下文。** Qwen3-VL-4B 编码任务与选取的观测。策略分支用流匹配预测轨迹，下一帧分支用同一骨干预测下一张图的 DINOv2 局部特征。两个目标分开调用，预测对象的维度可以不同。
+
+**按标注分配训练任务。** 有航点的示范能监督两种预测。走廊视频只训练下一帧分支，楼梯在转弯后出现这一视觉变化仍会更新共享参数。部署时策略直接给出轨迹，无需先生成未来画面。
+
+---
+
+### 3. 核心结果/发现
+{: id="3-核心结果发现-54"}
+
+RxR-CE 未见场景的 SR / SPL 从单独训练策略的 58.9% / 47.9%，提高到同一批 Habitat 数据联合训练的 60.4% / 50.1%。增加视频后达到 63.6% / 52.5%。表 1 同时报告 R2R-CE 为 59.8% / 54.7%。
+
+---
+
+### 4. 局限性
+{: id="4-局限性-54"}
+
+最终成绩包含额外视频的收益。若与 [Canvas-VLN](#canvas-vln) 比较，应注明训练来源。表 1 的 RxR-CE 63.1 是 nDTW，不能填入 OSR。
+
+---
+
 # 参考资料
 {: id="参考资料"}
 
@@ -7753,7 +7865,7 @@ VLingNav的自适应CoT标注流程图。
 | 会议 / 期刊 | 论文 |
 |---|---|
 | **CVPR** | [VLN-Imagine](#vln-imagine) (2025)、[Slow4fast-VLN](#slow4fast-vln) (2026)、[AwareVLN](#awarevln) (2026)、[GA-VLN](#ga-vln) (2026)、[HSGM](#hsgm) (2026)、[DecoVLN](#decovln) (2026)、[R2R](#r2r) (2018, Spotlight)、[DUET](#duet) (2022) |
-| **ICLR** | [NavFoM](#navfom) (2026)、[JanusVLN](#janusvln) (2026)、[OmniNav](#omninav) (2026, Poster)、[TuckerNav](#tuckernav) (2026)、[Uncertainty-Aware Gaussian Map](#uncertainty-aware-gaussian-map) (2026)、[DualVLN](#dualvln) (2026) |
+| **ICLR** | [NavFoM](#navfom) (2026)、[JanusVLN](#janusvln) (2026)、[OmniNav](#omninav) (2026, Poster)、[TuckerNav](#tuckernav) (2026)、[Uncertainty-Aware Gaussian Map](#uncertainty-aware-gaussian-map) (2026)、[DualVLN](#dualvln) (2026)、[NaviWAM](#naviwam) (2027)、[SCOPE](/Agentic-Navigation-Papers/#scope) (2027)、[GRONav](/VLN-Papers-Outdoor/#gronav) (2027) |
 | **ICRA** | [NoMaD](/VLN-Papers-Extended/#nomad) (2024)、[VLFM](/VLN-Papers-Extended/#vlfm) (2024)、[Open-Nav](/Agentic-Navigation-Papers/#open-nav) (2025)、[NavDP](/VLN-Papers-Extended/#navdp) (2026)、[StreamVLN](#streamvln) (2026) |
 | **ECCV** | [VLN-CE](#vln-ce) (2020)、[NavGPT-2](#navgpt-2) (2024)、[AgentVLN](/Agentic-Navigation-Papers/#agentvln) (2026)、[Route2Step](#route2step) (2026) |
 | **AAAI** | [ODYSSEY](/Agentic-Navigation-Papers/#odyssey) (2026)、[CorrectNav](#correctnav) (2026)、[R³](#r3) (2026)、[PanoNav](/Agentic-Navigation-Papers/#panonav) (2026, Poster) |
@@ -7822,6 +7934,8 @@ VLingNav的自适应CoT标注流程图。
 52. **FantasyVLN** (2026). 统一多模态 Chain-of-Thought 推理用于视觉-语言导航. arXiv: [2601.13976](https://arxiv.org/abs/2601.13976)
 53. **LookStep** (2026). 基于语言前瞻推演与事件驱动记忆的高效端到端视觉语言导航. arXiv: [2609.02350](https://arxiv.org/abs/2609.02350)
 54. **VLingNav** (2026). Embodied Navigation with Adaptive Reasoning and Visual-Assisted Linguistic Memory. arXiv: [2601.08665](https://arxiv.org/abs/2601.08665) · Project Page: [wsakobe/VLingNav-web](https://github.com/wsakobe/VLingNav-web)
+55. **Canvas-VLN** (2026). Hansheng Liang et al. *Canvas-VLN: From Future Plans to Execution-Grounded Memories for Vision-Language Navigation*. [arXiv:2612.29957v1](https://arxiv.org/abs/2612.29957v1)
+56. **NaviWAM** (2026). Lu Yue et al. *NaviWAM: Coupled World–Action Prediction for Embodied Navigation*. [arXiv:2612.30565v1](https://arxiv.org/abs/2612.30565v1)
 {: .paper-references}
 
 
@@ -7896,6 +8010,8 @@ VLingNav的自适应CoT标注流程图。
     { m: "FantasyVLN", t: ['世界模型', '数据增强', '连续环境', 'CoT'] },
     { m: "LookStep", t: ['端到端', '连续环境', '加速优化', '实机部署'] },
     { m: "VLingNav", t: ['双系统', '连续环境', 'CoT'] },
+    { m: "Canvas-VLN", t: ['连续环境'] },
+    { m: "NaviWAM", t: ['连续环境', '世界模型', '数据增强'] },
   ];
 
   // 其余两篇文章的论文清单。各篇的 .paper-section 只在本页存在，
@@ -7913,6 +8029,9 @@ VLingNav的自适应CoT标注流程图。
     { n: "11. STEMFly (2026)", a: "stemfly", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['数据集', '连续环境'] },
     { n: "12. WorldVLN (2026)", a: "worldvln", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['世界模型', '强化学习', '端到端', '实机部署'] },
     { n: "13. RAC-Nav (2026)", a: "rac-nav", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['实机部署', '数据集', '连续环境'] },
+    { n: "14. OpenXNav (2026)", a: "openxnav", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['Agentic', '双系统', '实机部署'] },
+    { n: "15. CoCo (2026)", a: "coco", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['Agentic', '连续环境'] },
+    { n: "16. GRONav (2026)", a: "gronav", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['拓扑图', '实机部署'] },
     { n: "1. VLFM (2023)", a: "vlfm", url: "/VLN-Papers-Extended/", label: "目标导航篇", t: ['SLAM', '零样本', '实机部署'] },
     { n: "2. NoMaD (2023)", a: "nomad", url: "/VLN-Papers-Extended/", label: "目标导航篇", t: ['端到端', '扩散模型', '零样本', '实机部署'] },
     { n: "3. VL-Nav (2025)", a: "vl-nav", url: "/VLN-Papers-Extended/", label: "目标导航篇", t: ['端到端', '零样本', '实机部署'] },
@@ -7967,6 +8086,8 @@ VLingNav的自适应CoT标注流程图。
     { n: "29. TERN (2026)", a: "tern", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '连续环境', '实机部署', '零样本'] },
     { n: "30. ATHENA (2026)", a: "athena", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', 'BEV', '零样本', '实机部署'] },
     { n: "31. Nav-RUA (2026)", a: "nav-rua", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '拓扑图', '零样本', '连续环境'] },
+    { n: "32. Etak (2026)", a: "etak", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '拓扑图', '连续环境'] },
+    { n: "33. SCOPE (2026)", a: "scope", url: "/Agentic-Navigation-Papers/", label: "Agentic 导航篇", t: ['Agentic', '实机部署'] },
   ];
 
   var ALL_TAGS = ['双系统', '端到端', 'Agentic', 'CoT', '扩散模型', '拓扑图', 'SLAM', '高斯表示',

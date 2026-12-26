@@ -5,20 +5,20 @@ translation_id: vln-papers-outdoor
 permalink: /en/VLN-Papers-Outdoor/
 source_path: _posts/research/2026-01-06-VLN-Papers-Outdoor.md
 source_url: /VLN-Papers-Outdoor/
-source_revision_date: 2026-12-21
-translation_updated: 2026-12-21
+source_revision_date: 2026-12-26
+translation_updated: 2026-12-26
 title: "VLN Papers: Outdoor Navigation"
-date: 2026-12-21
+date: 2026-12-26
 translation_scope: complete
 categories: research
 comments: false
 author: Tingde Liu
 toc: true
 toc_expand: 2
-excerpt: "Thirteen outdoor navigation readings covering city-scale request-to-arrival evaluation, kilometer-scale UAV instruction following, localization perturbations, alpine hiking, and a world model for aerial navigation, with separate protocols and deployment conditions."
+excerpt: "Sixteen outdoor navigation readings covering city-scale request-to-arrival evaluation, kilometer-scale UAV instruction following, localization perturbations, alpine hiking, and a world model for aerial navigation, with separate protocols and deployment conditions."
 ---
 
-> This companion to the [VLN survey](/en/VLN-Survey/) examines how robots combine maps, language, and vision to navigate city streets, sidewalks, and outdoor trails over long distances. It contains thirteen readings: WayTrace, CausalNav, DA-Nav, CityWalker, UrbanNav, MOSU2, LM-Nav, Compass 1, ROAM, CityLoop, STEMFly, WorldVLN, and RAC-Nav. Topics extend from map guidance and semantic retrieval to web-video learning, landmark grounding, drift recovery, traffic interaction, long-history backtracking, city-scale route closure, kilometer-scale aerial navigation, alpine hiking, and a world model for aerial navigation. MOSU is introduced as the predecessor of MOSU2, not counted separately. Compass 1 is a general indoor–outdoor navigation method; this collection emphasizes its outdoor deployment and persistent memory, without treating its aggregate score as an outdoor-only metric.
+> This companion to the [VLN survey](/en/VLN-Survey/) examines how robots combine maps, language, and vision to navigate city streets, sidewalks, and outdoor trails over long distances. It contains sixteen readings: WayTrace, CausalNav, DA-Nav, CityWalker, UrbanNav, MOSU2, LM-Nav, Compass 1, ROAM, CityLoop, STEMFly, WorldVLN, RAC-Nav, OpenXNav, CoCo, and GRONav. Topics extend from map guidance and semantic retrieval to web-video learning, landmark grounding, drift recovery, traffic interaction, long-history backtracking, city-scale route closure, kilometer-scale aerial navigation, alpine hiking, and a world model for aerial navigation. MOSU is introduced as the predecessor of MOSU2, not counted separately. Compass 1 is a general indoor–outdoor navigation method; this collection emphasizes its outdoor deployment and persistent memory, without treating its aggregate score as an outdoor-only metric.
 >
 > Related collections cover [instruction following](/en/VLN-Papers/), [goal navigation](/en/VLN-Papers-Extended/), and [agentic navigation](/en/Agentic-Navigation-Papers/). Outdoor evaluations are recorded separately, including routes, localization errors, and human intervention conditions.
 >
@@ -60,6 +60,14 @@ SPL retains the original table's scale. The mixed-town CSR of 98.15% is the **re
 | [STEMFly](#stemfly-results) | Trained: UAV vision-language navigation | OpenUAV unseen-object / unseen-map splits under original and revised protocols | Original Test Unseen Object: SR +7.89 points, SPL +6.32 points, NE −9.25 m | Protocol versions reported separately; aerial results are not directly ranked against ground navigation |
 
 MOSU's GND traversability ratio, CityWalker/UrbanNav offline trajectory errors, and LM-Nav planning success are not merged into task SR. See individual results for breakdowns, sensor dependencies, and evidence limits.
+
+**Three outdoor protocols**
+
+| Study | Unit | Result | Conditions |
+|---|---|---|---|
+| [OpenXNav](#openxnav) | 16 field trials | 0 motion takeovers | Physical help in 3 trials |
+| [CoCo](#coco) | 500 CityNav routes | 33.60% safe success | Continuous traffic, 34.40% timeouts |
+| [GRONav](#gronav) | Outdoor quadruped routes | 44.4% SR, 74.2% progress | Mean length 132.4 m, 3 runs per route |
 
 # Outdoor navigation paper readings
 {: id="outdoor-navigation-readings"}
@@ -1352,6 +1360,152 @@ These figures come from paired simulation runs. Contact attribution, crowd load 
 
 ---
 
+## 14. OpenXNav (2026)
+{: id="openxnav"}
+———Crossing stations, streets and buildings on hardware
+
+📄 **Paper**: [arXiv:2612.39195v1](https://arxiv.org/abs/2612.39195v1) · [Code](https://github.com/ZYT-AIM/OpenXNav)
+
+### Takeaways
+{: id="openxnav-overview"}
+
+Log motion takeovers separately from physical help. A robot can reach an elevator unaided and still need someone to press a button.
+
+---
+
+### 1. Background / problem
+{: id="openxnav-background"}
+
+A street map can guide a campus delivery but may omit station exits. The robot must decide when to inspect signage and when to keep walking.
+
+---
+
+### 2. Method / contributions
+{: id="openxnav-method"}
+
+<div align="center">
+  <img src="/images/vln/weekly-20261226-openxnav.webp" width="100%" alt="Figure 1. The planner uses panoramic history to choose a map tool or pixel goal while local control continues." loading="lazy" decoding="async" />
+<figcaption>Figure 1. The planner uses panoramic history to choose a map tool or pixel goal while local control continues.</figcaption>
+</div>
+
+**From request to pixel.** A foundation model reads panoramic views and pose history. It can consult a digital map for general direction, then select a target pixel after reading a station sign.
+
+**From pixel to motion.** The controller projects that goal into 3D and plans locally. Motion and reasoning run asynchronously, allowing the model to plan as the robot approaches an intersection.
+
+---
+
+### 3. Results / findings
+{: id="openxnav-results"}
+
+Section 2.1 reports 16 trials covering 5.270 km, including a 1.723 km indoor–outdoor delivery round trip. No one took over motion. Three trials involved help with elevators, access gates or placing food.
+
+---
+
+### 4. Limitations
+{: id="openxnav-limitations"}
+
+The selected demonstrations mix physical interaction with locomotion. Reporting 13/16 as an independent navigation success rate would obscure these differences.
+
+---
+
+## 15. CoCo (2026)
+{: id="coco"}
+———Running urban navigation rules as code
+
+📄 **Paper**: [arXiv:2612.38342v1](https://arxiv.org/abs/2612.38342v1) · [Code](https://github.com/SII-ESILab/CoCo)
+
+### Takeaways
+{: id="coco-overview"}
+
+Refine rules offline and run code online. After reducing inference time, check whether repeated yielding still prevents progress.
+
+---
+
+### 1. Background / problem
+{: id="coco-background"}
+
+Traffic moves during inference. A cyclist can enter a gap before a crossing decision based on an earlier frame arrives.
+
+---
+
+### 2. Method / contributions
+{: id="coco-method"}
+
+<div align="center">
+  <img src="/images/vln/weekly-20261226-coco.webp" width="100%" alt="Figure 2. Yielding, passing and signal rules eliminate different candidate paths." loading="lazy" decoding="async" />
+<figcaption>Figure 2. Yielding, passing and signal rules eliminate different candidate paths.</figcaption>
+</div>
+
+**Offline revision.** A coding agent reads rollouts and tests revisions in paired replays before updating the skill library. The current policy determines which encounters it sees, so each update needs new rollouts.
+
+**Online filtering.** Each skill rejects unsuitable actions. A passing rule can remove paths that intersect a cyclist, while a red light rules out crossing the line. Execution requires no per-step language model call.
+
+---
+
+### 3. Results / findings
+{: id="coco-results"}
+
+On 500 CityNav routes in Table 3, safe success is 33.60%, collisions 17.60% and timeouts 34.40%. Steps average 69.69 ms versus 258.83 ms for Qwen3.8-27B. Safe success is 5.34% in native blocks and 43.63% in synthetic blocks.
+
+---
+
+### 4. Limitations
+{: id="coco-limitations"}
+
+Timeouts persist despite lower latency. Compare intersections, pedestrian density and route length before attributing the difference to block type.
+
+---
+
+## 16. GRONav (2026)
+{: id="gronav"}
+———Using turn order to distinguish similar landmarks
+
+📄 **Paper**: [arXiv:2612.36646v1](https://arxiv.org/abs/2612.36646v1) · 🏛️ **ICLR 2027**
+
+### Takeaways
+{: id="gronav-overview"}
+
+Route search needs action order, map compression needs distinctive views and local motion needs geometry.
+
+---
+
+### 1. Background / problem
+{: id="gronav-background"}
+
+Two similar buildings lie on opposite sides of a turn. Image similarity alone loses the instruction to pass the building after turning right.
+
+---
+
+### 2. Method / contributions
+{: id="gronav-method"}
+
+<div align="center">
+  <img src="/images/vln/weekly-20261226-gronav.webp" width="100%" alt="Figure 2. Retrieval, map compression and local navigation use action, semantic and spatial evidence." loading="lazy" decoding="async" />
+<figcaption>Figure 2. Retrieval, map compression and local navigation use action, semantic and spatial evidence.</figcaption>
+</div>
+
+**Retrieve.** Split instructions into landmarks and actions. Graph search can require the right turn to precede the viewpoint outside the building.
+
+**Compress.** Retain frames with large visual changes or high semantic entropy. A blank wall contributes repeated views. Signs, buildings and branching paths make an intersection more distinctive.
+
+**Execute.** Monocular depth provides geometric supervision for a local policy that follows successive topological nodes.
+
+---
+
+### 3. Results / findings
+{: id="gronav-results"}
+
+Table 6 repeats 12 routes of 60–200 m three times each. Indoor routes average 98.2 m with 66.7% success and 82.6% progress. Outdoor routes average 132.4 m with 44.4% success and 74.2% progress.
+
+---
+
+### 4. Limitations
+{: id="gronav-limitations"}
+
+Mean progress cannot identify the first wrong turn. Outdoor routes average 34.2 m longer, so match lengths and turn counts before comparing settings.
+
+---
+
 # Related work and further reading
 {: id="outdoor-related-readings"}
 
@@ -1384,3 +1538,6 @@ This collection focuses primarily on outdoor ground robots and includes STEMFly 
 11. **STEMFly** (2026). *STEMFly: Enhancing UAV Vision-Language Navigation via Sensor Grounding, Temporal Diversity and Episodic Memory*. arXiv: [2612.11683](https://arxiv.org/abs/2612.11683).
 12. **WorldVLN** (2026). Autoregressive World Action model for Aerial Vision-Language Navigation. arXiv: [2605.15964](https://arxiv.org/abs/2605.15964)
 13. **RAC-Nav** (2026). Mengyang Li et al. *RAC-Nav: Benchmarking and Improving Social Robot Navigation in Dynamic Human Environments*. [arXiv:2612.28726v1](https://arxiv.org/abs/2612.28726v1)
+14. **OpenXNav** (2026). Han Zheng et al. *OpenXNav: A Generalist Physical Agent for Any Open-World Navigation*. [arXiv:2612.39195v1](https://arxiv.org/abs/2612.39195v1)
+15. **CoCo** (2026). Alan Liang et al. *Code of Conduct: Code-Only Policies for Embodied Urban Navigation*. [arXiv:2612.38342v1](https://arxiv.org/abs/2612.38342v1)
+16. **GRONav** (2026). Yufei Zhang et al. *Grounding Visual Evidence for Long-Range Language-Conditioned Navigation*. [arXiv:2612.36646v1](https://arxiv.org/abs/2612.36646v1)

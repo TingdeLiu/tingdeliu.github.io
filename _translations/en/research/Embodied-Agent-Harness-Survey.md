@@ -5,10 +5,10 @@ translation_id: embodied-agent-harness-survey
 permalink: /en/Embodied-Agent-Harness-Survey/
 source_path: _posts/research/2026-09-07-Embodied-Agent-Harness-Survey.md
 source_url: /Embodied-Agent-Harness-Survey/
-source_revision_date: 2026-12-22
-translation_updated: 2026-12-22
+source_revision_date: 2026-12-26
+translation_updated: 2026-12-26
 title: "Embodied Agents: Harness and Runtime Architecture"
-date: 2026-12-22
+date: 2026-12-26
 tags: [Embodied-AI, Agent, Harness-Engineering, System-Architecture, Distributed-Systems, ZeroMQ, ROS2, Python]
 categories: research
 comments: false
@@ -470,6 +470,8 @@ $$
 </div>
 
 The reaction time includes sampling, detection, scheduling, and executor response. The formula assumes a constant braking deceleration afterward and is not suitable for directly setting a human-robot safety distance; a real system must also consider the load, the floor surface, braking characteristics, and measurement error.
+
+**Context resets have deadlines.** [ResetGuard](https://arxiv.org/abs/2612.38133v1) reuses visual features by observation identity and prepares the next prefix in a separate key–value cache. Only complete prefixes matching the request can take over. Across 88 closed-loop episodes at an 800 ms decision period, late responses fell from 55.4% to 4.1% and design-weighted success rose from 11.31% to 17.46%. Time reset steps separately and check action agreement on identical inputs.
 
 ## 4.5 Observability
 {: id="45-可观测性"}

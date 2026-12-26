@@ -4,19 +4,19 @@ lang: zh-CN
 translation_id: agentic-navigation-papers
 permalink: /Agentic-Navigation-Papers/
 title: "VLN 论文精读：Agentic 导航"
-date: 2026-12-21
+date: 2026-12-26
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: true
 author: Tingde Liu
 toc: true
 toc_expand: 2
-excerpt: "31 篇 Agentic 导航论文精读，聚焦工具调用、主动交互、空间记忆与持续任务执行。"
+excerpt: "33 篇 Agentic 导航论文精读，聚焦工具调用、主动交互、空间记忆与持续任务执行。"
 ---
 
 
 
-> 本篇收录 31 篇工作，聚焦 LLM/VLM Agent 如何调用感知与运动工具、按需交互求助、读写空间记忆，并根据执行反馈重规划或恢复任务。包含移动操作、空间建图等支撑方向；这些机制不要求每篇论文全部具备。
+> 本篇收录 33 篇工作，聚焦 LLM/VLM Agent 如何调用感知与运动工具、按需交互求助、读写空间记忆，并根据执行反馈重规划或恢复任务。包含移动操作、空间建图等支撑方向；这些机制不要求每篇论文全部具备。
 >
 > 按论文的研究重点归类，目标导航中的 Agent 系统也收录于本篇，例如 SuperNav、NavHarness 与 EvoLife。目标导航方法与性能排行榜见[目标导航篇](/VLN-Papers-Extended/)；指令跟随方法与排行榜见[指令跟随篇](/VLN-Papers/)。本篇论文在标准基准上的成绩已列入对应榜单，全部榜单汇总在[具身导航排行榜](/VLN-Leaderboard/)。
 
@@ -26,6 +26,8 @@ excerpt: "31 篇 Agentic 导航论文精读，聚焦工具调用、主动交互�
 {: id="agentic-navigation-readings"}
 
 **延伸阅读** <span id="harness-robotic-os"></span>[Harness Robotic OS](/Embodied-Agent-Papers/#harness-robotic-os) · <span id="navharness"></span>[NavHarness](/Embodied-Agent-Papers/#navharness) · <span id="odyssey"></span>[ODYSSEY](/Embodied-Agent-Papers/#odyssey)
+
+**工具调用的三种做法。** [RING-Nav](https://arxiv.org/abs/2612.34244v1) 从以往的工具调用结果中检索经验，[WorldWalker](https://arxiv.org/abs/2612.30215v1) 用闭环强化学习训练通用智能体，[OpenXNav](/VLN-Papers-Outdoor/#openxnav) 在真机行走时异步查询地图。比较训练与部署条件见[综述第 3.6 节](/VLN-Survey/#survey-agent)。
 
 ## 1. PanoNav (2025)
 {: id="panonav"}
@@ -3940,6 +3942,102 @@ Nav-RUA 把空间记忆保存在可重新打开的场景数据库中。同一批
 
 ---
 
+## 32. Etak (2026)
+{: id="etak"}
+———跨任务拼接路线，逐段验证执行
+
+📄 **Paper**: [arXiv:2612.30218v2](https://arxiv.org/abs/2612.30218v2) · [Code](https://github.com/I-ESC/Etak)
+
+### 精华
+{: id="精华-59"}
+
+把一次探索拆成可复用的路段，保留能回查的原始帧。下一次任务可以沿用局部经验，也可以在观察发生冲突时修改连接。
+
+---
+
+### 1. 研究背景/问题
+{: id="1-研究背景问题-58"}
+
+机器人走过卧室到厨房、厨房到客厅两条路。再次从卧室出发时，怎样确认两段记忆中的厨房是同一处？
+
+---
+
+### 2. 主要方法/创新点
+{: id="2-主要方法创新点-56"}
+
+<div align="center">
+  <img src="/images/vln/weekly-20261226-etak.webp" width="100%" alt="图 2　区域记忆连接不同任务的轨迹，推理器负责选路，执行器跟随局部指令。" loading="lazy" decoding="async" />
+<figcaption>图 2　区域记忆连接不同任务的轨迹，推理器负责选路，执行器跟随局部指令。</figcaption>
+</div>
+
+**建立关联。** 演化关联记忆（EAM）按语义区域组织轨迹，关联画面、走过的路径和任务结果。摘要用于查找候选区域，遇到两个相似厨房时可以调回原图核对门窗位置。
+
+**分层验证。** 默认由 Gemini 4 Carbon 推理和验证，LightNav-0 执行。动作层用规则检查单步运动，进度层定期检查局部目标，任务层判断是否完成。若绕过桌子后仍在原地，就能提前改派局部目标。
+
+---
+
+### 3. 核心结果/发现
+{: id="3-核心结果发现-57"}
+
+HM3D-OVON 清洗版 Val-Unseen 的 300 条任务中，停止距离阈值为 0.25 m，SR / SPL 为 82.7% / 50.8%。图 10 中 MMI-Nav 的图像实例、文字实例、自然请求分别为 93.4% / 63.8%、87.5% / 57.8%、87.6% / 60.2%。表 1 换用 Uni-NaVid 时，逐层验证比只做任务验证提高 24.8 个百分点的 SR，LightNav-0 只提高 1.3 个百分点。
+
+---
+
+### 4. 局限性
+{: id="4-局限性-57"}
+
+验证收益随执行器变化。比较时须注明场景历史、子集和停止条件。[MMI-Nav 数据](https://huggingface.co/datasets/iesc/MMI-Nav)与代码链接来自论文，公开可用性待确认。
+
+---
+
+## 33. SCOPE (2026)
+{: id="scope"}
+———知道房间相邻，为什么还会走错门？
+
+📄 **Paper**: [arXiv:2612.37020v1](https://arxiv.org/abs/2612.37020v1) · 🏛️ **ICLR 2027**
+
+### 精华
+{: id="精华-60"}
+
+用同一策略重放出错的那次决策，只改变提示内容。这样可以检验缺失的线索能否挽回整项任务。
+
+---
+
+### 1. 研究背景/问题
+{: id="1-研究背景问题-59"}
+
+房间图显示厨房紧邻走廊。机器人刚走出卧室，却把来时的门当成厨房入口。这里既可能记错了房间关系，也可能没有把关系对应到眼前的门。
+
+---
+
+### 2. 主要方法/创新点
+{: id="2-主要方法创新点-57"}
+
+<div align="center">
+  <img src="/images/vln/weekly-20261226-scope.webp" width="100%" alt="图 2　固定执行方式，交叉改变场景知识和本回合的经历。" loading="lazy" decoding="async" />
+<figcaption>图 2　固定执行方式，交叉改变场景知识和本回合的经历。</figcaption>
+</div>
+
+**定位错误。** 在相同策略下改变可读记忆，结合决策记录与独立场景证据，找出定位或视角匹配出错的步骤。在那一步分别提供针对性纠正和形式相近的对照提示，随后让策略自行完成任务。
+
+**记录来路。** 由诊断得到的经历骨架记忆（ESM）把判断绑定到做出判断的位置，允许修订早先的定位，再将走过的路线投回当前视野。即使走廊两端的门长得一样，机器人也能看到自己从哪扇门出来。
+
+---
+
+### 3. 核心结果/发现
+{: id="3-核心结果发现-58"}
+
+64 个 HM3D 场景共 128 项任务。提供真实场景知识后仍失败 35 项，其中 24 项涉及定位或匹配。一次针对性纠正挽回 15 项，对照提示挽回 5 项。独立运行 ESM 时完成 105/128，真机完成 12/20，结构化回合记忆在真机上完成 8/20。
+
+---
+
+### 4. 局限性
+{: id="4-局限性-58"}
+
+纠正实验只针对已失败的任务，15/35 不能当作整套策略的成功率。真机差距为 4 项，还需要跨建筑复测。
+
+---
+
 # 参考资料
 {: id="navigation-references"}
 
@@ -3977,6 +4075,8 @@ Nav-RUA 把空间记忆保存在可重新打开的场景数据库中。同一批
 29. **TERN** (2026). Yuhan Xiao et al. *TERN: Training-Free, Interaction-Efficient Reasoning and Execution for Agentic Navigation*. [arXiv:2612.18284v2](https://arxiv.org/abs/2612.18284v2)
 30. **ATHENA** (2026). Zeyuan Yang et al. *ATHENA: A Task-agnostic Harness for Embodied Navigation Agents*. [arXiv:2612.27944v1](https://arxiv.org/abs/2612.27944v1)
 31. **Nav-RUA** (2026). Lei Zhang *Nav-RUA: A Robot-Use Agent for Generalized Navigation Tasks*. [arXiv:2612.20497v1](https://arxiv.org/abs/2612.20497v1)
+32. **Etak** (2026). Yuxuan Yan et al. *Etak: General Embodied Navigation with Evolving Associative Memory and Agentic Harness*. [arXiv:2612.30218v2](https://arxiv.org/abs/2612.30218v2)
+33. **SCOPE** (2026). Zhaocheng Li et al. *Situating Memory for Embodied Navigation*. [arXiv:2612.37020v1](https://arxiv.org/abs/2612.37020v1)
 
 <script>
 (function () {
@@ -4012,6 +4112,8 @@ Nav-RUA 把空间记忆保存在可重新打开的场景数据库中。同一批
     { m: "TERN", t: ['Agentic', '连续环境', '实机部署', '零样本'] },
     { m: "ATHENA", t: ['Agentic', 'BEV', '零样本', '实机部署'] },
     { m: "Nav-RUA", t: ['Agentic', '拓扑图', '零样本', '连续环境'] },
+    { m: "Etak", t: ['Agentic', '拓扑图', '连续环境'] },
+    { m: "SCOPE", t: ['Agentic', '实机部署'] },
   ];
 
   // 其余两篇文章的论文清单。各篇的 .paper-section 只在本页存在，
@@ -4029,6 +4131,9 @@ Nav-RUA 把空间记忆保存在可重新打开的场景数据库中。同一批
     { n: "11. STEMFly (2026)", a: "stemfly", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['数据集', '连续环境'] },
     { n: "12. WorldVLN (2026)", a: "worldvln", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['世界模型', '强化学习', '端到端', '实机部署'] },
     { n: "13. RAC-Nav (2026)", a: "rac-nav", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['实机部署', '数据集', '连续环境'] },
+    { n: "14. OpenXNav (2026)", a: "openxnav", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['Agentic', '双系统', '实机部署'] },
+    { n: "15. CoCo (2026)", a: "coco", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['Agentic', '连续环境'] },
+    { n: "16. GRONav (2026)", a: "gronav", url: "/VLN-Papers-Outdoor/", label: "户外导航篇", t: ['拓扑图', '实机部署'] },
     { n: "1. R2R (2018)", a: "r2r", url: "/VLN-Papers/", label: "指令跟随篇", t: ['离散环境', '数据集'] },
     { n: "2. VLN-CE (2020)", a: "vln-ce", url: "/VLN-Papers/", label: "指令跟随篇", t: ['数据集', '连续环境', '基础工作'] },
     { n: "3. DUET (2022)", a: "duet", url: "/VLN-Papers/", label: "指令跟随篇", t: ['拓扑图', '端到端', '离散环境'] },
@@ -4083,6 +4188,8 @@ Nav-RUA 把空间记忆保存在可重新打开的场景数据库中。同一批
     { n: "52. FantasyVLN (2026)", a: "fantasyvln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['世界模型', '数据增强', '连续环境', 'CoT'] },
     { n: "53. LookStep (2026)", a: "lookstep", url: "/VLN-Papers/", label: "指令跟随篇", t: ['端到端', '连续环境', '加速优化', '实机部署'] },
     { n: "54. VLingNav (2026)", a: "vlingnav", url: "/VLN-Papers/", label: "指令跟随篇", t: ['双系统', '连续环境', 'CoT'] },
+    { n: "55. Canvas-VLN (2026)", a: "canvas-vln", url: "/VLN-Papers/", label: "指令跟随篇", t: ['连续环境'] },
+    { n: "56. NaviWAM (2026)", a: "naviwam", url: "/VLN-Papers/", label: "指令跟随篇", t: ['连续环境', '世界模型', '数据增强'] },
     { n: "1. VLFM (2023)", a: "vlfm", url: "/VLN-Papers-Extended/", label: "目标导航篇", t: ['SLAM', '零样本', '实机部署'] },
     { n: "2. NoMaD (2023)", a: "nomad", url: "/VLN-Papers-Extended/", label: "目标导航篇", t: ['端到端', '扩散模型', '零样本', '实机部署'] },
     { n: "3. VL-Nav (2025)", a: "vl-nav", url: "/VLN-Papers-Extended/", label: "目标导航篇", t: ['端到端', '零样本', '实机部署'] },

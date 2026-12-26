@@ -1,10 +1,10 @@
 {
   "source": "_posts/research/2026-04-16-World-Models-Survey.md",
   "translation": "_translations/en/research/World-Models-Survey.md",
-  "reviewed_on": "2026-11-19",
-  "source_revision_date": "2026-11-18",
+  "reviewed_on": "2026-12-26",
+  "source_revision_date": "2026-12-26",
   "sections": {
-    "metadata": "6659b0b67bb624e6777121a2239e0e97f28c3710262f4ab181dc9604d2e40440",
+    "metadata": "550503124cb09dc3b9e50b6d422e4c918949ef4fe0f6f9d97f2d974ec50c56be",
     "introduction": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "1. 引言": "6d8cf3df66e3efdfd0f70b45633bd1323e32e936e6c7d74c9cdadff430793c05",
     "2. 定义、分类与演进": "2c9f333d7adaf7f6a4891322513fa98b9f059216cf3ab10fbaf3b04d4e02c270",
@@ -136,7 +136,7 @@
     "① NavWAM 的 9 帧世界-动作潜在画布（Latent Canvas）": "dcd94f4e4816385c3a1ed39cf6604e6d129f7e7a91b9203509c091e35a84ddde",
     "② WAM-Nav 的非对称视界与双流上下文融合（DSCC）": "a2b62c1fa456d77936e6a031b8e7fb29272f4a10d69096491c68dcda38ca16c6",
     "section:6. 家族 B：面向决策的世界模型 / 6.2 世界动作模型（WAM） / NavWAM & WAM-Nav (2026) {#paper-navwam} / 3. 核心结果/发现": "8e1a3a6cb3e03dc1c2b0e02cc212a5551e307927e13bd8be6b08a500a147af91",
-    "section:6. 家族 B：面向决策的世界模型 / 6.2 世界动作模型（WAM） / NavWAM & WAM-Nav (2026) {#paper-navwam} / 4. 局限性": "f2d99ee14b852701174c1a52ccb98dd23097f3132122d91321453748224939d4",
+    "section:6. 家族 B：面向决策的世界模型 / 6.2 世界动作模型（WAM） / NavWAM & WAM-Nav (2026) {#paper-navwam} / 4. 局限性": "7b8bd2140d8f6b0f327e71a8528fad6388f2c7b17d7e2cbe20e1af767ec56d54",
     "6.3 世界合成器": "8f98fc1b73ec943489c011e3e1c514bd1ac1d5972260f837b6aa624cfec43fea",
     "Qwen-RobotWorld (2026) {#paper-qwen-robotworld}": "d584bb32523aa4c14b2e0a4b743487520be60d5318a1b273ba76dba5baca0cc7",
     "section:6. 家族 B：面向决策的世界模型 / 6.3 世界合成器 / Qwen-RobotWorld (2026) {#paper-qwen-robotworld} / 精华": "a6ce85cbe2bf302309f4df4a0170cf5aed08868f7a81dfb7449f93001fab9b53",

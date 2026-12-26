@@ -1,12 +1,12 @@
 {
   "source": "_posts/research/2026-11-07-VLN-Papers-AgenticNav.md",
   "translation": "_translations/en/research/Agentic-Navigation-Papers.md",
-  "reviewed_on": "2026-12-21",
-  "source_revision_date": "2026-12-21",
+  "reviewed_on": "2026-12-26",
+  "source_revision_date": "2026-12-26",
   "sections": {
-    "metadata": "e34ae129ff96db8ddfe15000c250bb1e4e73ef0d5fd0df9af0972fa83dba4d10",
-    "introduction": "5ab0766dedba4bbf34d6bf856fa0d95d295d767578444ffeb95b05157bbd6124",
-    "Agentic 导航论文精读": "9186cc1f17e63981b88ea6d9e5dcc581dc4a0532f611a21c603383f5f3e59ed1",
+    "metadata": "0808ce0f51af2e77706ad5e312671bdeb0334718d5a897e05869ba35e0304f71",
+    "introduction": "b54c30209c7bbcda0a39e9328750c083791cd974983981d2fe5df02c74b887be",
+    "Agentic 导航论文精读": "5fbd0c7f4b5230fb4abc63101163d9236b5717044c4870980029318666406d79",
     "paper:panonav / 1. PanoNav (2025)": "5e657dbccdf25628156d12dc7e97f4e0004e394c63aba6a888a5f65e345cfbf4",
     "paper:agentic-embodied-control / 2. Agentic Embodied Control (2026)": "d2458b9acaf37a3ea3e80b006353781ea69c81ff3fa4c3ab258836ef5127f59c",
     "paper:agentic-embodied-control / 精华": "f172cd3f4853838335eb22b09cd047117be6feec8ff158e4367f2bf5511d9f77",
@@ -257,7 +257,19 @@
     "paper:nav-rua / 2. 主要方法/创新点": "57814fbba1fd346718b7b600de8bc5d0a296e72e533159a68549c3a1be51960f",
     "paper:nav-rua / 3. 核心结果/发现": "e07d1862e2e58348aa2d290c6498e2651ea2cd85a45184f68d071aa00b82912b",
     "paper:nav-rua / 4. 局限性": "669585e4ffc75fee1b0afb0d8f30d7a0c55e44a2cf00bbed5ba0733296b6c283",
+    "paper:etak / 32. Etak (2026)": "ef599b2e93859e6542c9860350563300b94050de89efb349a2f5aa03a73d4ebe",
+    "paper:etak / 精华": "f66705bc0daae909bfca6134d58547ba32886b4f140ad485b21a188e98605ad5",
+    "paper:etak / 1. 研究背景/问题": "0fa80729600d729b7e9af9a315948728c1db8d491c10101e660b72c7b2bdd47b",
+    "paper:etak / 2. 主要方法/创新点": "bb95003283bcea162e8a6f5d58900d48679a9306021df54ea3e3ed71a2ef85d5",
+    "paper:etak / 3. 核心结果/发现": "72636d1aa5497e1e3b365cb411ab52ff3818650d55197675ad783174ec793d75",
+    "paper:etak / 4. 局限性": "ee70c9bbb83456cc0268372552808654b7339c241fb6e9dd7688edf2b70cc2be",
+    "paper:scope / 33. SCOPE (2026)": "4c6bf498b22bc55b314db7cff9b91078486b028254ad4b8f9b17fbfe1f166bf8",
+    "paper:scope / 精华": "9d96b83b50cde40997e8319d063182a217e507ad2f57c981f4585946782fbdf8",
+    "paper:scope / 1. 研究背景/问题": "5da8f964124a3e3d69b823bbf8355f36b8a26ecbf7e0824adc51d66fd15ba1de",
+    "paper:scope / 2. 主要方法/创新点": "aaa23f55e1cbea630b9e2706ab2d37e848b9521b4e294b0c26e61a063c5c8157",
+    "paper:scope / 3. 核心结果/发现": "74f194884aa80ffa4f9fea494542f11c765302829862da4ba31597be083f52b2",
+    "paper:scope / 4. 局限性": "6cadcf9fca24cac7a15b0c2c55ede98f95fcfd2553e50e105809424b9cea5ba4",
     "参考资料": "c6909a34733f06b163d2f52bf177742b01cc4b7963a27bbf7c699ec4da5e31d1",
-    "论文引用": "339ba2e162cd43b042c549305ed1e0d085e1d42a3cb08bfff02fc91ac9d11a4a"
+    "论文引用": "b04211d10e5fad32590a97cd2e9d7c4e8c236e8380403b749987f2e1264ee7b0"
   }
 }

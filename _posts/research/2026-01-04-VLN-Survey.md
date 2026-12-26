@@ -3,7 +3,7 @@ layout: post
 lang: zh-CN
 translation_id: vln-survey
 title: "VLN 综述"
-date: 2026-12-21
+date: 2026-12-26
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: true
@@ -377,6 +377,16 @@ flowchart LR
 
 地图和记忆都可能出错。评价时应说明如何写入、更新、处理冲突和遗忘；使用目标导航中的记忆方法作参考时，还需固定任务输入和跨回合信息权限。
 
+**记忆在哪里失效？** 以“从卧室出来，穿过走廊去厨房”为例，可以把错误拆成三个可单独验证的问题。
+
+| 观察到的错误 | 对照实验 | 对应工作 |
+|---|---|---|
+| 还没转弯就把转弯当成已完成 | 固定帧数，比较最近帧、关键帧和已执行轨迹 | [Canvas-VLN](/VLN-Papers/#canvas-vln) |
+| 知道厨房相邻，却退回卧室 | 在同一决策点分别提示来路和无关信息，统计挽回的任务数 | [SCOPE](/Agentic-Navigation-Papers/#scope) |
+| 把两次任务中相似的厨房连成一处 | 回查两段原始视角，比较门的位置与转向顺序 | [Etak](/Agentic-Navigation-Papers/#etak)、[GRONav](/VLN-Papers-Outdoor/#gronav) |
+
+复现时可按转弯次数和路线长度分组，记录第一次偏离的位置及重复进门次数。只用参考轨迹生成分组标签，评测时策略只能访问实际走过的历史。
+
 <a id="survey-grounding"></a>
 
 ## 3.4 动作表示与空间落地
@@ -499,6 +509,10 @@ sequenceDiagram
 ### 3.6.3 编排收益与恢复成本
 
 建议在相同底层技能、模型和预算下，比较固定执行流程与自适应编排，并分别统计任务成功、恢复率、工具调用、延迟及人工介入。若更多重试带来更高成功率，需要同时呈现成本。导航模型是否训练过也应单独记录，Agent 不等于免训练系统。
+
+**工具调用经验存在哪里？** [RING-Nav](https://arxiv.org/abs/2612.34244v1) 冻结模型，把任务进度、空间证据和工具反馈写进状态，再从经验图检索类似情境下的调用结果。它在 GOAT-Bench 报告 75.2% SR。检验经验迁移时，可在同一模型上对比空图和已有经验图。
+
+[WorldWalker](https://arxiv.org/abs/2612.30215v1) 把导航作为通用智能体的一项子任务，先混合导航轨迹与通用任务数据训练，再做闭环强化学习。122B 模型在四项导航基准上的平均 SR 从基座的 42.7% 提高到 83.4%。这个均值不能直接和单项 GOAT-Bench 对比。部署时还要考虑 [OpenXNav](/VLN-Papers-Outdoor/#openxnav) 遇到的问题，调用地图期间机器人是否继续行走，返回的目标是否仍然有效？
 
 <a id="36-世界模型与世界动作模型从预测未来到利用未来"></a>
 <a id="survey-prediction"></a>

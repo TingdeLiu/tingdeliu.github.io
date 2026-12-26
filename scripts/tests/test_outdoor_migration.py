@@ -8,12 +8,15 @@ CN = ROOT / '_posts/research'
 EN = ROOT / '_translations/en/research'
 
 
+NEW_READINGS = [(14, 'OpenXNav'), (15, 'CoCo'), (16, 'GRONav')]
+
+
 class OutdoorMigrationTests(unittest.TestCase):
     def test_single_reading_and_contiguous_numbering(self):
         for path, count in [
             (CN / '2026-01-06-VLN-Papers-ObjectNav.md', 22),
             (EN / 'VLN-Papers-Extended.md', 22),
-            (CN / '2026-01-06-VLN-Papers-Outdoor.md', 13),
+            (CN / '2026-01-06-VLN-Papers-Outdoor.md', 16),
         ]:
             text = path.read_text(encoding='utf-8')
             numbers = [int(n) for n in re.findall(r'^## (\d+)\. ', text, re.M)]
@@ -24,7 +27,7 @@ class OutdoorMigrationTests(unittest.TestCase):
                 self.assertIn('## 15. LoopNav (2026)', core)
         outdoor = (CN / '2026-01-06-VLN-Papers-Outdoor.md').read_text(encoding='utf-8')
         self.assertEqual(outdoor.count('## 2. CausalNav (2026)'), 1)
-        self.assertIn('当前收录 13 篇精读', outdoor)
+        self.assertIn('当前收录 16 篇精读', outdoor)
         for anchor in ['abot-n1', 'canonnav', 'nomad', 'sparsevideonav', 'vl-nav']:
             self.assertIn('#' + anchor + ')', outdoor)
 
@@ -45,6 +48,9 @@ class OutdoorMigrationTests(unittest.TestCase):
             for title, anchor in [('4. CityWalker (2025)', 'citywalker'), ('5. UrbanNav (2026)', 'urbannav'), ('6. MOSU2 (2026)', 'mosu2'), ('7. LM-Nav (2022)', 'lm-nav')]:
                 self.assertEqual([entry for entry in entries if entry[1] == anchor], [(title, anchor, '/VLN-Papers-Outdoor/')])
             outdoor_url = '/en/VLN-Papers-Outdoor/' if path.parent == EN else '/VLN-Papers-Outdoor/'
+            for number, name in NEW_READINGS:
+                self.assertEqual([entry for entry in entries if entry[1] == name.lower()],
+                                 [(f'{number}. {name} (2026)', name.lower(), outdoor_url)])
             self.assertEqual([entry for entry in entries if entry[1] == 'roam'], [('9. ROAM (2026)', 'roam', outdoor_url)])
             self.assertEqual([entry for entry in entries if entry[1] == 'cityloop'], [('10. CityLoop (2026)', 'cityloop', outdoor_url)])
             self.assertEqual([entry for entry in entries if entry[1] == 'stemfly'], [('11. STEMFly (2026)', 'stemfly', outdoor_url)])
@@ -98,7 +104,7 @@ class OutdoorMigrationTests(unittest.TestCase):
         self.assertNotIn('published: false', text)
         self.assertIn('translation_scope: complete', text)
         self.assertNotIn('{:toc}', text)
-        self.assertEqual(re.findall(r'^## (\d+)\. ', text, re.M), list(map(str, range(1, 14))))
+        self.assertEqual(re.findall(r'^## (\d+)\. ', text, re.M), list(map(str, range(1, 17))))
         for page in (source, text):
             self.assertIn('## 12. WorldVLN (2026)\n{: id="worldvln"}', page)
             self.assertIn('12. **WorldVLN** (2026).', page)
@@ -106,6 +112,9 @@ class OutdoorMigrationTests(unittest.TestCase):
             self.assertIn('/Spatial-Intelligence-Papers/#journey', page)
             self.assertIn('## 13. RAC-Nav (2026)\n{: id="rac-nav"}', page)
             self.assertIn('13. **RAC-Nav** (2026).', page)
+            for number, name in NEW_READINGS:
+                self.assertIn(f'## {number}. {name} (2026)\n{{: id="{name.lower()}"}}', page)
+                self.assertIn(f'{number}. **{name}** (2026).', page)
         originals, translated = paper_sections(source), paper_sections(text)
         self.assertEqual(originals.keys(), translated.keys())
         for anchor in originals:

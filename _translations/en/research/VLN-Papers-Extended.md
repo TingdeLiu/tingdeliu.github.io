@@ -5,10 +5,10 @@ translation_id: vln-papers-extended
 permalink: /en/VLN-Papers-Extended/
 source_path: _posts/research/2026-01-06-VLN-Papers-ObjectNav.md
 source_url: /VLN-Papers-Extended/
-source_revision_date: 2026-12-21
-translation_updated: 2026-12-21
+source_revision_date: 2026-12-26
+translation_updated: 2026-12-26
 title: "VLN Papers: Goal Navigation"
-date: 2026-12-21
+date: 2026-12-26
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: false
@@ -106,6 +106,7 @@ Open-vocabulary object navigation; val-unseen unless otherwise noted, lines mark
 | Model | Year | Paradigm | Base model | SR ↑ | SPL ↑ | Open source |
 |:-----|:----:|:----:|:----:|:----:|:----:|:----:|
 | [EvoLife (four views)](/en/Agentic-Navigation-Papers/#evolife) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">100-episode subset; privileged guide</span> | 2026 | Training-free | GPT-6 Astra (ultra) | 100 | 71.4 | – |
+| [Etak](/en/Agentic-Navigation-Papers/#etak) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">300 cleaned tasks, 0.25 m</span> | 2026 | Training-free | Gemini 4 Carbon/LightNav-0 | 82.7 | 50.8 | – |
 | [SuperNav-1.5 (four views)](/en/Agentic-Navigation-Papers/#supernav-1-5) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">120-episode subset, 1 m, 3600 s</span> | 2026 | Training-free | GPT-5.6-terra (high) | 80.00 | 43.17 | – |
 | [SuperNav-Geo-Astra (four views)](/en/Agentic-Navigation-Papers/#supernav) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">120-episode subset, 1 m</span> | 2026 | Training-free | GPT-6 Astra (medium) | 79.17 | 49.74 | – |
 | [SuperNav-1.5 (four views)](/en/Agentic-Navigation-Papers/#supernav-1-5) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">120-episode subset, 1 m, 500 steps</span> | 2026 | Training-free | GPT-5.6-terra (high) | 78.33 | 43.54 | – |
@@ -207,6 +208,9 @@ Multimodal long-range goals (GOAT-Bench), interactive instance and continuous mu
 | [EvoLife (four views)](/en/Agentic-Navigation-Papers/#evolife) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">100-episode subset; privileged guide</span> | 2026 | CoIN | Training-free | GPT-6 Astra (ultra) | 100 | 73.5 | – |
 | [EvoLife (four views)](/en/Agentic-Navigation-Papers/#evolife) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> <span class="lb-flag">50 sequences; privileged guide</span> | 2026 | LHPR-VLN | Training-free | GPT-6 Astra (ultra) | 98 | – | – |
 | [AgenticJevNav (monocular)](/en/Agentic-Navigation-Papers/#agenticjevnav) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | AgenticJevNav (six-task simulation) | Training-free | GPT-6 Astra (low) | 73.33 | 59.1 | – |
+| [Etak](/en/Agentic-Navigation-Papers/#etak) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | MMI-Nav (Image) | Training-free | Gemini 4 Carbon/LightNav-0 | 93.4 | 63.8 | – |
+| [Etak](/en/Agentic-Navigation-Papers/#etak) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | MMI-Nav (Text) | Training-free | Gemini 4 Carbon/LightNav-0 | 87.5 | 57.8 | – |
+| [Etak](/en/Agentic-Navigation-Papers/#etak) <span class="lb-api" title="Calls a closed model such as GPT, Gemini or Claude through an API at inference time">Closed API</span> | 2026 | MMI-Nav (Human) | Training-free | Gemini 4 Carbon/LightNav-0 | 87.6 | 60.2 | – |
 
 Note: GOAT-Bench is val-unseen. Multiple goals in the form of categories, text descriptions or images are given in one episode. IsaacLab 40-Scenes is the point-goal evaluation of X-NavDP; ABotN-PointBench, Short-Horizon OVON and ABotN-POIBench are the self-built settings of ABot-N1. PointBench uses a zero-collision success rate indoors (SR&lt;1col) and a three-collision success rate (SR&lt;3col) outdoors. The two judgments are different; POIBench counts arrival within 2 m of the entrance as success. HM3D (Point-Goal, a priori exploration frame) is the setting of VNT-PA: the planner only reads the depth frame and pose of a segment of the a priori exploration trajectory, without looking at the current view, and stops within 0.2 m of the target as success. Benchmarks with a single row are not bolded; custom-benchmark results should not be compared with scores in other tables.
 
@@ -306,6 +310,8 @@ Note: the Social-HM3D and Social-MP3D groups use the numbers reported in the Fal
 {: id="goal-navigation-readings"}
 
 **Further reading** <span id="navcon"></span><span id="精华"></span><span id="1-研究背景问题"></span><span id="2-主要方法创新点"></span><span id="-整体框架概述"></span><span id="-逐模块讲解"></span><span id="-训练目标与分类器"></span><span id="3-核心结果发现"></span><span id="4-局限性"></span>[NAVCON](/en/VLN-Papers/#navcon) · <span id="condvln"></span><span id="精华-6"></span><span id="1-研究背景问题-6"></span><span id="2-主要方法创新点-6"></span><span id="模块一多源环境统一与分层-3d-场景图构建scene-hierarchy--spatial-semantic-graph"></span><span id="模块二程序化条件指令合成与对象采样programmatic-conditional-instruction-synthesis"></span><span id="模块三复杂度分类与-vln-ce-仿真适配complexity-taxonomy--episode-realization"></span><span id="模块四条件推理诊断指标bsa--csr"></span><span id="模块五神经符号-oracle-诊断探针neurosymbolic-branch-selection-oracle-model"></span><span id="3-核心结果发现-6"></span><span id="4-局限性-6"></span>[CONDVLN](/en/VLN-Papers/#condvln) · <span id="fantasyvln"></span>[FantasyVLN](/en/VLN-Papers/#fantasyvln) · <span id="lookstep"></span><span id="精华-13"></span><span id="1-研究背景问题-13"></span><span id="2-主要方法创新点-13"></span><span id="-整体框架概述-5"></span><span id="-逐模块讲解-5"></span><span id="-读者视角单步推理与记忆流转自制流程图卡点降维装置-b"></span><span id="-机制对比lookstep-vs-主流连续环境-vln-方案卡点降维装置-c"></span><span id="-训练与推理细节"></span><span id="3-核心结果发现-13"></span><span id="4-局限性-13"></span>[LookStep](/en/VLN-Papers/#lookstep) · <span id="vlingnav"></span>[VLingNav](/en/VLN-Papers/#vlingnav) · <span id="worldvln"></span><span id="精华-3"></span><span id="1-研究背景问题-3"></span><span id="2-主要方法创新点-3"></span><span id="3-核心结果发现-3"></span><span id="4-局限性-3"></span>[WorldVLN](/en/VLN-Papers-Outdoor/#worldvln) · <span id="qwen-drive"></span><span id="精华-10"></span><span id="1-研究背景问题-10"></span><span id="2-主要方法创新点-10"></span><span id="21-整体框架概述"></span><span id="22-外挂双流-bev-感知探针与自制架构解析"></span><span id="23-基于流匹配flow-matching的规划专家"></span><span id="24-连续流匹配的策略梯度强化学习flow-matching-rl"></span><span id="25-四阶段递进式训练配方"></span><span id="qwen-drive-3-核心结果发现-10"></span><span id="31-3d-感知性能探测"></span><span id="32-通用视觉理解零遗忘与驾驶场景问答登顶"></span><span id="33-运动规划全场景领先开环伪闭环与仿真闭环"></span><span id="qwen-drive-4-局限性-10"></span>[Qwen-Drive](/en/VLA-Papers/#qwen-drive)
+
+**Caching views across goals.** [LociNav](https://arxiv.org/abs/2612.30051v1) indexes encoded features by landmark and viewing direction. After finding a sofa, a lamp request can retrieve earlier views and place them in a reusable key–value prefix. The paper reports over 3 Hz on device. Compare by goal position and report panorama and pose access. The first goal has no prior tour history.
 
 ## 1. VLFM (2023)
 {: id="vlfm"}
@@ -3160,6 +3166,9 @@ FireWorld uses a lightweight physical model instead of full CFD, and precomputed
     { n: "11. STEMFly (2026)", a: "stemfly", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Datasets', 'Continuous environments'] },
     { n: "12. WorldVLN (2026)", a: "worldvln", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['World models', 'Reinforcement learning', 'End-to-end', 'Real-robot deployment'] },
     { n: "13. RAC-Nav (2026)", a: "rac-nav", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Real-robot deployment', 'Datasets', 'Continuous environments'] },
+    { n: "14. OpenXNav (2026)", a: "openxnav", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Agentic', 'Dual systems', 'Real-robot deployment'] },
+    { n: "15. CoCo (2026)", a: "coco", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Agentic', 'Continuous environments'] },
+    { n: "16. GRONav (2026)", a: "gronav", url: "/en/VLN-Papers-Outdoor/", label: "Outdoor navigation", t: ['Topological maps', 'Real-robot deployment'] },
     { n: "2. CausalNav (2026)", a: "causalnav", url: "/VLN-Papers-Outdoor/", label: "Outdoor navigation (Chinese)", t: ['Agentic', 'Topological maps'] },
     { n: "1. R2R (2018)", a: "r2r", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Discrete environments', 'Datasets'] },
     { n: "2. VLN-CE (2020)", a: "vln-ce", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Datasets', 'Continuous environments', 'Foundational work'] },
@@ -3215,6 +3224,8 @@ FireWorld uses a lightweight physical model instead of full CFD, and precomputed
     { n: "52. FantasyVLN (2026)", a: "fantasyvln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['World models', 'Data augmentation', 'Continuous environments', 'CoT'] },
     { n: "53. LookStep (2026)", a: "lookstep", url: "/en/VLN-Papers/", label: "Instruction following", t: ['End-to-end', 'Continuous environments', 'Inference optimization', 'Real-robot deployment'] },
     { n: "54. VLingNav (2026)", a: "vlingnav", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Dual systems', 'Continuous environments', 'CoT'] },
+    { n: "55. Canvas-VLN (2026)", a: "canvas-vln", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Continuous environments'] },
+    { n: "56. NaviWAM (2026)", a: "naviwam", url: "/en/VLN-Papers/", label: "Instruction following", t: ['Continuous environments', 'World models', 'Data augmentation'] },
     { n: "1. PanoNav (2025)", a: "panonav", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Discrete environments'] },
     { n: "2. Agentic Embodied Control (2026)", a: "agentic-embodied-control", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Zero-shot', 'Continuous environments', 'Real-robot deployment'] },
     { n: "3. ReMEmbR (2024)", a: "remembr", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Real-robot deployment', 'Datasets', 'Continuous environments'] },
@@ -3246,6 +3257,8 @@ FireWorld uses a lightweight physical model instead of full CFD, and precomputed
     { n: "29. TERN (2026)", a: "tern", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Continuous environments', 'Real-robot deployment', 'Zero-shot'] },
     { n: "30. ATHENA (2026)", a: "athena", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'BEV', 'Zero-shot', 'Real-robot deployment'] },
     { n: "31. Nav-RUA (2026)", a: "nav-rua", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Topological maps', 'Zero-shot', 'Continuous environments'] },
+    { n: "32. Etak (2026)", a: "etak", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Topological maps', 'Continuous environments'] },
+    { n: "33. SCOPE (2026)", a: "scope", url: "/en/Agentic-Navigation-Papers/", label: "Agentic navigation", t: ['Agentic', 'Real-robot deployment'] },
   ];
 
   var ALL_TAGS = ['Dual systems', 'End-to-end', 'Agentic', 'CoT', 'Diffusion models', 'Topological maps', 'SLAM', 'Gaussian representations',

@@ -3,7 +3,7 @@ layout: post
 lang: zh-CN
 translation_id: rua-survey
 title: "Robot-Use Agent 综述"
-date: 2026-12-25
+date: 2026-12-26
 rua_survey: true
 permalink: /RUA-Survey/
 tags: [Robot-Use-Agent, Agent, Computer-Use, Embodied-AI, Harness-Engineering, Robotics, VLA, Benchmark]
@@ -411,6 +411,10 @@ PyRUA-Lean 的代码单元把局部检查与重试留在本地，JustRUA 的早�
 | 任务程序 | Kinex Code-as-Policy | 一份独立的任务程序 | 不要 |
 | 条件化案例与知识 | SnowBall | 原始证据、带适用条件的案例、可复用知识三层 | 要 |
 | 训练好的工具 | Harness2、DynaHarness | VLA 技能、关键点定位器、调好参数的能力 | 要（作为调度者） |
+
+**什么时候应该忘记？** [When Should Robot-Use Agents Forget?](https://arxiv.org/abs/2612.41181v1) 从相同物理状态提供新画面，只改变对话历史。在主策略上，清空对话使物体滑脱组成功率提高 44.3 个百分点，抓稳组下降 42.0 个百分点。两组等量混合后只差 1.15 个百分点，掩盖了相反的效果。
+
+[Continual RUA](https://arxiv.org/abs/2612.31068v1) 将任务状态与证据保存在共享世界状态中。三个场景各连续下发八项任务，完整运行系统相对常规工具调用把完成率从 91.7% 提高到 99.2%，移动距离减少 27.5%。这包含调度和协调的贡献。要单独验证记忆，应固定调度方式，在滑脱后只撤销“仍然抓稳”的判断，保留目标位置和未完成步骤。
 
 ## 6.2 练习：AMP1+ 与 Kinex {#practice}
 

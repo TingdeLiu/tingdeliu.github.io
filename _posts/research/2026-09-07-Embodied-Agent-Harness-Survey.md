@@ -3,7 +3,7 @@ layout: post
 lang: zh-CN
 translation_id: embodied-agent-harness-survey
 title: "Embodied Agent：Harness 与运行系统架构"
-date: 2026-12-22
+date: 2026-12-26
 permalink: /Embodied-Agent-Harness-Survey/
 tags: [Embodied-AI, Agent, Harness-Engineering, System-Architecture, Distributed-Systems, ZeroMQ, ROS2, Python]
 categories: research
@@ -437,6 +437,8 @@ $$
 </div>
 
 其中反应时间包含采样、检测、调度和执行器响应。该式假设后续制动减速度恒定，不适用于直接设定人机安全距离；真实系统还要考虑载荷、地面、制动特性和测量误差。
+
+**上下文重建也有截止时间。** [ResetGuard](https://arxiv.org/abs/2612.38133v1) 按观测标识复用视觉特征，提前在独立的键值缓存中准备下一次重置所需的前缀。只有完整且匹配当前请求的前缀才能接管。以 800 ms 为决策周期的 88 回合闭环实验中，迟到率从 55.4% 降至 4.1%，按实验设计加权的成功率从 11.31% 升至 17.46%。测试时应把重置步骤单独计时，并核对相同输入下生成的动作是否一致。
 
 ## 4.5 可观测性
 

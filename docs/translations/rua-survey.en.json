@@ -1,10 +1,10 @@
 {
   "source": "_posts/research/2026-12-09-RUA-Survey.md",
   "translation": "_translations/en/research/RUA-Survey.md",
-  "reviewed_on": "2026-12-25",
-  "source_revision_date": "2026-12-25",
+  "reviewed_on": "2026-12-26",
+  "source_revision_date": "2026-12-26",
   "sections": {
-    "metadata": "5db19ec7c1555e1d76bd612ed602432eea45b6d82ddfaef300640e04efedf5bf",
+    "metadata": "61b6556d0504519d79d5563985a8d05ca90ad820f8ddead64a6e1cdeba452c65",
     "introduction": "0eaa5b85c2ca99ad35efb032a892856ce885a0330e2cbef97cdcebc4e878c072",
     "1. 什么是 Robot-Use Agent {#what-is-rua}": "9d41d79ca78a19d95869aaf142b428d6b28b52553fc60f34855b6febbd832c8b",
     "1.1 从 Computer-Use 到 Robot-Use {#from-cua-to-rua}": "a2af1189ea1015c30bd8d123642dc1a2f5cf7a358cc8f8845cccbd577838a13e",
@@ -37,7 +37,7 @@
     "5.5 少做无用决策，保留关键反馈 {#fewer-decisions}": "ba4f5ce92f838e6a846cf55872ba10d8fc34cea4659599de0a4bbb208536893f",
     "5.6 研究之间的分歧 {#open-disagreements}": "4f2963b29209896924f93e84738b151fccf83cd1fde6b9324cadbbc1a4b6afd2",
     "6. 自我改进与经验积累 {#self-improvement}": "22fe3e1160b1af9726642bdf4f8483e1b3284f7a2eb10e351a04b0b7e1f86222",
-    "6.1 四种经验形态 {#experience-forms}": "15ad991ccdfc0add61327770e6105faf7a6f0cd6cb66d8a355b82a652d8e5e93",
+    "6.1 四种经验形态 {#experience-forms}": "8b1cad0affa4d4cd96e0250338253f09bf568422f69e2ff3bcc1e63e0427e04f",
     "6.2 练习：AMP1+ 与 Kinex {#practice}": "5df93fa26dfb1ba20db526bceb0e4774256eea39742353eeefd1c975d1e859f5",
     "6.3 预训练一个通用 Harness：Robota-RSI {#robota-rsi}": "f35053833ef6253b330ef59d4903211c0f81943fea78fbab793bd891fc916abf",
     "6.4 经验不是越多越好：SnowBall 与 RegHarness {#experience-governance}": "e1884fc5d938f74021bce4099dd507cef1963baf3059bc40829fe23809ea31c2",

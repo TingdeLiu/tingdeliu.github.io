@@ -5,10 +5,10 @@ translation_id: vln-survey
 permalink: /en/VLN-Survey/
 source_path: _posts/research/2026-01-04-VLN-Survey.md
 source_url: /VLN-Survey/
-source_revision_date: 2026-12-21
-translation_updated: 2026-12-21
+source_revision_date: 2026-12-26
+translation_updated: 2026-12-26
 title: "Vision-Language Navigation: A Survey"
-date: 2026-12-21
+date: 2026-12-26
 tags: [VLN, VLA, Robotics, Computer Vision, Deep Learning]
 categories: research
 comments: false
@@ -399,6 +399,16 @@ Spatial representation answers "how are objects and traversable regions in the e
 
 Maps and memory can both be wrong. Evaluations should state how information is written, updated, reconciled when conflicting, and forgotten; when a memory method from goal navigation is used as a reference, the task inputs and cross-episode information rights must also be fixed.
 
+**Where does memory fail?** Consider a route from a bedroom through a hall to a kitchen. Three errors call for different tests.
+
+| Observed error | Controlled comparison | Related work |
+|---|---|---|
+| A planned turn is treated as completed | Fix the frame budget and compare recent views, anchors and executed traces | [Canvas-VLN](/en/VLN-Papers/#canvas-vln) |
+| The robot knows the kitchen is adjacent but reenters the bedroom | Compare an approach cue with an irrelevant prompt at the same decision and count rescued tasks | [SCOPE](/en/Agentic-Navigation-Papers/#scope) |
+| Similar kitchens from separate trips merge | Revisit both sets of frames and compare door positions and turn order | [Etak](/en/Agentic-Navigation-Papers/#etak), [GRONav](/en/VLN-Papers-Outdoor/#gronav) |
+
+Group runs by turn count and route length. Record the first deviation and repeated entries. Use reference paths only to define groups. The policy sees its executed history.
+
 <a id="survey-grounding"></a>
 
 ## 3.4 Actions and spatial grounding
@@ -527,6 +537,10 @@ For example, "go through the corridor to the kitchen and find a cup" requires at
 {: id="363-编排收益与恢复成本"}
 
 Compare a fixed execution pipeline with adaptive orchestration under the same underlying skills, models, and budgets, and report task success, recovery rate, tool calls, latency, and human interventions separately. If more retries yield higher success, present the cost alongside it. Whether the navigation model was trained should also be recorded separately; an agent is not the same as a training-free system.
+
+**Where does tool experience live?** [RING-Nav](https://arxiv.org/abs/2612.34244v1) freezes the model, tracks progress, spatial evidence and feedback, then queries a graph of tool transitions and outcomes. It reports 75.2% SR on GOAT-Bench. Compare a populated graph with an empty one using the same model to isolate transfer.
+
+[WorldWalker](https://arxiv.org/abs/2612.30215v1) trains a general agent on navigation trajectories and general tasks before closed-loop reinforcement learning. Mean SR across four navigation benchmarks rises from 42.7% for the base model to 83.4% for the 122B model. That mean cannot be ranked against GOAT-Bench alone. [OpenXNav](/en/VLN-Papers-Outdoor/#openxnav) raises a deployment question. If the robot moves during a map query, is the returned goal still valid?
 
 <a id="36-世界模型与世界动作模型从预测未来到利用未来"></a>
 <a id="survey-prediction"></a>
